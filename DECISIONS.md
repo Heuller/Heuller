@@ -1,0 +1,26 @@
+# Registro de decisões
+- R03/R04: identidades e composições rejeitadas; não reaproveitar como direção.
+- R06 C1: escolhida Floração, referência histórica ab17a28e0e3d7475ddde4baf1a1fd5f0936dbc63 no bundle local.
+- R07: direção, visual e cores aprovados pelo proprietário; HTML protegido disponível em https://heuller-4kogzki48-heullers-projects.vercel.app/. Aceite não equivale à publicação.
+- R08: autorizado iniciar fundação segundo plano diretor. Preservar marca, manifesto, oferta, famílias, cores e fórmula da flor. Decisões reversíveis do implementador: menu nativo, agrupamento dos links, sublinha editorial, reflow extremo. Aprovação estética e funcional pendente.
+- GitHub público: somente código e documentação; ativos pendentes fora da branch. Vercel protegido; noindex; sem produção.
+
+- R08: usuário autorizou prosseguir para R09. R09 mantém identidade/abertura/índice. Escolha reversível: apresentação editorial individual com duas capturas reais e um recorte textual/fotográfico provisório de Gabi. Novo domínio Carlos confirmado. Candidata ainda não aprovada.
+
+- R09: Heuller autorizou prosseguir, solicitando correção apenas do print de Jackeline. R10 conserva restante da home e adiciona links de estudos. Captura nova mobile escolhida por ser a experiência prioritária. Aguardando aceite.
+- Regra permanente de colaboração: quando houver dúvidas relevantes, consultar Heuller com no máximo cinco perguntas por resposta; não repetir perguntas respondidas; registrar decisões. Ateliê Web atualizado à versão 1.6.2.
+
+- R10.1: usuário rejeitou a qualidade da captura anterior e forneceu a captura desktop de Jackeline. Usar arquivo original nas duas apresentações; preservar o restante.
+
+- R10.1: proprietário aceitou manter por enquanto e autorizou R11. R11: candidato com duas frentes principais, quatro complementares, método de cinco etapas e página própria. Sem alterar casos nem flor. Escopo comercial redigido a partir das decisões anteriores; confirmação final pendente.
+
+- R12: proprietário autorizou prosseguir. Preservar R11; criar perfil em três níveis. Decisões reversíveis: layout editorial, narrativa, PDF A4 de uma página, sem contato direto por ora. Credenciais, datas e conteúdo final sujeitos a aceite.
+
+### 2026-12-14 — R12.1 — alinhamento editorial
+- Pedido e decisões: posicionamento principal “profissional da informação especializado em comunicação e criação digital”; gastronomia como território de pesquisa e repertório criativo, currículo específico para vagas gastronômicas pode ser elaborado futuramente. UFG 2015–2018; não exibir ano da colação. Gastronomia desde 2025, em curso, sem nome da instituição no site ou currículo. Avaliação Sensorial de Bebidas do Senac concluída, sem inventar data. Retrato real autorizado em princípio; proprietário enviará fotos posteriormente, sem fabricar retrato nem inserir placeholder. 
+- Intervenção: revisão textual localizada de site/index.html, site/sobre.html, site/curriculo-print.html e PDF, DOCUMENTS.json atualizado. Identidade, CSS, flor e demais páginas preservados. PDF regenerado com fontes originais, 1 página A4, texto extraído e render inspecionado; nenhuma inclusão de contato direto. 
+- Pendência: avaliação da R12.1 e retrato real; R13 só após autorização. Não repetir perguntas respondidas. Implantação a confirmar nesta rodada.
+
+### 2026-12-14 — R12.2 — apresentação profissional integrada
+- Proprietário autorizou implementar a retirada do currículo PDF. Dois níveis: síntese na home e aprofundamento em Sobre. Home: chamada única para trajetória e qualificações; UFG 2015–2018 e experiência desde 2019. Sobre: navegação para qualificações, vínculos com serviços e projetos reais, UFG antes da Gastronomia, cursos e trajetória preservados; encerramento com acesso a trabalhos e serviços. Sem retrato provisório.
+- Arquivos: site/index.html, site/sobre.html, site/about.css, tools/portable.py e documentos de continuidade. DOCUMENTS.json e fonte de impressão removidos da árvore ativa; PDF permanece apenas em histórico anterior protegido, não no novo deploy. Exportador não depende de PDF e rejeita saída que ainda o contenha. Sem alteração à flor, projetos, serviços, método, contatos ou produção. Validação estática de âncoras e ausência de chamadas PDF; QA visual e deploy a registrar.

@@ -1,3 +1,36 @@
-# Heuller · portfólio profissional
+# heuller. · R15 Páginas internas
 
-Repositório oficial do projeto Matéria Viva + Atlas. A branch `main` reserva as versões homologadas; candidatos são desenvolvidos em branches de prévia. Nenhum site está aprovado para produção nesta inicialização.
+Candidata em `preview/r15-internas`. A capa e a flor da R14 continuam intactas. A memória vigente fica em CONTEXT.md na branch `context`. Os registros das versões anteriores abaixo são históricos.
+
+- Sirva a pasta site com `python -m http.server 8070 --bind 127.0.0.1 --directory site`.
+- Com Playwright para Python e Chromium instalados, rode `python tools/check.py`, `python tools/internals.py` e `python tools/motion.py`. Os scripts aceitam a URL base como primeiro argumento. Para auditar as regras de acessibilidade selecionadas, defina AXE_JS com o caminho local para axe.min.js.
+- Exporte em uma pasta vazia com `python tools/portable.py /tmp/heuller-r15`. Os 19 arquivos resultantes funcionam sem os três registros de arquivo. A marcação em template fica inerte.
+- Exclusivamente para prévias protegidas, acrescente `--private-media /caminho/dos/originais` ao exportador. Ele verifica os registros de ASSETS.sha256 e CAPTURES.json e inclui as imagens sem transformar os arquivos. Sirva essa saída fora do repositório e use a opção `--private-media` também em tools/internals.py. Não inclua os registros ou a exportação protegida no GitHub. A pasta de exportação sozinha não oferece controle de acesso.
+- Mantenha a proteção da Vercel e o noindex. Sem autorização para produção.
+
+# heuller. · R14 Exposição
+
+Candidato em avaliação em `preview/r14-exposicao`. Consulte [AUDITORIA-R14.md](AUDITORIA-R14.md), DESIGN.md e CONTEXT.md. Servir a pasta site por HTTP. A partir da raiz, use `python -m http.server 8070 --directory site`, `python tools/check.py` e `python tools/motion.py`. Exportação estática em diretório vazio com `python tools/portable.py /tmp/heuller-r14`. Nenhuma nova dependência de execução. A R13 abaixo é histórica.
+
+# heuller. · R13 Floração
+
+Proposta visual em revisão na branch `preview/r13-floracao`. A R13 substitui as instruções antigas de montagem abaixo. Sem dependências de execução ou serviço externo. A fonte variável DM Sans (Fontsource 5.2.8, latin, eixo wght) acompanha a licença em `site/fonts/OFL`. Os arquivos ASSETS.sha256 e CAPTURES.json registram materiais das versões anteriores, fora deste candidato.
+
+- Rode `python -m http.server 8070 --directory site` a partir da raiz.
+- Em outro terminal, com Playwright para Python e Chromium instalados, rode `python tools/check.py`. Para incluir a auditoria automatizada, defina AXE_JS com o caminho absoluto de axe.min.js (testado com axe-core 4.10.3).
+- Para preparar uma cópia estática em uma pasta vazia, rode `python tools/portable.py /tmp/heuller-r13`. Acesse index.html. Não inclua o repositório inteiro nem arquivos privados.
+- Consulte CONTEXT.md e DESIGN.md antes de continuar. Manter prévias protegidas. Sem autorização de produção.
+
+## Histórico de implementação
+
+# heuller. — R10 Estudos de caso
+Candidato protegido de continuidade. Home R09 preservada exceto captura de Jackeline e links para três estudos. Páginas em site/gabi.html, site/braghin.html e site/jackeline.html. CSS comum case.css. Sem novas dependências. Repositório público contém somente texto; ativos binários ficam no pacote original ou na prévia protegida. Copie os ativos correspondentes a ASSETS.sha256 e CAPTURES.json para site/ e execute python3 tools/portable.py /caminho/privado/dist. Inclua OFL.txt e cabeçalhos de proteção na hospedagem. Não publicar sem confirmar direitos. Leia HANDOFF.md e DECISIONS.md.
+
+## R11
+Nova página servicos.html com services.css, duas seções na home e links no índice. Exportador portátil inclui os novos arquivos; sem dependências adicionais. Aguardar homologação e autorização pública.
+
+## R12
+Página sobre.html e about.css; fonte formal curriculo-print.html. PDF candidato separado, com integridade em DOCUMENTS.json. Para regenerar localmente, substituir referências das três fontes por data URIs dos ativos verificados ou servir o HTML junto às fontes e imprimir em Chromium, A4, fundos habilitados; se os bytes mudarem, atualizar o manifesto somente após nova inspeção. Exportador requer PDF correspondente em site/. Não publicar ativos ou contatos sem aceite.
+
+## R12.2 — vigente
+O currículo PDF e a fonte de impressão foram retirados da versão ativa. Não usar as instruções de PDF da R12 anterior. Exportar em pasta limpa; a página Sobre concentra formação, qualificações e trajetória, sem arquivo anexado.

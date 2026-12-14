@@ -1,0 +1,69 @@
+# R15 · Páginas internas
+
+Heuller gostou da R14 e trouxe duas capturas de Serviços no celular. O conteúdo se estendia em uma sequência de blocos parecidos e a proposta tocava os limites da seção. A capa permanece intacta. A revisão concentra a identidade gráfica nas páginas internas e conserva os endereços anteriores.
+
+- Serviços. A gravura Camadas separa três matrizes em 1,52 s. Seis linhas expansíveis dão acesso ao escopo, com abertura direta pelos links da capa. O método mantém as cinco etapas em ordem de leitura, com desenhos geométricos e entregas destacadas. O encerramento reserva no mínimo 64 px antes do título e depois da última ação.
+- Sobre. A gravura Intervalo aproxima livros e café. Três áreas de prática precedem a linha do tempo. Os cursos complementares abrem por assunto. As duas gravuras têm controle de repetição.
+- Projetos. Cada estudo retoma a estampa da exposição. Na parte de decisões, os contornos do cítrico, do grão e dos arcos se desenham em três pares de cores diferentes. A gravura seguinte conduz à próxima leitura. A edição protegida acrescenta a foto da torta e as capturas de arquivo dos sites de Carlos e Jackeline, com ampliação e opção de tamanho original. São registros históricos, sem vínculo presumido com a versão atual dos sites.
+- Leitura. O movimento é breve, não controla a rolagem e respeita a preferência de movimento reduzido. Sem JavaScript, continuam disponíveis as gravuras, os controles nativos de detalhes, os textos, a navegação e, no pacote protegido, os registros em proporção integral.
+
+# R14 · Exposição
+
+A direção da R13 foi bem recebida. A R14 é uma proposta de refinamento. O vínculo com a Biblioteconomia aparece no modo de percorrer as obras, nas folhas que mudam de posição e nas perguntas sobre leitura e acesso. Ver [auditoria e critérios de revisão](AUDITORIA-R14.md).
+
+## Movimento
+
+- Abertura preservada. O traço azul aparece em 1,15 s junto da abertura de 3,2 s da flor. A mesma linha reaparece nas perguntas.
+- Em telas a partir de 900 × 540 px, a pilha de gravuras acompanha o centro de leitura. As folhas saem pela esquerda em 780 ms e voltam com a rolagem. Não há captura da roda ou avanço automático. Abaixo disso a sequência é vertical. Índice sempre direto.
+- Ao alcançar 24% de visibilidade, a gravura ativa faz um gesto curto. Fruta em rotação de 72° com gomos defasados, linhas do grão com intervalo de 24 ms e esfera com queda, retorno e sombra em 2,16 s. O ponteiro permite rever o gesto. Sair interrompe as animações. O texto permanece legível durante a troca.
+- Serviços desenha 33 folhas por curvas quadráticas. A abertura acompanha foco e ponteiro com aproximação amortecida. As perguntas usam abas por clique, toque e teclado. A maior pergunta reserva altura para evitar deslocamentos.
+- Movimento reduzido desliga a pilha, o desenho progressivo, os deslocamentos e as transições. Sem JavaScript ficam as ilustrações estáticas, as cinco perguntas e os links. A animação interna das gravuras exige HTTP e os SVG locais. Sem acesso aos SVG por fetch, a imagem estática é preservada.
+
+# R13 · Floração em estudo
+
+Proposta para avaliação. A revisão de 14/12/2026 reabre a identidade anterior e preserva a flor. A página deve permitir que profissionais e marcas entendam a oferta e vejam projetos reais antes de aprofundar serviços e trajetória.
+
+## Escolha criativa
+A composição implementada aproxima a flor de uma prancha de estudo. Uma linha desenhada à mão liga o manifesto ao movimento da figura. O fundo azul muito claro deixa as pétalas concentrarem a cor. Outras duas direções consideradas foram uma exposição noturna de tela cheia (a oferta ficaria mais distante dos projetos) e um índice tipográfico de trabalhos na entrada (a flor perderia protagonismo). O tema escuro é opcional e mantém a estrutura.
+
+Referências consultadas pela estrutura e pelo conteúdo público em 14/12/2026, sem reaproveitar ativos. [Studio Feixen](https://www.studiofeixen.ch/) inspira a exploração interativa da linguagem gráfica. [Pentagram](https://www.pentagram.com/) orienta a separação entre seleção e arquivo. [Instrument](https://www.instrument.com/) aproxima trabalhos e serviços. Não houve auditoria visual dos sites externos.
+
+## Sistema
+- Cores de base em style.css. Papel #EFF3FC, leitura #FCFDFF, texto #111628 e ação #274CFF. O tema noturno inverte as superfícies, mantendo a arte intacta.
+- DM Sans variável local para leitura, títulos e marca. Identificação e legendas em monoespaçada. Texto integral do manifesto em três linhas. Margens laterais de 5,7vw e 5,3vw no celular. Navegação compacta até 760px.
+- A flor mantém curvas, desenho, 34 pétalas, cores e duração. O SVG é a contingência. Redução de movimento desativa interação animada. As capas dos casos são ilustrações do portfólio, sem atribuição aos clientes. Consultar os sites pelos links de cada estudo.
+- Conferir animação e modo reduzido, temas, grade/lista, menu por teclado, detalhes do método, destinos internos e leitura das páginas longas. Avaliação estética pendente.
+
+## Registro anterior
+
+# Floração — memória visual R08
+## Aprovado
+Marca heuller. minúscula, ponto azul; manifesto O conhecimento como matéria-prima.; oferta Sites, direção criativa e sistemas editoriais.; identidade tropical C1/R06 refinada na R07; mobile prioritário. Preservar autoria, ritmo, hierarquia e flor. Não reduzir a identidade a um mosaico decorativo, fundos bege, listas de links ou slogans genéricos.
+## Cores observadas e funções
+#FFC400 superfície principal da abertura; #164E38 texto e estrutura; #1D39AE ponto, foco e contraste; #F34921 pétalas exteriores; #FF7514 intermediárias; #761C06 nervuras. Branco de leitura pode ser explorado em páginas internas; distribuição futura não homologada. Não aplicar todas as cores simultaneamente por obrigação.
+## Tipografia observada
+Space Grotesk marca, peso bold, letter-spacing -0.09em. Bricolage Grotesque manifesto peso 640, wdth 94, line-height .9; títulos de projetos peso 640. Manrope corpo 500/1.35, textos fluidos. Fontes locais OFL e fallbacks sans-serif. Não substituir famílias sem aceite.
+## Layout e ritmo
+Padding lateral clamp(18px,4vw,80px). Hero grid com texto e arte separados; em <=760px título ocupa as colunas, oferta e flor compartilham a segunda linha. Container query R08 em 16em reorganiza oferta e desenho para ampliação extrema. Primeira seção usa filete de 2px e título; imagem do projeto vem cedo. Recorte de pétala R07 é candidato a componente contextual, não obrigação universal. Não impor caixas repetidas, tipografia pesada indiscriminada ou vazios sem função.
+## Movimento
+34 pétalas; passo 2.4 rad; seis pares de nervuras; duração 3200 ms; DPR máximo 2. Fórmula original em flor.js, SVG estático até primeiro quadro. Interação por ponteiro/toque e Enter/Espaço, preferência de movimento reduzido, pausa fora da tela. Não competir com a flor; efeitos novos têm função e fallback.
+## R08 candidato
+Índice details/summary com painel ancorado ao header, hierarquia de links, + que vira ×, foco, Escape, clique fora. Abertura do índice funciona sem JS. Navegação não promete páginas inexistentes. Rótulo Direção criativa em prática acompanha a seleção. Sem alterações aos projetos, fotos, fórmula, marca ou paleta. Gate: aprovação humana e QA real. Não considerar DESIGN.md uma certificação ou conformidade com ferramenta externa.
+
+## R09 candidato — apresentação de trabalhos
+A identidade heuller permanece amarela e verde; cor própria dos clientes surge dentro de seus registros visuais, não como redesign global. Ordem mobile: papel, título, material, descrição e link real. Composições Gabi foto + trecho editorial com rosa Pop Editorial, Carlos captura ampla à esquerda no desktop, Jackeline captura à direita. Imagens de interface preservam proporção, sem moldura falsa de navegador. Sem novas animações, fontes ou bibliotecas. Não usar screenshot sintético. Aguardar aprovação.
+
+## R10 candidato — estudos de caso
+Páginas internas mantêm marca, amarelo, verde estrutural, ponto azul e famílias Floração. A identidade do cliente aparece no material de trabalho e na composição contextual, não em mudança global de marca. Manchete editorial, metadados sucintos, evidência visual, capítulos em duas colunas no desktop e uma no mobile, percurso informacional e navegação entre casos. Não usar molduras falsas, métricas inventadas, animação decorativa nem páginas genéricas. Home R09 mantida salvo captura Jackeline e links necessários. Captura Jackeline mobile 390×844 do deployment vigente; imagem exibida sem recorte. Aguardar aceite.
+
+### R10.1
+A evidência de Jackeline passa a ser a captura desktop fornecida pelo proprietário, com largura disponível e proporção original. Substitui a decisão anterior de imagem mobile. Sem alteração da identidade.
+
+## R11 candidata — serviços e metodologia
+Home mantém manifesto, portfólio e perfil anteriores. Índice ganha Serviços e Método. Oferta em faixa verde, tipografia editorial, duas frentes prioritárias e índice das complementares; método sobre superfície clara com cinco etapas. Página própria servicos.html: abertura amarela, leitura em superfície clara, método verde; mesmo sistema tipográfico, sem cartões, novos ícones, imagens inventadas ou bibliotecas. Escopo localizado e reversível; aguardar aceite.
+
+## R12 candidata — perfil e currículo
+Home substitui perfil breve por seção editorial de duas colunas, nome em escala, biografia aprovada, três informações-chave e links para página interna e PDF. Página Sobre com abertura amarela, capítulos claros e faixa verde, linha do tempo por registros, mesmas fontes e marca. Currículo formal A4 de uma página com acabamento discreto e texto selecionável. Sem novos retratos, adornos gratuitos, fontes remotas ou scripts. Aguardar aceite.
+
+## R12.2 — apresentação profissional integrada
+Substitui a camada PDF da R12. Home com chamada única; página Sobre com navegação para qualificações, relações com projetos/serviços e formação principal em destaque. Identidade e componentes anteriores preservados. Sem retrato até receber material real.
