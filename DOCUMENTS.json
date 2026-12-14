@@ -1,0 +1,11 @@
+[
+  {
+    "name": "curriculo-heuller.pdf",
+    "sha1": "57ec13d57024add3dfe207643af3ba3194b3962f",
+    "sha256": "123a089704dd1c11faf212e4db830cd55ba3e216f94709c2a46c6df9e9bcfe64",
+    "bytes": 197876,
+    "pages": 1,
+    "source": "site/curriculo-print.html + local OFL fonts; Chromium print",
+    "status": "protected candidate; factual and publication review pending"
+  }
+]

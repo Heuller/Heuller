@@ -3,3 +3,4 @@ site/*.woff2
 site/*.txt
 *.zip
 *.bundle
+site/*.pdf

@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização:** 2026-12-14 | **Checkpoint:** R11 entregue para avaliação; proprietário ainda vai conferir. **Próximo:** acolher feedback R11, corrigir se necessário; R12 só após autorização. Este arquivo não é uma autorização de produção.
+**Atualização:** 2026-12-14 | **Checkpoint:** R12 em preparação por autorização do proprietário. **Próximo:** concluir preview e registrar avaliação; R13 somente após autorização. Este arquivo não é uma autorização de produção.
 
 ## 1. Como retomar e manter esta memória
 
@@ -98,3 +98,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - Estado: R11 entregue em prévia protegida; proprietário vai conferir. Não alterar interface, não iniciar R12, não publicar.
 - Mudanças desta rodada: CONTEXT.md criado na branch R11, referência estável context criada no commit f1bada8bb91d81ea85ae8197367090e599f3a082, protocolo incorporado ao Ateliê Web 1.6.3 (release splugrel_6b1ff6cc323c8191997789855e3b78b8). Leitura posterior do plugin confirmou os dois manifests 1.6.3 e regras de contexto e alinhamento. Sem testar uma nova sessão independente do plugin; comportamento futuro depende de acesso ao GitHub e execução das instruções.
 - Base documental: decisões da conversa, README, DESIGN, SITE, ROADMAP, CONTENT, DECISIONS e HANDOFF da R11. R01/R02 e handoff inicial reconstruídos com limites explicitados. Próximo: aguardar avaliação R11 e registrar o retorno.
+
+### 2026-12-14 — R12 — sobre e currículo
+- Pedido: proprietário autorizou prosseguir para R12; manter R11 e identidade Floração, sem inferir homologação integral.
+- Mudanças: perfil da home ampliado (minicurrículo aprovado preservado), sobre.html com narrativa, experiência, formação e cursos; currículo formal PDF de uma página e fonte de impressão; links e estilos locais. Contatos reservados à R13.
+- Fonte: currículo HTML fornecido anteriormente, atualizado em maio de 2026; dados transcritos e adaptados ao posicionamento aprovado, sem reabrir temas pessoais. Período UFG 2015–2018 conforme documento, confirmar data de conclusão/colação; não afirmar conclusão de Avaliação Sensorial de Bebidas, então em andamento. Período INSS omitido até confirmar. Vínculos e formação em curso sujeitos à revisão do proprietário. Não atribuir título acadêmico inexistente. Textos autobiográficos são propostas editoriais.
+- Decisões do implementador: currículo formal de uma página, sem telefone/e-mail; sem novo retrato, sem bibliotecas na experiência web. PDF protegido, fonte textual reproduzível no GitHub. Previews e auditoria a registrar após implantação.

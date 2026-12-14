@@ -23,3 +23,6 @@ A evidência de Jackeline passa a ser a captura desktop fornecida pelo propriet�
 
 ## R11 candidata — serviços e metodologia
 Home mantém manifesto, portfólio e perfil anteriores. Índice ganha Serviços e Método. Oferta em faixa verde, tipografia editorial, duas frentes prioritárias e índice das complementares; método sobre superfície clara com cinco etapas. Página própria servicos.html: abertura amarela, leitura em superfície clara, método verde; mesmo sistema tipográfico, sem cartões, novos ícones, imagens inventadas ou bibliotecas. Escopo localizado e reversível; aguardar aceite.
+
+## R12 candidata — perfil e currículo
+Home substitui perfil breve por seção editorial de duas colunas, nome em escala, biografia aprovada, três informações-chave e links para página interna e PDF. Página Sobre com abertura amarela, capítulos claros e faixa verde, linha do tempo por registros, mesmas fontes e marca. Currículo formal A4 de uma página com acabamento discreto e texto selecionável. Sem novos retratos, adornos gratuitos, fontes remotas ou scripts. Aguardar aceite.

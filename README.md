@@ -3,3 +3,6 @@ Candidato protegido de continuidade. Home R09 preservada exceto captura de Jacke
 
 ## R11
 Nova página servicos.html com services.css, duas seções na home e links no índice. Exportador portátil inclui os novos arquivos; sem dependências adicionais. Aguardar homologação e autorização pública.
+
+## R12
+Página sobre.html e about.css; fonte formal curriculo-print.html. PDF candidato separado, com integridade em DOCUMENTS.json. Para regenerar localmente, substituir referências das três fontes por data URIs dos ativos verificados ou servir o HTML junto às fontes e imprimir em Chromium, A4, fundos habilitados; se os bytes mudarem, atualizar o manifesto somente após nova inspeção. Exportador requer PDF correspondente em site/. Não publicar ativos ou contatos sem aceite.

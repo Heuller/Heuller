@@ -13,3 +13,5 @@
 - R10.1: usuário rejeitou a qualidade da captura anterior e forneceu a captura desktop de Jackeline. Usar arquivo original nas duas apresentações; preservar o restante.
 
 - R10.1: proprietário aceitou manter por enquanto e autorizou R11. R11: candidato com duas frentes principais, quatro complementares, método de cinco etapas e página própria. Sem alterar casos nem flor. Escopo comercial redigido a partir das decisões anteriores; confirmação final pendente.
+
+- R12: proprietário autorizou prosseguir. Preservar R11; criar perfil em três níveis. Decisões reversíveis: layout editorial, narrativa, PDF A4 de uma página, sem contato direto por ora. Credenciais, datas e conteúdo final sujeitos a aceite.
