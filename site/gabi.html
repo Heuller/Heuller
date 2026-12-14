@@ -11,6 +11,7 @@
     <link href="style.css" rel="stylesheet" />
     <link href="inside.css" rel="stylesheet" />
     <script defer="" src="ui.js"></script>
+    <script defer src="inside.js"></script>
   </head>
   <body class="case-gabi">
     <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -34,115 +35,222 @@
       </button>
     </header>
     <main id="conteudo">
-      <div class="case-intro">
-        <div class="wrap">
-          <p class="case-index">Trabalhos selecionados / 01</p>
-          <h1>Um Gole de Gabi<i>.</i></h1>
-          <p class="dek">
-            Como mostrar o que uma confeiteira ensina com as mesmas imagens que usaria para vender seus doces?
-          </p>
+      <section class="wrap">
+        <div class="front opening-case">
+          <div>
+            <p class="case-index">Trabalhos selecionados / 01</p>
+            <h1>Um Gole de Gabi<i>.</i></h1>
+            <p class="lead">
+              Como mostrar o que uma confeiteira ensina com as mesmas imagens que usaria para vender seus
+              doces?
+            </p>
+            <a class="live" href="https://umgoledegabi.vercel.app/"
+              >Visitar site publicado
+              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                <path d="M4 20 20 4M5 4h15v15"></path></svg
+            ></a>
+          </div>
           <figure class="case-visual" style="view-transition-name: gabi">
             <img alt="" height="600" src="gabi.svg" width="800" />
           </figure>
-          <a class="live" href="https://umgoledegabi.vercel.app/"
-            >Visitar site publicado
-            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg
-          ></a>
-          <dl class="case-meta">
-            <div>
-              <dt>Território</dt>
-              <dd>Gastronomia e educação</dd>
-            </div>
-            <div>
-              <dt>Atuação</dt>
-              <dd>Direção criativa, identidade editorial e desenvolvimento web</dd>
-            </div>
-            <div>
-              <dt>Desenvolvimento</dt>
-              <dd>HTML · CSS · JavaScript</dd>
-            </div>
-          </dl>
         </div>
-      </div>
-
-      <div class="wrap">
-        <section aria-labelledby="contexto" class="chapter">
+        <dl class="case-meta">
           <div>
-            <span class="index">01 / Contexto</span>
-            <h2 id="contexto">Da vitrine ao caderno de cozinha.</h2>
+            <dt>Território</dt>
+            <dd>Gastronomia e educação</dd>
           </div>
-          <div class="narrative">
+          <div>
+            <dt>Atuação</dt>
+            <dd>Direção criativa, identidade editorial e desenvolvimento web</dd>
+          </div>
+          <div>
+            <dt>Desenvolvimento</dt>
+            <dd>HTML · CSS · JavaScript</dd>
+          </div>
+        </dl>
+      </section>
+      <section class="prose" aria-labelledby="contexto">
+        <div class="wrap context">
+          <div><h2 id="contexto">Da vitrine ao caderno de cozinha.</h2></div>
+          <div>
             <p>
-              O trabalho de Gabriela reúne confeitaria, panificação, consultoria de cozinha e educação
-              gastronômica. O site precisava tornar essas dimensões compreensíveis para quem procura formação,
-              treinamento ou acompanhamento profissional.
+              O trabalho de Gabriela passa pela confeitaria, pela panificação e pela consultoria de cozinha.
+              Na vitrine, a torta pronta chama a atenção. Na aula, interessa também o caminho até ela.
             </p>
             <p>
-              A dificuldade editorial era apresentar uma atuação plural sem reduzir a profissional a uma
-              vitrine de produtos. O eixo escolhido foi a educação gastronômica.
+              Organizei o site em torno do que Gabriela ensina. A galeria aproxima cada produção das técnicas
+              que o visitante pode explorar.
             </p>
           </div>
-        </section>
-        <section aria-labelledby="decisoes" class="decisions">
-          <h2 id="decisoes">Por dentro do projeto</h2>
-          <article class="decision">
-            <h3>Uma identidade Pop Editorial</h3>
-            <p>
-              Rosa, vermelho, amarelo e cacau, tipografia Bricolage Grotesque e DM Sans, fotografias e
-              molduras expressivas. A linguagem visual aproxima o rigor técnico de uma comunicação acolhedora.
-            </p>
-          </article>
-          <article class="decision">
-            <h3>Do preparo à técnica</h3>
-            <p>
-              As produções e os conteúdos técnicos foram organizados em galerias e um repertório navegável,
-              com filtros e diálogo de leitura, distinguindo as diferentes origens das imagens.
-            </p>
-          </article>
-          <article class="decision">
-            <h3>Aulas, treinamento ou consultoria?</h3>
-            <p>
-              Consultoria, treinamento e aulas são apresentados como formas de colaboração, com narrativa
-              profissional, método de ensino e caminhos de contato.
-            </p>
-          </article>
-          <article class="decision">
-            <h3>Vídeo sob demanda</h3>
-            <p>
-              Uma página estática, mobile-first, sem framework ou backend. O vídeo do YouTube é carregado sob
-              demanda e as interações utilizam JavaScript nativo.
-            </p>
-          </article>
-        </section>
-      </div>
-      <section aria-labelledby="percurso" class="flow">
-        <div class="wrap">
-          <h2 id="percurso">Percurso de leitura</h2>
-          <ol>
-            <li><span>01</span>Apresentação</li>
-            <li><span>02</span>Serviços</li>
-            <li><span>03</span>Produções e repertório</li>
-            <li><span>04</span>Trajetória e método</li>
-            <li><span>05</span>Contato</li>
-          </ol>
+          <template id="registro"
+            ><figure class="record">
+              <img
+                loading="lazy"
+                src="torta-frutas.webp"
+                width="900"
+                height="1125"
+                alt="Torta com morangos, cerejas e mirtilos num prato rosa."
+              />
+              <figcaption>
+                Fotografia do repertório de Gabriela<button hidden aria-haspopup="dialog">
+                  Ampliar
+                  <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                    <path d="M4 20 20 4M5 4h15v15" />
+                  </svg>
+                </button>
+              </figcaption></figure
+          ></template>
         </div>
       </section>
-      <section aria-labelledby="entrega" class="result wrap">
-        <h2 id="entrega">O site publicado</h2>
-        <p>
-          Publicado em 3 de dezembro de 2026, o site reúne as aulas particulares, os treinamentos e a
-          consultoria de cozinha de Gabriela.
-        </p>
-        <a class="live" href="https://umgoledegabi.vercel.app/"
-          >Visitar site publicado
-          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg
-        ></a>
+      <section class="decisions" aria-labelledby="decisoes">
+        <div class="wrap">
+          <div class="aside">
+            <h2 id="decisoes">Por dentro do projeto.</h2>
+            <svg
+              aria-hidden="true"
+              viewBox="-105 -105 210 210"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.3"
+            >
+              <circle pathLength="1" r="96" />
+              <circle pathLength="1" r="87" />
+              <path
+                pathLength="1"
+                transform="rotate(0)"
+                d="M-2 -12Q-30 -74 -19 -77Q0 -83 19 -77Q30 -74 2 -12Z M-6 -39Q-14 -66 -6 -69Q0 -57 -6 -39Z"
+              />
+              <path
+                pathLength="1"
+                transform="rotate(36)"
+                d="M-2 -12Q-30 -74 -19 -77Q0 -83 19 -77Q30 -74 2 -12Z M-6 -39Q-14 -66 -6 -69Q0 -57 -6 -39Z"
+              />
+              <path
+                pathLength="1"
+                transform="rotate(72)"
+                d="M-2 -12Q-30 -74 -19 -77Q0 -83 19 -77Q30 -74 2 -12Z M-6 -39Q-14 -66 -6 -69Q0 -57 -6 -39Z"
+              />
+              <path
+                pathLength="1"
+                transform="rotate(108)"
+                d="M-2 -12Q-30 -74 -19 -77Q0 -83 19 -77Q30 -74 2 -12Z M-6 -39Q-14 -66 -6 -69Q0 -57 -6 -39Z"
+              />
+              <path
+                pathLength="1"
+                transform="rotate(144)"
+                d="M-2 -12Q-30 -74 -19 -77Q0 -83 19 -77Q30 -74 2 -12Z M-6 -39Q-14 -66 -6 -69Q0 -57 -6 -39Z"
+              />
+              <path
+                pathLength="1"
+                transform="rotate(180)"
+                d="M-2 -12Q-30 -74 -19 -77Q0 -83 19 -77Q30 -74 2 -12Z M-6 -39Q-14 -66 -6 -69Q0 -57 -6 -39Z"
+              />
+              <path
+                pathLength="1"
+                transform="rotate(216)"
+                d="M-2 -12Q-30 -74 -19 -77Q0 -83 19 -77Q30 -74 2 -12Z M-6 -39Q-14 -66 -6 -69Q0 -57 -6 -39Z"
+              />
+              <path
+                pathLength="1"
+                transform="rotate(252)"
+                d="M-2 -12Q-30 -74 -19 -77Q0 -83 19 -77Q30 -74 2 -12Z M-6 -39Q-14 -66 -6 -69Q0 -57 -6 -39Z"
+              />
+              <path
+                pathLength="1"
+                transform="rotate(288)"
+                d="M-2 -12Q-30 -74 -19 -77Q0 -83 19 -77Q30 -74 2 -12Z M-6 -39Q-14 -66 -6 -69Q0 -57 -6 -39Z"
+              />
+              <path
+                pathLength="1"
+                transform="rotate(324)"
+                d="M-2 -12Q-30 -74 -19 -77Q0 -83 19 -77Q30 -74 2 -12Z M-6 -39Q-14 -66 -6 -69Q0 -57 -6 -39Z"
+              />
+            </svg>
+          </div>
+          <div>
+            <article>
+              <span class="index">01</span>
+              <div>
+                <h3>Uma identidade Pop Editorial</h3>
+                <p>
+                  Usei rosa, vermelho, amarelo e cacau nas molduras que acompanham as fotografias. Nos
+                  títulos, a Bricolage Grotesque dá o tom da publicação. A DM Sans conduz a leitura dos textos
+                  técnicos.
+                </p>
+              </div>
+            </article>
+            <article>
+              <span class="index">02</span>
+              <div>
+                <h3>Do preparo à técnica</h3>
+                <p>
+                  Quem abre a galeria pode filtrar o repertório e ampliar uma produção para ler sobre ela.
+                  Separei as imagens por origem para preservar o contexto de cada registro.
+                </p>
+              </div>
+            </article>
+            <article>
+              <span class="index">03</span>
+              <div>
+                <h3>Aula, treinamento ou consultoria?</h3>
+                <p>
+                  Apresentei o método de ensino junto das formas de trabalhar com Gabriela. Assim, quem
+                  procura uma aula particular encontra um caminho diferente de quem quer treinar uma equipe.
+                </p>
+              </div>
+            </article>
+            <article>
+              <span class="index">04</span>
+              <div>
+                <h3>Vídeo sob demanda</h3>
+                <p>
+                  A página funciona com HTML, CSS e JavaScript nativo. O celular só precisa carregar o vídeo
+                  do YouTube quando alguém decide assisti-lo.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
       </section>
+      <section class="route wrap" aria-labelledby="percurso">
+        <h2 id="percurso">Percurso de leitura</h2>
+        <ol>
+          <li><span>01</span>Apresentação</li>
+          <li><span>02</span>Serviços</li>
+          <li><span>03</span>Produções e repertório</li>
+          <li><span>04</span>Trajetória e método</li>
+          <li><span>05</span>Contato</li>
+        </ol>
+      </section>
+      <section class="release" aria-labelledby="entrega">
+        <div class="wrap">
+          <h2 id="entrega">O site publicado.</h2>
+          <div>
+            <p>
+              Publicado em 3 de dezembro de 2026, o site reúne as aulas particulares, os treinamentos e a
+              consultoria de cozinha de Gabriela.
+            </p>
+            <a class="live" href="https://umgoledegabi.vercel.app/"
+              >Visitar site publicado
+              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                <path d="M4 20 20 4M5 4h15v15"></path></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+      <a class="wrap next-work" href="braghin.html"
+        ><img width="200" height="150" src="braghin.svg" alt="" />
+        <div>
+          <span class="case-index">Próximo projeto</span
+          ><strong
+            >Carlos Braghin
+            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg
+          ></strong></div
+      ></a>
     </main>
     <footer class="case-footer">
       <nav aria-label="Outros projetos" class="wrap">
-        <a href="index.html#projetos">← Todos os trabalhos</a
-        ><a href="braghin.html">Próximo: Carlos Braghin →</a>
+        <a href="index.html#projetos">← Projetos</a><a href="braghin.html">Carlos Braghin →</a>
       </nav>
     </footer>
   </body>

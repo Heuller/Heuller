@@ -1,3 +1,13 @@
+# heuller. · R15 Páginas internas
+
+Candidata em `preview/r15-internas`. A capa e a flor da R14 continuam intactas. A memória vigente fica em CONTEXT.md na branch `context`. Os registros das versões anteriores abaixo são históricos.
+
+- Sirva a pasta site com `python -m http.server 8070 --bind 127.0.0.1 --directory site`.
+- Com Playwright para Python e Chromium instalados, rode `python tools/check.py`, `python tools/internals.py` e `python tools/motion.py`. Os scripts aceitam a URL base como primeiro argumento. Para auditar as regras de acessibilidade selecionadas, defina AXE_JS com o caminho local para axe.min.js.
+- Exporte em uma pasta vazia com `python tools/portable.py /tmp/heuller-r15`. Os 19 arquivos resultantes funcionam sem os três registros de arquivo. A marcação em template fica inerte.
+- Exclusivamente para prévias protegidas, acrescente `--private-media /caminho/dos/originais` ao exportador. Ele verifica os registros de ASSETS.sha256 e CAPTURES.json e inclui as imagens sem transformar os arquivos. Sirva essa saída fora do repositório e use a opção `--private-media` também em tools/internals.py. Não inclua os registros ou a exportação protegida no GitHub. A pasta de exportação sozinha não oferece controle de acesso.
+- Mantenha a proteção da Vercel e o noindex. Sem autorização para produção.
+
 # heuller. · R14 Exposição
 
 Candidato em avaliação em `preview/r14-exposicao`. Consulte [AUDITORIA-R14.md](AUDITORIA-R14.md), DESIGN.md e CONTEXT.md. Servir a pasta site por HTTP. A partir da raiz, use `python -m http.server 8070 --directory site`, `python tools/check.py` e `python tools/motion.py`. Exportação estática em diretório vazio com `python tools/portable.py /tmp/heuller-r14`. Nenhuma nova dependência de execução. A R13 abaixo é histórica.

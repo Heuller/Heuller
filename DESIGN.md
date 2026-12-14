@@ -1,3 +1,12 @@
+# R15 · Páginas internas
+
+Heuller gostou da R14 e trouxe duas capturas de Serviços no celular. O conteúdo se estendia em uma sequência de blocos parecidos e a proposta tocava os limites da seção. A capa permanece intacta. A revisão concentra a identidade gráfica nas páginas internas e conserva os endereços anteriores.
+
+- Serviços. A gravura Camadas separa três matrizes em 1,52 s. Seis linhas expansíveis dão acesso ao escopo, com abertura direta pelos links da capa. O método mantém as cinco etapas em ordem de leitura, com desenhos geométricos e entregas destacadas. O encerramento reserva no mínimo 64 px antes do título e depois da última ação.
+- Sobre. A gravura Intervalo aproxima livros e café. Três áreas de prática precedem a linha do tempo. Os cursos complementares abrem por assunto. As duas gravuras têm controle de repetição.
+- Projetos. Cada estudo retoma a estampa da exposição. Na parte de decisões, os contornos do cítrico, do grão e dos arcos se desenham em três pares de cores diferentes. A gravura seguinte conduz à próxima leitura. A edição protegida acrescenta a foto da torta e as capturas de arquivo dos sites de Carlos e Jackeline, com ampliação e opção de tamanho original. São registros históricos, sem vínculo presumido com a versão atual dos sites.
+- Leitura. O movimento é breve, não controla a rolagem e respeita a preferência de movimento reduzido. Sem JavaScript, continuam disponíveis as gravuras, os controles nativos de detalhes, os textos, a navegação e, no pacote protegido, os registros em proporção integral.
+
 # R14 · Exposição
 
 A direção da R13 foi bem recebida. A R14 é uma proposta de refinamento. O vínculo com a Biblioteconomia aparece no modo de percorrer as obras, nas folhas que mudam de posição e nas perguntas sobre leitura e acesso. Ver [auditoria e critérios de revisão](AUDITORIA-R14.md).
