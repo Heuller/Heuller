@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização:** 2026-12-14 | **Checkpoint:** R12 em preparação por autorização do proprietário. **Próximo:** concluir preview e registrar avaliação; R13 somente após autorização. Este arquivo não é uma autorização de produção.
+**Atualização:** 2026-12-14 | **Checkpoint:** R12 implantada em prévia protegida e aguardando avaliação. **Próximo:** recolher feedback e respostas de alinhamento; R13 somente após autorização. Este arquivo não é uma autorização de produção.
 
 ## 1. Como retomar e manter esta memória
 
@@ -48,9 +48,9 @@ Trabalhos:
 
 Repositório oficial: https://github.com/Heuller/Heuller — público; `main` reservada, não mesclar. Projeto Vercel: heullers-projects/heuller; projeto `prj_gg0WHezdRAyPgZA9HBWXemzwEu4r`. SSO para todas as implantações, noindex. Deploys diretos protegidos em staging, sem promoção; integração GitHub existe, mas os arquivos binários não estão disponíveis na branch pública e o deploy direto não é build automático do GitHub. Não alterar proteção, domínio ou indexação.
 
-Branch de trabalho: `preview/r11-servicos`. Commit de implementação: `33356a8b4a56d29264da0311fae0c5392b350901`; commit documental anterior a este CONTEXT: `fef587ae9ae08b75f9282d12f0a6bf4414cfefb6`. Confirmar head atual a cada retomada. Prévia R11: https://heuller-l5kzbl88x-heullers-projects.vercel.app/ — deployment `dpl_D2yLtMygPPoyN3ZpLk6LebfDiZDG`, READY/HTTP 200 na entrega. Serviços: /servicos.html; casos: /gabi.html, /braghin.html, /jackeline.html. Home: #projetos, #obra0–2, #servicos, #metodo, #sobre.
+Branch de trabalho: `preview/r12-sobre`. Commit de implementação: `4ae84ae81c8c5b3e87875271c2ca7d00fe5f818b`. Confirmar head atual a cada retomada. Prévia R12: https://heuller-63tmirepa-heullers-projects.vercel.app/ — deployment `dpl_ENQk6q5LGtjQ5PfbVKP89AFzUJms`, staging READY/HTTP 200. Serviços: /servicos.html; casos: /gabi.html, /braghin.html, /jackeline.html; perfil: /sobre.html; currículo: /curriculo-heuller.pdf. Home: #projetos, #obra0–2, #servicos, #metodo, #sobre. R11 permanece disponível na URL histórica.
 
-Código estático em site/: index.html, style.css, flor.js, case.css, services.css, três páginas de casos e servicos.html. Exportador tools/portable.py; ASSETS.sha256 e CAPTURES.json documentam integridade. Pacote original C1 contém laboratório, fontes, fotos, histórico bundle; handoff R07 contém HTML portátil. Não inventar ativos ausentes; recuperar originais autorizados. Histórico Codex R05/R06 e R07 local não foi importado como ancestralidade Git; consolidação R08 é descendente da R04. Não alegar falso merge. README antigo conserva título R10 e delta R11; ler junto aos docs.
+Código estático em site/: index.html, style.css, flor.js, case.css, services.css, about.css, três páginas de casos, servicos.html, sobre.html e curriculo-print.html. DOCUMENTS.json registra a integridade do PDF candidato. Exportador tools/portable.py; ASSETS.sha256 e CAPTURES.json documentam integridade. Pacote original C1 contém laboratório, fontes, fotos, histórico bundle; handoff R07 contém HTML portátil. Não inventar ativos ausentes; recuperar originais autorizados. Histórico Codex R05/R06 e R07 local não foi importado como ancestralidade Git; consolidação R08 é descendente da R04. Não alegar falso merge. README antigo conserva título R10 e delta R11; ler junto aos docs.
 
 ## 6. Histórico cronológico consolidado
 
@@ -104,3 +104,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - Mudanças: perfil da home ampliado (minicurrículo aprovado preservado), sobre.html com narrativa, experiência, formação e cursos; currículo formal PDF de uma página e fonte de impressão; links e estilos locais. Contatos reservados à R13.
 - Fonte: currículo HTML fornecido anteriormente, atualizado em maio de 2026; dados transcritos e adaptados ao posicionamento aprovado, sem reabrir temas pessoais. Período UFG 2015–2018 conforme documento, confirmar data de conclusão/colação; não afirmar conclusão de Avaliação Sensorial de Bebidas, então em andamento. Período INSS omitido até confirmar. Vínculos e formação em curso sujeitos à revisão do proprietário. Não atribuir título acadêmico inexistente. Textos autobiográficos são propostas editoriais.
 - Decisões do implementador: currículo formal de uma página, sem telefone/e-mail; sem novo retrato, sem bibliotecas na experiência web. PDF protegido, fonte textual reproduzível no GitHub. Previews e auditoria a registrar após implantação.
+
+### 2026-12-14 — R12 — implantação e consulta de alinhamento
+- Pedido: disponibilizar a prévia R12 no Vercel; proprietário perguntou se há questões de alinhamento.
+- Entrega: https://heuller-63tmirepa-heullers-projects.vercel.app/; dpl_ENQk6q5LGtjQ5PfbVKP89AFzUJms, staging READY. Código da home anterior ao perfil e JS idênticos à R11; CSS anterior mantido; páginas antigas reutilizadas literalmente do deploy R11. SSO ativo para todos os deploys, noindex. Nenhuma promoção de produção.
+- Verificação: home 200, FNV-1a 4187550b/460124 bytes; sobre.html 200, 9a85b297/6679; about.css 200, 8117ec00/241932; currículo PDF 200, 197876 bytes, tipo application/pdf. Serviços e três casos 200. Auditoria visual integral hospedada e QA final após ajustes permanecem pendentes; não confundir HTTP com homologação.
+- Perguntas de alinhamento a apresentar (até cinco): (1) prioridade identitária entre direção criativa e profissional da informação; (2) peso da gastronomia na biografia e no currículo; (3) inclusão de retrato real na página Sobre versus composição exclusivamente tipográfica; (4) confirmação do período UFG 2015–2018 e conclusão/colação em 2018 ou 2019; (5) confirmar se Gastronomia continua em curso e se Avaliação Sensorial de Bebidas foi concluída. Não inferir respostas. Manter contatos para R13. Aguardar avaliação e autorização antes de próxima etapa.
