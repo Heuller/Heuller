@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização:** 2026-12-14 | **Checkpoint:** R12.2 implantada em prévia protegida, aguardando avaliação. **Próximo:** avaliação, retrato quando fornecido; R13 somente após autorização. Este arquivo não é uma autorização de produção.
+**Atualização 2026-12-14 · R13 em avaliação** — O proprietário rejeitou a apresentação da R12.2, preservou a flor animada e pediu um redesenho integral. Candidato em `preview/r13-floracao`. A seção final e o início de DESIGN.md substituem a paleta, a composição e o estado técnico anteriores para esta proposta. A prévia hospedada da R12.2 é histórica. Sem aprovação de produção.
 
 ## 1. Como retomar e manter esta memória
 
@@ -131,3 +131,11 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 
 ### 2026-12-14 — R12.2 — verificação e entrega
 - Prévia: https://heuller-bn24o75jd-heullers-projects.vercel.app/; dpl_91BJ2Nw8JU9ed8rj6PcfZGh2UagK; staging READY. Home, Sobre, serviços, três casos e about.css HTTP 200. Ausência de links PDF e presença das qualificações verificadas no HTML hospedado. /curriculo-heuller.pdf retorna 404. Novo deploy não contém PDF. CSS anterior preservado, acréscimo restrito à página Sobre; home anterior à seção de perfil idêntica. Validação estática de âncoras; inspeção visual responsiva em navegador e auditoria integral hospedada pendentes. Sem mudança de produção, proteção ou clientes. Não há pergunta impeditiva nesta revisão; aguardar avaliação e autorização R13.
+
+## 2026-12-14 · Redesenho da experiência — R13
+
+- Pedido de continuidade com ampla liberdade de direção visual, preservando o conceito e a animação da flor. A R13 desta branch corresponde ao redesenho. O escopo futuro do Atlas e os canais comerciais seguem pendentes.
+- Base R12.2 `f6d557d3e139caabb9a4b6f6bf3657ec74b819a9`. Implementação `83b65c90cb0f11125ad88e836b4d1d9cda743b6a` em `preview/r13-floracao`. Alterações em site/, tools/, README e DESIGN. Páginas estáticas, tipografia DM Sans livre com licença própria, paleta clara e escura, menu responsivo, grade/lista, método expansível, flor original e comando de repetição.
+- Acesso local à R12.2 sem o pacote privado. A URL protegida pediu autenticação. Capas vetoriais autorais substituem provisoriamente os espaços de mídia. Nenhuma nova captura atribuída a clientes. Manter os registros históricos dos originais, especialmente Jackeline. Sem retrato inventado ou divulgação de contato ainda não confirmado.
+- QA local Chromium. Seis páginas em 11 larguras de 320 a 1920 px, 29 destinos internos, tema, teclado, menu, grade e lista, método, movimento reduzido, desenho e repetição em Canvas e SVG sem JS. Axe-core 4.10.3 nos recortes de 390 e 1280 px não detectou violações nas regras selecionadas. Inspeção visual por amostragem e navegação móvel emulada. Sem homologação em aparelho físico ou auditoria completa de acessibilidade.
+- Entrega local em HTML de demonstração e ZIP estático. Nenhum novo deployment na Vercel. A integração automática permanece desligada. Próximas decisões do proprietário incluem avaliar a direção, indicar o canal profissional autorizado e disponibilizar os originais para eventual reintegração privada. Não publicar em produção.
