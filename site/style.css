@@ -328,3 +328,44 @@ strong {
 .manifesto{container-type:inline-size}
 @container (max-width:16em){.manifesto .offer{grid-column:1/-1;grid-row:2;max-width:100%;overflow-wrap:normal}.manifesto .instrument{grid-column:1/-1;grid-row:3;max-width:18rem;justify-self:end}}
 @media(max-width:760px){.selection-heading{gap:5px}.selection-heading span{display:block;font-size:.8rem;line-height:1.25}}
+
+/* R09 — três trabalhos, uma gramática editorial; manifesto e índice congelados. */
+.r09 .r09-project{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-areas:"head visual" "copy visual";gap:0 clamp(22px,4.8vw,76px);align-items:center;margin:0;padding:clamp(22px,4vw,54px) 0 clamp(32px,5vw,76px);border-top:1px solid #164e3866}
+.r09 .r09-project:first-of-type{border-top:0;padding-top:0}
+.r09 .r09-head{grid-area:head;align-self:end;min-width:0}
+.r09 .r09-copy{grid-area:copy;align-self:start;min-width:0}
+.r09 .r09-visual{grid-area:visual;min-width:0;overflow:visible;align-self:center;margin:0}
+.r09 .r09-role{display:block;font-size:.8rem;font-weight:700;line-height:1.35;margin-bottom:12px}
+.r09 .r09-head h3{font:640 clamp(2.4rem,5vw,5.8rem)/.94 bricolage-grotesque,sans-serif;font-variation-settings:"wdth" 94;letter-spacing:-.05em;margin:0 0 12px;overflow-wrap:anywhere}
+.r09 .r09-head p,.r09 .r09-copy p,.r09 .r09-quote p{display:block;min-height:0;max-width:42ch;margin:0;letter-spacing:-.015em;line-height:1.5;font-size:clamp(1rem,1.15vw,1.22rem)}
+.r09 .r09-head .r09-theme{font-weight:750;font-size:clamp(1.02rem,1.55vw,1.4rem);margin:0 0 14px}
+.r09 .r09-copy .case-link{margin-top:12px}
+.r09 .r09-gabi-spread{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);overflow:hidden;border-radius:0 clamp(40px,9vw,130px) 0 0;min-width:0}
+.r09 .r09-photo{min-width:0;overflow:hidden;background:#f34921}
+.r09 .r09-photo img{width:100%;height:100%;min-height:250px;aspect-ratio: .91;object-fit:cover;object-position:50% 43%;transform:none;transition:none}
+.r09 .r09-quote{background:#ff9ec0;color:#1e1411;padding:clamp(18px,3vw,44px);display:flex;flex-direction:column;justify-content:center;gap:18px;min-width:0}
+.r09 .r09-quote span{font-size:.75rem;font-weight:750;line-height:1.35}
+.r09 .r09-quote p{font:750 clamp(1.5rem,2.5vw,3.2rem)/.98 bricolage-grotesque,sans-serif;letter-spacing:-.045em;overflow-wrap:normal}
+.r09 .r09-visual figcaption{font-size:.78rem;line-height:1.4;padding-top:8px;margin-top:8px;border-top:1px solid #164e3866;text-align:left}
+.r09 .r09-screen img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;transform:none;transition:none}
+.r09 .r09-braghin{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);grid-template-areas:"visual head" "visual copy"}
+.r09 .r09-braghin .r09-screen{border-top:5px solid #101114}
+.r09 .r09-jackeline{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
+.r09 .r09-jackeline .r09-screen{border-top:5px solid #164e38}
+.r09 .r09-project:last-of-type{padding-bottom:0}
+@media(max-width:880px){
+ .r09 .r09-gabi-spread{grid-template-columns:1fr}
+ .r09 .r09-photo img{min-height:0;height:auto;aspect-ratio:1.42}
+ .r09 .r09-quote{gap:7px;padding:16px 20px}
+ .r09 .r09-quote p{font-size:clamp(1.5rem,3.4vw,2.4rem)}
+}
+@media(max-width:760px){
+ .r09 .r09-project,.r09 .r09-braghin,.r09 .r09-jackeline{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "visual" "copy";gap:12px;padding:24px 0 36px}
+ .r09 .r09-project:first-of-type{padding-top:0}
+ .r09 .r09-head h3{font-size:clamp(2.35rem,calc(1rem + 7vw),4rem);margin-bottom:8px}
+ .r09 .r09-role{margin-bottom:7px}
+ .r09 .r09-head .r09-theme{margin:0}
+ .r09 .r09-copy .case-link{margin-top:8px}
+ .r09 .r09-gabi-spread{border-top-right-radius:28%}
+ .r09 .r09-quote p{max-width:20ch}
+}

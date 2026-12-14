@@ -3,3 +3,6 @@ Publicados: Um Gole de Gabi (https://umgoledegabi.vercel.app/; Pop Editorial, ed
 Proposta imobiliária: estudo conceitual, sem contratação/campanha comprovada. Ateliê Web, Atlas Literário, Oficina do Paladar Brasileiro, Formação do Paladar Brasileiro, El Guapo e Floração: iniciativas próprias em diferentes estágios. Não publicar material privado. 
 Oferta: sites/experiências digitais e direção criativa prioritários; arquitetura da informação, sistemas editoriais, audiovisual e IA aplicada complementares/sob escopo. Pesquisa/escrita transversais; gastronomia computacional futura. Não alegar capacidade ou resultado sem prova. 
 Perfil: bibliotecário e profissional da informação graduado pela UFG; atuação como especialista em mídias (posicionamento, não título acadêmico); experiência na área desde 2019; Gastronomia em curso. Verificar datas, currículo e canais comerciais antes de divulgação. 
+
+## R09 — evidências verificadas
+Um Gole de Gabi: README Bakery e h1 real “Pão e doce que a sua equipe sabe fazer.”; foto original mantida como material contextual, não captura. Jackeline: README da release Sprint 12 P5, abertura publicada capturada. Carlos: README Evolução 04, domínio efetivo https://carlosbraghin.vercel.app/ e abertura capturada. Capturas em CAPTURES.json, divulgação pública condicionada à autorização de ativos. 

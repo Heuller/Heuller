@@ -1,0 +1,22 @@
+[
+  {
+    "name": "jackeline-interface.webp",
+    "sha1": "0572598e8cfd3904807f87a40fc6608fe3ce7b96",
+    "bytes": 21646,
+    "width": 800,
+    "height": 524,
+    "source": "https://jackelinepsi.vercel.app/",
+    "capture": "Chromium 143, 1100x720, reduced motion, original JPEG resized to WebP; screenshot inspected",
+    "status": "protected preview only; public reuse authorization pending"
+  },
+  {
+    "name": "braghin-interface.webp",
+    "sha1": "7e3a7feba617c41a87ff8bc99b2366111d87e8a4",
+    "bytes": 22300,
+    "width": 720,
+    "height": 471,
+    "source": "https://carlosbraghin.vercel.app/",
+    "capture": "Chromium 143, 1100x720, reduced motion, original JPEG resized to WebP; screenshot inspected",
+    "status": "protected preview only; public reuse authorization pending"
+  }
+]
