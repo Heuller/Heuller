@@ -5,7 +5,7 @@
 | R09 | Seleção visual dos três trabalhos, evidências de interface reais/autorizadas; provar contribuição |
 | R10 | Estudos de caso individuais com contexto, desafio, decisões, solução e entrega |
 | R11 | Serviços por necessidade, escopo, exemplos e método; sem promessas fictícias |
-| R12 | Sobre, formação e currículo em três níveis; conferir dados e documentos |
+| R12 | Sobre, formação e qualificações em dois níveis no site; sem currículo PDF |
 | R13 | Contato, briefing opcional, navegação e núcleo comercial utilizável; lançamento somente mediante aceite e auditoria |
 | R14 | Atlas e acervo com metadados, filtros, relações e estados reais |
 | R15 | Laboratório, experimentos comprovados com instruções e alternativas |

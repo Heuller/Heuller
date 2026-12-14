@@ -26,3 +26,6 @@ Home mantém manifesto, portfólio e perfil anteriores. Índice ganha Serviços 
 
 ## R12 candidata — perfil e currículo
 Home substitui perfil breve por seção editorial de duas colunas, nome em escala, biografia aprovada, três informações-chave e links para página interna e PDF. Página Sobre com abertura amarela, capítulos claros e faixa verde, linha do tempo por registros, mesmas fontes e marca. Currículo formal A4 de uma página com acabamento discreto e texto selecionável. Sem novos retratos, adornos gratuitos, fontes remotas ou scripts. Aguardar aceite.
+
+## R12.2 — apresentação profissional integrada
+Substitui a camada PDF da R12. Home com chamada única; página Sobre com navegação para qualificações, relações com projetos/serviços e formação principal em destaque. Identidade e componentes anteriores preservados. Sem retrato até receber material real.

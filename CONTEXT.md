@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização:** 2026-12-14 | **Checkpoint:** R12.1 implantada em prévia protegida, aguardando avaliação. **Próximo:** revisão R12.2 proposta para eliminar currículo PDF da experiência e consolidar qualificações no site; retrato quando fornecido; R13 somente após autorização. Este arquivo não é uma autorização de produção.
+**Atualização:** 2026-12-14 | **Checkpoint:** R12.2 em implementação autorizada. **Próximo:** prévia e avaliação; retrato quando fornecido; R13 somente após autorização. Este arquivo não é uma autorização de produção.
 
 ## 1. Como retomar e manter esta memória
 
@@ -20,7 +20,7 @@ Ciência da Informação/Biblioteconomia é o fundamento intelectual; direção 
 
 ### Calibração do briefing original
 Personalidade: intelectual contemporâneo 30%, experimentador digital 25%, arquiteto da informação 20%, criador inquieto 15%, estrategista criativo 10%. Voz editorial intelectual 30%, autoral/literária 25%, profissional/assertiva 20%, experimental/provocativa 20%, filosófica/conceitual 5%. São intenções orientativas, não medidas. Ousadia original 85/100; exploração posterior elevou a intenção para cerca de 90, sem sacrificar clareza. Exposição pessoal seletiva, mais conceitual do que centrada em retratos. Não fabricar retratos. Minicurrículo aprovado: “Bibliotecário e profissional da informação, graduado pela UFG, com atuação como especialista em mídias, comunicação digital, produção editorial e soluções criativas aplicadas à presença online de profissionais e marcas.”
-Currículo em três níveis: consulta rápida, aprofundamento e PDF formal. TCC de 2018 somente como contexto acadêmico, não estudo de caso separado. Canais previstos: e-mail, WhatsApp, Instagram, GitHub e briefing opcional para preparar mensagem editável, sem envio automático; confirmar dados antes de divulgar.
+Apresentação profissional em dois níveis: síntese na home e qualificações/trajetória na página Sobre, sem currículo PDF anexado (decisão R12.2). TCC de 2018 somente como contexto acadêmico, não estudo de caso separado. Canais previstos: e-mail, WhatsApp, Instagram, GitHub e briefing opcional para preparar mensagem editável, sem envio automático; confirmar dados antes de divulgar.
 
 ## 3. Identidade aprovada e invariantes
 
@@ -34,7 +34,7 @@ Currículo em três níveis: consulta rápida, aprofundamento e PDF formal. TCC 
 
 ## 4. Arquitetura e conteúdo
 
-Home curada: manifesto, trabalhos selecionados, colaboração/serviços, método, laboratório (futuro), sobre, contato (futuro). Páginas internas com profundidade: projetos/estudos de caso; serviços e método; sobre e currículo em três níveis; Atlas; laboratório; contato. Mostrar o suficiente na home para entender oferta, ver provas e iniciar contratação; acervo detalhado nas páginas próprias. Não anunciar link para página inexistente.
+Home curada: manifesto, trabalhos selecionados, colaboração/serviços, método, laboratório (futuro), sobre, contato (futuro). Páginas internas com profundidade: projetos/estudos de caso; serviços e método; Sobre e qualificações em dois níveis, sem PDF; Atlas; laboratório; contato. Mostrar o suficiente na home para entender oferta, ver provas e iniciar contratação; acervo detalhado nas páginas próprias. Não anunciar link para página inexistente.
 
 Trabalhos:
 - Um Gole de Gabi — https://umgoledegabi.vercel.app/ — repositório Heuller/Bakery. Pop Editorial, comunicação/educação gastronômica, serviços, repertório técnico navegável. Foto de torta + trecho real da abertura “Pão e doce que a sua equipe sabe fazer.” é composição editorial, NÃO screenshot. Captura autêntica pendente.
@@ -50,7 +50,7 @@ Repositório oficial: https://github.com/Heuller/Heuller — público; `main` re
 
 Branch de trabalho: `preview/r12-sobre`. Commit de implementação R12.1: `2b7151877eacde5b8198d3122a0b188b9c94e24a`. Confirmar head atual a cada retomada. Prévia R12.1: https://heuller-b92llp377-heullers-projects.vercel.app/ — deployment `dpl_67R5heNS4HAEmNzXXPs5nNzDdJxU`, staging READY/HTTP 200. Serviços: /servicos.html; casos: /gabi.html, /braghin.html, /jackeline.html; perfil: /sobre.html; currículo: /curriculo-heuller.pdf. Home: #projetos, #obra0–2, #servicos, #metodo, #sobre. R12 anterior permanece disponível na URL histórica.
 
-Código estático em site/: index.html, style.css, flor.js, case.css, services.css, about.css, três páginas de casos, servicos.html, sobre.html e curriculo-print.html. DOCUMENTS.json registra a integridade do PDF candidato. Exportador tools/portable.py; ASSETS.sha256 e CAPTURES.json documentam integridade. Pacote original C1 contém laboratório, fontes, fotos, histórico bundle; handoff R07 contém HTML portátil. Não inventar ativos ausentes; recuperar originais autorizados. Histórico Codex R05/R06 e R07 local não foi importado como ancestralidade Git; consolidação R08 é descendente da R04. Não alegar falso merge. README antigo conserva título R10 e delta R11; ler junto aos docs.
+Código estático em site/: index.html, style.css, flor.js, case.css, services.css, about.css, três páginas de casos, servicos.html, sobre.html. A fonte e o manifesto do PDF são históricos, retirados da árvore ativa na R12.2. Exportador tools/portable.py; ASSETS.sha256 e CAPTURES.json documentam integridade. Pacote original C1 contém laboratório, fontes, fotos, histórico bundle; handoff R07 contém HTML portátil. Não inventar ativos ausentes; recuperar originais autorizados. Histórico Codex R05/R06 e R07 local não foi importado como ancestralidade Git; consolidação R08 é descendente da R04. Não alegar falso merge. README antigo conserva título R10 e delta R11; ler junto aos docs.
 
 ## 6. Histórico cronológico consolidado
 
@@ -76,7 +76,7 @@ A cronologia inicial é reconstrução das decisões registradas na conversa e n
 ## 7. Próximas etapas e gates
 
 - R11: recolher avaliação, registrar cada comentário e corrigir somente o necessário. Não declarar aprovação sem resposta.
-- R12: narrativa de trajetória e currículo em três níveis; verificar datas, credenciais, materiais e autorização de publicação. Evitar parecer currículo escolar ou lista dispersa. R13: contato/briefing opcional e percurso comercial; confirmar canais e tratamento de dados. R14: Atlas com metadados/filtros; R15: laboratório com experiências reais; R16: orquestração visual/editorial/temporal; R17: auditoria de UX/UI, acessibilidade, desempenho, responsividade, SEO, segurança, lançamento autorizado. Núcleo comercial R13 pode ser publicável somente com gate específico e aprovação.
+- R12: narrativa de trajetória e qualificações em dois níveis no site, sem PDF; verificar datas, credenciais, materiais e autorização de publicação. Evitar parecer currículo escolar ou lista dispersa. R13: contato/briefing opcional e percurso comercial; confirmar canais e tratamento de dados. R14: Atlas com metadados/filtros; R15: laboratório com experiências reais; R16: orquestração visual/editorial/temporal; R17: auditoria de UX/UI, acessibilidade, desempenho, responsividade, SEO, segurança, lançamento autorizado. Núcleo comercial R13 pode ser publicável somente com gate específico e aprovação.
 - Pendências acumuladas: direitos de reutilização pública dos ativos; captura autêntica de Gabi; vídeos de portfólio ainda não produzidos; auditoria integral da R11 hospedada e regressões desktop/tablet, teclado, toque, fallback, movimento reduzido, reflow, leitores de tela/axe e desempenho de rede; canais comerciais e currículo a verificar. Não afirmar conformidade WCAG, conversão ou resultado de clientes.
 - Por entrega: baseline e diff, revisão de composição mobile/desktop, testes reais e evidências quando disponíveis, proteção preservada, deploy candidato, documentação, contexto atualizado e aceite humano. Respeitar decisões recentes e apontar qualquer hipótese ou limitação.
 
@@ -124,3 +124,7 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - Feedback do proprietário: não deseja currículo profissional anexado em PDF no portfólio. Prefere seção Sobre com principais qualificações na própria interface, podendo haver página interna de aprofundamento. Esta decisão supersede a camada de PDF público prevista no briefing inicial/R12; não confundir com proibição de currículo privado para candidaturas.
 - Direção recomendada: dois níveis de leitura (síntese na home e página Sobre aprofundada), com identidade profissional, formação UFG 2015–2018, experiência, competências, qualificações selecionadas e cursos complementares. Gastronomia permanece território de pesquisa; retrato real futuro. Organizar credenciais por pertinência, sem transformar Sobre em lista burocrática. Relacionar competências a projetos e serviços reais.
 - Próxima intervenção proposta R12.2: retirar links, chamadas e PDF do novo deployment, atualizar exportador/manifests e documentação de arquitetura para não depender do arquivo; preservar histórico anterior protegido e demais seções. Não reintroduzir currículo anexado sem decisão expressa. Nesta rodada apenas alinhamento e registro documental: R12.1 no Vercel permanece inalterada, revisão de interface ainda não executada. R13 não autorizada.
+
+### 2026-12-14 — R12.2 — apresentação profissional integrada
+- Proprietário autorizou implementar a retirada do currículo PDF. Dois níveis: síntese na home e aprofundamento em Sobre. Home: chamada única para trajetória e qualificações; UFG 2015–2018 e experiência desde 2019. Sobre: navegação para qualificações, vínculos com serviços e projetos reais, UFG antes da Gastronomia, cursos e trajetória preservados; encerramento com acesso a trabalhos e serviços. Sem retrato provisório.
+- Arquivos: site/index.html, site/sobre.html, site/about.css, tools/portable.py e documentos de continuidade. DOCUMENTS.json e fonte de impressão removidos da árvore ativa; PDF permanece apenas em histórico anterior protegido, não no novo deploy. Exportador não depende de PDF e rejeita saída que ainda o contenha. Sem alteração à flor, projetos, serviços, método, contatos ou produção. Validação estática de âncoras e ausência de chamadas PDF; QA visual e deploy a registrar.

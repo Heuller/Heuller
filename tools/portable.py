@@ -4,6 +4,8 @@ root = Path(__file__).resolve().parents[1]
 site = root / "site"
 out = Path(sys.argv[1])
 out.mkdir(parents=True,exist_ok=True)
+if (out/"curriculo-heuller.pdf").exists():
+    raise SystemExit("Use uma pasta de saída limpa, sem PDF de versões anteriores.")
 html = (site / "index.html").read_text(encoding="utf-8")
 css = (site / "case.css").read_text(encoding="utf-8")
 service_css = (site / "services.css").read_text(encoding="utf-8")
@@ -30,10 +32,6 @@ for a in json.loads((root/"CAPTURES.json").read_text()):
 (out/"case.css").write_text(css,encoding="utf-8")
 (out/"services.css").write_text(service_css,encoding="utf-8")
 (out/"about.css").write_text(about_css,encoding="utf-8")
-for doc in json.loads((root/"DOCUMENTS.json").read_text()):
-    raw = (site/doc["name"]).read_bytes()
-    assert hashlib.sha256(raw).hexdigest() == doc["sha256"] and len(raw)==doc["bytes"], doc["name"]
-    (out/doc["name"]).write_bytes(raw)
 for name in ("gabi.html","braghin.html","jackeline.html","servicos.html","sobre.html"):
     (out/name).write_bytes((site/name).read_bytes())
-print("R12 built; keep output private until rights confirmed")
+print("R12.2 built; keep output private until rights confirmed")

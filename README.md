@@ -6,3 +6,6 @@ Nova página servicos.html com services.css, duas seções na home e links no í
 
 ## R12
 Página sobre.html e about.css; fonte formal curriculo-print.html. PDF candidato separado, com integridade em DOCUMENTS.json. Para regenerar localmente, substituir referências das três fontes por data URIs dos ativos verificados ou servir o HTML junto às fontes e imprimir em Chromium, A4, fundos habilitados; se os bytes mudarem, atualizar o manifesto somente após nova inspeção. Exportador requer PDF correspondente em site/. Não publicar ativos ou contatos sem aceite.
+
+## R12.2 — vigente
+O currículo PDF e a fonte de impressão foram retirados da versão ativa. Não usar as instruções de PDF da R12 anterior. Exportar em pasta limpa; a página Sobre concentra formação, qualificações e trajetória, sem arquivo anexado.
