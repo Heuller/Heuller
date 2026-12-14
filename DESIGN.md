@@ -1,0 +1,13 @@
+# Floração — memória visual R08
+## Aprovado
+Marca heuller. minúscula, ponto azul; manifesto O conhecimento como matéria-prima.; oferta Sites, direção criativa e sistemas editoriais.; identidade tropical C1/R06 refinada na R07; mobile prioritário. Preservar autoria, ritmo, hierarquia e flor. Não reduzir a identidade a um mosaico decorativo, fundos bege, listas de links ou slogans genéricos.
+## Cores observadas e funções
+#FFC400 superfície principal da abertura; #164E38 texto e estrutura; #1D39AE ponto, foco e contraste; #F34921 pétalas exteriores; #FF7514 intermediárias; #761C06 nervuras. Branco de leitura pode ser explorado em páginas internas; distribuição futura não homologada. Não aplicar todas as cores simultaneamente por obrigação.
+## Tipografia observada
+Space Grotesk marca, peso bold, letter-spacing -0.09em. Bricolage Grotesque manifesto peso 640, wdth 94, line-height .9; títulos de projetos peso 640. Manrope corpo 500/1.35, textos fluidos. Fontes locais OFL e fallbacks sans-serif. Não substituir famílias sem aceite.
+## Layout e ritmo
+Padding lateral clamp(18px,4vw,80px). Hero grid com texto e arte separados; em <=760px título ocupa as colunas, oferta e flor compartilham a segunda linha. Container query R08 em 16em reorganiza oferta e desenho para ampliação extrema. Primeira seção usa filete de 2px e título; imagem do projeto vem cedo. Recorte de pétala R07 é candidato a componente contextual, não obrigação universal. Não impor caixas repetidas, tipografia pesada indiscriminada ou vazios sem função.
+## Movimento
+34 pétalas; passo 2.4 rad; seis pares de nervuras; duração 3200 ms; DPR máximo 2. Fórmula original em flor.js, SVG estático até primeiro quadro. Interação por ponteiro/toque e Enter/Espaço, preferência de movimento reduzido, pausa fora da tela. Não competir com a flor; efeitos novos têm função e fallback.
+## R08 candidato
+Índice details/summary com painel ancorado ao header, hierarquia de links, + que vira ×, foco, Escape, clique fora. Abertura do índice funciona sem JS. Navegação não promete páginas inexistentes. Rótulo Direção criativa em prática acompanha a seleção. Sem alterações aos projetos, fotos, fórmula, marca ou paleta. Gate: aprovação humana e QA real. Não considerar DESIGN.md uma certificação ou conformidade com ferramenta externa.

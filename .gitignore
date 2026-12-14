@@ -1,0 +1,5 @@
+site/*.webp
+site/*.woff2
+site/*.txt
+*.zip
+*.bundle

@@ -1,0 +1,6 @@
+# Registro de decisões
+- R03/R04: identidades e composições rejeitadas; não reaproveitar como direção.
+- R06 C1: escolhida Floração, referência histórica ab17a28e0e3d7475ddde4baf1a1fd5f0936dbc63 no bundle local.
+- R07: direção, visual e cores aprovados pelo proprietário; HTML protegido disponível em https://heuller-4kogzki48-heullers-projects.vercel.app/. Aceite não equivale à publicação.
+- R08: autorizado iniciar fundação segundo plano diretor. Preservar marca, manifesto, oferta, famílias, cores e fórmula da flor. Decisões reversíveis do implementador: menu nativo, agrupamento dos links, sublinha editorial, reflow extremo. Aprovação estética e funcional pendente.
+- GitHub público: somente código e documentação; ativos pendentes fora da branch. Vercel protegido; noindex; sem produção.
