@@ -6,3 +6,6 @@ Perfil: bibliotecário e profissional da informação graduado pela UFG; atuaç�
 
 ## R09 — evidências verificadas
 Um Gole de Gabi: README Bakery e h1 real “Pão e doce que a sua equipe sabe fazer.”; foto original mantida como material contextual, não captura. Jackeline: README da release Sprint 12 P5, abertura publicada capturada. Carlos: README Evolução 04, domínio efetivo https://carlosbraghin.vercel.app/ e abertura capturada. Capturas em CAPTURES.json, divulgação pública condicionada à autorização de ativos. 
+
+## R10 — estudos de caso
+Fontes: README dos repositórios Bakery, braghin e jackeline-psicologa; domínios verificados e evidências existentes. Jackeline: deployment dpl_4NBz5gEC1U167DJs52bsc1ynXj9q, commit 8aad392e5603f283fe4e282702be5757c93f15f4 (PR #49, rodapé sem controle manual de movimento). Nova captura mobile substitui a anterior. Não atribuir conversão, resultados financeiros ou clínicos. Narrativas de desafios e escolhas são sínteses editoriais da documentação, sujeitas a aceite.

@@ -6,3 +6,6 @@
 - GitHub público: somente código e documentação; ativos pendentes fora da branch. Vercel protegido; noindex; sem produção.
 
 - R08: usuário autorizou prosseguir para R09. R09 mantém identidade/abertura/índice. Escolha reversível: apresentação editorial individual com duas capturas reais e um recorte textual/fotográfico provisório de Gabi. Novo domínio Carlos confirmado. Candidata ainda não aprovada.
+
+- R09: Heuller autorizou prosseguir, solicitando correção apenas do print de Jackeline. R10 conserva restante da home e adiciona links de estudos. Captura nova mobile escolhida por ser a experiência prioritária. Aguardando aceite.
+- Regra permanente de colaboração: quando houver dúvidas relevantes, consultar Heuller com no máximo cinco perguntas por resposta; não repetir perguntas respondidas; registrar decisões. Ateliê Web atualizado à versão 1.6.2.

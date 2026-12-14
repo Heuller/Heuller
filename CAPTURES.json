@@ -1,15 +1,5 @@
 [
   {
-    "name": "jackeline-interface.webp",
-    "sha1": "0572598e8cfd3904807f87a40fc6608fe3ce7b96",
-    "bytes": 21646,
-    "width": 800,
-    "height": 524,
-    "source": "https://jackelinepsi.vercel.app/",
-    "capture": "Chromium 143, 1100x720, reduced motion, original JPEG resized to WebP; screenshot inspected",
-    "status": "protected preview only; public reuse authorization pending"
-  },
-  {
     "name": "braghin-interface.webp",
     "sha1": "7e3a7feba617c41a87ff8bc99b2366111d87e8a4",
     "bytes": 22300,
@@ -17,6 +7,18 @@
     "height": 471,
     "source": "https://carlosbraghin.vercel.app/",
     "capture": "Chromium 143, 1100x720, reduced motion, original JPEG resized to WebP; screenshot inspected",
+    "status": "protected preview only; public reuse authorization pending"
+  },
+  {
+    "name": "jackeline-mobile.webp",
+    "sha1": "521a74c6cf39193411aa258dbd86e973f9b65ed9",
+    "bytes": 22728,
+    "width": 390,
+    "height": 844,
+    "source": "https://jackelinepsi.vercel.app/",
+    "deployment": "dpl_4NBz5gEC1U167DJs52bsc1ynXj9q",
+    "commit": "8aad392e5603f283fe4e282702be5757c93f15f4",
+    "capture": "2026-12-14; Chromium 143; 390x844 DPR1 touch, normal motion, 4.3s after font readiness; images checked; WebP optimized; visually inspected",
     "status": "protected preview only; public reuse authorization pending"
   }
 ]

@@ -369,3 +369,10 @@ strong {
  .r09 .r09-gabi-spread{border-top-right-radius:28%}
  .r09 .r09-quote p{max-width:20ch}
 }
+
+/* R10 — links de estudos; a foto da Jackeline acompanha a versão mobile vigente. */
+.r09 .r10-actions{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin-top:8px}
+.r09 .r10-actions .case-link{margin-top:0}
+.r09 .r10-live{display:inline-flex;align-items:center;gap:.4em;min-height:44px;font-size:.9rem;font-weight:650;text-decoration:underline;text-underline-offset:.2em}
+.r09 .r09-jackeline .r09-screen{width:min(100%,390px);justify-self:center}
+.r09 .r09-jackeline .r09-screen img{width:100%;height:auto;aspect-ratio:390/844;object-fit:contain}
