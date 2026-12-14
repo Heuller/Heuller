@@ -1,3 +1,14 @@
+# heuller. · R13 Floração
+
+Proposta visual em revisão na branch `preview/r13-floracao`. A R13 substitui as instruções antigas de montagem abaixo. Sem dependências de execução ou serviço externo. A fonte variável DM Sans (Fontsource 5.2.8, latin, eixo wght) acompanha a licença em `site/fonts/OFL`. Os arquivos ASSETS.sha256 e CAPTURES.json registram materiais das versões anteriores, fora deste candidato.
+
+- Rode `python -m http.server 8070 --directory site` a partir da raiz.
+- Em outro terminal, com Playwright para Python e Chromium instalados, rode `python tools/check.py`. Para incluir a auditoria automatizada, defina AXE_JS com o caminho absoluto de axe.min.js (testado com axe-core 4.10.3).
+- Para preparar uma cópia estática em uma pasta vazia, rode `python tools/portable.py /tmp/heuller-r13`. Acesse index.html. Não inclua o repositório inteiro nem arquivos privados.
+- Consulte CONTEXT.md e DESIGN.md antes de continuar. Manter prévias protegidas. Sem autorização de produção.
+
+## Histórico de implementação
+
 # heuller. — R10 Estudos de caso
 Candidato protegido de continuidade. Home R09 preservada exceto captura de Jackeline e links para três estudos. Páginas em site/gabi.html, site/braghin.html e site/jackeline.html. CSS comum case.css. Sem novas dependências. Repositório público contém somente texto; ativos binários ficam no pacote original ou na prévia protegida. Copie os ativos correspondentes a ASSETS.sha256 e CAPTURES.json para site/ e execute python3 tools/portable.py /caminho/privado/dist. Inclua OFL.txt e cabeçalhos de proteção na hospedagem. Não publicar sem confirmar direitos. Leia HANDOFF.md e DECISIONS.md.
 

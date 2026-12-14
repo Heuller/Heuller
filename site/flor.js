@@ -95,6 +95,10 @@ function iniciarFlor() {
     if (reduced.matches) { stage.removeAttribute("role"); stage.removeAttribute("tabindex"); stage.removeAttribute("aria-label"); }
     else { stage.setAttribute("role", "button"); stage.tabIndex = 0; stage.setAttribute("aria-label", "Flor generativa: pressione Enter ou espaço para repetir a abertura"); }
   }
+  const replay = document.querySelector(".replay");
+  replay.hidden = reduced.matches;
+  reduced.addEventListener("change", () => { replay.hidden = reduced.matches; });
+  replay.addEventListener("click", () => { start = undefined; target = 0; wake(); });
   syncControl();
   reduced.addEventListener("change", syncControl);
   stage.addEventListener("keydown", (e) => {
@@ -110,16 +114,3 @@ function iniciarFlor() {
   measure();
 }
 iniciarFlor();
-
-// R08 — melhoria progressiva do índice; details permanece funcional sem JS.
-const siteIndex = document.querySelector('.site-index');
-const indexSummary = siteIndex.querySelector('summary');
-siteIndex.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && siteIndex.open) { e.preventDefault(); siteIndex.open = false; indexSummary.focus(); }
-});
-siteIndex.querySelectorAll('nav a').forEach(link => link.addEventListener('click', () => {
-  siteIndex.open = false;
-  const destination = document.getElementById(link.hash.slice(1));
-  if (destination) { if (!destination.matches('a,button,[tabindex]')) destination.tabIndex = -1; destination.focus({preventScroll:true}); }
-}));
-document.addEventListener('pointerdown', e => { if (siteIndex.open && !siteIndex.contains(e.target)) siteIndex.open = false; });

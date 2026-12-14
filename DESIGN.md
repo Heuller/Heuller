@@ -1,3 +1,20 @@
+# R13 · Floração em estudo
+
+Proposta para avaliação. A revisão de 14/12/2026 reabre a identidade anterior e preserva a flor. A página deve permitir que profissionais e marcas entendam a oferta e vejam projetos reais antes de aprofundar serviços e trajetória.
+
+## Escolha criativa
+A composição implementada aproxima a flor de uma prancha de estudo. Uma linha desenhada à mão liga o manifesto ao movimento da figura. O fundo azul muito claro deixa as pétalas concentrarem a cor. Outras duas direções consideradas foram uma exposição noturna de tela cheia (a oferta ficaria mais distante dos projetos) e um índice tipográfico de trabalhos na entrada (a flor perderia protagonismo). O tema escuro é opcional e mantém a estrutura.
+
+Referências consultadas pela estrutura e pelo conteúdo público em 14/12/2026, sem reaproveitar ativos. [Studio Feixen](https://www.studiofeixen.ch/) inspira a exploração interativa da linguagem gráfica. [Pentagram](https://www.pentagram.com/) orienta a separação entre seleção e arquivo. [Instrument](https://www.instrument.com/) aproxima trabalhos e serviços. Não houve auditoria visual dos sites externos.
+
+## Sistema
+- Cores de base em style.css. Papel #EFF3FC, leitura #FCFDFF, texto #111628 e ação #274CFF. O tema noturno inverte as superfícies, mantendo a arte intacta.
+- DM Sans variável local para leitura, títulos e marca. Identificação e legendas em monoespaçada. Texto integral do manifesto em três linhas. Margens laterais de 5,7vw e 5,3vw no celular. Navegação compacta até 760px.
+- A flor mantém curvas, desenho, 34 pétalas, cores e duração. O SVG é a contingência. Redução de movimento desativa interação animada. As capas dos casos são ilustrações do portfólio, sem atribuição aos clientes. Consultar os sites pelos links de cada estudo.
+- Conferir animação e modo reduzido, temas, grade/lista, menu por teclado, detalhes do método, destinos internos e leitura das páginas longas. Avaliação estética pendente.
+
+## Registro anterior
+
 # Floração — memória visual R08
 ## Aprovado
 Marca heuller. minúscula, ponto azul; manifesto O conhecimento como matéria-prima.; oferta Sites, direção criativa e sistemas editoriais.; identidade tropical C1/R06 refinada na R07; mobile prioritário. Preservar autoria, ritmo, hierarquia e flor. Não reduzir a identidade a um mosaico decorativo, fundos bege, listas de links ou slogans genéricos.

@@ -1,10 +1,147 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Estudo de caso de Jackeline Alves — heuller."><title>Jackeline Alves · heuller. / R10.1</title><link rel="stylesheet" href="case.css"></head><body class="case-jackeline">
-<a href="#conteudo" class="skip">Ir para o conteúdo</a><header class="masthead"><div class="wrap"><a class="wordmark" href="index.html" aria-label="heuller., início">heuller<i>.</i></a><a class="back" href="index.html#projetos"><span aria-hidden="true">↖</span> Trabalhos selecionados</a></div></header>
-<main id="conteudo"><div class="case-intro"><div class="wrap"><p class="case-index">Trabalhos selecionados / 03</p><h1>Jackeline Alves.</h1><p class="dek">Construir uma presença profissional que acolhe sem abrir mão de identidade, clareza e precisão.</p><dl class="case-meta"><div><dt>Território</dt><dd>Psicologia e psicanálise</dd></div><div><dt>Atuação</dt><dd>Direção de arte, narrativa editorial e desenvolvimento web</dd></div><div><dt>Desenvolvimento</dt><dd>Next.js · React · TypeScript</dd></div></dl><a class="live" href="https://jackelinepsi.vercel.app/">Visitar site publicado <span aria-hidden="true">↗</span></a></div></div>
-<figure class="case-visual wrap"><div class="visual-jackeline"><img src="jackeline-desktop.webp" width="1427" height="723" alt="Captura desktop fornecida por Heuller, com navegação, retrato, busto de Freud, livros e chamada de contato"><div><h3>Uma composição editorial integrada.</h3><p>Retrato, tipografia editorial, composição e acesso ao contato integram a abertura publicada. A captura preserva a proporção original de 1427 × 723.</p></div></div><figcaption>Captura desktop fornecida por Heuller · 1427 × 723 px.</figcaption></figure>
-<div class="wrap"><section class="chapter" aria-labelledby="contexto"><div><span class="index">01 / Contexto</span><h2 id="contexto">O problema de comunicação.</h2></div><div class="narrative"><p>A presença digital de uma psicóloga precisa comunicar sua identidade profissional, a modalidade de atendimento e os meios de contato com sensibilidade, sem promessas clínicas.</p><p>O desafio foi estabelecer uma narrativa visual intimista que mantivesse o conteúdo legível e o percurso de contato direto, inclusive em uma tela pequena.</p></div></section>
-<section class="decisions" aria-labelledby="decisoes"><h2 id="decisoes">Decisões de projeto.</h2><article class="decision"><h3>Direção de arte editorial</h3><p>Fotografia, tipografia Instrument Serif, DM Sans e Great Vibes e o busto estático de Freud compõem um repertório visual ligado à identidade profissional.</p></article><article class="decision"><h3>Ritmo narrativo</h3><p>Interlúdios em vídeo, biografia, conteúdo sobre a escuta e registros documentais alternam informação e pausa, sem transformar a página em uma lista de serviços.</p></article><article class="decision"><h3>Mobile como prioridade</h3><p>A composição reorganiza retrato, texto e chamadas de contato na tela pequena. O movimento acompanha a preferência de acessibilidade do sistema; o controle manual foi removido na revisão vigente.</p></article><article class="decision"><h3>Engenharia e continuidade</h3><p>Next.js, React e TypeScript estruturam o projeto. O histórico registra auditorias de responsividade, acessibilidade e desempenho, e otimizações que preservam a direção visual.</p></article></section></div>
-<section class="flow" aria-labelledby="percurso"><div class="wrap"><h2 id="percurso">Da informação à experiência.</h2><p>Uma síntese editorial da jornada, não um mapa exaustivo das seções.</p><ol><li><span>01</span>Apresentação</li><li><span>02</span>Escuta e abordagem</li><li><span>03</span>Trajetória</li><li><span>04</span>Atendimento</li><li><span>05</span>Contato</li></ol></div></section>
-<section class="result wrap" aria-labelledby="entrega"><h2 id="entrega">O que foi entregue.</h2><p>Site publicado e verificado no domínio profissional. O deployment vigente incorpora a revisão do rodapé e a retirada do controle manual de movimento. A apresentação do portfólio não reproduz dados de pacientes, depoimentos ou resultados clínicos.</p><p>Este estudo apresenta o trabalho de criação e desenvolvimento. Não atribui resultados comerciais ou métricas de público que não tenham sido medidos.</p><a class="live" href="https://jackelinepsi.vercel.app/">Explorar o site real <span aria-hidden="true">↗</span></a></section></main>
-<footer class="case-footer"><nav class="wrap" aria-label="Outros projetos"><a href="index.html#projetos">← Todos os trabalhos</a><a href="gabi.html">Próximo: Um Gole de Gabi →</a></nav></footer></body></html>
+
+<html lang="pt-BR">
+  <head>
+    <link rel="icon" href="marca.svg" type="image/svg+xml" />
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="noindex,nofollow" name="robots" />
+    <meta content="Estudo de caso de Jackeline Alves — heuller." name="description" />
+    <title>Jackeline Alves · heuller.</title>
+    <link href="style.css" rel="stylesheet" />
+    <link href="inside.css" rel="stylesheet" />
+    <script defer="" src="ui.js"></script>
+  </head>
+  <body class="case-jackeline">
+    <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+    <header class="wrap" id="topo">
+      <a aria-label="Heuller, início" class="wordmark" href="index.html#topo">heuller<i>.</i></a>
+      <button aria-controls="menu" aria-expanded="false" class="toggle" hidden="">
+        Menu <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"></path></svg>
+      </button>
+      <nav aria-label="Principal" id="menu">
+        <a href="index.html#topo">Início</a><a aria-current="page" href="index.html#projetos">Projetos</a
+        ><a href="servicos.html">Serviços</a><a href="sobre.html">Sobre</a>
+      </nav>
+      <button aria-label="Tema escuro" aria-pressed="false" class="theme" hidden="">
+        <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+          <path d="M20.7 14.2A9 9 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z"></path></svg
+        ><svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+          <path
+            d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"
+          ></path>
+        </svg>
+      </button>
+    </header>
+    <main id="conteudo">
+      <div class="case-intro">
+        <div class="wrap">
+          <p class="case-index">Trabalhos selecionados / 03</p>
+          <h1>Jackeline Alves<i>.</i></h1>
+          <p class="dek">
+            Construir uma presença profissional que acolhe sem abrir mão de identidade, clareza e precisão.
+          </p>
+          <figure class="case-visual"><img alt="" height="600" src="jackeline.svg" width="800" /></figure>
+          <a class="live" href="https://jackelinepsi.vercel.app/"
+            >Visitar site publicado
+            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg
+          ></a>
+          <dl class="case-meta">
+            <div>
+              <dt>Território</dt>
+              <dd>Psicologia e psicanálise</dd>
+            </div>
+            <div>
+              <dt>Atuação</dt>
+              <dd>Direção de arte, narrativa editorial e desenvolvimento web</dd>
+            </div>
+            <div>
+              <dt>Desenvolvimento</dt>
+              <dd>Next.js · React · TypeScript</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <section aria-labelledby="contexto" class="chapter">
+          <div>
+            <span class="index">01 / Contexto</span>
+            <h2 id="contexto">O problema de comunicação.</h2>
+          </div>
+          <div class="narrative">
+            <p>
+              A presença digital de uma psicóloga precisa comunicar sua identidade profissional, a modalidade
+              de atendimento e os meios de contato com sensibilidade, sem promessas clínicas.
+            </p>
+            <p>
+              O desafio foi estabelecer uma narrativa visual intimista que mantivesse o conteúdo legível e o
+              percurso de contato direto, inclusive em uma tela pequena.
+            </p>
+          </div>
+        </section>
+        <section aria-labelledby="decisoes" class="decisions">
+          <h2 id="decisoes">Decisões de projeto.</h2>
+          <article class="decision">
+            <h3>Direção de arte editorial</h3>
+            <p>
+              Fotografia, tipografia Instrument Serif, DM Sans e Great Vibes e o busto estático de Freud
+              compõem um repertório visual ligado à identidade profissional.
+            </p>
+          </article>
+          <article class="decision">
+            <h3>Ritmo narrativo</h3>
+            <p>
+              Interlúdios em vídeo, biografia, conteúdo sobre a escuta e registros documentais alternam
+              informação e pausa, sem transformar a página em uma lista de serviços.
+            </p>
+          </article>
+          <article class="decision">
+            <h3>Mobile como prioridade</h3>
+            <p>
+              A composição reorganiza retrato, texto e chamadas de contato na tela pequena. O movimento
+              acompanha a preferência de acessibilidade do sistema; o controle manual foi removido na revisão
+              vigente.
+            </p>
+          </article>
+          <article class="decision">
+            <h3>Engenharia e continuidade</h3>
+            <p>
+              Next.js, React e TypeScript estruturam o projeto. O histórico registra auditorias de
+              responsividade, acessibilidade e desempenho, e otimizações que preservam a direção visual.
+            </p>
+          </article>
+        </section>
+      </div>
+      <section aria-labelledby="percurso" class="flow">
+        <div class="wrap">
+          <h2 id="percurso">Da informação à experiência.</h2>
+          <ol>
+            <li><span>01</span>Apresentação</li>
+            <li><span>02</span>Escuta e abordagem</li>
+            <li><span>03</span>Trajetória</li>
+            <li><span>04</span>Atendimento</li>
+            <li><span>05</span>Contato</li>
+          </ol>
+        </div>
+      </section>
+      <section aria-labelledby="entrega" class="result wrap">
+        <h2 id="entrega">O que foi entregue.</h2>
+        <p>
+          O site apresenta a abordagem de Jackeline, sua trajetória e o funcionamento do atendimento on-line.
+          A leitura conduz ao contato com a profissional.
+        </p>
+        <a class="live" href="https://jackelinepsi.vercel.app/"
+          >Visitar site publicado
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg
+        ></a>
+      </section>
+    </main>
+    <footer class="case-footer">
+      <nav aria-label="Outros projetos" class="wrap">
+        <a href="index.html#projetos">← Todos os trabalhos</a
+        ><a href="gabi.html">Próximo: Um Gole de Gabi →</a>
+      </nav>
+    </footer>
+  </body>
+</html>
