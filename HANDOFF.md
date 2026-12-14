@@ -6,3 +6,6 @@ Prévia: https://heuller-iw2o1couz-heullers-projects.vercel.app/; dpl_Dhf4zBNjJ6
 
 ## R10.1 — correção localizada
 Substituição da captura mobile de Jackeline pela captura desktop enviada pelo proprietário, WebP original de 1427×723, 61088 bytes; SHA1 e SHA256 em CAPTURES.json. Aplicada na home e no estudo Jackeline, sem recorte ou recompressão; CSS apenas dos elementos de Jackeline. Demais projetos preservados. Não publicar a imagem no GitHub público. Aguardar verificação da prévia protegida e aceite.
+
+## R11 — serviços e metodologia
+Base e913b6e; branch preview/r11-servicos. Seções #servicos e #metodo antes do perfil, navegação no índice; página servicos.html e services.css. Casos, fotos, manifesto, flor e JS intactos. Testes locais: novos componentes em Chromium a 320/390/768/1440, fonte raiz 200%, sem overflow horizontal e fontes carregadas. Home local composta sobre R08 portátil para testar apenas novos componentes, não auditoria integral da R11; página serviços renderizada isoladamente com fontes locais. Inspeção de capturas mobile da oferta e desktop da página serviços. Testes de navegador da implantação completa, dispositivos reais, acessibilidade automatizada e direitos de imagens ainda pendentes. Próximo: avaliação R11, R12 sobre e currículo.

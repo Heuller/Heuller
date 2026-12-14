@@ -11,3 +11,6 @@ Um Gole de Gabi: README Bakery e h1 real “Pão e doce que a sua equipe sabe fa
 Fontes: README dos repositórios Bakery, braghin e jackeline-psicologa; domínios verificados e evidências existentes. Jackeline: deployment dpl_4NBz5gEC1U167DJs52bsc1ynXj9q, commit 8aad392e5603f283fe4e282702be5757c93f15f4 (PR #49, rodapé sem controle manual de movimento). Nova captura mobile substitui a anterior. Não atribuir conversão, resultados financeiros ou clínicos. Narrativas de desafios e escolhas são sínteses editoriais da documentação, sujeitas a aceite.
 
 R10.1: captura de Jackeline atualizada com arquivo fornecido por Heuller. Origem e integridade em CAPTURES.json.
+
+## R11 — oferta comercial
+Frentes principais: sites/experiências digitais e direção criativa. Complementares: arquitetura da informação, sistemas editoriais, produção visual/audiovisual e IA aplicada. Pesquisa e escrita transversais. Cada território apresenta possibilidade, escopo e exemplo relacionado; referência de mídia ou Floração não comprova serviço audiovisual avançado ou automação comercial. Escopos e viabilidade sob consulta, sem preços públicos, captação presencial por padrão ou promessas de conversão. Método em cinco etapas: investigar, organizar, criar, construir, verificar e entregar. Textos propostos para aceite. Contato direto e briefing reservados à R13.

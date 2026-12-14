@@ -20,3 +20,6 @@ Páginas internas mantêm marca, amarelo, verde estrutural, ponto azul e famíli
 
 ### R10.1
 A evidência de Jackeline passa a ser a captura desktop fornecida pelo proprietário, com largura disponível e proporção original. Substitui a decisão anterior de imagem mobile. Sem alteração da identidade.
+
+## R11 candidata — serviços e metodologia
+Home mantém manifesto, portfólio e perfil anteriores. Índice ganha Serviços e Método. Oferta em faixa verde, tipografia editorial, duas frentes prioritárias e índice das complementares; método sobre superfície clara com cinco etapas. Página própria servicos.html: abertura amarela, leitura em superfície clara, método verde; mesmo sistema tipográfico, sem cartões, novos ícones, imagens inventadas ou bibliotecas. Escopo localizado e reversível; aguardar aceite.

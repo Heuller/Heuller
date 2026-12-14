@@ -11,3 +11,5 @@
 - Regra permanente de colaboração: quando houver dúvidas relevantes, consultar Heuller com no máximo cinco perguntas por resposta; não repetir perguntas respondidas; registrar decisões. Ateliê Web atualizado à versão 1.6.2.
 
 - R10.1: usuário rejeitou a qualidade da captura anterior e forneceu a captura desktop de Jackeline. Usar arquivo original nas duas apresentações; preservar o restante.
+
+- R10.1: proprietário aceitou manter por enquanto e autorizou R11. R11: candidato com duas frentes principais, quatro complementares, método de cinco etapas e página própria. Sem alterar casos nem flor. Escopo comercial redigido a partir das decisões anteriores; confirmação final pendente.
