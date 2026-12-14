@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização:** 2026-12-14 | **Checkpoint:** R12.2 em implementação autorizada. **Próximo:** prévia e avaliação; retrato quando fornecido; R13 somente após autorização. Este arquivo não é uma autorização de produção.
+**Atualização:** 2026-12-14 | **Checkpoint:** R12.2 implantada em prévia protegida, aguardando avaliação. **Próximo:** avaliação, retrato quando fornecido; R13 somente após autorização. Este arquivo não é uma autorização de produção.
 
 ## 1. Como retomar e manter esta memória
 
@@ -48,7 +48,7 @@ Trabalhos:
 
 Repositório oficial: https://github.com/Heuller/Heuller — público; `main` reservada, não mesclar. Projeto Vercel: heullers-projects/heuller; projeto `prj_gg0WHezdRAyPgZA9HBWXemzwEu4r`. SSO para todas as implantações, noindex. Deploys diretos protegidos em staging, sem promoção; integração GitHub existe, mas os arquivos binários não estão disponíveis na branch pública e o deploy direto não é build automático do GitHub. Não alterar proteção, domínio ou indexação.
 
-Branch de trabalho: `preview/r12-sobre`. Commit de implementação R12.1: `2b7151877eacde5b8198d3122a0b188b9c94e24a`. Confirmar head atual a cada retomada. Prévia R12.1: https://heuller-b92llp377-heullers-projects.vercel.app/ — deployment `dpl_67R5heNS4HAEmNzXXPs5nNzDdJxU`, staging READY/HTTP 200. Serviços: /servicos.html; casos: /gabi.html, /braghin.html, /jackeline.html; perfil: /sobre.html; currículo: /curriculo-heuller.pdf. Home: #projetos, #obra0–2, #servicos, #metodo, #sobre. R12 anterior permanece disponível na URL histórica.
+Branch de trabalho: `preview/r12-sobre`. Commit de implementação R12.2: `b0660a072e6d1af1b6c2c76d810e04ca6b7fca12`. Confirmar head atual a cada retomada. Prévia R12.2: https://heuller-bn24o75jd-heullers-projects.vercel.app/ — deployment `dpl_91BJ2Nw8JU9ed8rj6PcfZGh2UagK`, staging READY/HTTP 200. Serviços: /servicos.html; casos: /gabi.html, /braghin.html, /jackeline.html; perfil: /sobre.html e #qualificacoes. Home: #projetos, #obra0–2, #servicos, #metodo, #sobre. Currículo PDF ausente do novo deploy (404 verificado); versões históricas protegidas preservadas.
 
 Código estático em site/: index.html, style.css, flor.js, case.css, services.css, about.css, três páginas de casos, servicos.html, sobre.html. A fonte e o manifesto do PDF são históricos, retirados da árvore ativa na R12.2. Exportador tools/portable.py; ASSETS.sha256 e CAPTURES.json documentam integridade. Pacote original C1 contém laboratório, fontes, fotos, histórico bundle; handoff R07 contém HTML portátil. Não inventar ativos ausentes; recuperar originais autorizados. Histórico Codex R05/R06 e R07 local não foi importado como ancestralidade Git; consolidação R08 é descendente da R04. Não alegar falso merge. README antigo conserva título R10 e delta R11; ler junto aos docs.
 
@@ -128,3 +128,6 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 ### 2026-12-14 — R12.2 — apresentação profissional integrada
 - Proprietário autorizou implementar a retirada do currículo PDF. Dois níveis: síntese na home e aprofundamento em Sobre. Home: chamada única para trajetória e qualificações; UFG 2015–2018 e experiência desde 2019. Sobre: navegação para qualificações, vínculos com serviços e projetos reais, UFG antes da Gastronomia, cursos e trajetória preservados; encerramento com acesso a trabalhos e serviços. Sem retrato provisório.
 - Arquivos: site/index.html, site/sobre.html, site/about.css, tools/portable.py e documentos de continuidade. DOCUMENTS.json e fonte de impressão removidos da árvore ativa; PDF permanece apenas em histórico anterior protegido, não no novo deploy. Exportador não depende de PDF e rejeita saída que ainda o contenha. Sem alteração à flor, projetos, serviços, método, contatos ou produção. Validação estática de âncoras e ausência de chamadas PDF; QA visual e deploy a registrar.
+
+### 2026-12-14 — R12.2 — verificação e entrega
+- Prévia: https://heuller-bn24o75jd-heullers-projects.vercel.app/; dpl_91BJ2Nw8JU9ed8rj6PcfZGh2UagK; staging READY. Home, Sobre, serviços, três casos e about.css HTTP 200. Ausência de links PDF e presença das qualificações verificadas no HTML hospedado. /curriculo-heuller.pdf retorna 404. Novo deploy não contém PDF. CSS anterior preservado, acréscimo restrito à página Sobre; home anterior à seção de perfil idêntica. Validação estática de âncoras; inspeção visual responsiva em navegador e auditoria integral hospedada pendentes. Sem mudança de produção, proteção ou clientes. Não há pergunta impeditiva nesta revisão; aguardar avaliação e autorização R13.
