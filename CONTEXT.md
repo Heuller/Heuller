@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-14 · R13 em prévia protegida** — [Abrir na Vercel](https://heuller-hjj42f901-heullers-projects.vercel.app/). Aguardando avaliação estética. Ver o registro final e DESIGN.md para a direção atual. Produção não autorizada.
+**Atualização 2026-12-14 · R14 Exposição em prévia protegida** — [Abrir R14](https://heuller-rf43ob90d-heullers-projects.vercel.app/). Direção da R13 bem recebida, refinamento R14 pendente de avaliação. Consultar AUDITORIA-R14.md e DESIGN.md. Produção preservada.
 
 ## 1. Como retomar e manter esta memória
 
@@ -146,3 +146,10 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - Projeto heullers-projects/heuller, ambiente preview, READY, dpl_5XYoRu4jB4KDEbZztmsFL3iLs9YN, https://heuller-hjj42f901-heullers-projects.vercel.app/. Esta é a prévia vigente.
 - Testes locais do pacote com tools/check.py e axe-core, seis páginas e 29 destinos internos sem erros. Verificação autenticada dos 17 arquivos hospedados com HTTP 200 e SHA-256 conforme a origem após descontar o script de prévia injetado pela Vercel no HTML. Acesso anônimo redirecionado. Credencial de automação criada automaticamente pelo CLI para a verificação revogada e ausência confirmada. SSO em todas as implantações e produção conferidos, sem alteração.
 - Próximo passo é a avaliação da R13 por Heuller. Sem promoção para produção ou alteração de domínio.
+
+## 2026-12-14 · R14 Exposição
+
+- Heuller gostou da direção da R13 e pediu uma auditoria das convenções visuais de SaaS, mais personalidade e movimento, sobretudo nos projetos. Sem aceite da R14 ou autorização de produção.
+- Base 1af085eca519eddb2323e0e3da464b8c036bc4c9. Implementação b85ba8ca4958e16c9629eca793534a0da986fd9b na branch preview/r14-exposicao. Alterações em site/, tools/, README, DESIGN e AUDITORIA-R14.md. Mantidos desenho, cores e animação de Floração. Exposição com três gravuras em movimento, índice, livro em Serviços, perguntas no Método e revisão editorial nas seis páginas. A associação entre Canvas e serviço de IA foi retirada.
+- Prévia Vercel READY, https://heuller-rf43ob90d-heullers-projects.vercel.app/, dpl_39zi6xTpgLUeV2J1ZDzBqG16vy1s. Metadados e SHA-256 dos 18 arquivos relidos pela API conferem com o pacote. Acesso anônimo redirecionado, SSO preservado e produção inalterada. Sem teste visual dentro da sessão autenticada da Vercel.
+- Chromium local, 6 páginas, 11 larguras, 29 destinos internos, axe-core nas regras selecionadas, interação, teclado, movimento reduzido e controles temporais em 1366 e 390 px. Gravação local do percurso desktop. Ver relatório para limites. Próximo passo é ouvir a avaliação de Heuller, confirmar o canal profissional e a disponibilidade de imagens autorizadas. A R13 continua acessível para comparação.
