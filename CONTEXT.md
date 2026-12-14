@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização:** 2026-12-14 | **Checkpoint:** R12 implantada em prévia protegida e aguardando avaliação. **Próximo:** recolher feedback e respostas de alinhamento; R13 somente após autorização. Este arquivo não é uma autorização de produção.
+**Atualização:** 2026-12-14 | **Checkpoint:** R12.1 em preparação após alinhamento. **Próximo:** verificar prévia e avaliação; R13 somente após autorização. Este arquivo não é uma autorização de produção.
 
 ## 1. Como retomar e manter esta memória
 
@@ -110,3 +110,8 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - Entrega: https://heuller-63tmirepa-heullers-projects.vercel.app/; dpl_ENQk6q5LGtjQ5PfbVKP89AFzUJms, staging READY. Código da home anterior ao perfil e JS idênticos à R11; CSS anterior mantido; páginas antigas reutilizadas literalmente do deploy R11. SSO ativo para todos os deploys, noindex. Nenhuma promoção de produção.
 - Verificação: home 200, FNV-1a 4187550b/460124 bytes; sobre.html 200, 9a85b297/6679; about.css 200, 8117ec00/241932; currículo PDF 200, 197876 bytes, tipo application/pdf. Serviços e três casos 200. Auditoria visual integral hospedada e QA final após ajustes permanecem pendentes; não confundir HTTP com homologação.
 - Perguntas de alinhamento a apresentar (até cinco): (1) prioridade identitária entre direção criativa e profissional da informação; (2) peso da gastronomia na biografia e no currículo; (3) inclusão de retrato real na página Sobre versus composição exclusivamente tipográfica; (4) confirmação do período UFG 2015–2018 e conclusão/colação em 2018 ou 2019; (5) confirmar se Gastronomia continua em curso e se Avaliação Sensorial de Bebidas foi concluída. Não inferir respostas. Manter contatos para R13. Aguardar avaliação e autorização antes de próxima etapa.
+
+### 2026-12-14 — R12.1 — alinhamento editorial
+- Pedido e decisões: posicionamento principal “profissional da informação especializado em comunicação e criação digital”; gastronomia como território de pesquisa e repertório criativo, currículo específico para vagas gastronômicas pode ser elaborado futuramente. UFG 2015–2018; não exibir ano da colação. Gastronomia desde 2025, em curso, sem nome da instituição no site ou currículo. Avaliação Sensorial de Bebidas do Senac concluída, sem inventar data. Retrato real autorizado em princípio; proprietário enviará fotos posteriormente, sem fabricar retrato nem inserir placeholder. 
+- Intervenção: revisão textual localizada de site/index.html, site/sobre.html, site/curriculo-print.html e PDF, DOCUMENTS.json atualizado. Identidade, CSS, flor e demais páginas preservados. PDF regenerado com fontes originais, 1 página A4, texto extraído e render inspecionado; nenhuma inclusão de contato direto. 
+- Pendência: avaliação da R12.1 e retrato real; R13 só após autorização. Não repetir perguntas respondidas. Implantação a confirmar nesta rodada.

@@ -15,3 +15,8 @@
 - R10.1: proprietário aceitou manter por enquanto e autorizou R11. R11: candidato com duas frentes principais, quatro complementares, método de cinco etapas e página própria. Sem alterar casos nem flor. Escopo comercial redigido a partir das decisões anteriores; confirmação final pendente.
 
 - R12: proprietário autorizou prosseguir. Preservar R11; criar perfil em três níveis. Decisões reversíveis: layout editorial, narrativa, PDF A4 de uma página, sem contato direto por ora. Credenciais, datas e conteúdo final sujeitos a aceite.
+
+### 2026-12-14 — R12.1 — alinhamento editorial
+- Pedido e decisões: posicionamento principal “profissional da informação especializado em comunicação e criação digital”; gastronomia como território de pesquisa e repertório criativo, currículo específico para vagas gastronômicas pode ser elaborado futuramente. UFG 2015–2018; não exibir ano da colação. Gastronomia desde 2025, em curso, sem nome da instituição no site ou currículo. Avaliação Sensorial de Bebidas do Senac concluída, sem inventar data. Retrato real autorizado em princípio; proprietário enviará fotos posteriormente, sem fabricar retrato nem inserir placeholder. 
+- Intervenção: revisão textual localizada de site/index.html, site/sobre.html, site/curriculo-print.html e PDF, DOCUMENTS.json atualizado. Identidade, CSS, flor e demais páginas preservados. PDF regenerado com fontes originais, 1 página A4, texto extraído e render inspecionado; nenhuma inclusão de contato direto. 
+- Pendência: avaliação da R12.1 e retrato real; R13 só após autorização. Não repetir perguntas respondidas. Implantação a confirmar nesta rodada.

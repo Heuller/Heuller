@@ -18,3 +18,8 @@ Base d32c7db, branch preview/r12-sobre. Home apenas substitui perfil e título; 
 
 ### R12 — implantação
 Prévia https://heuller-63tmirepa-heullers-projects.vercel.app/ (dpl_ENQk6q5LGtjQ5PfbVKP89AFzUJms), staging READY. Home, sobre.html, about.css hashes verificados respectivamente 4187550b, 9a85b297, 8117ec00. PDF 197876 bytes, HTTP 200 e tipo correto. Serviços e três casos 200. Preservação do código anterior ao perfil e JS confirmada; demais páginas reutilizadas literalmente. QA visual integral hospedada pendente. Contexto atualizado com perguntas de alinhamento; sem mudança de produção.
+
+### 2026-12-14 — R12.1 — alinhamento editorial
+- Pedido e decisões: posicionamento principal “profissional da informação especializado em comunicação e criação digital”; gastronomia como território de pesquisa e repertório criativo, currículo específico para vagas gastronômicas pode ser elaborado futuramente. UFG 2015–2018; não exibir ano da colação. Gastronomia desde 2025, em curso, sem nome da instituição no site ou currículo. Avaliação Sensorial de Bebidas do Senac concluída, sem inventar data. Retrato real autorizado em princípio; proprietário enviará fotos posteriormente, sem fabricar retrato nem inserir placeholder. 
+- Intervenção: revisão textual localizada de site/index.html, site/sobre.html, site/curriculo-print.html e PDF, DOCUMENTS.json atualizado. Identidade, CSS, flor e demais páginas preservados. PDF regenerado com fontes originais, 1 página A4, texto extraído e render inspecionado; nenhuma inclusão de contato direto. 
+- Pendência: avaliação da R12.1 e retrato real; R13 só após autorização. Não repetir perguntas respondidas. Implantação a confirmar nesta rodada.
