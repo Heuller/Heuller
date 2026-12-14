@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização:** 2026-12-14 | **Checkpoint:** R12.1 em preparação após alinhamento. **Próximo:** verificar prévia e avaliação; R13 somente após autorização. Este arquivo não é uma autorização de produção.
+**Atualização:** 2026-12-14 | **Checkpoint:** R12.1 implantada em prévia protegida, aguardando avaliação. **Próximo:** avaliação, retrato quando fornecido e R13 somente após autorização. Este arquivo não é uma autorização de produção.
 
 ## 1. Como retomar e manter esta memória
 
@@ -48,7 +48,7 @@ Trabalhos:
 
 Repositório oficial: https://github.com/Heuller/Heuller — público; `main` reservada, não mesclar. Projeto Vercel: heullers-projects/heuller; projeto `prj_gg0WHezdRAyPgZA9HBWXemzwEu4r`. SSO para todas as implantações, noindex. Deploys diretos protegidos em staging, sem promoção; integração GitHub existe, mas os arquivos binários não estão disponíveis na branch pública e o deploy direto não é build automático do GitHub. Não alterar proteção, domínio ou indexação.
 
-Branch de trabalho: `preview/r12-sobre`. Commit de implementação: `4ae84ae81c8c5b3e87875271c2ca7d00fe5f818b`. Confirmar head atual a cada retomada. Prévia R12: https://heuller-63tmirepa-heullers-projects.vercel.app/ — deployment `dpl_ENQk6q5LGtjQ5PfbVKP89AFzUJms`, staging READY/HTTP 200. Serviços: /servicos.html; casos: /gabi.html, /braghin.html, /jackeline.html; perfil: /sobre.html; currículo: /curriculo-heuller.pdf. Home: #projetos, #obra0–2, #servicos, #metodo, #sobre. R11 permanece disponível na URL histórica.
+Branch de trabalho: `preview/r12-sobre`. Commit de implementação R12.1: `2b7151877eacde5b8198d3122a0b188b9c94e24a`. Confirmar head atual a cada retomada. Prévia R12.1: https://heuller-b92llp377-heullers-projects.vercel.app/ — deployment `dpl_67R5heNS4HAEmNzXXPs5nNzDdJxU`, staging READY/HTTP 200. Serviços: /servicos.html; casos: /gabi.html, /braghin.html, /jackeline.html; perfil: /sobre.html; currículo: /curriculo-heuller.pdf. Home: #projetos, #obra0–2, #servicos, #metodo, #sobre. R12 anterior permanece disponível na URL histórica.
 
 Código estático em site/: index.html, style.css, flor.js, case.css, services.css, about.css, três páginas de casos, servicos.html, sobre.html e curriculo-print.html. DOCUMENTS.json registra a integridade do PDF candidato. Exportador tools/portable.py; ASSETS.sha256 e CAPTURES.json documentam integridade. Pacote original C1 contém laboratório, fontes, fotos, histórico bundle; handoff R07 contém HTML portátil. Não inventar ativos ausentes; recuperar originais autorizados. Histórico Codex R05/R06 e R07 local não foi importado como ancestralidade Git; consolidação R08 é descendente da R04. Não alegar falso merge. README antigo conserva título R10 e delta R11; ler junto aos docs.
 
@@ -115,3 +115,7 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - Pedido e decisões: posicionamento principal “profissional da informação especializado em comunicação e criação digital”; gastronomia como território de pesquisa e repertório criativo, currículo específico para vagas gastronômicas pode ser elaborado futuramente. UFG 2015–2018; não exibir ano da colação. Gastronomia desde 2025, em curso, sem nome da instituição no site ou currículo. Avaliação Sensorial de Bebidas do Senac concluída, sem inventar data. Retrato real autorizado em princípio; proprietário enviará fotos posteriormente, sem fabricar retrato nem inserir placeholder. 
 - Intervenção: revisão textual localizada de site/index.html, site/sobre.html, site/curriculo-print.html e PDF, DOCUMENTS.json atualizado. Identidade, CSS, flor e demais páginas preservados. PDF regenerado com fontes originais, 1 página A4, texto extraído e render inspecionado; nenhuma inclusão de contato direto. 
 - Pendência: avaliação da R12.1 e retrato real; R13 só após autorização. Não repetir perguntas respondidas. Implantação a confirmar nesta rodada.
+
+### 2026-12-14 — R12.1 — verificação e entrega
+- Prévia protegida: https://heuller-b92llp377-heullers-projects.vercel.app/; deployment dpl_67R5heNS4HAEmNzXXPs5nNzDdJxU; READY/staging. Home e Sobre HTTP 200, posicionamento atualizado e instituição de Gastronomia omitida; Sobre confirma período UFG e curso sensorial concluído. PDF 200, application/pdf, 194582 bytes; SHA256 em DOCUMENTS.json. Serviços e três estudos de caso HTTP 200. CSS e páginas anteriores reutilizados sem mudanças; alteração da home restrita a título e perfil.
+- Currículo renderizado em Chromium local, 3 fontes carregadas, A4 de uma página, texto extraído e imagem inspecionada. Auditoria visual integral da prévia hospedada ainda pendente. Nenhuma promoção, contato direto ou alteração de proteção. Todas as cinco perguntas anteriores respondidas; não há dúvida impeditiva para esta revisão. Retrato futuro, R13 após autorização.
