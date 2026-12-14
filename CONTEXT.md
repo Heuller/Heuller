@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização:** 2026-12-14 | **Checkpoint:** R12.1 implantada em prévia protegida, aguardando avaliação. **Próximo:** avaliação, retrato quando fornecido e R13 somente após autorização. Este arquivo não é uma autorização de produção.
+**Atualização:** 2026-12-14 | **Checkpoint:** R12.1 implantada em prévia protegida, aguardando avaliação. **Próximo:** revisão R12.2 proposta para eliminar currículo PDF da experiência e consolidar qualificações no site; retrato quando fornecido; R13 somente após autorização. Este arquivo não é uma autorização de produção.
 
 ## 1. Como retomar e manter esta memória
 
@@ -119,3 +119,8 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 ### 2026-12-14 — R12.1 — verificação e entrega
 - Prévia protegida: https://heuller-b92llp377-heullers-projects.vercel.app/; deployment dpl_67R5heNS4HAEmNzXXPs5nNzDdJxU; READY/staging. Home e Sobre HTTP 200, posicionamento atualizado e instituição de Gastronomia omitida; Sobre confirma período UFG e curso sensorial concluído. PDF 200, application/pdf, 194582 bytes; SHA256 em DOCUMENTS.json. Serviços e três estudos de caso HTTP 200. CSS e páginas anteriores reutilizados sem mudanças; alteração da home restrita a título e perfil.
 - Currículo renderizado em Chromium local, 3 fontes carregadas, A4 de uma página, texto extraído e imagem inspecionada. Auditoria visual integral da prévia hospedada ainda pendente. Nenhuma promoção, contato direto ou alteração de proteção. Todas as cinco perguntas anteriores respondidas; não há dúvida impeditiva para esta revisão. Retrato futuro, R13 após autorização.
+
+### 2026-12-14 — R12.1 — revisão da estratégia de apresentação profissional
+- Feedback do proprietário: não deseja currículo profissional anexado em PDF no portfólio. Prefere seção Sobre com principais qualificações na própria interface, podendo haver página interna de aprofundamento. Esta decisão supersede a camada de PDF público prevista no briefing inicial/R12; não confundir com proibição de currículo privado para candidaturas.
+- Direção recomendada: dois níveis de leitura (síntese na home e página Sobre aprofundada), com identidade profissional, formação UFG 2015–2018, experiência, competências, qualificações selecionadas e cursos complementares. Gastronomia permanece território de pesquisa; retrato real futuro. Organizar credenciais por pertinência, sem transformar Sobre em lista burocrática. Relacionar competências a projetos e serviços reais.
+- Próxima intervenção proposta R12.2: retirar links, chamadas e PDF do novo deployment, atualizar exportador/manifests e documentação de arquitetura para não depender do arquivo; preservar histórico anterior protegido e demais seções. Não reintroduzir currículo anexado sem decisão expressa. Nesta rodada apenas alinhamento e registro documental: R12.1 no Vercel permanece inalterada, revisão de interface ainda não executada. R13 não autorizada.
