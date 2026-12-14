@@ -13,7 +13,7 @@ parser.add_argument("output", type=Path)
 parser.add_argument(
     "--private-media",
     type=Path,
-    help="Diretório dos originais, só para prévia protegida fora do repositório.",
+    help="Originais autorizados para o portfólio. Exportar fora do repositório.",
 )
 args = parser.parse_args()
 output = args.output.resolve()

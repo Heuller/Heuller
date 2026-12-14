@@ -1,3 +1,9 @@
+# Decisão vigente em 14/12/2026
+
+R15 aprovada para merge e publicação, incluindo a foto da torta e as capturas de Carlos e Jackeline no site. Manter prévias protegidas e noindex até a decisão após Contato. Ver ROADMAP.md e HANDOFF.md.
+
+## Histórico
+
 # Registro de decisões
 - R03/R04: identidades e composições rejeitadas; não reaproveitar como direção.
 - R06 C1: escolhida Floração, referência histórica ab17a28e0e3d7475ddde4baf1a1fd5f0936dbc63 no bundle local.

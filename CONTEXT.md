@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-14 · R15 Páginas internas em prévia protegida** — [Serviços](https://heuller-hk2x7t8qy-heullers-projects.vercel.app/servicos.html) · [Sobre](https://heuller-hk2x7t8qy-heullers-projects.vercel.app/sobre.html). Heuller gostou da R14 e pediu a continuidade nas demais páginas. A capa permanece intacta. R15 em avaliação na branch preview/r15-internas. Produção preservada. Consultar DESIGN.md e README.md.
+**Atualização 2026-12-14 · R15 aprovada e publicada** — [Portfólio público](https://heuller-iota.vercel.app/) · [Plano atualizado](https://github.com/Heuller/Heuller/blob/main/ROADMAP.md) · [Registro de produção](https://github.com/Heuller/Heuller/blob/main/HANDOFF.md). Branch de referência main. Contato é a próxima etapa. Manter noindex até nova decisão após Contato. As três mídias foram autorizadas para o site e continuam fora do GitHub.
 
 ## 1. Como retomar e manter esta memória
 
@@ -44,7 +44,11 @@ Trabalhos:
 - Atlas futuro: Ateliê Web, Atlas Literário, Oficina do Paladar Brasileiro, Formação do Paladar Brasileiro, El Guapo, Floração e demais trabalhos com status real. Metadados, taxonomias, filtros e relações, não simples galeria.
 - Laboratório futuro: flor original já implementada; tipografia cinética, cartografias, escultura digital, ensaios audiovisuais e gastronomia computacional são ideias pendentes de implementação/prova.
 
-## 5. Estado técnico atual (não confundir com release)
+## 5. Estado técnico
+
+Produção R15 em main, com implantação direta e manifesto RELEASE-R15.sha256. O registro cronológico mais recente e HANDOFF.md em main prevalecem sobre as restrições históricas específicas da primeira publicação. A autorização de 14/12 cobre o merge e a publicação da R15, não futuras implantações. Preservar a proteção das prévias e dos endereços individuais de implantação. Não divulgar outros materiais ou canais sem confirmação.
+
+### Referência histórica da R12.2, substituída pela entrega R15
 
 Repositório oficial: https://github.com/Heuller/Heuller — público; `main` reservada, não mesclar. Projeto Vercel: heullers-projects/heuller; projeto `prj_gg0WHezdRAyPgZA9HBWXemzwEu4r`. SSO para todas as implantações, noindex. Deploys diretos protegidos em staging, sem promoção; integração GitHub existe, mas os arquivos binários não estão disponíveis na branch pública e o deploy direto não é build automático do GitHub. Não alterar proteção, domínio ou indexação.
 
@@ -162,3 +166,12 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - Vercel READY em https://heuller-hk2x7t8qy-heullers-projects.vercel.app/ · dpl_BzvvfRdt6DB8AFhwaXJZENCS3NsR. Confronto via API dos 22 arquivos com SHA-256 igual ao pacote de prévia local. Os cinco HTML internos e os três registros devolveram 302 no acesso anônimo. SSO em todas as implantações e produção dpl_8wgQ6TeK5X4UM17u7wWqdiBfpWzN preservados.
 - Verificação local em Chromium nas duas exportações com tools/check.py e tools/internals.py. Seis páginas, 11 larguras de 320 a 1920 px, 29 destinos internos, regras selecionadas do axe-core, interação em 390 e 1280 px, tema escuro, links profundos, detalhes, repetição e movimento reduzido, ampliação e Escape no pacote com registros, navegação sem JS amostrada em 320 px. Corrigido o contraste dos números de Gabi. tools/motion.py na versão protegida em 390 e 1366 px. Conferência visual por capturas locais, sem teste em aparelho físico ou visita autenticada à prévia pelo navegador.
 - Próximo passo é ouvir a avaliação das cinco internas, em especial a leitura de Serviços no celular. Seguem em aberto os canais profissionais e as permissões de uso público de materiais. Sem promoção para produção ou alteração da main.
+
+## 2026-12-14 · R15 aprovada, merge e publicação
+
+- Heuller aprovou a R15, solicitou merge, publicação e recuperação ou desenvolvimento do plano restante. Confirmou autorização para exibir no site a foto da torta e as capturas de Carlos e Jackeline. Pediu para esperar Contato e manter noindex. Os arquivos de mídia não foram enviados ao repositório.
+- Merge direto na main, 226fff7be68caed1b1ad14d233ba70d3ac0226f7, base 1e0c3c52274199ba7855faa588a0137781049450 e candidata preview/r15-internas 9dd2444827fb5c145bf2eb8803e3f12d2531f1d1. Mesma árvore do candidato. Registro das verificações em HANDOFF.md e das somas em RELEASE-R15.sha256.
+- Produção READY em https://heuller-iota.vercel.app/ · dpl_B8X7Na9P8Kj3eTZsdYEyp1BHvxR9. Os 22 arquivos são idênticos aos da prévia dpl_BzvvfRdt6DB8AFhwaXJZENCS3NsR. Verificação pela API e por SHA-256 via HTTPS, HTTP 200 na raiz e nos 22 arquivos. Autenticação da Vercel alterada de todas as implantações para prod_deployment_urls_and_all_previews somente após confirmar a produção. Prévia e endereços individuais atual e anterior retornaram 302 sem login. Sem mudança de DNS ou liberação da indexação.
+- Chromium local, 11 larguras, seis páginas, 29 destinos, regras selecionadas de axe-core, testes das duas exportações. Verificação no domínio público a 390 e 1366 px nas seis páginas em movimento reduzido. Sem aparelho físico, leitor de tela ou dados de campo.
+- ROADMAP.md preserva o plano diretor e separa dois marcos. Primeiro, completar o percurso comercial com Contato e revisar a descoberta. Depois, Atlas, Laboratório e revisão integrada. Atualizados README, HANDOFF, CONTENT, DECISIONS, CAPTURES e descrições de ajuda das ferramentas. A nova exportação confere com o manifesto publicado.
+- Próxima decisão de Heuller é o canal principal e o dado profissional autorizado para Contato. Sem autorização para envio de mensagens, remoção de noindex, alteração de domínio ou nova publicação. Não presumir que os números das etapas históricas coincidem com os das revisões visuais.

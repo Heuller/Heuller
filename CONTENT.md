@@ -1,3 +1,9 @@
+# Uso autorizado no portfólio
+
+Heuller confirmou em 14/12/2026 a autorização para exibir torta-frutas.webp, braghin-interface.webp e jackeline-desktop.webp no site. O GitHub guarda apenas os manifestos. Ver RELEASE-R15.sha256 para as versões publicadas.
+
+## Histórico
+
 # Inventário inicial
 Publicados: Um Gole de Gabi (https://umgoledegabi.vercel.app/; Pop Editorial, educação gastronômica e repertório técnico); Carlos Braghin (https://braghin.vercel.app/; comunicação especializada, café, cerveja e cachaça); Jackeline Alves (https://jackelinepsi.vercel.app/; presença profissional de psicologia). R09: registros reais, contexto e papéis documentados; sem retratos ou dados clínicos não autorizados. Foto de torta, café e quadro botânico são materiais de apresentação, não screenshots. Quadro é estudo visual sintético.
 Proposta imobiliária: estudo conceitual, sem contratação/campanha comprovada. Ateliê Web, Atlas Literário, Oficina do Paladar Brasileiro, Formação do Paladar Brasileiro, El Guapo e Floração: iniciativas próprias em diferentes estágios. Não publicar material privado. 

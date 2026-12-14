@@ -1,4 +1,4 @@
-"""Exercise internal navigation in either export. Pass --private-media for protected builds."""
+"""Exercise internal navigation in either export. Pass --private-media for builds with the three authorized images."""
 
 import argparse
 import os

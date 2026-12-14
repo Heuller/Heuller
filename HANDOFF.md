@@ -1,3 +1,20 @@
+# Produção · R15 · 14/12/2026
+
+[Site](https://heuller-iota.vercel.app/) · [Plano e pendências](ROADMAP.md) · [Integridade dos arquivos](RELEASE-R15.sha256)
+
+- Merge autorizado de `preview/r15-internas` em `main`, commit `226fff7be68caed1b1ad14d233ba70d3ac0226f7`. Pais `1e0c3c5` e `9dd2444`. Árvore igual à candidata. Merge Git direto, sem PR aberto ou fluxo de GitHub Actions configurado.
+- Vercel `heullers-projects/heuller`, implantação direta de produção `dpl_B8X7Na9P8Kj3eTZsdYEyp1BHvxR9`, READY. O pacote exportado com os três registros é idêntico ao da prévia R15. O domínio de produção é público. Autenticação padrão da Vercel para prévias e URLs individuais de implantação, verificada com HTTP 302 na prévia R15 e nas URLs individuais da produção anterior e atual. Sem alteração de DNS. Manter noindex nas seis páginas até decisão após Contato.
+- Heuller confirmou autorização para exibir a foto da torta e as duas capturas no site. Originais fora do GitHub. Os arquivos públicos podem ser recuperados individualmente no domínio pelos nomes do manifesto enquanto a R15 estiver disponível. Validar as somas antes de reutilizar. Nenhuma permissão nova para outros usos.
+- Testes locais das duas exportações com Chromium, seis páginas, 11 larguras, 29 destinos internos e regras selecionadas de axe-core. Uso de teclado, detalhes por fragmento, ampliação de imagem, tema escuro, preferência por movimento reduzido e amostra sem JavaScript. Teste temporal da capa com a exportação sem as mídias, mesmos arquivos da capa nas duas versões.
+- Em produção, confirmação via API e comparação HTTPS por SHA-256 dos 22 arquivos, todos HTTP 200. Raiz idêntica a index.html. HSTS ativo. README.md, CONTEXT.md e tools/portable.py retornaram 404. Chromium conferiu as seis páginas em 390 e 1366 px, com movimento reduzido, incluindo abertura direta de Serviços. Sem verificação em aparelhos físicos, leitor de tela ou dados de campo.
+- Para reproduzir, usar as instruções no README. Dentro da exportação completa, executar `sha256sum -c /caminho/do/repo/RELEASE-R15.sha256`. A política Git do projeto mantém o deploy automático desligado. Um push de documentação não deve implantar o repositório inteiro.
+
+## Restauração
+
+Para regressões futuras, a referência pública validada é a R15 acima. Mediante autorização, restaurar essa implantação no projeto ou publicar novamente o pacote conferido, depois testar raiz, páginas, imagens, cabeçalhos e proteção das prévias. Para desfazer a publicação inicial, restringir primeiro o acesso à produção. A implantação anterior `dpl_8wgQ6TeK5X4UM17u7wWqdiBfpWzN` era protegida e não deve ficar pública. Fazer correções de código por novos commits, preservando o histórico.
+
+## Registros históricos
+
 # R10 — estudos de caso
 Base R09 2b3bfa389d3652418a20cebde820781a17ba96d4; branch preview/r10-estudos. Home preservada exceto captura Jackeline, links de estudos e CSS específico para esses itens. Nova captura mobile do domínio publicado inspecionada; captura desktop nova não concluída (processo terminou com exit 137). Referência antiga retirada do novo deploy. Dois outros materiais R09 preservados. Páginas independentes, HTML sem JS, CSS comum e mesmos tipos; navegação retorno, próximo e site real. Texto derivado dos READMEs vigentes, não alegações de métricas. Fontes e ativos fora do GitHub público; prévia direta protegida. Confirmar direitos antes de divulgação pública. QA final e deploy deverão ser registrados após execução. Próximo: avaliação R10; R11 serviços e metodologia somente após aceite.
 

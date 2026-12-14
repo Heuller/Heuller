@@ -1,4 +1,67 @@
-# Plano diretor aprovado para execução progressiva
+# Plano do portfólio de Heuller Richard
+
+Atualizado em 14/12/2026 · [Site](https://heuller-iota.vercel.app/) · [Registro da entrega](HANDOFF.md) · [Memória](CONTEXT.md)
+
+O objetivo é que um profissional ou uma marca autoral entenda o que Heuller faz, examine um trabalho relevante e consiga iniciar uma conversa sobre seu projeto. O acervo também deve mostrar como a pesquisa, a criação digital e a gastronomia se relacionam.
+
+**Próxima entrega — Contato.** A jornada já chega a “Projetos sob medida”, mas falta um caminho claro para pedir uma proposta. A prioridade é fechar esse percurso antes de ampliar o acervo.
+
+## O que já existe
+
+- [x] Identidade, flor animada, exposição e navegação responsiva.
+- [x] Três estudos publicados, com a foto da torta e as capturas de Carlos e Jackeline autorizadas para o site.
+- [x] Seis áreas de serviço, método em cinco etapas e explicação da proposta personalizada.
+- [x] Perfil, formação e trajetória. Sem currículo em PDF.
+- [x] Versão pública para compartilhar por link. As seis páginas mantêm noindex por decisão de Heuller.
+
+As revisões R13 a R15 executadas priorizaram o redesenho. Os números do plano original no fim deste documento indicam o que se pretendia construir à época. As etapas abaixo acompanham as entregas reais.
+
+## Marco 1 · Portfólio pronto para receber pedidos
+
+### 1. Contato e proposta — próximo trabalho
+
+- [ ] Heuller escolhe o canal profissional principal, fornece o endereço ou número que pode ficar público e confirma onde quer receber pedidos. E-mail, WhatsApp e Instagram são opções. Publicar apenas canais confirmados.
+- [ ] Criar uma página de contato e uma ação direta no fim da home, em Serviços, nos estudos e em Sobre. Manter disponível o contato direto para quem já sabe o que precisa.
+- [ ] Oferecer um roteiro opcional com objetivo, público, materiais disponíveis e prazo desejado. Levar o serviço de origem para a mensagem quando fizer sentido. Permitir revisar, copiar e editar antes de enviar. Não guardar o conteúdo no servidor ou na URL do portfólio.
+- [ ] Conferir as credenciais, cursos em andamento, exemplos, limites de escopo e destinos dos links com Heuller. Sem preços padronizados nem promessas de resultado.
+
+**Aceite.** Em celular e computador, partir de um projeto, encontrar o serviço, preparar um pedido e escolher o canal. Deve funcionar também sem preencher o roteiro e com alternativa de copiar o contato. Heuller confirma o recebimento de uma mensagem de teste autorizada. Até lá, registrar separadamente abertura do aplicativo e entrega efetiva.
+
+### 2. Revisão pública e descoberta
+
+- [ ] Testar leitura e contato em iPhone/Safari e Android/Chrome reais, teclado, leitor de tela, ampliação de texto, tema escuro, redução de movimento e conexão lenta. Corrigir qualquer barreira ao percurso principal.
+- [ ] Medir carregamento, estabilidade e resposta no celular. Como referência, LCP até 2,5 s, CLS até 0,1 e INP até 200 ms no percentil 75 quando houver dados de campo. Separar laboratório de uso real.
+- [ ] Revisar privacidade, links externos, HTTPS e cabeçalhos. Conferir títulos, descrições, URL canônica, imagem de compartilhamento, sitemap, robots.txt e página de erro. Usar o endereço confirmado de produção. Domínio próprio é opcional.
+- [ ] Após aprovar Contato, decidir com Heuller a liberação dos buscadores. Só então remover noindex das páginas públicas, confirmar cabeçalhos e verificar que prévias e versões de arquivo continuam protegidas. Search Console depende de acesso autorizado.
+
+**Aceite.** O contato funciona no caminho real, a experiência não depende de animação e a política de busca reflete a decisão registrada. Estar acessível por link, permitir rastreamento e aparecer nos resultados são estados diferentes.
+
+## Marco 2 · Plataforma criativa completa
+
+### 3. Atlas — acervo conectado
+
+- [ ] Inventariar projetos, pesquisas e iniciativas próprias. Avaliar Ateliê Web, Atlas Literário, El Guapo, Formação do Paladar Brasileiro e Floração. Explicitar autoria, estágio, data, área, técnicas, direitos e relações. Separar estudos conceituais de encomendas realizadas.
+- [ ] Construir uma página por item com material suficiente. Criar uma entrada no acervo, filtros úteis por área e tipo, estado sem resultados, opção de limpar e links compartilháveis. Preservar a seleção curta da home.
+
+**Aceite.** Encontrar um trabalho por assunto, entender a contribuição de Heuller, seguir para outro item relacionado e voltar à seleção anterior sem perder os filtros.
+
+### 4. Laboratório — experimentos demonstráveis
+
+- [ ] Abrir com Floração. Mostrar a pergunta de criação, como o desenho foi construído, uma interação que permita investigar o comportamento das pétalas e uma versão estática. Preservar a flor da abertura.
+- [ ] Selecionar o próximo experimento entre tipografia cinética, cartografia e gastronomia computacional conforme houver material executável. Relacionar cada experiência às entradas correspondentes do Atlas.
+
+**Aceite.** Cada experimento publicado funciona por teclado e toque, respeita movimento reduzido, tem instruções e alternativa legível. Nenhuma ideia futura aparece como entrega realizada.
+
+### 5. Revisão integrada e manutenção
+
+- [ ] Percorrer home, serviços, estudos, perfil, contato, Atlas e Laboratório. Revisar hierarquia, tom de voz, repetições, transições, direitos, links e desempenho com o acervo completo.
+- [ ] Validar em prévia protegida, registrar aceite, publicar a versão autorizada e comparar o domínio com o pacote testado. Documentar restauração e responsáveis por atualizações.
+- [ ] A cada novo trabalho, rever permissões e conectar serviços, estudos e Atlas. A cada trimestre, revisar contato, links, datas e disponibilidade.
+
+**Conclusão do plano.** Ambos os marcos têm evidências de aceite, sem impedimentos conhecidos de navegação, contato ou publicação. Novos trabalhos e experimentos passam a ser manutenção contínua.
+
+## Histórico do plano original
+
 | Revisão | Entrega e gate |
 |---|---|
 | R08 | Fundação, fonte, DESIGN.md, navegação e transição; preservar hero; preview e aceite |
