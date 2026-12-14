@@ -12,7 +12,8 @@
     />
     <title>Heuller Richard — Sites e direção criativa</title>
     <link href="style.css" rel="stylesheet" />
-    <script defer="" src="ui.js"></script>
+    <script defer src="ui.js"></script>
+    <script defer src="exposicao.js"></script>
   </head>
   <body>
     <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -47,7 +48,10 @@
           <h1>
             O conhecimento<br />como
             <svg aria-hidden="true" viewBox="0 0 220 65">
-              <path d="M4 51C65 -6 138 -5 109 28C82 58 58 -7 209 29M189 9L211 30L182 42"></path></svg
+              <path
+                pathLength="1"
+                d="M4 51C65 -6 138 -5 109 28C82 58 58 -7 209 29M189 9L211 30L182 42"
+              ></path></svg
             ><br />matéria-prima<i>.</i>
           </h1>
           <p class="offer">Sites, direção criativa e sistemas editoriais.</p>
@@ -79,74 +83,89 @@
           </figcaption>
         </figure>
       </section>
-      <section class="work" id="projetos">
+      <section id="projetos" class="work" aria-labelledby="work-title">
         <div class="wrap">
           <div class="section-head">
-            <h2>Projetos selecionados<sup>(03)</sup></h2>
-            <div aria-label="Visualização" class="modes" hidden="" role="group">
-              <button aria-label="Grade" aria-pressed="true">
-                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-                  <path d="M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z"></path>
-                </svg>
-              </button>
-              <button aria-label="Lista" aria-pressed="false">
-                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-                  <path d="M2 5h20M2 12h20M2 19h20"></path>
-                </svg>
-              </button>
+            <h2 id="work-title">Projetos selecionados</h2>
+            <div class="modes" role="group" aria-label="Visualização dos projetos" hidden>
+              <button aria-pressed="true">Exposição</button>
+              <button aria-pressed="false">Índice</button>
             </div>
           </div>
           <div class="projects">
-            <a class="project" href="gabi.html" id="obra0">
-              <div class="cover"><img alt="" height="600" loading="lazy" src="gabi.svg" width="800" /></div>
-              <div class="card-text">
-                <h3>Um Gole de Gabi</h3>
-                <p>Gastronomia e educação</p>
+            <article class="project" id="obra0" aria-labelledby="gabi-title">
+              <a href="gabi.html" class="cover" tabindex="-1" aria-label="Ver projeto Um Gole de Gabi"
+                ><img src="gabi.svg" width="800" height="600" alt="" loading="lazy"
+              /></a>
+              <div class="story">
+                <p class="folio"><span>01</span> Educação gastronômica</p>
+                <h3 id="gabi-title">Um Gole de Gabi</h3>
+                <p class="story-text">
+                  As fotos dos doces de Gabriela contam só metade da história. Criei um acervo para explorar
+                  as técnicas por trás de cada preparo.
+                </p>
+                <a class="study" href="gabi.html" aria-label="Ver projeto Um Gole de Gabi"
+                  >Ver projeto
+                  <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                    <path d="M4 20 20 4M5 4h15v15" /></svg
+                ></a>
               </div>
-              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-                <path d="M4 20 20 4M5 4h15v15"></path>
-              </svg>
-            </a>
-            <a class="project" href="braghin.html" id="obra1">
-              <div class="cover">
-                <img alt="" height="600" loading="lazy" src="braghin.svg" width="800" />
+            </article>
+            <article class="project" id="obra1" aria-labelledby="braghin-title">
+              <a href="braghin.html" class="cover" tabindex="-1" aria-label="Ver projeto Carlos Braghin"
+                ><img src="braghin.svg" width="800" height="600" alt="" loading="lazy"
+              /></a>
+              <div class="story">
+                <p class="folio"><span>02</span> Bebidas e comunicação</p>
+                <h3 id="braghin-title">Carlos Braghin</h3>
+                <p class="story-text">
+                  Café, cerveja e cachaça convivem no repertório de Carlos. Organizei o site a partir das
+                  escolhas de quem contrata uma palestra.
+                </p>
+                <a class="study" href="braghin.html" aria-label="Ver projeto Carlos Braghin"
+                  >Ver projeto
+                  <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                    <path d="M4 20 20 4M5 4h15v15" /></svg
+                ></a>
               </div>
-              <div class="card-text">
-                <h3>Carlos Braghin</h3>
-                <p>Comunicação especializada</p>
+            </article>
+            <article class="project" id="obra2" aria-labelledby="jackeline-title">
+              <a href="jackeline.html" class="cover" tabindex="-1" aria-label="Ver projeto Jackeline Alves"
+                ><img src="jackeline.svg" width="800" height="600" alt="" loading="lazy"
+              /></a>
+              <div class="story">
+                <p class="folio"><span>03</span> Psicologia e psicanálise</p>
+                <h3 id="jackeline-title">Jackeline Alves</h3>
+                <p class="story-text">
+                  Um retrato, uma pausa, um trecho de texto. No site de Jackeline, usei a alternância entre
+                  imagem e palavra para dar tempo à leitura.
+                </p>
+                <a class="study" href="jackeline.html" aria-label="Ver projeto Jackeline Alves"
+                  >Ver projeto
+                  <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                    <path d="M4 20 20 4M5 4h15v15" /></svg
+                ></a>
               </div>
-              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-                <path d="M4 20 20 4M5 4h15v15"></path>
-              </svg>
-            </a>
-            <a class="project" href="jackeline.html" id="obra2">
-              <div class="cover">
-                <img alt="" height="600" loading="lazy" src="jackeline.svg" width="800" />
-              </div>
-              <div class="card-text">
-                <h3>Jackeline Alves</h3>
-                <p>Psicologia e psicanálise</p>
-              </div>
-              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-                <path d="M4 20 20 4M5 4h15v15"></path>
-              </svg>
-            </a>
+            </article>
           </div>
         </div>
       </section>
       <section class="split wrap" id="servicos">
         <div>
-          <p class="byline">
-            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-              <path d="M12 0v24M0 12h24M3.5 3.5l17 17m0-17-17 17"></path>
-            </svg>
-            Serviços
-          </p>
-          <h2>O que podemos criar juntos<i>.</i></h2>
+          <h2>Serviços</h2>
+          <svg
+            hidden
+            class="pages"
+            viewBox="0 0 420 260"
+            fill="none"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M16 224H392M204 235V248" stroke-dasharray="2 5" />
+          </svg>
           <a class="text-link" href="servicos.html"
-            >Todos os serviços
-            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-              <path d="M4 20 20 4M5 4h15v15"></path></svg
+            >Escopos e entregas
+            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg
           ></a>
         </div>
         <div class="rows">
@@ -183,88 +202,68 @@
           ></a>
         </div>
       </section>
-      <section class="process" id="metodo">
-        <div class="split wrap">
-          <div>
-            <p class="byline">
-              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-                <path d="M12 0v24M0 12h24M3.5 3.5l17 17m0-17-17 17"></path>
-              </svg>
-              Método
-            </p>
-            <h2>Da pesquisa à entrega<i>.</i></h2>
-            <a class="text-link" href="servicos.html#metodo"
-              >Conhecer o método
-              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-                <path d="M4 20 20 4M5 4h15v15"></path></svg
+
+      <section class="process" id="metodo" aria-labelledby="questions">
+        <div class="wrap">
+          <div class="method-head">
+            <h2 id="questions">Meu método</h2>
+            <a href="servicos.html#metodo"
+              >Ver etapas
+              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg
             ></a>
           </div>
-          <div class="rows">
-            <details>
-              <summary><span>01</span>Investigar</summary>
-              <div class="description">
-                <p>Compreender o público, o contexto e o problema.</p>
-                <p class="output"><span>Entrega prevista:</span> Briefing e objetivo do projeto.</p>
-              </div>
-            </details>
-            <details>
-              <summary><span>02</span>Organizar</summary>
-              <div class="description">
-                <p>Selecionar informações e desenhar a estrutura de acesso.</p>
-                <p class="output"><span>Entrega prevista:</span> Mapa de conteúdo e jornada.</p>
-              </div>
-            </details>
-            <details>
-              <summary><span>03</span>Criar</summary>
-              <div class="description">
-                <p>Explorar a linguagem visual e escolher uma direção com você.</p>
-                <p class="output">
-                  <span>Entrega prevista:</span> Conceito, proposta visual e decisões registradas.
-                </p>
-              </div>
-            </details>
-            <details>
-              <summary><span>04</span>Construir</summary>
-              <div class="description">
-                <p>Desenvolver e refinar o que foi aprovado.</p>
-                <p class="output"><span>Entrega prevista:</span> Prévia navegável ou peças para avaliação.</p>
-              </div>
-            </details>
-            <details>
-              <summary><span>05</span>Verificar e entregar</summary>
-              <div class="description">
-                <p>Testar, corrigir e preparar a entrega acordada.</p>
-                <p class="output">
-                  <span>Entrega prevista:</span> Revisão, arquivos e orientações de continuidade.
-                </p>
-              </div>
-            </details>
+          <div class="questions">
+            <section class="question">
+              <h3>Investigar</h3>
+              <p>
+                Entre tudo o que você sabe e faz, o que alguém precisa encontrar
+                <span class="pencil">primeiro</span>?
+              </p>
+              <p>Começo ouvindo a sua história e as perguntas que seu público costuma fazer.</p>
+            </section>
+            <section class="question">
+              <h3>Organizar</h3>
+              <p>Que caminho leva o leitor até essa <span class="pencil">resposta</span>?</p>
+              <p>Agrupo os conteúdos, dou nome às seções e desenho o percurso de navegação.</p>
+            </section>
+            <section class="question">
+              <h3>Criar</h3>
+              <p>
+                Se eu cobrisse o seu nome, ainda daria para <span class="pencil">reconhecer</span> o seu
+                trabalho?
+              </p>
+              <p>Experimento letras, imagens, cores e ritmos até encontrar uma linguagem própria.</p>
+            </section>
+            <section class="question">
+              <h3>Construir</h3>
+              <p>O que muda quando a página cabe na <span class="pencil">palma</span> da mão?</p>
+              <p>Levo a composição para o código e ajusto gestos, leitura e movimento em cada tela.</p>
+            </section>
+            <section class="question">
+              <h3>Verificar</h3>
+              <p>Quem chega pela primeira vez consegue seguir sem <span class="pencil">ajuda</span>?</p>
+              <p>
+                Percorro o site com mouse, toque e teclado. Corrijo os desvios antes de preparar a entrega.
+              </p>
+            </section>
           </div>
         </div>
       </section>
       <section class="split wrap" id="sobre">
         <div>
-          <p class="byline">
-            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-              <path d="M12 0v24M0 12h24M3.5 3.5l17 17m0-17-17 17"></path>
-            </svg>
-            Sobre
-          </p>
-          <h2>Heuller Richard<i>.</i></h2>
+          <h2>Heuller <br />Richard<i>.</i></h2>
         </div>
         <div>
           <p class="bio">
-            Sou bibliotecário, formado pela UFG. Hoje uso o que aprendi organizando acervos para criar
-            experiências digitais.
+            Aprendi a organizar acervos. Hoje, também desenho o caminho de quem vai percorrê-los.
           </p>
           <p>
-            Meu trabalho começa com uma pergunta. Entre tudo o que você sabe e faz, o que alguém precisa
-            encontrar primeiro?
+            Sou bibliotecário formado pela UFG. Trabalho com comunicação digital e produção editorial. Na
+            cozinha, estudo panificação e a cultura alimentar brasileira.
           </p>
           <a class="button" href="sobre.html"
             >Trajetória e formação
-            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-              <path d="M4 20 20 4M5 4h15v15"></path></svg
+            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg
           ></a>
         </div>
       </section>

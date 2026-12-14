@@ -1,7 +1,6 @@
 const theme = document.querySelector(".theme");
 const toggle = document.querySelector(".toggle");
 const menu = document.querySelector("#menu");
-const modes = document.querySelector(".modes");
 
 function setTheme(dark) {
   document.documentElement.classList.toggle("dark", dark);
@@ -35,14 +34,3 @@ document.addEventListener("keydown", (event) => {
 document.addEventListener("focusin", (event) => {
   if (!event.target.closest("header")) expand(false);
 });
-
-if (modes) {
-  modes.hidden = false;
-  const buttons = modes.querySelectorAll("button");
-  buttons.forEach((button, index) =>
-    button.addEventListener("click", () => {
-      buttons.forEach((item) => item.setAttribute("aria-pressed", item === button));
-      document.querySelector(".projects").classList.toggle("list", index === 1);
-    }),
-  );
-}

@@ -18,6 +18,7 @@ paths = [
     "style.css",
     "inside.css",
     "ui.js",
+    "exposicao.js",
     "flor.js",
     "flor.svg",
     "marca.svg",
@@ -31,4 +32,4 @@ for path in paths:
     target = output / path
     target.parent.mkdir(exist_ok=True, parents=True)
     copyfile(site / path, target)
-print(f"R13 • {len(paths)} arquivos • {output}")
+print(f"R14 • {len(paths)} arquivos • {output}")

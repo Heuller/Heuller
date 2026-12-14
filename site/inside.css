@@ -131,7 +131,7 @@ dt {
   align-self: center;
 }
 .case-visual img {
-  border-radius: 20px;
+  border-radius: 0;
 }
 a.live {
   justify-self: start;

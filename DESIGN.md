@@ -1,3 +1,15 @@
+# R14 · Exposição
+
+A direção da R13 foi bem recebida. A R14 é uma proposta de refinamento. O vínculo com a Biblioteconomia aparece no modo de percorrer as obras, nas folhas que mudam de posição e nas perguntas sobre leitura e acesso. Ver [auditoria e critérios de revisão](AUDITORIA-R14.md).
+
+## Movimento
+
+- Abertura preservada. O traço azul aparece em 1,15 s junto da abertura de 3,2 s da flor. A mesma linha reaparece nas perguntas.
+- Em telas a partir de 900 × 540 px, a pilha de gravuras acompanha o centro de leitura. As folhas saem pela esquerda em 780 ms e voltam com a rolagem. Não há captura da roda ou avanço automático. Abaixo disso a sequência é vertical. Índice sempre direto.
+- Ao alcançar 24% de visibilidade, a gravura ativa faz um gesto curto. Fruta em rotação de 72° com gomos defasados, linhas do grão com intervalo de 24 ms e esfera com queda, retorno e sombra em 2,16 s. O ponteiro permite rever o gesto. Sair interrompe as animações. O texto permanece legível durante a troca.
+- Serviços desenha 33 folhas por curvas quadráticas. A abertura acompanha foco e ponteiro com aproximação amortecida. As perguntas usam abas por clique, toque e teclado. A maior pergunta reserva altura para evitar deslocamentos.
+- Movimento reduzido desliga a pilha, o desenho progressivo, os deslocamentos e as transições. Sem JavaScript ficam as ilustrações estáticas, as cinco perguntas e os links. A animação interna das gravuras exige HTTP e os SVG locais. Sem acesso aos SVG por fetch, a imagem estática é preservada.
+
 # R13 · Floração em estudo
 
 Proposta para avaliação. A revisão de 14/12/2026 reabre a identidade anterior e preserva a flor. A página deve permitir que profissionais e marcas entendam a oferta e vejam projetos reais antes de aprofundar serviços e trajetória.

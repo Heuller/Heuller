@@ -1,3 +1,7 @@
+# heuller. · R14 Exposição
+
+Candidato em avaliação em `preview/r14-exposicao`. Consulte [AUDITORIA-R14.md](AUDITORIA-R14.md), DESIGN.md e CONTEXT.md. Servir a pasta site por HTTP. A partir da raiz, use `python -m http.server 8070 --directory site`, `python tools/check.py` e `python tools/motion.py`. Exportação estática em diretório vazio com `python tools/portable.py /tmp/heuller-r14`. Nenhuma nova dependência de execução. A R13 abaixo é histórica.
+
 # heuller. · R13 Floração
 
 Proposta visual em revisão na branch `preview/r13-floracao`. A R13 substitui as instruções antigas de montagem abaixo. Sem dependências de execução ou serviço externo. A fonte variável DM Sans (Fontsource 5.2.8, latin, eixo wght) acompanha a licença em `site/fonts/OFL`. Os arquivos ASSETS.sha256 e CAPTURES.json registram materiais das versões anteriores, fora deste candidato.

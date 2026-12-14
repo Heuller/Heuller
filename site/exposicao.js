@@ -1,0 +1,312 @@
+// A ordem do HTML é a ordem de leitura, inclusive sem JavaScript.
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const wide = matchMedia("(min-width: 900px) and (min-height: 540px)");
+const gallery = document.querySelector(".projects");
+const articles = [...gallery.querySelectorAll(".project")];
+const covers = articles.map((article) => article.querySelector(".cover"));
+const modes = document.querySelector(".modes");
+const stack = document.createElement("div");
+stack.className = "stack";
+const animations = new Map();
+
+// As gravuras pertencem ao site. A imagem estática permanece até a leitura
+// do próprio SVG terminar, e continua sendo usada em arquivo local.
+async function prepare(cover) {
+  const img = cover.querySelector("img");
+  if (!img || location.protocol === "file:" || reduced.matches) return;
+  try {
+    const response = await fetch(img.src, { mode: "same-origin", redirect: "error" });
+    if (!response.ok || !response.headers.get("content-type")?.startsWith("image/svg+xml")) return;
+    const svg = new DOMParser().parseFromString(await response.text(), "image/svg+xml").documentElement;
+    if (svg.localName !== "svg" || !img.isConnected) return;
+    svg.setAttribute("aria-hidden", "true");
+    img.replaceWith(document.importNode(svg, true));
+    if (cover.classList.contains("playing")) play(cover);
+  } catch {
+    /* Mantém a imagem estática. */
+  }
+}
+
+function stop(cover) {
+  for (const animation of animations.get(cover) || []) animation.cancel();
+  animations.delete(cover);
+  cover.classList.remove("playing");
+}
+
+function play(cover) {
+  if (reduced.matches || gallery.classList.contains("list")) return;
+  stop(cover);
+  cover.classList.add("playing");
+  const svg = cover.querySelector("svg");
+  if (!svg) return;
+  const running = [];
+  animations.set(cover, running);
+  const animate = (node, frames, duration, delay = 0, easing = "cubic-bezier(.2,.7,.18,1)") => {
+    running.push(node.animate(frames, { duration, delay, easing, fill: "backwards" }));
+  };
+  const groups = svg.querySelectorAll(":scope > g");
+  if (svg.querySelector("#slice")) {
+    const fruit = groups[0];
+    // Manter o centro da rotação em coordenadas locais da fruta.
+    let wheel = fruit.querySelector("g");
+    if (!wheel) {
+      wheel = document.createElementNS(svg.namespaceURI, "g");
+      wheel.append(...fruit.children);
+      fruit.append(wheel);
+    }
+    animate(wheel, [{ rotate: "-72deg" }, { rotate: "0deg" }], 1820);
+    fruit.querySelectorAll('use[href="#slice"],use[*|href="#slice"]').forEach((piece, i) => {
+      animate(piece, [{ translate: "0 0" }, { translate: "0 -12px" }, { translate: "0 0" }], 610, 75 * i);
+    });
+    const spark = svg.lastElementChild;
+    animate(spark, [{ opacity: 1 }, { opacity: 0.1 }, { opacity: 1 }], 760, 400);
+  } else if (svg.querySelector("#bean")) {
+    Array.from(groups[0].children).forEach((ring, i) => {
+      animate(ring, [{ rotate: "-38deg" }, { rotate: "0deg" }], 1150, i * 24);
+    });
+  } else if (svg.querySelector("#ball")) {
+    const sphere = svg.querySelector("circle");
+    const shadow = svg.querySelector("ellipse");
+    shadow.style.transformOrigin = "320px 454px";
+    const ease = "cubic-bezier(.37,0,.63,1)";
+    animate(
+      sphere,
+      [
+        { translate: "0 0", easing: "cubic-bezier(.45,0,1,1)" },
+        { translate: "0 73px", offset: 0.3, easing: "cubic-bezier(0,.6,.4,1)" },
+        { translate: "0 -20px", offset: 0.66, easing: ease },
+        { translate: "0 0" },
+      ],
+      2160,
+      0,
+      "linear",
+    );
+    animate(
+      shadow,
+      [
+        { scale: "1", opacity: 0.5 },
+        { scale: 1.45, opacity: 0.94, offset: 0.3 },
+        { scale: 0.8, opacity: 0.32 },
+        { scale: 1, opacity: 0.5 },
+      ],
+      2160,
+      0,
+      ease,
+    );
+  }
+}
+const visible = new Set();
+const observer = new IntersectionObserver(
+  (entries) => {
+    for (const entry of entries) {
+      const cover = entry.target;
+      if (entry.intersectionRatio >= 0.24) {
+        visible.add(cover);
+        if (!gallery.classList.contains("stacked") || cover.classList.contains("current")) play(cover);
+      } else {
+        visible.delete(cover);
+        stop(cover);
+      }
+    }
+  },
+  { threshold: 0.24 },
+);
+covers.forEach((cover, i) => {
+  cover.style.viewTransitionName = cover.getAttribute("href").split(".")[0];
+  cover.style.zIndex = covers.length - i;
+  observer.observe(cover);
+  cover.addEventListener("pointerenter", (event) => {
+    if (
+      event.pointerType === "mouse" &&
+      visible.has(cover) &&
+      !animations.get(cover)?.some((a) => a.playState === "running")
+    )
+      play(cover);
+  });
+});
+
+// Leitura vertical nativa. Só há uma pilha quando a altura comporta a gravura.
+let current = -1;
+let frame = 0;
+function align() {
+  frame = 0;
+  if (!stack.isConnected) return;
+  const middle = window.innerHeight / 2;
+  const next = articles.findIndex((article) => article.getBoundingClientRect().bottom > middle);
+  const active = next < 0 ? articles.length - 1 : next;
+  if (current === active) return;
+  current = active;
+  covers.forEach((cover, i) => {
+    cover.classList.toggle("past", i < active);
+    cover.classList.toggle("current", i === active);
+    cover.inert = i !== active;
+    if (i !== active) stop(cover);
+    else if (visible.has(cover)) play(cover);
+  });
+}
+function schedule() {
+  if (stack.isConnected && !frame) frame = requestAnimationFrame(align);
+}
+function layout() {
+  current = -1;
+  const list = gallery.classList.contains("list");
+  const layered = wide.matches && !list && !reduced.matches;
+  gallery.classList.toggle("stacked", layered);
+  for (const [i, cover] of covers.entries()) {
+    stop(cover);
+    cover.classList.remove("past", "current");
+    cover.inert = false;
+    if (layered) stack.append(cover);
+    else articles[i].prepend(cover);
+  }
+  if (layered) {
+    gallery.prepend(stack);
+    align();
+  } else stack.remove();
+}
+wide.addEventListener("change", layout);
+reduced.addEventListener("change", () => {
+  layout();
+  openAt(0);
+  covers.forEach(prepare);
+});
+window.addEventListener("scroll", schedule, { passive: true });
+window.addEventListener("resize", schedule);
+window.addEventListener("pageshow", schedule);
+// Ao tabular entre estudos, manter a capa ao lado do texto em foco.
+articles.forEach((article) => {
+  article.querySelector(".study").addEventListener("focus", (e) => {
+    if (stack.isConnected && e.target.matches(":focus-visible"))
+      article.scrollIntoView({ block: "center", behavior: "instant" });
+  });
+});
+document.fonts.ready.then(schedule);
+modes.hidden = false;
+modes.querySelectorAll("button").forEach((button, index, buttons) => {
+  button.addEventListener("click", () => {
+    if (button.getAttribute("aria-pressed") === "true") return;
+    buttons.forEach((item) => item.setAttribute("aria-pressed", item === button));
+    gallery.classList.toggle("list", index === 1);
+    layout();
+  });
+});
+layout();
+covers.forEach(prepare);
+
+// Um caderno aberto visto de perfil. Cada serviço desloca as folhas.
+const book = document.querySelector(".pages");
+book.removeAttribute("hidden");
+const sheets = Array.from({ length: 33 }, (_, i) => {
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("fill", "var(--paper)");
+  book.append(path);
+  return path;
+});
+function turn(amount) {
+  sheets.forEach((path, i) => {
+    const t = (i - 16) / 16;
+    const angle = t * 1.39 + amount * 0.72 * (1 - t * t);
+    const x = 204 + 175 * Math.sin(angle);
+    const y = 222 - 175 * Math.cos(angle);
+    const bend = Math.sin(angle) * 58;
+    path.setAttribute(
+      "d",
+      `M204 222 Q${x - bend} ${y - 22} ${x} ${y} l32 -23 Q${x + 32 - bend} ${y - 45} 236 199 Z`,
+    );
+  });
+}
+let position = 0,
+  goal = 0,
+  tick = 0,
+  previousTime = 0;
+function leaf(now) {
+  const dt = Math.min(50, now - previousTime);
+  previousTime = now;
+  position += (goal - position) * (1 - Math.exp(-dt / 145));
+  if (Math.abs(goal - position) < 0.002) position = goal;
+  turn(position);
+  tick = position === goal ? 0 : requestAnimationFrame(leaf);
+}
+function openAt(value) {
+  goal = reduced.matches ? 0 : value;
+  if (reduced.matches) {
+    position = goal;
+    turn(position);
+  } else if (!tick) tick = requestAnimationFrame(leaf);
+}
+turn(0);
+const rows = document.querySelector("#servicos .rows");
+rows.querySelectorAll("a").forEach((item, i, all) => {
+  const flip = () => openAt((i / (all.length - 1) - 0.5) * 2);
+  item.addEventListener("focus", flip);
+  item.addEventListener("pointerenter", flip);
+});
+rows.addEventListener("pointerleave", () => openAt(0));
+rows.addEventListener("focusout", () => openAt(0));
+const entry = new IntersectionObserver(([e]) => {
+  if (!e.isIntersecting) return;
+  entry.disconnect();
+  if (!reduced.matches && !tick) {
+    position = -1;
+    openAt(0);
+  }
+});
+entry.observe(book);
+
+// Uma pergunta por etapa. As cinco ficam disponíveis se o script não carregar.
+const questions = document.querySelector(".questions");
+for (const [i, word] of questions.querySelectorAll(".pencil").entries()) {
+  const stroke = document.createElementNS(book.namespaceURI, "svg");
+  stroke.setAttribute("viewBox", "0 0 200 15");
+  stroke.setAttribute("preserveAspectRatio", "none");
+  stroke.setAttribute("aria-hidden", "true");
+  const line = document.createElementNS(book.namespaceURI, "path");
+  line.setAttribute("pathLength", "1");
+  line.setAttribute("d", i % 2 ? "M2 11 Q90 -3 196 7 Q143 7 110 13" : "M2 12 Q75 -1 198 5 Q150 4 63 13");
+  stroke.append(line);
+  word.append(stroke);
+}
+const steps = document.createElement("div");
+steps.className = "steps";
+steps.setAttribute("role", "tablist");
+steps.setAttribute("aria-label", "Etapas do método");
+const panels = [...questions.children];
+const tabs = panels.map((panel, i) => {
+  const tab = document.createElement("button");
+  const heading = panel.querySelector("h3");
+  tab.textContent = heading.textContent;
+  heading.hidden = true;
+  panel.id = "pergunta-" + i;
+  tab.id = "etapa-" + i;
+  tab.setAttribute("role", "tab");
+  panel.setAttribute("role", "tabpanel");
+  panel.setAttribute("aria-labelledby", tab.id);
+  tab.setAttribute("aria-controls", panel.id);
+  tab.addEventListener("click", () => select(i));
+  tab.addEventListener("keydown", (e) => {
+    const actions = {
+      ArrowLeft: (i + panels.length - 1) % panels.length,
+      ArrowRight: (i + 1) % panels.length,
+      Home: 0,
+      End: panels.length - 1,
+    };
+    if (Object.hasOwn(actions, e.key)) {
+      e.preventDefault();
+      select(actions[e.key]);
+      tabs[actions[e.key]].focus();
+    }
+  });
+  steps.append(tab);
+  return tab;
+});
+function select(index) {
+  tabs.forEach((tab, i) => {
+    tab.setAttribute("aria-selected", i === index);
+    tab.tabIndex = i === index ? 0 : -1;
+    panels[i].inert = i !== index;
+    panels[i].tabIndex = i === index ? 0 : -1;
+  });
+}
+select(0);
+questions.classList.add("scenes");
+questions.before(steps);
