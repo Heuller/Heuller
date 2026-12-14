@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-14 · R15 aprovada e publicada** — [Portfólio público](https://heuller-iota.vercel.app/) · [Plano atualizado](https://github.com/Heuller/Heuller/blob/main/ROADMAP.md) · [Registro de produção](https://github.com/Heuller/Heuller/blob/main/HANDOFF.md). Branch de referência main. Contato é a próxima etapa. Manter noindex até nova decisão após Contato. As três mídias foram autorizadas para o site e continuam fora do GitHub.
+**Atualização 2026-12-14 · Plano geral aprovado e plano visual proposto** — [R15 pública](https://heuller-iota.vercel.app/) · [Plano geral](https://github.com/Heuller/Heuller/blob/main/ROADMAP.md) · [Auditoria e enriquecimento visual](https://github.com/Heuller/Heuller/blob/main/PLANO-VISUAL.md). Contato segue como próxima funcionalidade. O plano visual é uma proposta de trabalho paralela. Produção e noindex preservados.
 
 ## 1. Como retomar e manter esta memória
 
@@ -175,3 +175,10 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - Chromium local, 11 larguras, seis páginas, 29 destinos, regras selecionadas de axe-core, testes das duas exportações. Verificação no domínio público a 390 e 1366 px nas seis páginas em movimento reduzido. Sem aparelho físico, leitor de tela ou dados de campo.
 - ROADMAP.md preserva o plano diretor e separa dois marcos. Primeiro, completar o percurso comercial com Contato e revisar a descoberta. Depois, Atlas, Laboratório e revisão integrada. Atualizados README, HANDOFF, CONTENT, DECISIONS, CAPTURES e descrições de ajuda das ferramentas. A nova exportação confere com o manifesto publicado.
 - Próxima decisão de Heuller é o canal principal e o dado profissional autorizado para Contato. Sem autorização para envio de mensagens, remoção de noindex, alteração de domínio ou nova publicação. Não presumir que os números das etapas históricas coincidem com os das revisões visuais.
+
+## 2026-12-14 · Plano de auditoria e enriquecimento visual
+
+- Heuller concordou com o plano geral e pediu um plano dedicado à qualidade visual, de acordo com Ateliê Web, engenharia de design e frontend, UX e UI. O aceite do plano geral não constitui aprovação das novas hipóteses visuais.
+- Plano em PLANO-VISUAL.md, referenciado por ROADMAP.md e README.md, commit de documentação 02d9d2fbb2630314c705e8778ccf5c44f02cfda7 em main. Resumo ilustrado em PDF entregue na conversa, fora do repositório. Referência R15 em produção, commit 226fff7 e implantação dpl_B8X7Na9P8Kj3eTZsdYEyp1BHvxR9. Nenhuma edição do site, prévia nova ou alteração de proteção e indexação.
+- Origem pública validada por SHA-256 dos 22 arquivos e raiz. Capturas nas seis páginas em Chromium 156, 390 × 844 com toque emulado e 1366 × 840, DPR 1, tema claro, movimento reduzido. Amostra visual e estilos computados para planejar a auditoria. Sem novos ensaios de movimento normal, aparelhos físicos, leitores de tela ou sessões com participantes nesta rodada.
+- Proposta para a primeira rodada de auditoria é observar a jornada da capa aos estudos e serviços, incluindo a hipótese de aproximar a foto da torta da explicação pedagógica no caso de Gabi. Manter a R15 como opção. Validar antes de estender a outros trabalhos. Contato continua sendo a próxima entrega do plano geral e depende do canal escolhido por Heuller. Nenhum redesenho ou publicação adicional autorizado nesta rodada.
