@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-14 · R13 em avaliação** — O proprietário rejeitou a apresentação da R12.2, preservou a flor animada e pediu um redesenho integral. Candidato em `preview/r13-floracao`. A seção final e o início de DESIGN.md substituem a paleta, a composição e o estado técnico anteriores para esta proposta. A prévia hospedada da R12.2 é histórica. Sem aprovação de produção.
+**Atualização 2026-12-14 · R13 em prévia protegida** — [Abrir na Vercel](https://heuller-hjj42f901-heullers-projects.vercel.app/). Aguardando avaliação estética. Ver o registro final e DESIGN.md para a direção atual. Produção não autorizada.
 
 ## 1. Como retomar e manter esta memória
 
@@ -139,3 +139,10 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - Acesso local à R12.2 sem o pacote privado. A URL protegida pediu autenticação. Capas vetoriais autorais substituem provisoriamente os espaços de mídia. Nenhuma nova captura atribuída a clientes. Manter os registros históricos dos originais, especialmente Jackeline. Sem retrato inventado ou divulgação de contato ainda não confirmado.
 - QA local Chromium. Seis páginas em 11 larguras de 320 a 1920 px, 29 destinos internos, tema, teclado, menu, grade e lista, método, movimento reduzido, desenho e repetição em Canvas e SVG sem JS. Axe-core 4.10.3 nos recortes de 390 e 1280 px não detectou violações nas regras selecionadas. Inspeção visual por amostragem e navegação móvel emulada. Sem homologação em aparelho físico ou auditoria completa de acessibilidade.
 - Entrega local em HTML de demonstração e ZIP estático. Nenhum novo deployment na Vercel. A integração automática permanece desligada. Próximas decisões do proprietário incluem avaliar a direção, indicar o canal profissional autorizado e disponibilizar os originais para eventual reintegração privada. Não publicar em produção.
+
+## 2026-12-14 · Prévia Vercel R13
+
+- Heuller solicitou a implantação de prévia. Pacote de 17 arquivos extraído com tools/portable.py da branch preview/r13-floracao em 48e7dc151d5c0b8cb897d23fa4eadabd72f837f7. Código inalterado.
+- Projeto heullers-projects/heuller, ambiente preview, READY, dpl_5XYoRu4jB4KDEbZztmsFL3iLs9YN, https://heuller-hjj42f901-heullers-projects.vercel.app/. Esta é a prévia vigente.
+- Testes locais do pacote com tools/check.py e axe-core, seis páginas e 29 destinos internos sem erros. Verificação autenticada dos 17 arquivos hospedados com HTTP 200 e SHA-256 conforme a origem após descontar o script de prévia injetado pela Vercel no HTML. Acesso anônimo redirecionado. Credencial de automação criada automaticamente pelo CLI para a verificação revogada e ausência confirmada. SSO em todas as implantações e produção conferidos, sem alteração.
+- Próximo passo é a avaliação da R13 por Heuller. Sem promoção para produção ou alteração de domínio.
