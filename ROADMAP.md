@@ -1,6 +1,6 @@
 # Plano do portfólio de Heuller Richard
 
-Atualizado em 14/12/2026 · [Site](https://heuller-iota.vercel.app/) · [Registro da entrega](HANDOFF.md) · [Memória](CONTEXT.md)
+Atualizado em 14/12/2026 · [Site](https://heuller-iota.vercel.app/) · [Plano de auditoria e enriquecimento visual](PLANO-VISUAL.md) · [Registro da entrega](HANDOFF.md) · [Memória](CONTEXT.md)
 
 O objetivo é que um profissional ou uma marca autoral entenda o que Heuller faz, examine um trabalho relevante e consiga iniciar uma conversa sobre seu projeto. O acervo também deve mostrar como a pesquisa, a criação digital e a gastronomia se relacionam.
 

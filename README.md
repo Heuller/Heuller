@@ -1,6 +1,6 @@
 # heuller. · R15 Páginas internas
 
-[Abrir o portfólio](https://heuller-iota.vercel.app/) · [Plano até a conclusão](ROADMAP.md) · [Publicação e restauração](HANDOFF.md) · [Memória do projeto](https://github.com/Heuller/Heuller/blob/context/CONTEXT.md)
+[Abrir o portfólio](https://heuller-iota.vercel.app/) · [Plano até a conclusão](ROADMAP.md) · [Plano de auditoria e enriquecimento visual](PLANO-VISUAL.md) · [Publicação e restauração](HANDOFF.md) · [Memória do projeto](https://github.com/Heuller/Heuller/blob/context/CONTEXT.md)
 
 A R15 está em produção. A próxima etapa é Contato. O acesso pelo domínio público está liberado e as seis páginas mantêm noindex até nova decisão após essa etapa. A capa e a flor da R14 foram preservadas.
 
