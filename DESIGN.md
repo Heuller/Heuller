@@ -17,3 +17,6 @@ A identidade heuller permanece amarela e verde; cor própria dos clientes surge 
 
 ## R10 candidato — estudos de caso
 Páginas internas mantêm marca, amarelo, verde estrutural, ponto azul e famílias Floração. A identidade do cliente aparece no material de trabalho e na composição contextual, não em mudança global de marca. Manchete editorial, metadados sucintos, evidência visual, capítulos em duas colunas no desktop e uma no mobile, percurso informacional e navegação entre casos. Não usar molduras falsas, métricas inventadas, animação decorativa nem páginas genéricas. Home R09 mantida salvo captura Jackeline e links necessários. Captura Jackeline mobile 390×844 do deployment vigente; imagem exibida sem recorte. Aguardar aceite.
+
+### R10.1
+A evidência de Jackeline passa a ser a captura desktop fornecida pelo proprietário, com largura disponível e proporção original. Substitui a decisão anterior de imagem mobile. Sem alteração da identidade.

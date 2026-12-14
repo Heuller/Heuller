@@ -10,15 +10,14 @@
     "status": "protected preview only; public reuse authorization pending"
   },
   {
-    "name": "jackeline-mobile.webp",
-    "sha1": "521a74c6cf39193411aa258dbd86e973f9b65ed9",
-    "bytes": 22728,
-    "width": 390,
-    "height": 844,
-    "source": "https://jackelinepsi.vercel.app/",
-    "deployment": "dpl_4NBz5gEC1U167DJs52bsc1ynXj9q",
-    "commit": "8aad392e5603f283fe4e282702be5757c93f15f4",
-    "capture": "2026-12-14; Chromium 143; 390x844 DPR1 touch, normal motion, 4.3s after font readiness; images checked; WebP optimized; visually inspected",
+    "name": "jackeline-desktop.webp",
+    "sha1": "76efa04ad093389b492c9a2bf38de5ba3bde6468",
+    "sha256": "4c01dfbc0f07cfa474d85f2532f1d251b517b9a661f2f7920e65b23056254dd9",
+    "bytes": 61088,
+    "width": 1427,
+    "height": 723,
+    "source": "captura fornecida por Heuller em conversa, 14/12/2026",
+    "capture": "Arquivo WebP original, sem recompressão ou recorte. Não atribuir SHA de deploy não verificado à captura.",
     "status": "protected preview only; public reuse authorization pending"
   }
 ]

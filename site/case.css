@@ -35,9 +35,9 @@ img{display:block;width:100%;height:auto}
 .visual-gabi p{font:750 clamp(2rem,4.8vw,5.4rem)/.98 bricolage-grotesque,sans-serif;letter-spacing:-.05em}
 .visual-braghin{background:#0b0b0b;padding:clamp(8px,2vw,24px);border-bottom:5px solid #e8ff2e}
 .visual-braghin img{max-width:1100px;margin:auto}
-.visual-jackeline{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr);align-items:center;gap:clamp(22px,5vw,70px);background:#e8e9df;padding:clamp(15px,4vw,48px);border-top-right-radius:clamp(35px,9vw,120px)}
-.visual-jackeline img{width:min(100%,390px);justify-self:center}
-.visual-jackeline div{max-width:32ch}
+.visual-jackeline{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:clamp(22px,5vw,70px);background:#e8e9df;padding:clamp(15px,4vw,48px);border-top-right-radius:clamp(35px,9vw,120px)}
+.visual-jackeline img{width:100%;height:auto;aspect-ratio:1427/723;object-fit:contain;justify-self:center}
+.visual-jackeline div{max-width:64ch}
 .visual-jackeline div p{margin-top:16px}
 .chapter{padding:clamp(34px,6vw,84px) 0;border-bottom:1px solid #164e3866;display:grid;grid-template-columns:minmax(0,.58fr) minmax(0,1fr);gap:clamp(16px,5vw,76px)}
 .chapter .index{font-size:.8rem;font-weight:700;display:block;margin-bottom:12px}
@@ -56,5 +56,5 @@ img{display:block;width:100%;height:auto}
 .case-footer{background:var(--yellow);padding:30px 0}
 .case-footer nav{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .case-footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:750}
-@media(max-width:760px){.case-meta{grid-template-columns:1fr 1fr}.chapter,.decision{grid-template-columns:1fr;gap:12px}.chapter h2{margin-bottom:0}.visual-gabi,.visual-jackeline{grid-template-columns:1fr}.visual-gabi img{max-height:360px;aspect-ratio:1.45;object-fit:cover}.visual-jackeline div{order:-1}.flow ol{grid-template-columns:1fr 1fr;row-gap:20px}.case-intro h1{font-size:clamp(2.65rem,11.5vw,5.5rem)}}
+@media(max-width:760px){.case-meta{grid-template-columns:1fr 1fr}.chapter,.decision{grid-template-columns:1fr;gap:12px}.chapter h2{margin-bottom:0}.visual-gabi,.visual-jackeline{grid-template-columns:1fr}.visual-gabi img{max-height:360px;aspect-ratio:1.45;object-fit:cover}.flow ol{grid-template-columns:1fr 1fr;row-gap:20px}.case-intro h1{font-size:clamp(2.65rem,11.5vw,5.5rem)}}
 @media(max-width:360px){.case-meta,.flow ol{grid-template-columns:1fr}}

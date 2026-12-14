@@ -9,3 +9,5 @@
 
 - R09: Heuller autorizou prosseguir, solicitando correção apenas do print de Jackeline. R10 conserva restante da home e adiciona links de estudos. Captura nova mobile escolhida por ser a experiência prioritária. Aguardando aceite.
 - Regra permanente de colaboração: quando houver dúvidas relevantes, consultar Heuller com no máximo cinco perguntas por resposta; não repetir perguntas respondidas; registrar decisões. Ateliê Web atualizado à versão 1.6.2.
+
+- R10.1: usuário rejeitou a qualidade da captura anterior e forneceu a captura desktop de Jackeline. Usar arquivo original nas duas apresentações; preservar o restante.
