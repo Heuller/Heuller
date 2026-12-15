@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R21 · 01 · Índice em miniatura** — Branch preview/r21-entrelinhas · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-59zk3v0zr-heullers-projects.vercel.app/index.html). Ver AUDITORIA-R21.md.
+**Atualização 2026-12-15 · R21 · 02 · Visita do beija-flor** — Branch preview/r21-entrelinhas · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-famk98lrk-heullers-projects.vercel.app/index.html#sobre). Ver AUDITORIA-R21.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -309,3 +309,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - 7d7df0db6d4d577e1c15bb42b273de383b2e98fd · dpl_Gy8y3QbWSyPzJXzygEJmFRYfGdj8 · https://heuller-59zk3v0zr-heullers-projects.vercel.app/index.html · READY. Os 33 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
 - R20 aprovada, base 2f8c528. Três novos gestos no menu das sete páginas, miniaturas ilustradas no celular, traço ao focar e deslocamento do ponto entre documentos no computador.
 - Inspeção de capturas, Escape e transição. Seguem a nova gravura na capa, a reunião das ilustrações e a revisão integrada.
+
+## 2026-12-15 · R21 · 02 · Visita do beija-flor
+
+- 82679b60b0e67ac7cadd7951af5e8cba2d51fc8c · dpl_41THyBEjkk5ejqfo5TZEFeqD3qBb · https://heuller-famk98lrk-heullers-projects.vercel.app/index.html#sobre · READY. Os 34 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Gravura original Visita em index.html#sobre, com modo diurno e noturno local, repetição e movimento reduzido. Flor da abertura preservada. Inspeção em 390 e 1366 px.
+- Próxima entrega, álbum das gravuras com acesso a partir das sete páginas.
