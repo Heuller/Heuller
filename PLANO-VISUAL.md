@@ -1,12 +1,12 @@
 # Plano de auditoria e enriquecimento visual
 
-**Heuller Richard · Proposta de trabalho · 14/12/2026**
+**Heuller Richard · Proposta de trabalho · Atualizada em 15/12/2026**
 
 [Portfólio em produção](https://heuller-iota.vercel.app/) · [Plano geral](ROADMAP.md) · [Direção visual](DESIGN.md) · [Auditoria anterior](AUDITORIA-R14.md) · [Versão de referência](HANDOFF.md)
 
 **Pergunta central.** O visitante consegue reconhecer a mão de Heuller no modo como as ideias se organizam, entender uma escolha de projeto e encontrar o próximo passo?
 
-O [plano geral](ROADMAP.md) define o que construir. Este plano acompanha a qualidade visual e a experiência de cada entrega. A primeira rodada avalia a R15 e orienta Contato, que continua sendo a próxima funcionalidade. Os experimentos abaixo são propostas para avaliação. Nenhum redesenho ou deploy foi feito nesta rodada.
+O [plano geral](ROADMAP.md) define o que construir. Este plano acompanha a qualidade visual e a experiência de cada entrega. A primeira rodada avalia a R15 e orienta Contato, que continua sendo a próxima funcionalidade. Os experimentos abaixo são propostas para avaliação. Há um estudo isolado de [Floração](#floração-e-o-movimento-das-pétalas). O site publicado permanece intacto.
 
 ## 1. O que preservar e o que investigar
 
@@ -18,7 +18,7 @@ O [plano geral](ROADMAP.md) define o que construir. Este plano acompanha a quali
 | Expressão gráfica autoral | Seções intercambiáveis com qualquer site de produto | Ao esconder o nome, que detalhe ainda remete a este trabalho? |
 | Movimento com intenção | Efeitos simultâneos que disputam a leitura | O gesto mostra uma relação, explica uma mudança ou dá resposta ao toque? |
 
-Preservar a flor original, o manifesto, a relação entre DM Sans, azul e papel claro, o tema escuro, as gravuras e os modos Exposição e Índice. Respeitar a proporção das imagens e a distinção entre foto, captura e ilustração. Não reabrir a identidade aprovada a cada rodada.
+Preservar a identidade da flor, a versão original para comparação, o manifesto, a relação entre DM Sans, azul e papel claro, o tema escuro, as gravuras e os modos Exposição e Índice. Respeitar a proporção das imagens e a distinção entre foto, captura e ilustração. Não reabrir a identidade aprovada a cada rodada.
 
 **Regra de edição.** Toda proposta disputa espaço com a opção de manter a R15 e com uma alternativa mais simples. Antes de acrescentar, experimentar retirar um ornamento, encurtar um trecho ou mudar a escala. Um cartão, uma linha, um degradê ou um índice só entra na crítica quando sua função ou seu efeito na experiência puder ser explicado. Aparência não comprova uso de IA.
 
@@ -54,6 +54,30 @@ Cada rodada termina com uma decisão documentada. O esforço começa pelo percur
 - **Primeiro olhar.** Comparar a oferta atual com uma versão de maior presença tipográfica, mantendo a flor intacta. Observar a abertura antes, durante e depois da animação. O texto e “Ver projetos” devem funcionar desde o início.
 - **Dois modos de visita.** Encontrar Carlos pelo Índice, abrir seu caso e voltar. Repetir pela Exposição, inverter a rolagem durante a troca e testar foco. Título, gravura, link e posição de retorno devem se referir à mesma obra.
 - **Método.** Alternar as cinco perguntas em tela estreita. Verificar seleção, ordem, leitura da resposta mais longa e transição para Sobre. Evitar que a mudança de altura tire o controle debaixo do dedo.
+
+### Floração e o movimento das pétalas
+
+**Decisão em aberto.** A flor é a assinatura da capa. O estudo *Desdobramento* investiga se o visitante percebe melhor o gesto de florescer quando a base de cada pétala se estende antes da ponta. A versão publicada continua disponível como referência. A avaliação pode resultar em manter a R15, adotar parte do gesto ou reservar o experimento para o Laboratório.
+
+**O que se compara.** Na [R15](site/flor.js), as pétalas já aparecem abertas no primeiro quadro. A flor gira e o comprimento delas varia em ondas. No estudo, a silhueta parte de um botão compacto e se expande do anel externo para o centro azul. Ambas as versões conservam 34 pétalas, 13 nervuras por pétala, o passo angular de 2,4 radianos e uma abertura de 3,2 segundos.
+
+| Instante de referência | Observar na proposta | Pergunta de edição |
+|---|---|---|
+| 0,0 s · botão | As pontas se curvam sobre o centro. | O botão é legível ou parece um elemento ainda carregando? |
+| 1,0 s · primeira volta | O anel vermelho se estende enquanto o centro permanece compacto. | O olho acompanha a abertura sem perder o manifesto? |
+| 1,8 s · miolo | O laranja abre espaço para as pétalas azuis. | As nervuras continuam distinguíveis na tela pequena? |
+| 3,2 s · repouso | O desenho se estabiliza e a animação para. | A silhueta final conserva o caráter de gravura da original? |
+
+**Construção do estudo.** Cada eixo de pétala tem 28 segmentos de comprimento fixo. A inclinação muda ao longo do eixo e as bordas recebem curvatura e torção. A projeção ortográfica das coordenadas espaciais produz o desenho em Canvas 2D. As nervuras acompanham a superfície. Gradientes simulam a luz, sem motor 3D externo. É um modelo geométrico estilizado. O ensaio combina forma, cor e tempo, portanto uma preferência pelo conjunto ainda não revela qual alteração trouxe o ganho.
+
+**Próximas comparações, uma variável por vez**
+
+1. **Movimento.** Manter o desenho e as cores da R15 e variar apenas a defasagem da abertura. Comparar o primeiro segundo e a chegada ao repouso com a original.
+2. **Volume.** Congelar o tempo e comparar a curvatura das pontas com a nova geometria em cores chapadas. Só depois introduzir o sombreado e escolher o menor contraste que comunique a dobra sem apagar a trama.
+3. **Composição.** Levar a variante escolhida para uma cópia isolada da capa. Comparar no mesmo enquadramento, com a mesma frase e o mesmo botão. Se for preciso aguardar a abertura para ler ou agir, rever a composição.
+4. **Integração.** Antes de substituir a flor, verificar teclado, toque, gesto do ponteiro, interrupção, reinício, saída da tela, retorno e troca de tema. Manter a versão estática em SVG coerente com o estado final e a leitura imediata com movimento reduzido. Comparar o custo por quadro em aparelhos reais e confirmar repouso sem redesenho contínuo.
+
+**Material para avaliação.** O comparador HTML entregue na conversa permite controlar o mesmo instante nas duas flores em posição neutra. O vídeo mostra a proposta a 30 quadros por segundo, com mais 0,9 s de repouso. O PDF ilustrado mostra os estados finais e a sequência nas páginas 7 e 8. Os ensaios são independentes da home. Nenhuma alteração de produção foi autorizada nesta etapa.
 
 ### Estudos · Uma experiência editorial por trabalho
 
