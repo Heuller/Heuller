@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R19 · 02 · Autoria e ampliação** — Branch preview/r19-estudos · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-r7ld39e09-heullers-projects.vercel.app/caderno.html). Ver AUDITORIA-R19.md.
+**Atualização 2026-12-15 · R19 · 03 · Cartaz e pausa** — Branch preview/r19-estudos · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-ku4j7jjls-heullers-projects.vercel.app/caderno.html). Ver AUDITORIA-R19.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -259,3 +259,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - d4c3644c0c53f6810f0adb2701c4a363c1abcdf7 · dpl_574Df4EoCTp2SQ5CaMYKMMJ8T6vS · https://heuller-r7ld39e09-heullers-projects.vercel.app/caderno.html · READY. Os 34 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
 - A única ação na abertura levava aos sites dos clientes. Diálogos e recuperação de foco aprovados nos testes locais. Manter a ampliação original e implementar entrada explícita para a leitura.
 - A seguir, comparar a referência com um cartaz de duas entradas e uma composição com pausa gráfica entre retrato e texto.
+
+## 2026-12-15 · R19 · 03 · Cartaz e pausa
+
+- 30955c69179559f21b68c65c347be41bc0e431fb · dpl_35rPs54ZkMWHeN3pVPLtbXm8aUn3 · https://heuller-ku4j7jjls-heullers-projects.vercel.app/caderno.html · READY. Os 52 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Comparador R18 e R19 em 390 e 1366 px e dois temas. Cartaz de Carlos com Anton e três bebidas, seleção de exemplos de serviço ou bebida. Jackeline com Instrument Serif e captura integral maior, seguida de arcos. Os estudos isolados ainda não são decisões aprovadas.
+- A seguir, integrar os estudos na candidata e validar dimensões, teclado, ampliação e movimento.
