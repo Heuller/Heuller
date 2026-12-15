@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · Prisma P0 · infraestrutura implementada; homologação pendente** — Branch preview/prisma-p0 · produção R23 preservada · noindex e proteção mantidos. [Prévia protegida](https://heuller-1smv9kmnh-heullers-projects.vercel.app/). Ver PRISMA-P0.md.
+**Atualização 2026-12-15 · Prisma P1 · três provas de gravura em avaliação** — Branch preview/prisma-p1 · produção R23 preservada · [caderno protegido](https://heuller-fr7iw8q6u-heullers-projects.vercel.app/prisma-p1/index.html). Ver PRISMA-P1.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -419,3 +419,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 
 - Implementação e correção: e5258ef4a1cf34d070d4aee77f7ef2b337b8b4f1. Prévia dpl_HmtsrDFzn7FeWNtyLengXCqypKmp, READY, target null, sem aliases; 47 arquivos, 42 UIDs iguais à prévia Provas de cor, cinco alterados (index.html, exposicao.js, style.css, gravuras.css, gravuras.js), nenhum ausente. Caderno excluído intencionalmente. Proteção SSO do projeto cobre todas as prévias. Main permanece 5a2270277bfee3552bcddb7f4e3c104d6649ec99. Não houve promoção nem publicação.
 - CI [49652282410](https://github.com/Heuller/Heuller/actions/runs/49652282410): etapa de sintaxe, catálogo, exportação e cinco projetos temporários concluída com sucesso; dependências de navegador instaladas; regressão em navegador ainda em execução na última consulta. Não alegar equivalência visual definitiva sem resultado. A prévia completa reaproveita mídias e canais autorizados; a CI testa exportação simples sem mídias privadas. P1 após avaliação e aceite; a frente de arte transversal continua sem homologação da etapa 01/05.
+
+
+## 2026-12-15 · Prisma · P1 · Direção de arte
+
+- Heuller autorizou avançar à P1. Três alternativas de Espectro: A Limiar (óptica escultórica), B Inventário (atlas geométrico) e C Vizinhança (campo perceptual). SVGs 800 × 600, caderno com comparação contra matrizes originais, seleção na composição da abertura e tema. Nenhuma escolha definitiva ou animação P2 implementada.
+- Commit f2404247d706c0016a814e343f673d68e4fb1c8a, branch preview/prisma-p1. Implantação protegida dpl_8VoxGEiLyA3Vqc3arCCk7fCPaF4Y READY, target null e sem aliases. Inventário confirmou 53 arquivos: os 47 da P0 com UIDs idênticos e seis novos restritos à pasta prisma-p1. Sem alterações na home, estudos, produção ou dados privados. Caderno não integra o exportador normal. P0 regressão visual ainda em execução na última consulta; P1 não implica sua homologação. Próximo: escolher alternativa, refinar gravura e validar P0/P1 antes da P2.
