@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · Desdobramento integrado à capa na R16** — [Prévia protegida](https://heuller-jabwja87a-heullers-projects.vercel.app/) · [Produção R15](https://heuller-iota.vercel.app/). Branch preview/r16-floracao. Aplicação aprovada e implementada. Publicação no domínio ainda pendente de confirmação específica. Manter noindex.
+**Atualização 2026-12-15 · R17 Contato em validação** — [Prévia protegida](https://heuller-p9gub5szv-heullers-projects.vercel.app/contato.html) · [Produção R15](https://heuller-iota.vercel.app/). Branch preview/r17-contato, inclui a flor da R16. Aguardar aceite específico para publicar. Manter noindex.
 
 ## 1. Como retomar e manter esta memória
 
@@ -197,3 +197,12 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - Prévia Vercel READY, https://heuller-jabwja87a-heullers-projects.vercel.app/ · dpl_HrtcCrzP2QrFPQgcy4qZubnXa1SJ. Os 22 arquivos conferem por SHA-256 via API. Acesso anônimo redirecionado com 302, sem inspeção autenticada pelo navegador. Produção R15 confirmada em dpl_B8X7Na9P8Kj3eTZsdYEyp1BHvxR9. Sem edição de domínio, acesso ou indexação.
 - Em Chromium local, comparação direta com Floracao-Estudo.html em posição neutra a 0, 320, 1000, 1800, 2300, 2930 e 3200 ms. Desenhos idênticos nos 14 comparativos em 390 e 1366 px. Quadro final efetivo também conferido. Capturas com temas claro e escuro e sem JavaScript. Testes de pausa, retorno, gestos, redução de movimento, alternativa sem Canvas, seis páginas, 11 larguras, 29 destinos internos, axe-core nas regras selecionadas, controles temporais e interações internas. Vídeo local com tempo controlado da capa em 390 × 844 emulado, DPR 2, entregue na conversa. Desempenho em aparelhos físicos não medido.
 - Próxima decisão é a publicação da R16. Contato permanece a próxima funcionalidade do plano geral.
+
+## 2026-12-15 · R17 Contato e início do marco 1
+
+- Heuller elogiou a capa com a nova flor e pediu a revisão da atualização do Ateliê Web antes de retomar o plano. Consultado o Ateliê Web 1.7.0 e aplicado o guia R08 para repetição e recuperação de tarefas, comparação de ícones e escolha de técnica de movimento. Ver AUDITORIA-R17.md e DESIGN.md na branch de trabalho.
+- Heuller indicou WhatsApp e Instagram para exibição no site. WhatsApp primeiro pela ordem informada, Instagram alternativo. Os valores entram por configuração JSON externa em tools/portable.py com --contact. Não versionar o arquivo nem o HTML com os canais preenchidos. Usar também --private-media com os três originais autorizados. Ver README da R17.
+- Implementação 53b97ee998fa3cd7dadc0115a6aa79e655951180 em preview/r17-contato, sobre 62b4b47634032db15d61658a4db2dcfd9f543f1d. Criados Contato, a gravura de selo animado e o roteiro local. Adicionados acesso pelo menu e chamada nas seis páginas, além do encaminhamento por área nos seis serviços. Flor da R16 preservada. Atualizados testes, exportação e planos.
+- Prévia Vercel READY em https://heuller-p9gub5szv-heullers-projects.vercel.app/contato.html · dpl_DHnKRq2qZB2kSaDo4vNniDCKyyLz. Os 25 arquivos conferem por SHA-256 via API. Resposta anônima 302. Sem inspeção autenticada no navegador. Produção R15 confirmada em dpl_B8X7Na9P8Kj3eTZsdYEyp1BHvxR9. Sem mudança de acesso, domínio ou indexação.
+- Chromium local, sete páginas, 11 larguras, 32 destinos internos e regras selecionadas do axe-core. Testados os estudos, páginas internas, flor e Contato. Em 390 e 1280 px, roteiro, revisão, troca de área, recuperação de texto, vazio, mensagem longa, cópia negada e permitida em simulação, destinos sem JavaScript e redução de movimento. Capturas da página em celular emulado e computador entregues fora do repositório.
+- O teste interceptou a abertura do WhatsApp. Nenhum envio realizado nem recebimento confirmado. Próximos passos incluem abrir os canais em aparelhos reais, confirmar o recebimento de uma mensagem com autorização, revisar credenciais e escopo e concluir a auditoria do marco 1. Aguardar aceite de Heuller para merge e produção. A liberação dos buscadores é uma decisão separada.
