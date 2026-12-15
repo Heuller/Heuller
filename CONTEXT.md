@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R22 · 03 · Correio aéreo integrado** — Branch preview/r22-correio · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-d6hq2jg5n-heullers-projects.vercel.app/caderno.html). Ver AUDITORIA-R22.md.
+**Atualização 2026-12-15 · R23 · 01 · Cinco perguntas, uma planta** — Branch preview/r23-maracuja · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-fzzga20wa-heullers-projects.vercel.app/index.html#metodo). Ver AUDITORIA-R23.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -346,3 +346,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - 5f6af35287df5cf745881867aee8741560a97e0f · dpl_9imvJa1zkoXLwYf5gqKJkAHHDWKt · https://heuller-d6hq2jg5n-heullers-projects.vercel.app/caderno.html · READY. Os 47 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
 - Caderno de avaliação com voo no celular e gravuras no computador. Abrir index.html#convite, tocar no avião e acompanhar a chegada em contato.html. Também conferir sobre.html, servicos.html e a passagem entre estudos. O caderno, dois vídeos e dois cartazes ficam apenas na prévia protegida.
 - Oito páginas, 51 destinos, axe, texto ampliado, álbum, modos de exposição, toque, teclado e leitura sem movimento conferidos em Chromium. Pendem revisão de Heuller, aparelho físico, Safari e leitor de tela. Sem merge, produção R15 e noindex preservados.
+
+## 2026-12-15 · R23 · 01 · Cinco perguntas, uma planta
+
+- 096ae296b9f0a0bd96f4ecc4c5752d95f547479b · dpl_2uUyGAumeR4wNy5d1qvz9qmeG9qB · https://heuller-fzzga20wa-heullers-projects.vercel.app/index.html#metodo · READY. Os 43 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Heuller gostou do Correio aéreo e pediu continuidade da revisão artística. R23 parte de 350e13e. No método da capa, as cinco perguntas conduzem da semente ao maracujá aberto. Toque na estampa ou escolha as etapas. A flor de abertura e o avião foram preservados.
+- Gravuras e altura verificadas a 390 e 1366 px. Próxima etapa no álbum, com uma nova prancha e ampliação dos detalhes.
