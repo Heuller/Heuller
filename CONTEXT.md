@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · Prisma P1 · três provas de gravura em avaliação** — Branch preview/prisma-p1 · produção R23 preservada · [caderno protegido](https://heuller-fr7iw8q6u-heullers-projects.vercel.app/prisma-p1/index.html). Ver PRISMA-P1.md.
+**Atualização 2026-12-15 · Prisma P1.1 · duas provas recalibradas em avaliação** — Branch preview/prisma-p11 · produção R23 preservada · [caderno protegido](https://heuller-69ur6bt9p-heullers-projects.vercel.app/prisma-p11/index.html). Ver PRISMA-P11.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -425,3 +425,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 
 - Heuller autorizou avançar à P1. Três alternativas de Espectro: A Limiar (óptica escultórica), B Inventário (atlas geométrico) e C Vizinhança (campo perceptual). SVGs 800 × 600, caderno com comparação contra matrizes originais, seleção na composição da abertura e tema. Nenhuma escolha definitiva ou animação P2 implementada.
 - Commit f2404247d706c0016a814e343f673d68e4fb1c8a, branch preview/prisma-p1. Implantação protegida dpl_8VoxGEiLyA3Vqc3arCCk7fCPaF4Y READY, target null e sem aliases. Inventário confirmou 53 arquivos: os 47 da P0 com UIDs idênticos e seis novos restritos à pasta prisma-p1. Sem alterações na home, estudos, produção ou dados privados. Caderno não integra o exportador normal. P0 regressão visual ainda em execução na última consulta; P1 não implica sua homologação. Próximo: escolher alternativa, refinar gravura e validar P0/P1 antes da P2.
+
+
+## 2026-12-15 · Prisma · P1.1 · Retificação visual
+
+- Heuller gostou de A e B, mas pediu maior proximidade com a referência visual: fundo verde, círculo cromático segmentado, núcleo de prisma, rotulação, amostras e cartaz. Autorizou produzir as duas versões para escolher. Opção 1 — Disco de decomposição (híbrido A+B, 48 lâminas, abertura emoldurada); opção 2 — Atlas operacional (36 segmentos, quatro grupos de amostras, abertura cartaz). Nenhuma matriz definitiva escolhida.
+- Commit 1c0e7181110d80ea84e757e49498e4c8094323e0; implantação dpl_CH86G71cTVbkg4oV7kGj2PXkvYiX READY, target null, sem aliases. Inventário 58 arquivos, todos os 53 da prévia P1 preservados por UID; cinco novos em prisma-p11. Sem mudança da home, dos estudos ou da produção. Caderno isolado, não integra o exportador normal. P1 original CI 49653262374 concluída com sucesso. P0 regressão visual ainda em execução na última consulta; P1.1 adiciona auditoria própria. P2 após escolha e validações. Claridade nos rótulos evita confusão com luminância física; amostras ilustrativas, não calibradas.
