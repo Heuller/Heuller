@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R21 · 02 · Visita do beija-flor** — Branch preview/r21-entrelinhas · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-famk98lrk-heullers-projects.vercel.app/index.html#sobre). Ver AUDITORIA-R21.md.
+**Atualização 2026-12-15 · R21 · 03 · Álbum de gravuras** — Branch preview/r21-entrelinhas · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-csg5r6r54-heullers-projects.vercel.app/gravuras.html#visita). Ver AUDITORIA-R21.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -315,3 +315,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - 82679b60b0e67ac7cadd7951af5e8cba2d51fc8c · dpl_41THyBEjkk5ejqfo5TZEFeqD3qBb · https://heuller-famk98lrk-heullers-projects.vercel.app/index.html#sobre · READY. Os 34 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
 - Gravura original Visita em index.html#sobre, com modo diurno e noturno local, repetição e movimento reduzido. Flor da abertura preservada. Inspeção em 390 e 1366 px.
 - Próxima entrega, álbum das gravuras com acesso a partir das sete páginas.
+
+## 2026-12-15 · R21 · 03 · Álbum de gravuras
+
+- da4c747563b49794d733ad4dd63f9af3f977b335 · dpl_D5M2QXmPWXEDgPcYvNtZCuDfnFtS · https://heuller-csg5r6r54-heullers-projects.vercel.app/gravuras.html#visita · READY. Os 41 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Álbum com nove pranchas. Entradas pelos sete rodapés, fundo em papel claro ou noturno, navegação por teclado, toque e miniaturas. A versão sem JavaScript apresenta a sequência inteira. tools/prints.py regenera as quatro cópias de SVG.
+- Passaram tools/album.py e tools/check.py, 51 destinos. Segue revisão de transições, movimento e regressões nas oito páginas.
