@@ -2,7 +2,7 @@
 
 **Heuller Richard · Proposta de trabalho · Atualizada em 15/12/2026**
 
-[Portfólio em produção](https://heuller-iota.vercel.app/) · [Plano geral](ROADMAP.md) · [Direção visual](DESIGN.md) · [Auditoria anterior](AUDITORIA-R14.md) · [Versão de referência](HANDOFF.md)
+[Portfólio em produção](https://heuller.vercel.app/) · [Plano geral](ROADMAP.md) · [Direção visual](DESIGN.md) · [Auditoria anterior](AUDITORIA-R14.md) · [Versão de referência](HANDOFF.md)
 
 **Pergunta central.** O visitante consegue reconhecer a mão de Heuller no modo como as ideias se organizam, entender uma escolha de projeto e encontrar o próximo passo?
 
@@ -61,7 +61,7 @@ Cada rodada termina com uma decisão documentada. O esforço começa pelo percur
 
 ## 4. Ensaios por página
 
-### Capa e exposição · [Início](https://heuller-iota.vercel.app/)
+### Capa e exposição · [Início](https://heuller.vercel.app/)
 
 - **Primeiro olhar.** Comparar a oferta atual com uma versão de maior presença tipográfica, mantendo a flor intacta. Observar a abertura antes, durante e depois da animação. O texto e “Ver projetos” devem funcionar desde o início.
 - **Dois modos de visita.** Encontrar Carlos pelo Índice, abrir seu caso e voltar. Repetir pela Exposição, inverter a rolagem durante a troca e testar foco. Título, gravura, link e posição de retorno devem se referir à mesma obra.
@@ -99,13 +99,13 @@ Manter uma navegação comum entre os projetos. Na primeira rodada, ensaiar **ap
 
 | Projeto | Experimento visual | Prova de valor |
 |---|---|---|
-| [Um Gole de Gabi](https://heuller-iota.vercel.app/gabi.html) | Aproximar a fotografia da decisão sobre ensino. Testar uma legenda curta que explique como a imagem dá acesso ao repertório de técnicas. | A pessoa consegue explicar a passagem de vitrine para ensino e distingue a foto de uma tela do site. |
-| [Carlos Braghin](https://heuller-iota.vercel.app/braghin.html) | Colocar a captura junto dos dois caminhos de entrada, por serviço e por especialidade. Experimentar a escala de um cartaz no título e uma legenda menor. | Quem organiza um evento identifica como a estrutura orienta a escolha. A captura continua legível e ampliável. |
-| [Jackeline Alves](https://heuller-iota.vercel.app/jackeline.html) | Testar uma pausa entre a captura integral e o texto sobre escuta. Comparar a entrada estática com o traço dos arcos em movimento. | A pausa favorece leitura, sem atrasar o acesso à imagem ou competir com o retrato. Manter o original sem recorte ou recompressão. |
+| [Um Gole de Gabi](https://heuller.vercel.app/gabi.html) | Aproximar a fotografia da decisão sobre ensino. Testar uma legenda curta que explique como a imagem dá acesso ao repertório de técnicas. | A pessoa consegue explicar a passagem de vitrine para ensino e distingue a foto de uma tela do site. |
+| [Carlos Braghin](https://heuller.vercel.app/braghin.html) | Colocar a captura junto dos dois caminhos de entrada, por serviço e por especialidade. Experimentar a escala de um cartaz no título e uma legenda menor. | Quem organiza um evento identifica como a estrutura orienta a escolha. A captura continua legível e ampliável. |
+| [Jackeline Alves](https://heuller.vercel.app/jackeline.html) | Testar uma pausa entre a captura integral e o texto sobre escuta. Comparar a entrada estática com o traço dos arcos em movimento. | A pausa favorece leitura, sem atrasar o acesso à imagem ou competir com o retrato. Manter o original sem recorte ou recompressão. |
 
 **Pergunta de controle.** Se a paleta e o nome forem ocultados, a relação entre imagem, texto e decisão ainda revela algo específico daquele projeto? Não reduzir diferenças a uma troca de cor.
 
-### [Serviços](https://heuller-iota.vercel.app/servicos.html) e [Sobre](https://heuller-iota.vercel.app/sobre.html)
+### [Serviços](https://heuller.vercel.app/servicos.html) e [Sobre](https://heuller.vercel.app/sobre.html)
 
 - **Serviços.** Entrar por uma área da capa, abrir outra, comparar escopo e encontrar um exemplo. Revisar a clareza do sinal de expansão, a hierarquia entre descrição e entrega e a passagem do azul para a proposta. A gravura Camadas deve apoiar a abertura e deixar a escolha acessível.
 - **Sobre.** Encontrar a ligação entre Biblioteconomia, gastronomia e interfaces. Testar uma remissão curta de uma experiência ao trabalho correspondente contra a versão atual. Manter apenas vínculos comprovados. Preservar Intervalo e a leitura da trajetória sem transformá-la em grade de credenciais.

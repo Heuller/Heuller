@@ -8,7 +8,7 @@ A exportação simples da R24 contém 42 arquivos. Rode `python tools/portable.p
 
 # heuller. · R23 Maracujá
 
-[Site publicado](https://heuller-iota.vercel.app/) · [Registro da publicação](HANDOFF.md) · [Revisão ilustrada](AUDITORIA-R23.md) · [Prévias protegidas](CONTEXT.md) · [Plano visual](PLANO-VISUAL.md)
+[Site publicado](https://heuller.vercel.app/) · [Registro da publicação](HANDOFF.md) · [Revisão ilustrada](AUDITORIA-R23.md) · [Prévias protegidas](CONTEXT.md) · [Plano visual](PLANO-VISUAL.md)
 
 Abra `index.html#metodo` para percorrer as cinco etapas da planta ou `gravuras.html#maracuja` para usar a lupa na décima prancha. A R23 foi publicada em 15/12/2026 com noindex nas oito páginas. O caderno e as gravações ficam apenas na prévia de avaliação.
 
@@ -97,7 +97,7 @@ Integração da flor aprovada para a capa. Ver [direção de arte](DESIGN.md) e 
 
 # heuller. · R15 Páginas internas
 
-[Abrir o portfólio](https://heuller-iota.vercel.app/) · [Plano até a conclusão](ROADMAP.md) · [Plano de auditoria e enriquecimento visual](PLANO-VISUAL.md) · [Publicação e restauração](HANDOFF.md) · [Memória do projeto](https://github.com/Heuller/Heuller/blob/context/CONTEXT.md)
+[Abrir o portfólio](https://heuller.vercel.app/) · [Plano até a conclusão](ROADMAP.md) · [Plano de auditoria e enriquecimento visual](PLANO-VISUAL.md) · [Publicação e restauração](HANDOFF.md) · [Memória do projeto](https://github.com/Heuller/Heuller/blob/context/CONTEXT.md)
 
 A R15 está em produção. A próxima etapa é Contato. O acesso pelo domínio público está liberado e as seis páginas mantêm noindex até nova decisão após essa etapa. A capa e a flor da R14 foram preservadas.
 

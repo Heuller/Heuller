@@ -1,13 +1,13 @@
 # Produção · R23 Maracujá · 15/12/2026
 
-[Site](https://heuller-iota.vercel.app/) · [Contato](https://heuller-iota.vercel.app/contato.html) · [Método](https://heuller-iota.vercel.app/index.html#metodo) · [Álbum](https://heuller-iota.vercel.app/gravuras.html#maracuja) · [Manifesto](RELEASE-R23.sha256) · [Próximas etapas](ROADMAP.md)
+[Site](https://heuller.vercel.app/) · [Contato](https://heuller.vercel.app/contato.html) · [Método](https://heuller.vercel.app/index.html#metodo) · [Álbum](https://heuller.vercel.app/gravuras.html#maracuja) · [Manifesto](RELEASE-R23.sha256) · [Próximas etapas](ROADMAP.md)
 
 Heuller autorizou o merge, o push e a publicação de todas as revisões acumuladas até a R23. Mantidos noindex e nofollow nas oito páginas. Os cadernos de avaliação, as gravações e os cartazes permanecem nas prévias protegidas.
 
 ## Origem e implantação
 
 - [Merge](https://github.com/Heuller/Heuller/commit/5ff2ae933da73b6336da7f2c7e8ab94ce4b5a75c) direto em main. Pais afe71e9 e 7e7321f de preview/r23-maracuja. Árvore 95d885e707adf855a9d516487bfb649d2e8bb38f idêntica à candidata. GitHub sem PR aberto ou fluxo de Actions configurado na verificação. A documentação posterior preserva o código implantado.
-- Vercel heullers-projects/heuller, implantação de produção dpl_834cbMKBwSt9w6GArdknctJHepe3, READY, com sourceSha 5ff2ae933da73b6336da7f2c7e8ab94ce4b5a75c. Domínio heuller-iota.vercel.app. Nenhuma mudança de DNS ou proteção. O deploy automático por Git permanece desativado.
+- Vercel heullers-projects/heuller, implantação de produção dpl_834cbMKBwSt9w6GArdknctJHepe3, READY, com sourceSha 5ff2ae933da73b6336da7f2c7e8ab94ce4b5a75c. Endereço no lançamento heuller-iota.vercel.app. O domínio atual é heuller.vercel.app, verificado com os 43 arquivos do manifesto. Nenhuma mudança de DNS ou proteção. O deploy automático por Git permanece desativado.
 - A exportação de produção contém os 43 arquivos do site da [prévia aprovada](https://heuller-4ivoa3cdf-heullers-projects.vercel.app/caderno.html), sem os cinco itens de revisão. Para reproduzir, usar tools/portable.py com --private-media e --contact conforme o README. Manter a configuração de canais e os três originais autorizados fora do repositório. Conferir o pacote exportado com sha256sum -c e o caminho absoluto de RELEASE-R23.sha256.
 
 ## Conferências
@@ -26,7 +26,7 @@ Esta versão é a referência de produção. A anterior era a R15, implantação
 
 # Produção · R15 · 14/12/2026
 
-[Site](https://heuller-iota.vercel.app/) · [Plano e pendências](ROADMAP.md) · [Integridade dos arquivos](RELEASE-R15.sha256)
+[Site](https://heuller.vercel.app/) · [Plano e pendências](ROADMAP.md) · [Integridade dos arquivos](RELEASE-R15.sha256)
 
 - Merge autorizado de `preview/r15-internas` em `main`, commit `226fff7be68caed1b1ad14d233ba70d3ac0226f7`. Pais `1e0c3c5` e `9dd2444`. Árvore igual à candidata. Merge Git direto, sem PR aberto ou fluxo de GitHub Actions configurado.
 - Vercel `heullers-projects/heuller`, implantação direta de produção `dpl_B8X7Na9P8Kj3eTZsdYEyp1BHvxR9`, READY. O pacote exportado com os três registros é idêntico ao da prévia R15. O domínio de produção é público. Autenticação padrão da Vercel para prévias e URLs individuais de implantação, verificada com HTTP 302 na prévia R15 e nas URLs individuais da produção anterior e atual. Sem alteração de DNS. Manter noindex nas seis páginas até decisão após Contato.
