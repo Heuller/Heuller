@@ -1,3 +1,11 @@
+# heuller. · R18 Caderno visual
+
+[Resultado das cinco rodadas](AUDITORIA-R18.md) · [Prévias e histórico](CONTEXT.md) · [Plano visual](PLANO-VISUAL.md)
+
+Candidata para revisão de Heuller. A produção permanece na R15. Os cadernos, capturas e vídeos são materiais de avaliação restritos às prévias. A exportação padrão do site não inclui esses arquivos.
+
+Use as instruções de exportação completa da R17 abaixo, escolhendo uma pasta de destino vazia. Acrescente `python tools/visual.py` à bateria de testes para verificar o retorno pelo Índice e pela Exposição, a leitura pelo teclado, o redimensionamento e o espaçamento de texto. O script também aceita a URL local como primeiro argumento.
+
 # heuller. · R17 Contato
 
 [Plano](ROADMAP.md) · [Auditoria do percurso](AUDITORIA-R17.md) · [Desenho e movimento](DESIGN.md) · [Memória atual](CONTEXT.md)

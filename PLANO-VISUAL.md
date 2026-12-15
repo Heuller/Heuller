@@ -8,6 +8,8 @@
 
 O [plano geral](ROADMAP.md) define o que construir. Este plano acompanha a qualidade visual e a experiência de cada entrega. A primeira rodada avaliou a R15. A R16 integrou a flor aprovada e a [auditoria da R17](AUDITORIA-R17.md) registra o percurso de Contato em prévia. Os experimentos abaixo são propostas para avaliação. Há um estudo isolado de [Floração](#floração-e-o-movimento-das-pétalas). O site publicado permanece intacto.
 
+**R18 em avaliação.** As cinco rodadas da primeira aplicação estão no [caderno de auditoria](AUDITORIA-R18.md). As referências anteriores permanecem para comparação. A proposta editorial foi aplicada somente em Gabi. O próximo passo de direção é a revisão de Heuller. Os ensaios específicos de Carlos e Jackeline continuam no plano.
+
 ## 1. O que preservar e o que investigar
 
 **Direção.** Fazer o visitante experimentar o olhar de um bibliotecário que cria para a web. A composição deve ajudá-lo a descobrir relações entre trabalhos, perceber escolhas e decidir onde aprofundar a leitura.

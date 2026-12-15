@@ -200,6 +200,7 @@ h3 {
   letter-spacing: -0.065em;
 }
 h1 {
+  overflow-wrap: anywhere;
   font-size: min(6.38vw, 114px);
   line-height: 0.985;
   margin: 0.32em 0;
@@ -418,7 +419,7 @@ footer nav {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html {
+  html:not(:has(:focus-visible)) {
     scroll-behavior: smooth;
   }
   a,
@@ -465,8 +466,8 @@ footer nav {
     display: flex;
     position: absolute;
     top: 100%;
-    left: calc(-1 * var(--gutter));
-    width: 100vw;
+    inset-inline: calc(-1 * var(--gutter));
+    width: auto;
     flex-direction: column;
     gap: 0;
     background: var(--white);
@@ -487,7 +488,7 @@ footer nav {
     padding: 0.7em 0;
   }
   .opening {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: clamp(30px, 8vw, 50px) 0 85px;
     gap: 38px;
   }

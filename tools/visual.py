@@ -18,7 +18,13 @@ def visits(browser, width):
     p.on("pageerror", lambda e: errors.append(str(e)))
     item = p.locator("#obra1 .study")
 
+    def settled():
+        # Concluir a transição atual antes da próxima navegação.
+        p.evaluate("new Promise(resolve => requestAnimationFrame(() => resolve()))")
+        p.wait_for_function("!document.activeViewTransition")
+
     def returned(mode):
+        settled()
         expect(p.locator(".modes [aria-pressed=true]")).to_have_text(mode)
         expect(item).to_be_focused()
         expect(item).to_be_in_viewport()
@@ -29,21 +35,27 @@ def visits(browser, width):
 
     for mode in ("Índice", "Exposição"):
         p.goto(base + "index.html#projetos")
+        settled()
         p.get_by_role("button", name=mode, exact=True).click()
         if width < 760:
             item.tap()
         else:
             item.press("Enter")
         p.wait_for_url("**/braghin.html*")
+        settled()
         p.go_back()
         returned(mode)
         item.click()
+        p.wait_for_url("**/braghin.html*")
+        settled()
         p.locator("footer a").first.click()
         returned(mode)
         print(width, mode, "Voltar e rodapé OK", flush=True)
     p.goto(base + "gabi.html")
+    settled()
     p.locator(".case-links a").first.press("Enter")
     p.wait_for_url("**/gabi.html#contexto")
+    expect(p.locator("#contexto")).to_be_in_viewport()
     p.keyboard.press("Tab")
     if p.locator(".record").count():
         expect(p.locator(".record button")).to_be_focused()
@@ -53,7 +65,9 @@ def visits(browser, width):
         expect(p.locator(".record button")).to_be_focused()
         p.keyboard.press("Tab")
     expect(p.locator(".lesson-link")).to_be_focused()
+    expect(p.locator(".lesson-link")).to_be_in_viewport()
     p.keyboard.press("Enter")
+    p.wait_for_url("**/gabi.html#tecnica")
     expect(p.locator("#tecnica")).to_be_in_viewport()
     assert not errors, errors
     p.close()
@@ -97,12 +111,26 @@ def layouts(browser):
                 name,
                 width,
             )
+        for rules in (
+            "html{font-size:200%}",
+            "*{letter-spacing:.12em!important;word-spacing:.16em!important;line-height:1.5!important}p{margin-bottom:2em!important}",
+        ):
+            style = p.add_style_tag(content=rules)
+            for width in (320, 390, 768, 1024, 1366):
+                p.set_viewport_size(dict(width=width, height=844))
+                assert p.evaluate(
+                    "document.documentElement.scrollWidth<=document.documentElement.clientWidth"
+                ), (name, width, rules)
+            style.evaluate("node=>node.remove()")
     p.close()
     print("7 páginas e limites da pilha OK")
 
 
 with sync_playwright() as api:
-    browser = api.chromium.launch(executable_path=shutil.which("chromium"))
+    browser = api.chromium.launch(
+        executable_path=shutil.which("chromium"),
+        ignore_default_args=["--hide-scrollbars"],
+    )
     for width in (390, 1366):
         visits(browser, width)
     layouts(browser)

@@ -42,3 +42,35 @@ Na capa comparamos a R17 e uma oferta com peso 620 na cor do texto principal, ma
 - **Foto.** Ao abrir pela imagem, o botão Ampliar recebe foco antes do diálogo nativo. Isso permite a devolução nativa e evita uma segunda mudança de foco caso o leitor use Tab logo após Escape.
 - **Teste.** Em tools/visual.py o retorno do navegador e o do rodapé mantiveram o modo e Carlos visível e em foco nos dois tamanhos e modos. Em Gabi, a sequência Ler o estudo → Ampliar → Escape → Tab → Como organizei a galeria levou à decisão. Conferimos as sete páginas em 13 larguras e a pilha em torno de 900 × 540.
 - **Para 05.** Com barra de rolagem clássica e espaçamento de leitura ampliado, a largura do documento na capa atingiu 328 px para 305 px úteis em 320, e 399 px para 375 úteis em 390. Corrigir a origem no título e repetir.
+
+## 05 · Revisão integrada
+
+### Resultado por prioridade
+
+| Prioridade | Verificação | Resultado e recomendação |
+| --- | --- | --- |
+| P1 | Abrir Carlos em cada modo e voltar | Corrigido. O link recupera o foco, o modo permanece e a obra está na tela. A volta pelo rodapé também passou. Manter a correção independentemente do estudo de arte. |
+| P1 | Navegação rápida com teclado em Gabi | A rolagem suave chegou a parar com o título de destino fora da tela mesmo com a URL correta. Agora, com foco de teclado visível, a navegação usa a rolagem imediata do navegador. Oito repetições de leitura, Tab, abertura, Escape, Tab e Enter chegaram ao título a 152 px do topo em 1366 × 844. |
+| P2 | Ler a capa com espaçamento ampliado | Corrigido. Permitimos a quebra de linha no título, inclusive uma separação opcional em “conhecimento”. A coluna móvel pode encolher e a largura do menu respeita a barra de rolagem. |
+| P2 | Passar da formação ao trabalho | Em Sobre, “Criação digital” aponta para a organização do acervo de Gabriela. O índice geral segue disponível no encerramento. Avaliar se o exemplo direto ajuda o leitor. |
+| Direção | Identificar uma escolha de Heuller | Recomendo testar B com leitores. O vínculo entre foto e decisão editorial é específico desta obra. O custo é uma gravura em SVG e regras locais de composição, sem nova dependência. A alternativa A tem manutenção menor. Não estender o desenho aos outros estudos antes da revisão. |
+
+### Ensaios e limites
+
+- Chromium 156 em Linux. Sete páginas em 13 larguras de 320 a 1440 px, inclusive 760/761. Pilha em 899 × 540, 900 × 539, 900 × 540, 901 × 541 e 844 × 390. Com barra de rolagem clássica, repetimos em cinco larguras com fonte raiz a 200% e, separadamente, espaçamento de letras 0,12 em, palavras 0,16 em, linha 1,5 e margem de parágrafo 2 em. Sem transbordamento horizontal do documento no ensaio final.
+- Na capa, contrastes calculados em sRGB sobre o papel. Texto principal 16,16 para 1 no claro e 16,32 no escuro. Azul 5,30 e 8,21. Secundário 7,25 e 10,47. Conferência com axe-core nas regras selecionadas das páginas e estados, 37 destinos internos, alternância de tema, menu, diálogo e roteiro. Envio externo interceptado.
+- Falha simultânea da fonte, SVGs e JavaScript em 320, 390, 768 e 1366 px. O percurso pelo teclado manteve os links dos projetos, a fotografia, a decisão de galeria e os dois canais. A gravura depende da disponibilidade do arquivo. Testamos ainda um título longo fictício em cópia local.
+- Os dois vídeos do caderno registram o mesmo percurso em Chromium a 1120 × 720, incluindo a inversão da rolagem. Sem áudio. Captura via CDP com tempos do navegador, saída MP4 a 30 quadros por segundo. O teste de movimento também verifica o repouso da pilha, troca da preferência em execução, toque e teclado na flor e contingência sem Canvas. As gravações foram feitas antes do último ajuste exclusivo da rolagem com foco de teclado.
+- Durante repetições automatizadas muito rápidas, Chromium comunicou cancelamentos intermitentes de transições entre documentos. Nas visitas completas com espera pela transição, o teste final passou. Cancelamento por navegação concorrente continua como ponto de observação. Uma confirmação visual em navegador autenticado da Vercel está pendente. A comparação das prévias remotas é feita pelos arquivos via API.
+
+### Desempenho em laboratório
+
+Três carregamentos frios por página e versão, alternando R17 e R18. Servidor HTTP local, Chromium emulado a 390 × 844, DPR 2, latência de 100 ms, 200 kB/s de download e 90 kB/s de upload, sem limitação de CPU. Observação da carga inicial até 720 ms após fontes prontas. Medianas arredondadas. A medição precedeu o ajuste exclusivo de teclado.
+
+| Página | LCP R17 | LCP R18 | CLS inicial nas duas |
+| --- | ---: | ---: | ---: |
+| Capa | 596 ms | 596 ms | 0,005 |
+| Gabi | 532 ms | 532 ms | 0 |
+| Contato | 560 ms | 536 ms | 0 |
+
+A variação é pequena para atribuir ganho à mudança. Não há estimativa de INP ou percentil de campo. Testes físicos em iPhone/Safari, Android/Chrome, leitor de tela, zoom real e sessões com participantes continuam em aberto. Também falta a confirmação de recebimento de uma mensagem autorizada. O aceite visual, a publicação e a indexação são decisões distintas de Heuller.
