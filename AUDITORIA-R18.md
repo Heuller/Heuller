@@ -20,3 +20,17 @@ Não houve sessão com participantes. Os efeitos em compreensão e conversão pe
 **P2 · Rodapé sem referência à obra.** O link Projetos no estudo de Carlos leva sempre ao início da coleção. Testar uma volta específica a Carlos com o modo de origem. O menu geral continua oferecendo acesso ao início da coleção.
 
 **Preservar.** A primeira aba do método permaneceu na coordenada vertical 400 no celular e 385 no computador ao selecionar as cinco em sequência. Escape na foto devolveu foco a Ampliar. Gabi → Serviços → Sites → Contato selecionou Sites nas duas larguras, sem envio. O que as pessoas entendem do trabalho de autoria continua como pergunta de pesquisa.
+
+## 03 · Direção de arte em avaliação
+
+Referências consultadas em 15/12/2026. A leitura do conteúdo público sustenta a análise de estrutura e de linguagem. Não medimos fluidez ou usabilidade desses sites.
+
+| Fonte | Recurso observado | Tradução e limite |
+| --- | --- | --- |
+| [The Metropolitan Museum of Art · Wheat Field with Cypresses, Vincent van Gogh](https://www.metmuseum.org/art/collection/search/436535) | Identificação da obra seguida de uma pista para ver o tratamento da pintura. | Orientar o olhar para o creme e as frutas sem imitar uma ficha de museu. |
+| [Charlotte Rutledge · Classic Birthday Cake, King Arthur Baking](https://www.kingarthurbaking.com/recipes/classic-birthday-cake-recipe) | O preparo remete a uma demonstração de técnicas de montagem. | Ligar a imagem à decisão de estruturar a galeria. Evitar instruções culinárias ou atribuição de uma receita específica. |
+| [Pentagram · Mastercard](https://www.pentagram.com/work/mastercard) | Uma legenda explica uma escolha sobre a cor no contexto da aplicação. | Experimentar o mínimo de texto capaz de comunicar a função da galeria. Não reutilizar identidade ou imagens. |
+
+A referência do caso vem da R15. O estudo A muda apenas a legenda. O B começa com uma pergunta de aula, transfere a foto para perto do título no celular, desenha duas cerejas em SVG e liga o contexto à decisão correspondente. A fotografia original segue inteira. No recorte de 390 × 844, o B mostra foto completa e legenda. A solução A exige menos manutenção, mas deixa a legenda depois da primeira tela do trecho. Para a próxima prévia, testar B somente em Gabi. Verificar a ordem de foco quando foto e texto mudam de posição.
+
+Na capa comparamos a R17 e uma oferta com peso 620 na cor do texto principal, mantendo a flor aprovada. Em ambas as comparações usamos enquadramentos de 390 × 844 e 1366 × 840 com movimento reduzido. Manter o peso em avaliação e testar 320 px. A rodada seguinte é uma candidata isolada. Heuller ainda pode manter a referência ou preferir A.
