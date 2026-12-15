@@ -1,3 +1,34 @@
+# heuller. · R17 Contato
+
+[Plano](ROADMAP.md) · [Auditoria do percurso](AUDITORIA-R17.md) · [Desenho e movimento](DESIGN.md) · [Memória atual](CONTEXT.md)
+
+A R17 integra a capa da R16 e acrescenta Contato. A produção permanece na R15. Manter as prévias protegidas e as páginas com noindex até nova decisão de Heuller.
+
+### Reproduzir a prévia
+
+A pasta `site` contém a versão de desenvolvimento com roteiro e cópia. Para incluir os canais diretos, crie fora do repositório um JSON com duas strings. Use `whatsapp` com país, DDD e celular brasileiro em dígitos e `instagram` com o identificador sem arroba. Esses dados ficam visíveis no HTML exportado. Mantenha o JSON, os três registros e a pasta exportada fora do Git.
+
+Em pasta de saída vazia, execute
+
+```sh
+python tools/portable.py /tmp/heuller-r17 --private-media /caminho/dos/originais --contact /caminho/contato.json
+python -m http.server 8070 --bind 127.0.0.1 --directory /tmp/heuller-r17
+```
+
+Com Chromium e Playwright para Python instalados, execute em outro terminal
+
+```sh
+python tools/check.py
+python tools/contact.py
+python tools/internals.py http://127.0.0.1:8070/ --private-media
+python tools/motion.py
+python tools/flower.py
+```
+
+Para conferir também as regras de acessibilidade selecionadas, defina `AXE_JS` com o caminho local de axe.min.js. O teste de contato requer a opção de exportação `--contact` e intercepta a abertura do WhatsApp. A exportação completa tem 25 arquivos. Sem os dois argumentos opcionais são 22 arquivos de desenvolvimento.
+
+## Histórico de versões
+
 # heuller. · R16 Desdobramento
 
 Integração da flor aprovada para a capa. Ver [direção de arte](DESIGN.md) e [estado da entrega](CONTEXT.md). A R15 abaixo documenta a versão de referência.

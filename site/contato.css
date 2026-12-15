@@ -1,0 +1,251 @@
+/* Correspondência */
+.correspondence h1 {
+  font-size: clamp(64px, 7.8vw, 146px);
+}
+.correspondence .lead {
+  max-width: 33ch;
+}
+.stamp {
+  filter: drop-shadow(0 12px 8px #14295a30);
+}
+.channels {
+  margin: 1.7em 0 0;
+  max-width: 30em;
+}
+.channels a,
+.direct {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem 1.4em;
+  flex-wrap: wrap;
+}
+.channels a {
+  min-height: 48px;
+}
+.channels strong {
+  font-size: clamp(19px, 1.52vw, 27px);
+  letter-spacing: -0.045em;
+  font-weight: 630;
+}
+.channels .icon {
+  color: var(--blue);
+  width: 0.82em;
+  height: 0.82em;
+  margin-left: 0.16em;
+}
+.channels a:hover strong,
+.channels button:hover,
+.draft-link:hover,
+.quiet:hover,
+.return a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.channels button,
+.draft-link,
+.quiet,
+.return a {
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.65em;
+  color: var(--blue);
+}
+.channels button {
+  font-size: 0.9em;
+}
+#number-status:not(:empty) {
+  font-size: 0.92em;
+  margin: 0 0 0.6em;
+}
+.draft-link {
+  margin-top: 1.3em;
+  border-bottom: 2px solid var(--blue);
+}
+#roteiro {
+  background: var(--white);
+  padding-block: var(--space);
+  scroll-margin: 0;
+}
+.desk {
+  display: grid;
+  grid-template-columns: 37% 55%;
+  justify-content: space-between;
+  align-items: start;
+}
+.draft-intro {
+  position: sticky;
+  top: 2.7rem;
+}
+.draft-intro h2 {
+  margin: 0.45em 0;
+}
+.draft-intro h2:focus {
+  outline: none;
+}
+.draft-intro .byline,
+.controls .button span {
+  color: var(--blue);
+}
+.draft-intro p:not(.byline) {
+  max-width: 39ch;
+}
+.letter {
+  border-top: 2px solid var(--blue);
+  padding-top: 2em;
+}
+.letter label,
+.letter summary {
+  display: block;
+  font-size: clamp(20px, 1.55vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+}
+.letter label:not(:first-child) {
+  margin-top: 1.65em;
+}
+.letter summary {
+  display: flex;
+  font-size: 1.1em;
+  min-height: 48px;
+}
+.letter details {
+  margin: 1.7em 0 0;
+  border-bottom: 1px solid var(--line);
+}
+.letter details[open] {
+  padding-bottom: 1.8em;
+}
+.letter details label {
+  font-size: 1.14em;
+}
+.letter details label:first-of-type {
+  margin-top: 0.6em;
+}
+.letter :is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-size: max(16px, 1em);
+  letter-spacing: -0.02em;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--muted);
+  border-radius: 0;
+  padding: 0.6em 0;
+  min-height: 48px;
+  margin-top: 0.45em;
+}
+.letter select {
+  max-width: 100%;
+  cursor: pointer;
+}
+.letter option {
+  background: var(--white);
+}
+.letter textarea {
+  resize: vertical;
+  line-height: 1.6;
+  min-height: 6em;
+}
+.letter :is(input, textarea)::placeholder {
+  opacity: 1;
+  color: var(--muted);
+}
+#message {
+  min-height: 15em;
+  line-height: 1.8;
+  padding: 0 0.15em;
+  background: repeating-linear-gradient(transparent 0 calc(1.8em - 1px), var(--line) calc(1.8em - 1px) 1.8em);
+}
+.privacy,
+.hint {
+  color: var(--muted);
+  font-size: 0.93em;
+  margin-top: 0.7em;
+}
+.controls,
+.return {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6em 1.6em;
+  margin-top: 1.85em;
+}
+.return {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 1em;
+}
+.controls .button {
+  margin: 0;
+}
+.issue:not(:empty),
+#feedback:not(:empty) {
+  font-weight: 560;
+  color: var(--blue);
+  margin-top: 1em;
+}
+.issue:not(:empty) {
+  color: #ad2d19;
+}
+.dark .issue:not(:empty) {
+  color: #ffac96;
+}
+.letter [aria-invalid="true"] {
+  border-color: #d64e28;
+}
+@media (max-width: 900px) {
+  .direct {
+    gap: 0 1em;
+  }
+  .channels a {
+    gap: 0.9em;
+  }
+}
+@media (max-width: 760px) {
+  .correspondence h1 {
+    font-size: clamp(54px, 14.6vw, 83px);
+  }
+  .correspondence .engraving {
+    width: min(76%, 310px);
+  }
+  .correspondence .lead {
+    font-size: 18px;
+  }
+  .channels {
+    margin-top: 1em;
+  }
+  .draft-link {
+    margin-top: 0.85em;
+  }
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2em;
+  }
+  .draft-intro {
+    position: static;
+  }
+  .letter select {
+    font-size: 16px;
+  }
+}
+@media (max-width: 400px) {
+  .direct a {
+    flex-basis: 100%;
+  }
+  .channels a {
+    gap: 0.25em 0.75em;
+  }
+  .channels button {
+    font-size: 1em;
+  }
+}
+@media (max-height: 580px) {
+  .draft-intro {
+    position: static;
+  }
+}

@@ -15,8 +15,32 @@ parser.add_argument(
     type=Path,
     help="Originais autorizados para o portfólio. Exportar fora do repositório.",
 )
+parser.add_argument(
+    "--contact", type=Path, help="JSON com os canais autorizados, fora do repositório."
+)
 args = parser.parse_args()
 output = args.output.resolve()
+channels = ""
+if args.contact:
+    if output.is_relative_to(site.parent) or args.contact.resolve().is_relative_to(
+        site.parent
+    ):
+        raise SystemExit("Mantenha a configuração e a exportação fora do repositório.")
+    config = json.loads(args.contact.read_text())
+    phone = config["whatsapp"]
+    handle = config["instagram"]
+    if not re.fullmatch(r"55[1-9][0-9]9[0-9]{8}", phone) or not re.fullmatch(
+        r"[a-zA-Z0-9._]{1,30}", handle
+    ):
+        raise SystemExit("Confira os canais de contato.")
+    number = f"+55 ({phone[2:4]}) {phone[4:9]}-{phone[9:]}"
+    icon = '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg>'
+    channels = f"""<div class="channels">
+    <div class="direct"><a id="whatsapp" href="https://wa.me/{phone}" target="_blank" rel="noopener noreferrer"><strong>WhatsApp {icon}</strong> <span id="number">{number}</span></a>
+    <button id="copy-number" hidden>Copiar número</button></div>
+    <p id="number-status" role="status"></p>
+    <a id="instagram" href="https://www.instagram.com/{handle}/" target="_blank" rel="noopener noreferrer"><strong>Instagram {icon}</strong> <span>@{handle}</span></a>
+    </div>"""
 if args.private_media:
     if output.is_relative_to(site.parent):
         raise SystemExit("Exporte materiais de arquivo fora do repositório.")
@@ -40,6 +64,9 @@ if output.exists() and any(output.iterdir()):
     raise SystemExit("Use uma pasta de saída vazia.")
 paths = [
     "index.html",
+    "contato.html",
+    "contato.css",
+    "contato.js",
     "servicos.html",
     "sobre.html",
     "braghin.html",
@@ -62,7 +89,13 @@ paths = [
 for path in paths:
     target = output / path
     target.parent.mkdir(exist_ok=True, parents=True)
-    copyfile(site / path, target)
+    if path == "contato.html" and channels:
+        template = (site / path).read_text()
+        if template.count("<!-- canais -->") != 1:
+            raise SystemExit("Verifique o espaço de contato no HTML.")
+        target.write_text(template.replace("<!-- canais -->", channels))
+    else:
+        copyfile(site / path, target)
 if args.private_media:
     for page in ("gabi", "braghin", "jackeline"):
         path = output / (page + ".html")
@@ -74,4 +107,4 @@ if args.private_media:
     for name in [photo] + [item["name"] for item in captures]:
         copyfile(args.private_media / name, output / name)
         paths.append(name)
-print(f"R16 • {len(paths)} arquivos • {output}")
+print(f"R17 • {len(paths)} arquivos • {output}")

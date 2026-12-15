@@ -1066,3 +1066,73 @@ a.live .icon,
     justify-self: start;
   }
 }
+
+/* Encerramento da capa e pontos de entrada para Contato */
+.invitation {
+  background: var(--white);
+}
+.invitation .wrap,
+.commission {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.invitation .wrap {
+  padding-block: clamp(55px, 6vw, 96px);
+}
+.invitation .byline {
+  color: var(--blue);
+  margin-bottom: 1.25em;
+}
+.invitation h2 {
+  font-size: clamp(38px, 5.65vw, 105px);
+}
+.invitation .icon {
+  width: 0.78em;
+  height: 0.78em;
+  color: var(--blue);
+}
+.flight {
+  width: 31%;
+  color: var(--blue);
+}
+.commission {
+  padding-block: 2.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.commission a:is(.button, .link) {
+  margin: 0;
+  min-height: 44px;
+}
+.scope .button {
+  display: flex;
+  width: fit-content;
+  margin-top: 1.5em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flight {
+    transition: transform 0.55s cubic-bezier(0.18, 0.72, 0.22, 1);
+  }
+  .invitation:has(a:is(:hover, :focus-visible)) .flight {
+    transform: translate(2%, -6%) rotate(-3deg);
+  }
+}
+@media (max-width: 760px) {
+  .invitation .wrap,
+  .commission {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+  .flight {
+    align-self: flex-end;
+    width: min(60%, 265px);
+  }
+  .invitation h2 {
+    font-size: clamp(32px, 8.7vw, 56px);
+  }
+  header:has(.toggle[hidden]) nav {
+    column-gap: 0.8em;
+  }
+}

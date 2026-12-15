@@ -29,7 +29,7 @@ with sync_playwright() as pw:
         ):
             if not link.startswith("https:"):
                 dest, _, frag = link.partition("#")
-                links.add((dest or f.name, frag))
+                links.add((dest.partition("?")[0] or f.name, frag))
         p.evaluate("document.fonts.ready")
         for w in [320, 360, 390, 430, 600, 760, 768, 1024, 1280, 1440, 1920]:
             p.set_viewport_size({"width": w, "height": 850})

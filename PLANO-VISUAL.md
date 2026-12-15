@@ -6,7 +6,7 @@
 
 **Pergunta central.** O visitante consegue reconhecer a mão de Heuller no modo como as ideias se organizam, entender uma escolha de projeto e encontrar o próximo passo?
 
-O [plano geral](ROADMAP.md) define o que construir. Este plano acompanha a qualidade visual e a experiência de cada entrega. A primeira rodada avalia a R15 e orienta Contato, que continua sendo a próxima funcionalidade. Os experimentos abaixo são propostas para avaliação. Há um estudo isolado de [Floração](#floração-e-o-movimento-das-pétalas). O site publicado permanece intacto.
+O [plano geral](ROADMAP.md) define o que construir. Este plano acompanha a qualidade visual e a experiência de cada entrega. A primeira rodada avaliou a R15. A R16 integrou a flor aprovada e a [auditoria da R17](AUDITORIA-R17.md) registra o percurso de Contato em prévia. Os experimentos abaixo são propostas para avaliação. Há um estudo isolado de [Floração](#floração-e-o-movimento-das-pétalas). O site publicado permanece intacto.
 
 ## 1. O que preservar e o que investigar
 
@@ -102,7 +102,7 @@ Manter uma navegação comum entre os projetos. Na primeira rodada, ensaiar **ap
 
 | Quando | Hipótese de composição | Estados a desenhar e testar |
 |---|---|---|
-| Contato, agora no plano geral | Uma entrada direta e um roteiro opcional com aparência de correspondência editorial. O canal escolhido por Heuller deve ser fácil de localizar. | Vazio, edição, erro, texto longo, revisão, cópia, aplicativo indisponível, retorno. Distinguir mensagem preparada de mensagem entregue. |
+| Contato em prévia na R17 | Uma entrada direta e um roteiro opcional com aparência de correspondência editorial. O canal escolhido por Heuller deve ser fácil de localizar. | Vazio, edição, erro, texto longo, revisão, cópia, aplicativo indisponível, retorno. Distinguir mensagem preparada de mensagem entregue. |
 | Atlas, com acervo real | Usar o índice da exposição para orientar a entrada. Fazer relações entre assuntos aparecerem perto das obras. | Filtros, seleção, ausência de resultados, limpar, vínculo entre entradas, retorno com contexto. |
 | Laboratório, com experimento funcional | Usar Floração para mostrar como uma escolha altera uma pétala. Dar espaço à obra e aproximar o controle do efeito. | Instrução, toque, teclado, pausa, reinício, redução de movimento e alternativa estática. |
 

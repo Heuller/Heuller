@@ -1,10 +1,10 @@
 # Plano do portfólio de Heuller Richard
 
-Atualizado em 14/12/2026 · [Site](https://heuller-iota.vercel.app/) · [Plano de auditoria e enriquecimento visual](PLANO-VISUAL.md) · [Registro da entrega](HANDOFF.md) · [Memória](CONTEXT.md)
+Atualizado em 15/12/2026 · [Site](https://heuller-iota.vercel.app/) · [Plano de auditoria e enriquecimento visual](PLANO-VISUAL.md) · [Registro da entrega](HANDOFF.md) · [Memória](CONTEXT.md)
 
 O objetivo é que um profissional ou uma marca autoral entenda o que Heuller faz, examine um trabalho relevante e consiga iniciar uma conversa sobre seu projeto. O acervo também deve mostrar como a pesquisa, a criação digital e a gastronomia se relacionam.
 
-**Próxima entrega — Contato.** A jornada já chega a “Projetos sob medida”, mas falta um caminho claro para pedir uma proposta. A prioridade é fechar esse percurso antes de ampliar o acervo.
+**Contato em prévia na R17.** A R16 trouxe a flor aprovada para a capa. A R17 acrescenta os canais, o percurso de proposta e o roteiro opcional. A produção continua na R15. A [auditoria de Contato](AUDITORIA-R17.md) separa o que já foi verificado do que exige um aparelho e uma conversa reais.
 
 ## O que já existe
 
@@ -18,11 +18,13 @@ As revisões R13 a R15 executadas priorizaram o redesenho. Os números do plano 
 
 ## Marco 1 · Portfólio pronto para receber pedidos
 
-### 1. Contato e proposta — próximo trabalho
+### 1. Contato e proposta — em validação
 
-- [ ] Heuller escolhe o canal profissional principal, fornece o endereço ou número que pode ficar público e confirma onde quer receber pedidos. E-mail, WhatsApp e Instagram são opções. Publicar apenas canais confirmados.
-- [ ] Criar uma página de contato e uma ação direta no fim da home, em Serviços, nos estudos e em Sobre. Manter disponível o contato direto para quem já sabe o que precisa.
-- [ ] Oferecer um roteiro opcional com objetivo, público, materiais disponíveis e prazo desejado. Levar o serviço de origem para a mensagem quando fizer sentido. Permitir revisar, copiar e editar antes de enviar. Não guardar o conteúdo no servidor ou na URL do portfólio.
+- [x] Heuller forneceu WhatsApp e Instagram para o site. O WhatsApp aparece primeiro pela ordem informada.
+- [x] Criar Contato e incluir acesso pelo menu, pela capa, por Serviços, pelos estudos e por Sobre. Disponibilizar os dois canais sem roteiro.
+- [x] Oferecer um roteiro com objetivo, público, materiais e prazo. Preservar o serviço de origem, permitir revisão, edição e cópia. Manter o texto fora do servidor e da URL do portfólio.
+- [x] Testar o percurso com dados fictícios, a troca de serviço, a recuperação de uma edição e a cópia bloqueada.
+- [ ] Conferir com Heuller o perfil do Instagram e a abertura da conversa no WhatsApp em aparelho real. Testar envio somente com autorização e confirmar o recebimento.
 - [ ] Conferir as credenciais, cursos em andamento, exemplos, limites de escopo e destinos dos links com Heuller. Sem preços padronizados nem promessas de resultado.
 
 **Aceite.** Em celular e computador, partir de um projeto, encontrar o serviço, preparar um pedido e escolher o canal. Deve funcionar também sem preencher o roteiro e com alternativa de copiar o contato. Heuller confirma o recebimento de uma mensagem de teste autorizada. Até lá, registrar separadamente abertura do aplicativo e entrega efetiva.
