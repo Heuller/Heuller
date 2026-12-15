@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R24 · 02 · Folhas soltas** — Branch preview/r24-noturno · produção R23 preservada · noindex mantido. [Prévia protegida](https://heuller-5s7gjvqjv-heullers-projects.vercel.app/index.html#projetos). Ver AUDITORIA-R24.md.
+**Atualização 2026-12-15 · R24 · 03 · Noturno** — Branch preview/r24-noturno · produção R23 preservada · noindex mantido. [Prévia protegida](https://heuller-io6e7r0le-heullers-projects.vercel.app/caderno.html). Ver AUDITORIA-R24.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -382,3 +382,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - b79182579a37ad74f835dd8d1c1d53492c5f1481 · dpl_CSxk7RyaW11oQuB9xzBDhBPdTVfg · https://heuller-5s7gjvqjv-heullers-projects.vercel.app/index.html#projetos · READY. Os 45 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
 - Uma capa por travessia e três vinhetas desenhadas para os estudos. Corrigidas a sobreposição no meio da troca e a captura tardia da folha no retorno. Doze percursos conferidos, além de tools/visual.py em 390 e 1366 px.
 - Próxima etapa na revisão integrada, gravações e caderno reservado à prévia.
+
+## 2026-12-15 · R24 · 03 · Noturno
+
+- 64ddf311b5770d65151876ac7dcb49351bbde6c1 · dpl_4eKrEJA3WwdvA4Ji768UKx4oTwCH · https://heuller-io6e7r0le-heullers-projects.vercel.app/caderno.html · READY. Os 50 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Caderno Noturno com dois filmes, gravura em 390 × 844 e estudos em 1280 × 850. Atalhos index.html?luz=noite e index.html#projetos. O caderno e os filmes ficam fora da exportação do site.
+- Ajustado título com texto a 200%. Dez conjuntos de testes locais passaram. Próxima revisão com Heuller, aparelhos físicos, Safari e leitor de tela. R23 em produção e noindex mantido. Sem merge ou publicação da R24.
