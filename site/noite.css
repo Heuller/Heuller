@@ -1,0 +1,119 @@
+@font-face {
+  font-family: "Noite";
+  src: url("fonts/instrument/italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+.firmament {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  pointer-events: none;
+  visibility: hidden;
+}
+.dark .firmament { visibility: visible; }
+.dark .opening .byline svg, .dark .opening h1 i { color: #ffe09a; }
+.dark .opening .orbit { border-color: #7f90ca85; }
+.moth {
+  position: absolute;
+  z-index: 1;
+  left: 70%;
+  top: 0;
+  width: 25%;
+  aspect-ratio: 1;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  touch-action: manipulation;
+}
+.moth > svg {
+  display: block;
+  width: 100%;
+  transform: rotate(-126deg);
+  overflow: visible;
+}
+.moth .wing { transform-origin: 0 0; }
+body:has(.nocturne[open]) { overflow: hidden; }
+.nocturne {
+  --blue: #293cb7;
+  --ink: #17244b;
+  --paper: #fff4d6;
+  color-scheme: light;
+  background: var(--paper);
+  color: var(--ink);
+  width: min(90vw, 980px);
+  max-width: none;
+  max-height: 90dvh;
+  padding: 0;
+  margin: auto;
+  border: 0;
+  overscroll-behavior: contain;
+}
+.nocturne::backdrop { background: #080e23cf; }
+.nocturne-page { display: grid; grid-template-columns: 52% 48%; }
+.proof-art {
+  display: grid;
+  place-items: center;
+  background: #1d3293;
+}
+.proof-art svg { width: 100%; display: block; }
+.nocturne-copy {
+  padding: 4.75rem 11% 3.25rem;
+  align-self: center;
+}
+.nocturne-copy .byline { color: var(--blue); }
+.nocturne-copy h2 {
+  font: italic clamp(3.45rem, 7.7vw, 5.9rem)/1 Noite, Georgia, serif;
+  letter-spacing: -.045em;
+  margin: .08em 0 .28em;
+}
+.nocturne-copy p + h2 + p {
+  font-size: clamp(1.075rem, 1.55vw, 1.32rem);
+  line-height: 1.48;
+  max-width: 33ch;
+}
+.nocturne .close-proof {
+  position: absolute;
+  right: .7rem;
+  top: .7rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--paper);
+  border: 1px solid;
+  border-radius: 50%;
+}
+.nocturne .fold, .nocturne-copy a {
+  display: flex;
+  gap: .65em;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+.nocturne .fold {
+  margin-top: 1.3em;
+  border-bottom: 2px solid;
+  color: var(--blue);
+}
+.nocturne-copy a { margin-top: .55em; }
+.nocturne .folded .wing { transform: skewY(18deg) scaleX(.12); }
+@media (max-width: 760px) {
+  .nocturne-page { grid-template-columns: minmax(0, 1fr); }
+  .nocturne-copy { padding: 1.6em 7%; }
+  .proof-art svg { width: min(95%, 39svh); }
+  .nocturne-copy h2 { font-size: clamp(3.25rem, 14vw, 4.6rem); }
+  .nocturne .fold { margin-top: .7em; }
+  .nocturne :focus-visible { outline-color: #da682d; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .moth > svg { transition: transform .4s ease-out; }
+  .moth:is(:hover, :focus-visible) > svg { transform: rotate(-112deg) scale(1.1); }
+  .proof-art .wing { transition: transform .88s cubic-bezier(.25,.63,.18,1); }
+  .dark .firmament { animation: moonrise 1.4s ease-out; }
+  .nocturne[open] { animation: unseal .42s cubic-bezier(.25,.76,.16,1); }
+  @keyframes moonrise { from { opacity: 0; transform: rotate(-10deg); } }
+  @keyframes unseal { from { opacity: 0; transform: scale(.95) translateY(15px); } }
+}

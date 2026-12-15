@@ -92,6 +92,8 @@ paths = [
     "fonts/instrument/OFL",
     "inside.js",
     "ui.js",
+    "noite.css",
+    "noite.js",
     "exposicao.js",
     "flor.js",
     "flor.svg",
@@ -125,4 +127,4 @@ if args.private_media:
     for name in [photo] + [item["name"] for item in captures]:
         copyfile(args.private_media / name, output / name)
         paths.append(name)
-print(f"R23 • {len(paths)} arquivos • {output}")
+print(f"R24 • {len(paths)} arquivos • {output}")

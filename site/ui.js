@@ -6,14 +6,13 @@ function setTheme(dark) {
   document.documentElement.classList.toggle("dark", dark);
   theme.setAttribute("aria-pressed", dark);
 }
-try {
-  setTheme(localStorage.getItem("theme") === "dark");
-} catch {}
+setTheme(document.documentElement.classList.contains("dark"));
 theme.hidden = toggle.hidden = false;
 theme.addEventListener("click", () => {
   setTheme(!document.documentElement.classList.contains("dark"));
   try {
-    localStorage.setItem("theme", document.documentElement.className);
+    sessionStorage.removeItem("light-study");
+    localStorage.setItem("theme", theme.getAttribute("aria-pressed") === "true" ? "dark" : "light");
   } catch {}
 });
 

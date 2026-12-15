@@ -12,8 +12,22 @@
       name="description"
     />
     <title>Heuller Richard — Sites e direção criativa</title>
+    <script>
+      try {
+        if (new URLSearchParams(location.search).get("luz") === "noite") {
+          sessionStorage.setItem("light-study", "dark");
+          const address = new URL(location.href);
+          address.searchParams.delete("luz");
+          if (location.protocol !== "file:") history.replaceState(history.state, "", address);
+        }
+        if ((sessionStorage.getItem("light-study") || localStorage.getItem("theme")) === "dark")
+          document.documentElement.classList.add("dark");
+      } catch {}
+    </script>
+    <link href="noite.css" rel="stylesheet" />
     <link href="style.css" rel="stylesheet" />
     <script defer src="ui.js"></script>
+    <script defer src="noite.js"></script>
     <script defer src="correio.js"></script>
     <script defer src="exposicao.js"></script>
   </head>
@@ -66,6 +80,64 @@
         <figure class="art">
           <div class="plate">
             <div aria-hidden="true" class="orbit"><span></span><span></span></div>
+            <svg class="firmament" viewBox="0 0 500 500" fill="none" aria-hidden="true">
+              <defs>
+                <path id="sparkle" d="M0-12Q1-1 9 0Q1 1 0 12Q-1 1-9 0Q-1-1 0-12" fill="#ffe19a"/>
+                <g id="wing" stroke="#231b41" stroke-width="2.5" stroke-linejoin="round">
+                  <!-- Asa posterior, cauda e ocelo. -->
+                  <path fill="#ff6426" d="M8-21C55-36 113-24 153 17Q157 42 137 51Q131 78 103 78Q85 96 68 86C42 106 47 150 81 157Q33 163 29 109Q26 87 17 63L7 22Z"/>
+                  <path fill="#281c4d" d="M11 5L148 10Q151 42 128 48Q126 68 101 68Q80 86 69 73Q36 85 43 125Q29 102 27 74L13 32Z"/>
+                  <path fill="#ffbe36" d="M12 10L140 4Q137 34 111 39Q114 57 83 60Q68 71 57 60Q38 63 32 83Q35 56 12 40Z"/>
+                  <path fill="#ee4526" d="M17 12L113 11Q114 30 83 46Q49 65 17 32Z"/>
+                  <path stroke="#ffe6a0" stroke-width="2" d="M42 76L20 21M61 62L24 16M86 67L29 12M113 51L27 8M137 34L31 4"/>
+                  <circle cx="75" cy="33" r="25" fill="#211c47"/>
+                  <circle cx="75" cy="33" r="17" fill="#495cff" stroke="#ffdf6f" stroke-width="3"/>
+                  <circle cx="75" cy="33" r="9" fill="#18163b"/>
+                  <path stroke="#fff4cb" stroke-width="4" d="M65 30Q71 20 79 23"/>
+                  <!-- Asa anterior com nervuras e faixas de tinta. -->
+                  <path fill="#ffedb7" d="M5-28C43-75 103-116 205-103C192-81 198-47 177-34Q177-8 154-7Q148 15 126 10Q110 25 86 12Q65 23 49 10L12 20Z"/>
+                  <path fill="#34215e" d="M8-21Q82-109 201-101Q183-83 188-63Q170-27 161-31Q165-14 146-15Q134 7 117 0Q97 14 81 4Q66 15 49 4L12 18Z"/>
+                  <path fill="#ff732f" d="M9-21C49-72 120-101 191-100Q161-91 158-63Q139-45 141-36Q126-38 117-12Q99-19 85-6Q66-14 54 0L9 17Z"/>
+                  <path fill="#ffbd32" d="M16-24Q72-88 169-95Q121-74 112-38Q91-42 77-19Q50-20 21-4Z" stroke="none"/>
+                  <path fill="none" stroke="#ad3329" stroke-width="1.8" d="M15-19Q59-55 116-78M15-15Q67-50 132-68M13-11L146-53M14-8L131-37M14-4L112-20M11 1L83-4M10 5L56 2"/>
+                  <path fill="#fff0bb" d="M69-35Q113-58 150-87Q120-53 119-25L109-33L83-12L83-27L54-10Z"/>
+                  <path fill="none" stroke="#ffbe32" stroke-width="3" d="M46-50Q117-101 188-99"/>
+                  <path fill="#4e70ff" stroke="none" d="M187-94L167-65L179-66ZM177-61L148-34L165-37ZM150-28L129-14L144-13ZM118-10L98-2L113-2ZM65 4L78-3L81 2Z"/>
+                  <path fill="none" stroke="#fff3db" stroke-width="4" stroke-linecap="round" d="M181-55L180-54M159-30L157-29M129-8L127-8M94 1H91"/>
+                  <path fill="none" stroke="#ffe19a" stroke-linecap="round" d="M5-43Q19-87 51-99M14-64L11-80M19-71L19-89M24-78L27-96M33-86L37-100M19-68L33-69M26-78L43-79M34-86L51-88"/>
+                </g>
+                <g id="thorax" stroke="#181530" stroke-width="2.5">
+                  <path fill="#281c4d" d="M-12-12Q-20 46 0 81Q20 46 12-12Z"/>
+                  <path fill="none" stroke="#ffbd32" stroke-width="5" d="M-13 15Q0 23 13 15M-12 29Q0 37 12 29M-9 44Q0 52 9 44M-6 58Q0 65 6 58"/>
+                  <circle cy="-42" r="10" fill="#ffe9ad"/>
+                  <path fill="#ff8230" d="M-15-32Q0-45 15-32L10-26L17-23L11-18L15 0L0 15L-15 0L-11-18L-17-23L-10-26Z"/>
+                  <path fill="#fff0a4" d="M0-35L8-24L0 0L-8-24Z"/>
+                </g>
+              </defs>
+              <g stroke="#8798df" stroke-width=".85">
+                <circle cx="250" cy="250" r="238" stroke-dasharray="1 7"/>
+                <path d="M62 91Q137 4 249 0M493 309Q453 449 313 492" stroke="#ffdc83"/>
+                <path d="M15 70L64 31L102 43M396 457L456 421L481 451" opacity=".6"/>
+              </g>
+              <g fill="#bdccfa">
+                <circle cx="64" cy="31" r="2.5"/><circle cx="102" cy="43" r="2"/>
+                <circle cx="19" cy="144" r="2"/><circle cx="138" cy="8" r="1.5"/>
+                <circle cx="343" cy="6" r="2"/><circle cx="472" cy="71" r="2"/>
+                <circle cx="481" cy="451" r="2"/><circle cx="456" cy="421" r="2.5"/>
+                <circle cx="355" cy="487" r="1.7"/><circle cx="112" cy="477" r="2"/>
+                <circle cx="38" cy="401" r="2"/><circle cx="82" cy="489" r="1.7"/>
+              </g>
+              <use href="#sparkle" x="15" y="70"/><use href="#sparkle" x="396" y="457"/>
+              <use href="#sparkle" transform="translate(495 147) scale(.7)"/>
+              <use href="#sparkle" transform="translate(40 468) scale(.55)"/>
+              <path fill="#ffe5a4" d="M81 411A25 25 0 1 0 108 443A25 25 0 0 1 81 411Z"/>
+            </svg>
+            <button class="moth" type="button" aria-haspopup="dialog" aria-label="Descobrir a mariposa" hidden>
+              <svg aria-hidden="true" viewBox="-212 -160 424 330">
+                <g transform="scale(-1 1)"><use class="wing" href="#wing"/></g>
+                <use class="wing" href="#wing"/><use href="#thorax"/>
+              </svg>
+            </button>
             <div class="instrument">
               <img
                 alt="Flor de 34 pétalas vermelhas, laranja e azuis com nervuras finas"
@@ -345,6 +417,36 @@
         ><a href="#topo">Voltar ao topo ↑</a>
       </nav>
     </footer>
+    <dialog class="nocturne" aria-labelledby="nocturne-title" aria-describedby="nocturne-text">
+      <div class="nocturne-page">
+        <button type="button" autofocus class="close-proof" aria-label="Fechar gravura">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></svg>
+        </button>
+        <div class="proof-art">
+          <svg viewBox="-260 -242 520 484" aria-hidden="true" fill="none">
+            <circle r="181" stroke="#9aacf0" stroke-dasharray="1 6"/>
+            <circle r="192" stroke="#8f9fde" stroke-width=".85"/>
+            <circle r="151" fill="#ffcb56"/>
+            <circle r="145" fill="#ffe9b7"/>
+            <path d="M-143-133L-106-168L-59-167M117 144L157 154L194 98" stroke="#8fa3dc"/>
+            <circle cx="-106" cy="-168" r="3" fill="#ffe9b7"/><circle cx="157" cy="154" r="2.5" fill="#ffe9b7"/>
+            <use href="#sparkle" x="-143" y="-133"/><use href="#sparkle" x="194" y="98"/>
+            <use href="#sparkle" x="156" y="-164"/><use href="#sparkle" x="-179" y="147"/>
+            <g transform="translate(0 -8)">
+              <g transform="scale(-1 1)"><use class="wing" href="#wing"/></g>
+              <use class="wing" href="#wing"/><use href="#thorax"/>
+            </g>
+          </svg>
+        </div>
+        <div class="nocturne-copy">
+          <p class="byline">Gravura noturna</p>
+          <h2 id="nocturne-title">Mariposa<i>.</i></h2>
+          <p id="nocturne-text">De dia, o beija-flor. À noite, esta visita de asas quietas. Repare nos dois olhos azuis. Quando ela fecha as asas, os dois se escondem.</p>
+          <button class="fold" type="button">Fechar as asas</button>
+          <a href="#sobre">Encontrar o beija-flor <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </dialog>
     <script src="flor.js"></script>
   </body>
 </html>

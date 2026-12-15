@@ -12,6 +12,12 @@
       name="description"
     />
     <title>Álbum de gravuras · heuller.</title>
+    <script>
+      try {
+        if ((sessionStorage.getItem("light-study") || localStorage.getItem("theme")) === "dark")
+          document.documentElement.classList.add("dark");
+      } catch {}
+    </script>
     <link href="style.css" rel="stylesheet" />
     <script defer src="ui.js"></script>
     <link href="gravuras.css" rel="stylesheet" />

@@ -12,6 +12,12 @@
       name="description"
     />
     <title>Sobre Heuller · heuller.</title>
+    <script>
+      try {
+        if ((sessionStorage.getItem("light-study") || localStorage.getItem("theme")) === "dark")
+          document.documentElement.classList.add("dark");
+      } catch {}
+    </script>
     <link href="style.css" rel="stylesheet" />
     <link href="inside.css" rel="stylesheet" />
     <link href="pratica.css" rel="stylesheet" />
