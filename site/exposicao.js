@@ -182,15 +182,50 @@ articles.forEach((article) => {
 });
 document.fonts.ready.then(schedule);
 modes.hidden = false;
-modes.querySelectorAll("button").forEach((button, index, buttons) => {
+// O modo pertence a esta entrada no histórico. Uma visita nova começa na Exposição.
+const buttons = modes.querySelectorAll("button");
+const links = Array.from(gallery.querySelectorAll(".cover, .study"), (link) => [
+  link,
+  link.getAttribute("href"),
+]);
+function setMode(list) {
+  buttons.forEach((button, i) => button.setAttribute("aria-pressed", (i === 1) === list));
+  gallery.classList.toggle("list", list);
+  for (const [link, path] of links) link.setAttribute("href", list ? path + "?via=indice" : path);
+  layout();
+}
+buttons.forEach((button, i) => {
   button.addEventListener("click", () => {
     if (button.getAttribute("aria-pressed") === "true") return;
-    buttons.forEach((item) => item.setAttribute("aria-pressed", item === button));
-    gallery.classList.toggle("list", index === 1);
-    layout();
+    const list = i === 1;
+    setMode(list);
+    const url = new URL(location.href);
+    if (list) url.searchParams.set("modo", "indice");
+    else url.searchParams.delete("modo");
+    if (url.protocol !== "file:") history.replaceState(history.state, "", url);
   });
 });
-layout();
+setMode(new URLSearchParams(location.search).get("modo") === "indice");
+gallery.addEventListener("click", (event) => {
+  const link = event.target.closest(".study, .cover");
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const work = articles.find((item) => item.querySelector(".study").href === link.href);
+  if (work) history.replaceState({ ...history.state, work: work.id }, "");
+});
+window.addEventListener("pageshow", () => {
+  const target = history.state?.work || location.hash.slice(1);
+  const work = articles.find((item) => item.id === target);
+  if (!work) return;
+  // O navegador repõe a rolagem logo após pageshow. Só então conferir a posição.
+  requestAnimationFrame(() => {
+    const study = work.querySelector(".study");
+    study.focus({ preventScroll: true });
+    const rect = study.getBoundingClientRect();
+    if (rect.top < 0 || rect.bottom > innerHeight)
+      work.scrollIntoView({ block: "center", behavior: "instant" });
+  });
+  if (history.state?.work) history.replaceState({ ...history.state, work: null }, "");
+});
 covers.forEach(prepare);
 
 // Um caderno aberto visto de perfil. Cada serviço desloca as folhas.

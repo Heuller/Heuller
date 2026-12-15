@@ -216,7 +216,8 @@ h1 svg {
 .offer {
   font-size: clamp(18px, 1.68vw, 30px);
   letter-spacing: -0.037em;
-  color: var(--muted);
+  color: var(--ink);
+  font-weight: 620;
 }
 .button,
 a.live {

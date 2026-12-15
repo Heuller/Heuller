@@ -44,11 +44,14 @@
               Como mostrar o que uma confeiteira ensina com as mesmas imagens que usaria para vender seus
               doces?
             </p>
-            <a class="live" href="https://umgoledegabi.vercel.app/"
-              >Visitar site publicado
-              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-                <path d="M4 20 20 4M5 4h15v15"></path></svg
-            ></a>
+            <div class="case-links">
+              <a class="button" href="#contexto">Ler o estudo <span aria-hidden="true">↓</span></a
+              ><a class="live" href="https://umgoledegabi.vercel.app/"
+                >Visitar site publicado
+                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                  <path d="M4 20 20 4M5 4h15v15"></path></svg
+              ></a>
+            </div>
           </div>
           <figure class="case-visual" style="view-transition-name: gabi">
             <img alt="" height="600" src="gabi.svg" width="800" />
@@ -71,16 +74,42 @@
       </section>
       <section class="prose" aria-labelledby="contexto">
         <div class="wrap context">
-          <div><h2 id="contexto">Da vitrine ao caderno de cozinha.</h2></div>
-          <div>
-            <p>
-              O trabalho de Gabriela passa pela confeitaria, pela panificação e pela consultoria de cozinha.
-              Na vitrine, a torta pronta chama a atenção. Na aula, interessa também o caminho até ela.
-            </p>
-            <p>
-              Organizei o site em torno do que Gabriela ensina. A galeria aproxima cada produção das técnicas
-              que o visitante pode explorar.
-            </p>
+          <div class="lesson">
+            <svg class="cherries" aria-hidden="true" viewBox="0 0 144 117" fill="none">
+              <defs>
+                <pattern
+                  id="hatch"
+                  patternUnits="userSpaceOnUse"
+                  width="4"
+                  height="4"
+                  patternTransform="rotate(37)"
+                >
+                  <path d="M1 0v4" stroke="#69112e" stroke-width="1.6" />
+                </pattern>
+                <g id="cherry">
+                  <path fill="#fe3e32" d="M1-20C9-20 22-31 29-13S26 24 5 30C-11 35-31 17-29-3S-12-24 1-20Z" />
+                  <path fill="url(#hatch)" d="M15-23C42-21 36 26 5 30C-7 32-21 25-26 11Q17 31 15-23" />
+                  <path stroke="#702042" stroke-width="2.4" d="M-5-17Q0-9 9-16" />
+                  <path fill="#fff3ca" d="M-20-2Q-19-15-9-14Q-5-12-10-8L-16 0Q-20 3-20-2" />
+                  <circle cx="-18" cy="6" r="2.7" fill="#fff3ca" />
+                </g>
+              </defs>
+              <use href="#cherry" transform="translate(36 71) rotate(-16)" />
+              <use href="#cherry" transform="translate(102 82) rotate(12)" />
+              <path
+                d="M31 57Q72 39 82 9Q82 36 105 68"
+                stroke="#448612"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <path fill="#76ad11" d="M81 10Q109-5 140 27Q98 34 81 10" />
+              <path
+                d="M83 11L131 24M102 16L111 12M110 19L125 17M96 14L104 23M109 18L117 26"
+                stroke="#204c2d"
+                stroke-width="1.6"
+              />
+            </svg>
+            <h2 id="contexto">O que uma torta ensina<i>?</i></h2>
           </div>
           <template id="registro"
             ><figure class="record">
@@ -92,7 +121,8 @@
                 alt="Torta com morangos, cerejas e mirtilos num prato rosa."
               />
               <figcaption>
-                Fotografia do repertório de Gabriela<button hidden aria-haspopup="dialog">
+                <span>Foto do acervo de Gabriela · Torta de frutas</span
+                ><button hidden aria-haspopup="dialog">
                   Ampliar
                   <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
                     <path d="M4 20 20 4M5 4h15v15" />
@@ -100,6 +130,19 @@
                 </button>
               </figcaption></figure
           ></template>
+          <div>
+            <p>
+              Na vitrine, a torta pronta chama a atenção. Na aula, o olhar se detém no ponto do creme e na
+              disposição das frutas.
+            </p>
+            <p>
+              Gabriela ensina confeitaria e panificação e dá consultoria em cozinha. Organizei a galeria para
+              que cada foto fosse uma porta de entrada para as técnicas que ela ensina.
+            </p>
+            <a class="lesson-link" href="#tecnica"
+              >Como organizei a galeria <span aria-hidden="true">↓</span></a
+            >
+          </div>
         </div>
       </section>
       <section class="decisions" aria-labelledby="decisoes">
@@ -182,7 +225,7 @@
             <article>
               <span class="index">02</span>
               <div>
-                <h3>Do preparo à técnica</h3>
+                <h3 id="tecnica">Do preparo à técnica</h3>
                 <p>
                   Quem abre a galeria pode filtrar o repertório e ampliar uma produção para ler sobre ela.
                   Separei as imagens por origem para preservar o contexto de cada registro.
@@ -259,7 +302,7 @@
     </main>
     <footer class="case-footer">
       <nav aria-label="Outros projetos" class="wrap">
-        <a href="index.html#projetos">← Projetos</a><a href="braghin.html">Carlos Braghin →</a>
+        <a href="index.html#obra0">← Projetos</a><a href="braghin.html">Carlos Braghin →</a>
       </nav>
     </footer>
   </body>

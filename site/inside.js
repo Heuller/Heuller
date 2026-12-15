@@ -1,3 +1,10 @@
+// Só os estudos abertos pelo Índice oferecem esse caminho de volta.
+const returnLink = document.querySelector(".case-footer a");
+if (returnLink && new URLSearchParams(location.search).get("via") === "indice") {
+  returnLink.search = "?modo=indice";
+  returnLink.textContent = "← Índice";
+}
+
 // Um link vindo da capa pode apontar diretamente a um serviço fechado.
 function showService() {
   const target = document.getElementById(location.hash.slice(1));
@@ -110,6 +117,8 @@ if (record && typeof HTMLDialogElement !== "undefined") {
     original.style.cursor = zoom.hidden ? "default" : "zoom-in";
   }
   function show() {
+    // Ao abrir pela foto, dê ao diálogo a mesma origem de teclado do botão.
+    openButton.focus({ preventScroll: true });
     dialog.showModal();
     updateZoom();
   }
@@ -132,6 +141,5 @@ if (record && typeof HTMLDialogElement !== "undefined") {
   });
   dialog.addEventListener("close", () => {
     if (dialog.classList.contains("zoom")) toggleZoom();
-    openButton.focus({ preventScroll: true });
   });
 }
