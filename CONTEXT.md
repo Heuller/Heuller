@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R19 · 05 · Revisão integrada** — Branch preview/r19-estudos · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-bj5uedia6-heullers-projects.vercel.app/caderno.html). Ver AUDITORIA-R19.md.
+**Atualização 2026-12-15 · R20 · 01 · Sobre e a pesquisa** — Branch preview/r20-internas · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-b68p43ofd-heullers-projects.vercel.app/sobre.html#pratica). Ver AUDITORIA-R20.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -278,3 +278,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - Ramo e nervuras em Jackeline, escolha de Carlos estável em 13 larguras. Caderno com quatro capturas e dois vídeos. Os 31 arquivos da exportação completa foram comparados à candidata. Registro técnico em AUDITORIA-R19.md.
 - Na simulação local, LCP mediano passou de 700 para 856 ms em Carlos e de 640 para 696 ms em Jackeline. Transição cancelada intermitentemente na automação rápida de Contato. Teste de links separado da troca de movimento. Sem envio real. Falta avaliação em aparelhos físicos e leitores de tela.
 - Próximo passo de direção, revisar os dois estudos em conjunto com Gabi. Sem merge, alteração da produção ou liberação da indexação nesta rodada.
+
+## 2026-12-15 · R20 · 01 · Sobre e a pesquisa
+
+- 49fb3ad06b161948c8f0223226ccde40ebe295bf · dpl_H1gBiSZYKZcSLfLJfX1qvd7mSoC2 · https://heuller-b68p43ofd-heullers-projects.vercel.app/sobre.html#pratica · READY. Os 32 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Base c26f02f da R19. Sobre recebeu uma gravura de laranja e um ensaio com ligação direta à fotografia de Gabi em #pratica. O segundo vínculo chega a #tecnica. Mantidos Intervalo e a trajetória.
+- Verificações em Chromium, 12 larguras, axe em dois temas, movimento e teclado. A seguir, Serviços e Contato.
