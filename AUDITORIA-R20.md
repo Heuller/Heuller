@@ -19,3 +19,11 @@ Na R19, as seis áreas fechadas mostravam número e nome. Para distinguir uma en
 A consulta ao [GOV.UK Design System, Accordion](https://design-system.service.gov.uk/components/accordion/) em 15/12/2026 orientou a escolha de quais informações deixar visíveis. Mantivemos details e summary sem persistir escolhas. Os exemplos ocupam mais espaço. Em 390 px, com todas as áreas fechadas, a abertura do método passou de 1501 para 1990 px a partir do topo. O atalho Método continua na abertura. Verificar em uso se a comparação ganha clareza suficiente para justificar esse espaço.
 
 Corrigida a quebra no meio de “complementares” observada em 1366 px. Testamos o primeiro grupo aberto, temas, dimensões e regras do axe-core, os seis atalhos da capa, teclado, múltiplas áreas e navegação sem JavaScript. Os arquivos específicos são servicos.html e oficina.css.
+
+## 03 · Contato
+
+A primeira ação da R19 usava o mesmo peso do Instagram e o roteiro terminava em um formulário branco. Agora o canal principal tem uma faixa de cor própria. O início do link permaneceu a 374 px do topo em 390 px e a 575 px em 1366 px. A gravura Correio foi preservada. As listras da folha retomam o correio aéreo e o papel aparece mais alto no envelope quando a pessoa revisa o texto. A animação reversível de 750 ms reage à mudança de estado, sem indicar envio. Em movimento reduzido, a mudança é imediata. A versão escura preserva o contraste entre a folha e a mesa.
+
+Mantidos os dois canais sem script, a seleção por área e os avisos junto aos campos, com base nas orientações de [notificações de formulário da WAI](https://www.w3.org/WAI/tutorials/forms/notifications/) consultadas em 15/12/2026. O roteiro permanece opcional, inteiramente local até a ação da pessoa. Contato não grava o texto no histórico de navegação. O arquivo de configuração dos canais permanece fora do Git.
+
+tools/contact.py passou em 390 e 1280 px, com simulações de cópia, falha de cópia, restauração e abertura do aplicativo interceptada. tools/practice.py percorreu as três páginas em 390 e 1366 px e verificou a interrupção das animações. Capturas da revisão em 320, 390 e 1366 px, nos dois temas. Sem mensagem real.
