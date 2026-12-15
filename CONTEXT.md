@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R23 · 02 · Olhar de perto** — Branch preview/r23-maracuja · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-8mcsisepb-heullers-projects.vercel.app/gravuras.html#maracuja). Ver AUDITORIA-R23.md.
+**Atualização 2026-12-15 · R23 · 03 · Maracujá e a lupa** — Branch preview/r23-maracuja · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-4ivoa3cdf-heullers-projects.vercel.app/caderno.html). Ver AUDITORIA-R23.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -358,3 +358,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - f5cdd3fbdfd6acd310431329c698ba1a5de54987 · dpl_HbPPRUtb91FzVyd5Wd4LKk3LAVDX · https://heuller-8mcsisepb-heullers-projects.vercel.app/gravuras.html#maracuja · READY. Os 43 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
 - Maracujá entrou no álbum como prancha 10. A lupa de 2,6 vezes percorre as dez gravuras por toque, ponteiro e teclado. Verificados retorno, tema, troca de prancha, controles nos links diretos e impressão A4.
 - Próxima etapa de revisão integrada, com atenção à chegada pelo Índice. Gravar o método e a lupa para o caderno de avaliação.
+
+## 2026-12-15 · R23 · 03 · Maracujá e a lupa
+
+- 19df9dd1b5c2613de7d5cb165f70a9a5047c94a1 · dpl_F2SCYCBBgGZybL2YzQXsgZTF32p1 · https://heuller-4ivoa3cdf-heullers-projects.vercel.app/caderno.html · READY. Os 48 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Caderno com vídeos de Meu método em 390 × 844 e da lupa em 1280 × 850. Abrir index.html#metodo e gravuras.html#maracuja. As dez páginas do álbum foram conferidas no PDF A4. A chegada direta por âncora agora é imediata. Corrigida a medição da volta do avião em tools/flight.py sem alterar o voo.
+- Oito páginas, 53 destinos, axe, texto a 200%, ida e volta na exposição, álbum, voo, movimento reduzido e leitura sem scripts conferidos. Ver AUDITORIA-R23.md. Próxima validação com Heuller e em aparelhos físicos, Safari e leitor de tela. Sem merge ou publicação. R15 e noindex mantidos.
