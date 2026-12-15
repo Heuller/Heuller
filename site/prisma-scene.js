@@ -45,3 +45,31 @@
   // Arrival is intentionally still: preserve the shared sheet transition. Replay is explicit.
   configure();
 })();
+
+// P3.1: a one-shot analytical reading of the synthetic garment, not an actual scan.
+(() => {
+  const figure=document.querySelector(".prisma-specimen"),svg=figure?.querySelector(".specimen-art"),button=figure?.querySelector(".spec-replay");
+  if(!svg||!button||!Element.prototype.animate||!window.IntersectionObserver)return;
+  const still=matchMedia("(prefers-reduced-motion: reduce)");
+  let effects=[],seen=false,visible=false;
+  function stop(){for(const a of effects)a.cancel();effects=[];}
+  function play(){
+    stop();if(still.matches||document.hidden)return;
+    const animate=(el,frames,duration,delay=0,easing="cubic-bezier(.2,.65,.2,1)")=>{if(el)effects.push(el.animate(frames,{duration,delay,easing,fill:"backwards"}));};
+    animate(svg.querySelector(".spec-sweep"),[{opacity:0,transform:"translateY(0px)"},{opacity:.85,transform:"translateY(20px)",offset:.12},{opacity:.85,transform:"translateY(285px)",offset:.86},{opacity:0,transform:"translateY(320px)"}],1450,0,"linear");
+    const groups=[...svg.querySelectorAll(".spec-call")];
+    groups.forEach((g,i)=>{
+      const delay=650+i*440;
+      animate(g,[{opacity:0},{opacity:1}],440,delay);
+      animate(g.querySelector(".spec-leader"),[{strokeDasharray:"1",strokeDashoffset:1},{strokeDasharray:"1",strokeDashoffset:0}],440,delay);
+    });
+  }
+  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting&&entry.intersectionRatio>=.42;if(visible&&!seen&&!still.matches&&!document.hidden){seen=true;play();}else if(!visible)stop();},{threshold:.42});
+  observer.observe(svg);
+  button.addEventListener("click",()=>{seen=true;play();});
+  function configure(){stop();button.hidden=still.matches;if(!still.matches&&visible&&!seen&&!document.hidden){seen=true;play();}}
+  still.addEventListener("change",configure);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
+  window.addEventListener("pagehide",stop);
+  configure();
+})();
