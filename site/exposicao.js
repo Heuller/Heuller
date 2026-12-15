@@ -20,6 +20,7 @@ async function prepare(cover) {
     if (!response.ok || !response.headers.get("content-type")?.startsWith("image/svg+xml")) return;
     const svg = new DOMParser().parseFromString(await response.text(), "image/svg+xml").documentElement;
     if (svg.localName !== "svg" || !img.isConnected) return;
+    if (cover.dataset.motion === "espectro" && reduced.matches) return;
     svg.setAttribute("aria-hidden", "true");
     img.replaceWith(document.importNode(svg, true));
     if (cover.classList.contains("playing")) play(cover);
@@ -270,6 +271,9 @@ window.addEventListener("pageshow", () => {
       work.scrollIntoView({ block: "center", behavior: "instant" });
   });
   if (history.state?.work) history.replaceState({ ...history.state, work: null }, "");
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) covers.filter(c => c.dataset.motion === "espectro").forEach(stop);
 });
 covers.forEach(prepare);
 

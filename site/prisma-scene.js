@@ -21,14 +21,17 @@
     })();
     return loading;
   }
+  let generation=0;
   async function play() {
+    const token=++generation;
     stop();
-    if (reduced.matches || !(await prepare()) || reduced.matches || document.hidden) return;
+    if (reduced.matches || !(await prepare()) || token!==generation || reduced.matches || document.hidden) return;
     window.espectroMotion(stage.querySelector("svg"),(node,frames,duration,delay=0,easing="linear")=>{
       running.push(node.animate(frames,{duration,delay,easing,fill:"backwards"}));
     });
   }
   async function configure() {
+    ++generation;
     stop();
     replay.hidden=true;
     if (!reduced.matches && await prepare() && !reduced.matches) replay.hidden=false;

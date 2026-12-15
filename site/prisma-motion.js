@@ -37,7 +37,7 @@
       const dx = Math.cos(angle), dy = Math.sin(angle);
       const shift = (n) => `translate(${(dx*n).toFixed(3)}px,${(dy*n).toFixed(3)}px)`;
       animate(el, [{transform:shift(-56),opacity:0},
-        {transform:shift(5),opacity:isDepth?.88:1,offset:.79},
+        {transform:shift(5),opacity:isDepth ? .88 : 1,offset:.79},
         {transform:"translate(0px,0px)",opacity:1}], 660, 670+wave(i)*25+(isDepth?65:0), EASE);
     };
     blades.forEach((el,i)=>spread(el,i,false));

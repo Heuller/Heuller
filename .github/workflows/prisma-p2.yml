@@ -1,0 +1,30 @@
+name: Prisma P2 motion
+on:
+  push:
+    branches: ['preview/prisma-p2']
+permissions:
+  contents: read
+jobs:
+  motion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Static validation and extensible export
+        run: |
+          node --check site/prisma-motion.js
+          node --check site/prisma-scene.js
+          node --check site/exposicao.js
+          python tools/prisma_p0.py
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python tools/prisma_p2.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p2-frames
+          path: p2-evidence/
+          if-no-files-found: warn
