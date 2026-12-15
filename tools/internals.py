@@ -46,6 +46,15 @@ with sync_playwright() as api:
             assert page.locator(".engraving").evaluate(
                 "e=>e.getAnimations({subtree:true}).length>0"
             )
+            detail = ".steam path" if slug == "sobre" else ".top-plate ellipse"
+            assert page.locator(detail).last.evaluate("e=>e.getAnimations().length > 0")
+            page.locator(".prints").evaluate(
+                'el=>el.scrollIntoView({block:"center", behavior:"instant"})'
+            )
+            page.wait_for_function(
+                "document.querySelectorAll('.prints img').length === 3 && "
+                "Array.from(document.querySelectorAll('.prints img')).every(e=>e.getAnimations().length)"
+            )
             page.emulate_media(reduced_motion="reduce")
             page.wait_for_selector(".again", state="hidden")
             assert page.locator(".engraving").evaluate(

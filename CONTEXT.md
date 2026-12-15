@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · Estudo de Floração em avaliação** — [Plano visual atualizado](https://github.com/Heuller/Heuller/blob/main/PLANO-VISUAL.md#floração-e-o-movimento-das-pétalas) · [R15 pública](https://heuller-iota.vercel.app/) · [Plano geral](https://github.com/Heuller/Heuller/blob/main/ROADMAP.md). O estudo Desdobramento é independente do site. Contato segue como próxima funcionalidade. Produção e noindex preservados.
+**Atualização 2026-12-15 · R23 · 03 · Maracujá e a lupa** — Branch preview/r23-maracuja · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-4ivoa3cdf-heullers-projects.vercel.app/caderno.html). Ver AUDITORIA-R23.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -189,3 +189,178 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - PLANO-VISUAL.md atualizado em main, commit 6bd0831cbe9438ebd79a07a42b3092beffa6f0c6. Nenhuma mudança em site/, nos serviços de hospedagem ou na indexação. Referência em produção 226fff7, sem novo deploy. O estudo Desdobramento conserva 34 pétalas, 13 nervuras, passo 2,4 rad e duração 3,2 s. Aplica projeção ortográfica em Canvas 2D, dobra progressiva a partir da base, torção, defasagem e sombreamento.
 - Materiais da conversa fora do GitHub público, Floracao-Estudo.html com fonte local e comparador sincronizado, Floracao-Desdobramento.mp4 em 1080 × 1080 a 30 fps com 123 quadros e Heuller-Plano-Visual-Floracao.pdf com 8 páginas. Comparador testado isoladamente em Chromium, larguras 320, 390, 768 e 1366 px, controle de tempo, pausa e término, teclado, tema escuro e mudança para movimento reduzido. Vídeo decodificado integralmente e páginas do PDF inspecionadas.
 - Pendente avaliar com Heuller a abertura e o estado final. A amostra combina geometria, cor e tempo. Isolar as variáveis antes de eventual teste na composição da capa. A integração, os gestos da capa, a versão de contingência e o desempenho em aparelhos físicos continuam por validar. Sem autorização de substituição ou publicação.
+
+## 2026-12-15 · R16 Desdobramento integrado à capa
+
+- Heuller gostou do estudo e autorizou aplicar a nova flor. Implementação 501fb3370b688f1ece54700cc0d0e9f891bfe317 sobre afe71e9ecbdc99daf3a0c21470d351c452c65a7e em preview/r16-floracao. A solicitação foi interpretada como integração à capa. A confirmação de merge e publicação no domínio foi solicitada separadamente conforme README.
+- Entre os 22 arquivos da versão completa, apenas site/flor.js e site/flor.svg mudaram. Mesma geometria do estudo, abertura de 3,2 s em camadas, gesto horizontal, toque, Enter, espaço, repetição, pausa fora da tela, repouso e preferência por movimento reduzido. O SVG de contingência é gerado pelo mesmo modelo. Acrescentados tools/flower-svg.mjs e tools/flower.py, atualizados tools/portable.py, README, DESIGN e PLANO-VISUAL.
+- Prévia Vercel READY, https://heuller-jabwja87a-heullers-projects.vercel.app/ · dpl_HrtcCrzP2QrFPQgcy4qZubnXa1SJ. Os 22 arquivos conferem por SHA-256 via API. Acesso anônimo redirecionado com 302, sem inspeção autenticada pelo navegador. Produção R15 confirmada em dpl_B8X7Na9P8Kj3eTZsdYEyp1BHvxR9. Sem edição de domínio, acesso ou indexação.
+- Em Chromium local, comparação direta com Floracao-Estudo.html em posição neutra a 0, 320, 1000, 1800, 2300, 2930 e 3200 ms. Desenhos idênticos nos 14 comparativos em 390 e 1366 px. Quadro final efetivo também conferido. Capturas com temas claro e escuro e sem JavaScript. Testes de pausa, retorno, gestos, redução de movimento, alternativa sem Canvas, seis páginas, 11 larguras, 29 destinos internos, axe-core nas regras selecionadas, controles temporais e interações internas. Vídeo local com tempo controlado da capa em 390 × 844 emulado, DPR 2, entregue na conversa. Desempenho em aparelhos físicos não medido.
+- Próxima decisão é a publicação da R16. Contato permanece a próxima funcionalidade do plano geral.
+
+## 2026-12-15 · R17 Contato e início do marco 1
+
+- Heuller elogiou a capa com a nova flor e pediu a revisão da atualização do Ateliê Web antes de retomar o plano. Consultado o Ateliê Web 1.7.0 e aplicado o guia R08 para repetição e recuperação de tarefas, comparação de ícones e escolha de técnica de movimento. Ver AUDITORIA-R17.md e DESIGN.md na branch de trabalho.
+- Heuller indicou WhatsApp e Instagram para exibição no site. WhatsApp primeiro pela ordem informada, Instagram alternativo. Os valores entram por configuração JSON externa em tools/portable.py com --contact. Não versionar o arquivo nem o HTML com os canais preenchidos. Usar também --private-media com os três originais autorizados. Ver README da R17.
+- Implementação 53b97ee998fa3cd7dadc0115a6aa79e655951180 em preview/r17-contato, sobre 62b4b47634032db15d61658a4db2dcfd9f543f1d. Criados Contato, a gravura de selo animado e o roteiro local. Adicionados acesso pelo menu e chamada nas seis páginas, além do encaminhamento por área nos seis serviços. Flor da R16 preservada. Atualizados testes, exportação e planos.
+- Prévia Vercel READY em https://heuller-p9gub5szv-heullers-projects.vercel.app/contato.html · dpl_DHnKRq2qZB2kSaDo4vNniDCKyyLz. Os 25 arquivos conferem por SHA-256 via API. Resposta anônima 302. Sem inspeção autenticada no navegador. Produção R15 confirmada em dpl_B8X7Na9P8Kj3eTZsdYEyp1BHvxR9. Sem mudança de acesso, domínio ou indexação.
+- Chromium local, sete páginas, 11 larguras, 32 destinos internos e regras selecionadas do axe-core. Testados os estudos, páginas internas, flor e Contato. Em 390 e 1280 px, roteiro, revisão, troca de área, recuperação de texto, vazio, mensagem longa, cópia negada e permitida em simulação, destinos sem JavaScript e redução de movimento. Capturas da página em celular emulado e computador entregues fora do repositório.
+- O teste interceptou a abertura do WhatsApp. Nenhum envio realizado nem recebimento confirmado. Próximos passos incluem abrir os canais em aparelhos reais, confirmar o recebimento de uma mensagem com autorização, revisar credenciais e escopo e concluir a auditoria do marco 1. Aguardar aceite de Heuller para merge e produção. A liberação dos buscadores é uma decisão separada.
+
+## 2026-12-15 · R18 · Início da auditoria visual
+
+- Heuller autorizou avançar automaticamente de uma rodada à próxima, com prévia ao fim de cada uma e manutenção contínua desta memória. Aplicar PLANO-VISUAL.md na ordem. Variantes ficam em avaliação até a revisão de Heuller. Sem autorização de publicação, indexação, mensagens de teste ou pesquisa com terceiros.
+- Base 8060dc1f39e99e34237030b610f8c8a3b6c5d558. A exportação completa confere com os arquivos da R17 já verificados na Vercel. Incluímos a sétima página, Contato. A primeira comparação editorial será em Gabi. A próxima ação é documentar a leitura da versão atual.
+
+## 2026-12-15 · R18 · 01 · Primeira leitura
+
+- 08cff074934de184b6bc51900368aefa8dfd68b1 · dpl_6KyeQuavCXPefjTJpsbaF7ws2VDC · https://heuller-haeo8xxkn-heullers-projects.vercel.app/caderno.html · READY. Os 54 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Fixada R17 completa. AUDITORIA-R18.md reúne a medição dos títulos e da oferta. Caderno interativo com 28 capturas das sete páginas em dois temas e tamanhos. Fluxo e animação ainda precisam de ensaios separados.
+- Próxima etapa autorizada, testar retorno pela Exposição e pelo Índice, foco, método, leitura de Gabi e passagem para Serviços e Contato.
+
+## 2026-12-15 · R18 · 02 · Jornadas
+
+- d23bfa0f936331312b70ada6e832fcacb5ed00dd · dpl_G5RR1fqJTEo9gT3whiina7kFSUSW · https://heuller-h7fr52i75-heullers-projects.vercel.app/caderno.html · READY. Os 30 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Evidências e rotas em AUDITORIA-R18.md. Voltar de Carlos pelo Índice reabriu a Exposição com Gabi em 390 e 1366 px. O rodapé também voltou ao início da coleção. Método estável, foco devolvido ao fechar fotografia, assunto recebido em Contato.
+- Próxima ação, comparar alternativas de direção para Gabi e oferta da capa. Corrigir o retorno na integração. As decisões visuais são provisórias.
+
+## 2026-12-15 · R18 · 03 · Direção de arte
+
+- 49b78f388d8d0a1d914407124ed3c7b25221dd6e · dpl_8KhumWvSgEBFwLCukAhB8jE4pHQH · https://heuller-q8gyht14x-heullers-projects.vercel.app/caderno.html · READY. Os 39 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Comparador de Gabi com a R15, opção A de legenda e opção B com foto junto à pergunta, cerejas originais e acesso à decisão de galeria. Estudo separado de ênfase na oferta da R17. Fontes, limites e critérios no relatório. Sem alteração do site de produção ou dos originais.
+- Próxima ação, integrar provisoriamente B em Gabi, revisar o fluxo de teclado e corrigir a volta aos projetos. Sem extrapolar o experimento aos outros dois casos nem presumir preferência de Heuller.
+
+## 2026-12-15 · R18 · 04 · Interface candidata
+
+- d209a8e9a4bdad4d3b31d06b94a96443cc3218f1 · dpl_Ei7baMv4QqPnRoQsoTekyMfhUY6K · https://heuller-7kzyzz3w7-heullers-projects.vercel.app/caderno.html · READY. Os 30 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Mudanças em site/gabi.html e inside.css, navegação em exposicao.js, inside.js e rodapés, vínculo em Sobre e peso da oferta em style.css. tools/visual.py verificou retorno com foco por navegador e rodapé, diálogo, aba seguinte, sete páginas em 13 larguras e limiares da pilha. Foto, gravuras dos outros casos e flor preservadas.
+- Próxima ação, resolver transbordamento na capa com espaçamento ampliado, repetir auditoria de regressão, medir em laboratório e gravar os dois modos de movimento.
+
+## 2026-12-15 · R18 · 05 · Revisão visual completa
+
+- 11517b2d0596e3f38b2d82e02c7a86def18aa7c8 · dpl_5ReViuBz4XPn2BCq3NRmNtK6uCgh · https://heuller-nx4jjvkr0-heullers-projects.vercel.app/caderno.html · READY. Os 35 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Cinco rodadas de PLANO-VISUAL.md executadas em prévias, sem merge, publicação, alteração de noindex ou envio. O caderno da etapa 05 abre as comparações e dois vídeos. A raiz da mesma prévia mostra a candidata. Os 25 arquivos do portfólio foram separados dos materiais de revisão. AUDITORIA-R18.md, README e PLANO-VISUAL atualizados. O contexto estável acompanha a branch de trabalho.
+- Correções em site/index.html e style.css para texto ampliado, menu e rolagem com teclado. tools/visual.py verificou modo, foco, volta e refluxo. Sete páginas, 13 larguras, 37 destinos, dois temas, regras selecionadas do axe-core, ensaios sem JavaScript, sem fonte e sem SVG, diálogo e teclado. Houve cancelamentos intermitentes de transição em navegação automatizada rápida. A verificação final de percursos completos passou. Medianas de LCP inicial na candidata em laboratório local de 596, 532 e 536 ms para capa, Gabi e Contato. Sem estimativas de campo.
+- Próximo passo, revisão de Heuller da oferta da capa, do estudo B em Gabi e da volta pelo Índice. Não houve aceite da proposta nem ensaio com participantes. Manter Carlos e Jackeline como referência até decidir sobre Gabi. Continuam pendentes testes físicos, leitor de tela, zoom real, confirmação de contato autorizada e decisões separadas para produção e indexação.
+
+## 2026-12-15 · R19 · Retomada dos estudos
+
+- Heuller gostou da R18 e pediu a continuidade dos refinamentos visuais. Manter o estudo B de Gabi como referência e seguir PLANO-VISUAL.md em cinco etapas com prévias protegidas. Avaliar Carlos e Jackeline individualmente. Sem pedido de merge, publicação ou mudança de indexação.
+- Base 3b025475f5aa85e29fdf552f43c8abe970a8de3d. Os 25 arquivos da exportação local conferem com a candidata R18. Próxima ação, registrar a leitura das duas páginas em ambos os temas.
+
+## 2026-12-15 · R19 · 01 · Leitura das duas páginas
+
+- b2894c9a87ead6d461c18dde4e2f80c92c517394 · dpl_JCZcwGG6MAGVbiqiPPYvbLrdhL9Q · https://heuller-17mulgac5-heullers-projects.vercel.app/caderno.html · READY. Os 34 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Os dois estudos repetem o mesmo esqueleto na R18. Aberturas medidas em 390 × 844 e 1366 × 840, dois temas, movimento reduzido. O caderno permite alternar telas e temas.
+- A seguir, revisar a passagem da capa à autoria, a abertura dos registros e a volta ao teclado.
+
+## 2026-12-15 · R19 · 02 · Autoria e ampliação
+
+- d4c3644c0c53f6810f0adb2701c4a363c1abcdf7 · dpl_574Df4EoCTp2SQ5CaMYKMMJ8T6vS · https://heuller-r7ld39e09-heullers-projects.vercel.app/caderno.html · READY. Os 34 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- A única ação na abertura levava aos sites dos clientes. Diálogos e recuperação de foco aprovados nos testes locais. Manter a ampliação original e implementar entrada explícita para a leitura.
+- A seguir, comparar a referência com um cartaz de duas entradas e uma composição com pausa gráfica entre retrato e texto.
+
+## 2026-12-15 · R19 · 03 · Cartaz e pausa
+
+- 30955c69179559f21b68c65c347be41bc0e431fb · dpl_35rPs54ZkMWHeN3pVPLtbXm8aUn3 · https://heuller-ku4j7jjls-heullers-projects.vercel.app/caderno.html · READY. Os 52 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Comparador R18 e R19 em 390 e 1366 px e dois temas. Cartaz de Carlos com Anton e três bebidas, seleção de exemplos de serviço ou bebida. Jackeline com Instrument Serif e captura integral maior, seguida de arcos. Os estudos isolados ainda não são decisões aprovadas.
+- A seguir, integrar os estudos na candidata e validar dimensões, teclado, ampliação e movimento.
+
+## 2026-12-15 · R19 · 04 · Integração dos estudos
+
+- cc084e2ef5d970a058324ad8a00bd394f9cf4a8e · dpl_DKGcQJyptNqnQXCrYQS3Tia4qqyp · https://heuller-nv3j2m7xl-heullers-projects.vercel.app/caderno.html · READY. Os 36 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Integrados site/braghin.html, jackeline.html, estudos.css, tipografia local licenciada e animações em inside.js. tools/portable.py exporta 31 arquivos completos. tools/studies.py passou nos dois tamanhos, com e sem JavaScript e sem fontes no segundo cenário. Comparação de telas em 320, 390, 761 e 1366 px.
+- Próxima ação, reduzir a repetição de arcos em Jackeline, conferir o conjunto e registrar os movimentos e a avaliação de laboratório.
+
+## 2026-12-15 · R19 · 05 · Revisão integrada
+
+- e60a7885dcd1a2b4f833c52608fc5b97d98dacda · dpl_8wRvz9LmVGE4tgkAQ5k2jv3d5yDK · https://heuller-bj5uedia6-heullers-projects.vercel.app/caderno.html · READY. Os 38 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Ramo e nervuras em Jackeline, escolha de Carlos estável em 13 larguras. Caderno com quatro capturas e dois vídeos. Os 31 arquivos da exportação completa foram comparados à candidata. Registro técnico em AUDITORIA-R19.md.
+- Na simulação local, LCP mediano passou de 700 para 856 ms em Carlos e de 640 para 696 ms em Jackeline. Transição cancelada intermitentemente na automação rápida de Contato. Teste de links separado da troca de movimento. Sem envio real. Falta avaliação em aparelhos físicos e leitores de tela.
+- Próximo passo de direção, revisar os dois estudos em conjunto com Gabi. Sem merge, alteração da produção ou liberação da indexação nesta rodada.
+
+## 2026-12-15 · R20 · 01 · Sobre e a pesquisa
+
+- 49fb3ad06b161948c8f0223226ccde40ebe295bf · dpl_H1gBiSZYKZcSLfLJfX1qvd7mSoC2 · https://heuller-b68p43ofd-heullers-projects.vercel.app/sobre.html#pratica · READY. Os 32 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Base c26f02f da R19. Sobre recebeu uma gravura de laranja e um ensaio com ligação direta à fotografia de Gabi em #pratica. O segundo vínculo chega a #tecnica. Mantidos Intervalo e a trajetória.
+- Verificações em Chromium, 12 larguras, axe em dois temas, movimento e teclado. A seguir, Serviços e Contato.
+
+## 2026-12-15 · R20 · 02 · Serviços e entregas
+
+- e0d5863773aee440b6d44771efc45f4fe7f6b897 · dpl_D19rfm4G4jsFPgoSxxJhUpXwFcvf · https://heuller-m5pe0364e-heullers-projects.vercel.app/servicos.html#principais · READY. Os 33 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Serviços tem seis novas gravuras, amostras visíveis e movimento controlado pela abertura das áreas. Os testes de links internos, seis destinos, temas, teclado e modo sem script passaram em Chromium.
+- Conferir a densidade das áreas no celular. Segue Contato, preservando os canais externos ao Git e o preparo local da mensagem.
+
+## 2026-12-15 · R20 · 03 · Correspondência
+
+- a4537c272f5bc749adaa8b40eb86634afa57c2dc · dpl_3MtXL54jQ5QTGW315Te3YvVG9JxY · https://heuller-fxt2qceb3-heullers-projects.vercel.app/contato.html · READY. Os 33 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- WhatsApp em destaque. Roteiro como correspondência, com movimento do envelope ao revisar e voltar. Mantidos selo e canais externos ao repositório. Testes de Contato e do novo percurso passaram sem envio.
+- A seguir, caderno com comparações e vídeos. Um cancelamento de transição do Chromium reapareceu em tools/visual.py na navegação da exposição. Repetir a verificação.
+
+## 2026-12-15 · R20 · 04 · Da pesquisa à conversa
+
+- 5191bc80d26d5c2a28771afedf5078124a7bec13 · dpl_FaovVAS1VDH5GyHqjqwNL2ywzzpp · https://heuller-kzbs5jxys-heullers-projects.vercel.app/caderno.html · READY. Os 48 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Caderno interativo, 12 capturas e 2 vídeos. O portfólio isolado tem 33 arquivos, idênticos à etapa 03. A versão simples tem 30. A R19 permanece como referência e nenhuma página de produção foi modificada.
+- Checagem local das sete páginas, 41 destinos, teclado, toque emulado, dois temas, zoom de texto e movimento reduzido. O teste de navegação passou ao aguardar pagereveal e o fim da transição. Em cliques automatizados rápidos houve cancelamento intermitente no Chromium. Conferir em aparelho físico e com leitor de tela. Sem envio real.
+- Próxima decisão de Heuller, revisar o conjunto, especialmente a extensão das áreas de Serviços no celular. Aguardar nova autorização para merge, produção ou mudança de indexação.
+
+## 2026-12-15 · R21 · 01 · Índice em miniatura
+
+- 7d7df0db6d4d577e1c15bb42b273de383b2e98fd · dpl_Gy8y3QbWSyPzJXzygEJmFRYfGdj8 · https://heuller-59zk3v0zr-heullers-projects.vercel.app/index.html · READY. Os 33 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- R20 aprovada, base 2f8c528. Três novos gestos no menu das sete páginas, miniaturas ilustradas no celular, traço ao focar e deslocamento do ponto entre documentos no computador.
+- Inspeção de capturas, Escape e transição. Seguem a nova gravura na capa, a reunião das ilustrações e a revisão integrada.
+
+## 2026-12-15 · R21 · 02 · Visita do beija-flor
+
+- 82679b60b0e67ac7cadd7951af5e8cba2d51fc8c · dpl_41THyBEjkk5ejqfo5TZEFeqD3qBb · https://heuller-famk98lrk-heullers-projects.vercel.app/index.html#sobre · READY. Os 34 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Gravura original Visita em index.html#sobre, com modo diurno e noturno local, repetição e movimento reduzido. Flor da abertura preservada. Inspeção em 390 e 1366 px.
+- Próxima entrega, álbum das gravuras com acesso a partir das sete páginas.
+
+## 2026-12-15 · R21 · 03 · Álbum de gravuras
+
+- da4c747563b49794d733ad4dd63f9af3f977b335 · dpl_D5M2QXmPWXEDgPcYvNtZCuDfnFtS · https://heuller-csg5r6r54-heullers-projects.vercel.app/gravuras.html#visita · READY. Os 41 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Álbum com nove pranchas. Entradas pelos sete rodapés, fundo em papel claro ou noturno, navegação por teclado, toque e miniaturas. A versão sem JavaScript apresenta a sequência inteira. tools/prints.py regenera as quatro cópias de SVG.
+- Passaram tools/album.py e tools/check.py, 51 destinos. Segue revisão de transições, movimento e regressões nas oito páginas.
+
+## 2026-12-15 · R21 · 04 · Revisão artística integrada
+
+- 9534d7d97b2b8c83590c8e3e4f899fd023f4801c · dpl_35QKznD58hTkv7vRw1FZ3Cv9Hb32 · https://heuller-ajtriey9s-heullers-projects.vercel.app/caderno.html · READY. Os 44 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Quarta etapa, traços de encerramento nos três estudos e edição impressa do álbum. Caderno com dois vídeos. Exportação completa de 41 arquivos. Os outros três são materiais da avaliação. Referência anterior em preview/r20-internas.
+- O alinhamento das capas agora respeita movimento reduzido mesmo ao rolar imediatamente. Dez repetições locais com a pilha desfeita. Oito páginas, 51 destinos e nove pranchas A4. A abertura das transições é declarada no início dos documentos. Detalhes e limites em AUDITORIA-R21.md.
+- Para retomar, conferir o conjunto com Heuller e validar em aparelho físico e leitor de tela. Sem alteração na produção R15, sem merge nem liberação de indexação. Não houve envio real.
+
+## 2026-12-15 · R22 · 01 · Voo e chegada
+
+- 348ec440eee48d3bf0a8fcae119447bca2565653 · dpl_4HEVr1HfmjNx3bccS3EqJVsoTyGj · https://heuller-kseqboshi-heullers-projects.vercel.app/index.html#convite · READY. Os 42 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- O avião segue a própria curva. Toque no desenho ou no título para partir mesmo durante o voo. A chegada espera o selo entrar na tela em Contato. Conferidos toque, teclado, retorno, repetição e redução de movimento.
+- Próximo passo em Sobre, Serviços e nos estudos. Preservar a composição estática e as escolhas de leitura.
+
+## 2026-12-15 · R22 · 02 · Intervalo e Camadas
+
+- 031158e254361d356338ab947eba18501331cd84 · dpl_C1WnvLx2qV2Gm7zeZizQssufAoZp · https://heuller-1y9xjk5th-heullers-projects.vercel.app/sobre.html · READY. Os 42 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Sobre tem ondas no café e sete fios de vapor. Em Serviços a roseta abre no plano da chapa. As miniaturas em leque e as entradas dos estudos respondem à rolagem. Conferidos os desenhos em 390 e 1366 px e os percursos internos com axe e sem JavaScript.
+- Próximo passo de integração, gravação dos dois percursos e revisão do conjunto.
+
+## 2026-12-15 · R22 · 03 · Correio aéreo integrado
+
+- 5f6af35287df5cf745881867aee8741560a97e0f · dpl_9imvJa1zkoXLwYf5gqKJkAHHDWKt · https://heuller-d6hq2jg5n-heullers-projects.vercel.app/caderno.html · READY. Os 47 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Caderno de avaliação com voo no celular e gravuras no computador. Abrir index.html#convite, tocar no avião e acompanhar a chegada em contato.html. Também conferir sobre.html, servicos.html e a passagem entre estudos. O caderno, dois vídeos e dois cartazes ficam apenas na prévia protegida.
+- Oito páginas, 51 destinos, axe, texto ampliado, álbum, modos de exposição, toque, teclado e leitura sem movimento conferidos em Chromium. Pendem revisão de Heuller, aparelho físico, Safari e leitor de tela. Sem merge, produção R15 e noindex preservados.
+
+## 2026-12-15 · R23 · 01 · Cinco perguntas, uma planta
+
+- 096ae296b9f0a0bd96f4ecc4c5752d95f547479b · dpl_2uUyGAumeR4wNy5d1qvz9qmeG9qB · https://heuller-fzzga20wa-heullers-projects.vercel.app/index.html#metodo · READY. Os 43 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Heuller gostou do Correio aéreo e pediu continuidade da revisão artística. R23 parte de 350e13e. No método da capa, as cinco perguntas conduzem da semente ao maracujá aberto. Toque na estampa ou escolha as etapas. A flor de abertura e o avião foram preservados.
+- Gravuras e altura verificadas a 390 e 1366 px. Próxima etapa no álbum, com uma nova prancha e ampliação dos detalhes.
+
+## 2026-12-15 · R23 · 02 · Olhar de perto
+
+- f5cdd3fbdfd6acd310431329c698ba1a5de54987 · dpl_HbPPRUtb91FzVyd5Wd4LKk3LAVDX · https://heuller-8mcsisepb-heullers-projects.vercel.app/gravuras.html#maracuja · READY. Os 43 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Maracujá entrou no álbum como prancha 10. A lupa de 2,6 vezes percorre as dez gravuras por toque, ponteiro e teclado. Verificados retorno, tema, troca de prancha, controles nos links diretos e impressão A4.
+- Próxima etapa de revisão integrada, com atenção à chegada pelo Índice. Gravar o método e a lupa para o caderno de avaliação.
+
+## 2026-12-15 · R23 · 03 · Maracujá e a lupa
+
+- 19df9dd1b5c2613de7d5cb165f70a9a5047c94a1 · dpl_F2SCYCBBgGZybL2YzQXsgZTF32p1 · https://heuller-4ivoa3cdf-heullers-projects.vercel.app/caderno.html · READY. Os 48 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Caderno com vídeos de Meu método em 390 × 844 e da lupa em 1280 × 850. Abrir index.html#metodo e gravuras.html#maracuja. As dez páginas do álbum foram conferidas no PDF A4. A chegada direta por âncora agora é imediata. Corrigida a medição da volta do avião em tools/flight.py sem alterar o voo.
+- Oito páginas, 53 destinos, axe, texto a 200%, ida e volta na exposição, álbum, voo, movimento reduzido e leitura sem scripts conferidos. Ver AUDITORIA-R23.md. Próxima validação com Heuller e em aparelhos físicos, Safari e leitor de tela. Sem merge ou publicação. R15 e noindex mantidos.

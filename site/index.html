@@ -4,6 +4,7 @@
   <head>
     <link rel="icon" href="marca.svg" type="image/svg+xml" />
     <meta charset="utf-8" />
+    <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
     <meta content="width=device-width,initial-scale=1" name="viewport" />
     <meta content="noindex,nofollow" name="robots" />
     <meta
@@ -13,6 +14,7 @@
     <title>Heuller Richard — Sites e direção criativa</title>
     <link href="style.css" rel="stylesheet" />
     <script defer src="ui.js"></script>
+    <script defer src="correio.js"></script>
     <script defer src="exposicao.js"></script>
   </head>
   <body>
@@ -24,7 +26,7 @@
       </button>
       <nav aria-label="Principal" id="menu">
         <a aria-current="page" href="#topo">Início</a><a href="#projetos">Projetos</a
-        ><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a>
+        ><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a> <a href="contato.html">Contato</a>
       </nav>
       <button aria-label="Tema escuro" aria-pressed="false" class="theme" hidden="">
         <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
@@ -46,7 +48,7 @@
             Heuller Richard
           </p>
           <h1>
-            O conhecimento<br />como
+            O conheci&shy;mento<br />como
             <svg aria-hidden="true" viewBox="0 0 220 65">
               <path
                 pathLength="1"
@@ -212,48 +214,72 @@
               <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg
             ></a>
           </div>
-          <div class="questions">
-            <section class="question">
-              <h3>Investigar</h3>
-              <p>
-                Entre tudo o que você sabe e faz, o que alguém precisa encontrar
-                <span class="pencil">primeiro</span>?
-              </p>
-              <p>Começo ouvindo a sua história e as perguntas que seu público costuma fazer.</p>
-            </section>
-            <section class="question">
-              <h3>Organizar</h3>
-              <p>Que caminho leva o leitor até essa <span class="pencil">resposta</span>?</p>
-              <p>Agrupo os conteúdos, dou nome às seções e desenho o percurso de navegação.</p>
-            </section>
-            <section class="question">
-              <h3>Criar</h3>
-              <p>
-                Se eu cobrisse o seu nome, ainda daria para <span class="pencil">reconhecer</span> o seu
-                trabalho?
-              </p>
-              <p>Experimento letras, imagens, cores e ritmos até encontrar uma linguagem própria.</p>
-            </section>
-            <section class="question">
-              <h3>Construir</h3>
-              <p>O que muda quando a página cabe na <span class="pencil">palma</span> da mão?</p>
-              <p>Levo a composição para o código e ajusto gestos, leitura e movimento em cada tela.</p>
-            </section>
-            <section class="question">
-              <h3>Verificar</h3>
-              <p>Quem chega pela primeira vez consegue seguir sem <span class="pencil">ajuda</span>?</p>
-              <p>
-                Percorro o site com mouse, toque e teclado. Corrijo os desvios antes de preparar a entrega.
-              </p>
-            </section>
+          <div class="method-body">
+            <div class="questions">
+              <section class="question">
+                <h3>Investigar</h3>
+                <p>
+                  Entre tudo o que você sabe e faz, o que alguém precisa encontrar
+                  <span class="pencil">primeiro</span>?
+                </p>
+                <p>Começo ouvindo a sua história e as perguntas que seu público costuma fazer.</p>
+              </section>
+              <section class="question">
+                <h3>Organizar</h3>
+                <p>Que caminho leva o leitor até essa <span class="pencil">resposta</span>?</p>
+                <p>Agrupo os conteúdos, dou nome às seções e desenho o percurso de navegação.</p>
+              </section>
+              <section class="question">
+                <h3>Criar</h3>
+                <p>
+                  Se eu cobrisse o seu nome, ainda daria para <span class="pencil">reconhecer</span> o seu
+                  trabalho?
+                </p>
+                <p>Experimento letras, imagens, cores e ritmos até encontrar uma linguagem própria.</p>
+              </section>
+              <section class="question">
+                <h3>Construir</h3>
+                <p>O que muda quando a página cabe na <span class="pencil">palma</span> da mão?</p>
+                <p>Levo a composição para o código e ajusto gestos, leitura e movimento em cada tela.</p>
+              </section>
+              <section class="question">
+                <h3>Verificar</h3>
+                <p>Quem chega pela primeira vez consegue seguir sem <span class="pencil">ajuda</span>?</p>
+                <p>
+                  Percorro o site com mouse, toque e teclado. Corrijo os desvios antes de preparar a entrega.
+                </p>
+              </section>
+            </div>
+            <div class="specimen">
+              <div class="vine" aria-hidden="true">
+                <img width="420" height="330" src="maracuja.svg" alt="" />
+              </div>
+              <button class="advance" hidden>
+                <span></span>
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h20M14 4l8 8-8 8"/></svg>
+              </button>
+            </div>
           </div>
         </div>
       </section>
-      <section class="split wrap" id="sobre">
-        <div>
+      <section id="sobre">
+        <div class="wrap encounter">
           <h2>Heuller <br />Richard<i>.</i></h2>
-        </div>
-        <div>
+          <figure class="bird">
+            <div class="sky">
+              <img src="voo.svg" width="734" height="636" loading="lazy"
+                alt="Beija-flor de cauda bifurcada visitando flores vermelhas" />
+            </div>
+            <figcaption>Visita
+              <button hidden class="light-study">Ver à noite</button>
+              <button hidden class="fly" aria-label="Repetir o voo do beija-flor">
+                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                  <path d="M3 5v6h6M3.5 11a8.5 8.5 0 1 1 2.1 7"/>
+                </svg>
+              </button>
+            </figcaption>
+          </figure>
+          <div class="profile">
           <p class="bio">
             Aprendi a organizar acervos. Hoje, também desenho o caminho de quem vai percorrê-los.
           </p>
@@ -265,13 +291,55 @@
             >Trajetória e formação
             <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg
           ></a>
+          </div>
+        </div>
+      </section>
+      <section class="invitation" id="convite">
+        <div class="wrap">
+          <div>
+            <p class="byline">Contato</p>
+            <h2>
+              <a href="contato.html"
+                >Vamos conversar?
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M4 20 20 4M5 4h15v15" /></svg
+              ></a>
+            </h2>
+          </div>
+          <svg class="flight" viewBox="0 0 380 138" aria-hidden="true" fill="none">
+            <path
+              class="postal-route"
+              d="M4 119C109 135 216 38 139 36C65 33 107 177 275 69"
+              stroke="currentColor"
+              stroke-dasharray="7 6"
+              stroke-width="2.5"
+            />
+            <g class="departure">
+              <g class="plane">
+                <path fill="#ff481a" d="M231 39 377 4 301 103 284 62Z" />
+                <path fill="#ff9c2f" d="M242 40 377 4 283 61Z" />
+                <path fill="#203ec7" d="M280 59 377 4 295 67 277 85Z" />
+                <path fill="#122068" d="M277 85 295 67 302 75Z" />
+              </g>
+            </g>
+          </svg>
         </div>
       </section>
     </main>
     <footer>
       <nav aria-label="Rodapé" class="wrap">
         <a class="wordmark" href="#topo">heuller<i>.</i></a
-        ><a href="https://github.com/Heuller"
+        >
+        <a class="album-link" href="gravuras.html#floracao">
+          <svg viewBox="0 0 50 40" aria-hidden="true" class="binding">
+            <path d="M2 9Q13 8 25 14Q37 8 48 9V37Q34 34 25 39Q16 34 2 37Z" fill="currentColor"/>
+            <path d="M25 35L6 31V4L25 10Z" fill="#ff6626" stroke="var(--paper)"/>
+            <path class="leaf" d="M25 35L43 30V3L25 10Z" fill="#ffc33f" stroke="var(--paper)"/>
+            <path stroke="var(--ink)" d="M11 12L20 15M11 17L20 20M11 22L17 24"/>
+          </svg>
+          Álbum de gravuras
+        </a>
+        <a href="https://github.com/Heuller"
           >GitHub
           <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg></a
         ><a href="#topo">Voltar ao topo ↑</a>

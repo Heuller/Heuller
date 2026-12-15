@@ -1,3 +1,11 @@
+# R16 · Desdobramento
+
+Heuller aprovou a aplicação do estudo Desdobramento na capa. A composição, a órbita, a legenda Floração e o manifesto permanecem como na R15. O estudo de origem está descrito no [plano visual](PLANO-VISUAL.md#floração-e-o-movimento-das-pétalas).
+
+A animação dura 3,2 segundos. As 34 pétalas se estendem a partir da base, em defasagem do anel externo para o miolo azul. Em cada pétala, a inclinação de 28 segmentos conduz as 13 nervuras pela superfície curva. Sombras, bordas e nervuras compartilham a mesma projeção. O ponteiro ajusta rotação e extensão. Ao sair, a gravura volta à posição neutra. Repetição por clique, toque, Enter, barra de espaço ou controle junto da legenda.
+
+O tempo de abertura pausa fora da área visível e em aba oculta. A animação cessa no repouso. Movimento reduzido exibe o quadro final e oculta os controles de repetição. Sem Canvas ou JavaScript, a gravura vetorial preserva o estado aberto. Na revisão, conferir botão inicial, abertura externa, miolo e repouso em 0, 1, 1,8 e 3,2 segundos, além da saída e do retorno à capa.
+
 # R15 · Páginas internas
 
 Heuller gostou da R14 e trouxe duas capturas de Serviços no celular. O conteúdo se estendia em uma sequência de blocos parecidos e a proposta tocava os limites da seção. A capa permanece intacta. A revisão concentra a identidade gráfica nas páginas internas e conserva os endereços anteriores.
@@ -67,3 +75,11 @@ Home substitui perfil breve por seção editorial de duas colunas, nome em escal
 
 ## R12.2 — apresentação profissional integrada
 Substitui a camada PDF da R12. Home com chamada única; página Sobre com navegação para qualificações, relações com projetos/serviços e formação principal em destaque. Identidade e componentes anteriores preservados. Sem retrato até receber material real.
+
+## R17 · Correspondência
+
+O avião no convite da capa reaparece dentro do selo de Contato. A margem perfurada, as linhas de dobra, o sol e o carimbo compõem a quarta gravura. O rascunho usa linhas de caderno e a mesma hierarquia das páginas internas. Os canais vêm antes da arte no celular. O roteiro começa depois da gravura e tem um atalho acima dela.
+
+**Ícones.** Comparamos envelope, seta, repetição e tema. Todos usam grade 24 × 24. A seta usa a diagonal de (4,20) a (20,4) dos estudos. Traço de 1,8 nas ações, 3 no envelope como nas outras vinhetas. O envelope ocupa x de 2 a 22 e y de 5 a 19. Na página, seta de 16 px, repetição de 19 px, tema de 20 px e envelope de 18 a 22 px. Conferimos os limites do desenho incluindo traço com caixas de 16, 20 e 24 px. Ações com área mínima de 44 px de altura, glifos decorativos ocultos das tecnologias assistivas e botão de repetição nomeado pela ação.
+
+**Tempo.** SVG e Web Animations API bastam para dois movimentos. O avião desliza por 1.080 ms. Aos 770 ms o carimbo desce, toca o papel e assenta em 330 ms. Repetir interrompe a passagem anterior. Seis ativações seguidas deixaram duas animações em curso e nenhuma depois do repouso. A preferência por movimento reduzido cancela a sequência, mostra a gravura pronta e oculta o botão. A flor da R16 permanece intacta.

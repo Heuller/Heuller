@@ -4,6 +4,7 @@
   <head>
     <link rel="icon" href="marca.svg" type="image/svg+xml" />
     <meta charset="utf-8" />
+    <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
     <meta content="width=device-width,initial-scale=1" name="viewport" />
     <meta content="noindex,nofollow" name="robots" />
     <meta
@@ -13,6 +14,7 @@
     <title>Sobre Heuller · heuller.</title>
     <link href="style.css" rel="stylesheet" />
     <link href="inside.css" rel="stylesheet" />
+    <link href="pratica.css" rel="stylesheet" />
     <script defer="" src="ui.js"></script>
     <script defer src="inside.js"></script>
   </head>
@@ -26,6 +28,7 @@
       <nav aria-label="Principal" id="menu">
         <a href="index.html#topo">Início</a><a href="index.html#projetos">Projetos</a
         ><a href="servicos.html">Serviços</a><a aria-current="page" href="sobre.html">Sobre</a>
+        <a href="contato.html">Contato</a>
       </nav>
       <button aria-label="Tema escuro" aria-pressed="false" class="theme" hidden="">
         <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
@@ -159,6 +162,10 @@
               <path d="M397 197Q389 220 367 239" stroke="#fff6d9" stroke-width="9" />
               <ellipse cx="297" cy="142" rx="136" ry="38" stroke="#ff481a" fill="#fff7df" />
               <ellipse cx="297" cy="149" rx="116" ry="24" fill="#321923" />
+              <g transform="translate(297 149)" stroke="#ffb330" stroke-width="2.5" fill="none">
+                <ellipse class="ripple" rx="112" ry="23" opacity="0" />
+                <ellipse class="ripple" rx="112" ry="23" opacity="0" />
+              </g>
               <path d="M207 151Q250 128 360 143" stroke="#ffb330" stroke-width="3" />
               <g class="steam" stroke="var(--blue)" stroke-width="2">
                 <path pathLength="1" d="M282 119 C345 59 184 78 300 13" />
@@ -186,23 +193,82 @@
           </figcaption>
         </figure>
       </section>
-      <div class="prose">
-        <section class="wrap" id="pratica">
-          <div><h2>Do acervo à interface.</h2></div>
-          <div>
-            <p>
-              Na Biblioteconomia, aprendi a selecionar, descrever e organizar a informação para que alguém
-              consiga encontrá-la. Esse raciocínio também orienta meu trabalho com interfaces, sistemas
-              editoriais e comunicação digital.
-            </p>
-            <p>
-              Na cozinha, uma receita pode ser uma lista de ingredientes, uma sequência de gestos ou a
-              história de um lugar. Quando pesquiso fermentação e cultura alimentar brasileira, a maneira de
-              registrar cada descoberta muda o que consigo fazer com ela depois.
-            </p>
+      <section class="citrus" id="pratica">
+        <div class="wrap">
+          <h2>O que cabe <em>numa receita?</em></h2>
+          <svg aria-hidden="true" viewBox="0 0 530 500" class="orange" fill="none">
+            <defs>
+              <pattern id="rind" width="7" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(17)">
+                <circle cx="2" cy="2" r="1.1" fill="#872617"/>
+                <circle cx="5" cy="5" r=".7" fill="#ffe7a0"/>
+              </pattern>
+              <pattern id="shade" width="4" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(29)">
+                <path d="M0 0V6" stroke="#162c29" stroke-width="2.6"/>
+              </pattern>
+              <g id="blade">
+                <path fill="#b6d688" d="M0 0Q67-88 193-8Q101 61 0 0"/>
+                <path fill="#569879" d="M0 0Q90 15 193-8Q101 61 0 0"/>
+                <path stroke="#194638" stroke-width="2" d="M0 0Q80 17 193-8M15 2Q31-16 55-22M34 4Q57-20 78-25M56 5Q72-16 100-24M79 5Q90-11 119-22M103 3Q121-12 136-16M128 1L151-13M152-2L167-11M19 3Q28 16 45 19M43 5Q62 23 78 25M69 6Q82 20 102 25M97 5L124 23M122 2L144 16M145 0L163 8"/>
+                <path fill="url(#shade)" d="M0 0Q31 20 156 0Q82 41 0 0"/>
+              </g>
+              <g id="segment">
+                <path fill="#ff6321" d="M-2-13Q-9-12-11-21L-31-91Q-33-100-24-102Q0-109 23-102Q33-100 30-91L10-21Q8-11-2-13"/>
+                <path stroke="#ffcf72" stroke-width="2" stroke-linecap="round" d="M-24-94L-17-74M-18-83L-13-66M-10-57L-7-35M-16-95L-11-76M-9-92L-5-64M-4-48L-2-23M0-99L0-81M1-67L2-44M5-34L7-50M9-95L6-73M13-79L10-57M18-94L15-81M25-94L19-79"/>
+                <path stroke="#cc3416" stroke-width="2" d="M-22-89L-13-52M-7-86L-5-76M4-95L3-69M15-76L6-39M21-93L18-84"/>
+              </g>
+              <path id="petal" fill="#fff7dc" d="M0 2C-34-24 2-65 10-32Q16-15 0 2"/>
+            </defs>
+            <path stroke="#c2d88c" stroke-width="6" d="M30 210Q248 143 390 24M227 132Q206 160 203 205"/>
+            <use href="#blade" transform="translate(264 111) rotate(-154) scale(1.28 1.66)"/>
+            <use href="#blade" transform="translate(302 90) rotate(22) scale(1.11 1.6)"/>
+            <use href="#blade" transform="translate(130 173) rotate(147) scale(.76 1.2)"/>
+            <use href="#blade" transform="translate(332 70) rotate(-12) scale(.81 1.1)"/>
+            <path d="M220 180C291 156 360 216 359 298C357 389 284 432 201 429C111 426 54 375 57 290Q60 164 195 178Z" fill="#ff5121"/>
+            <path d="M79 253C147 409 316 383 350 267Q373 402 215 426Q53 416 79 253" fill="url(#shade)"/>
+            <ellipse fill="url(#rind)" cx="207" cy="301" rx="147" ry="125"/>
+            <path d="M199 186L161 189L189 179L180 165L202 174L224 157L218 175L250 182L215 186L208 198Z" fill="#203f34"/>
+            <g transform="translate(336 336) rotate(-11)">
+              <g class="wheel">
+                <circle r="137" fill="#fc5918" stroke="#122d28" stroke-width="5"/>
+                <circle r="133" fill="url(#rind)"/>
+                <circle r="119" fill="#fff3cb" stroke="#ffae36" stroke-width="7"/>
+                <circle r="111" stroke="#f59928" stroke-dasharray="1 3" stroke-width="4"/>
+                <use href="#segment"/>
+                <use href="#segment" transform="rotate(36)"/>
+                <use href="#segment" transform="rotate(72)"/>
+                <use href="#segment" transform="rotate(108)"/>
+                <use href="#segment" transform="rotate(144)"/>
+                <use href="#segment" transform="rotate(180)"/>
+                <use href="#segment" transform="rotate(216)"/>
+                <use href="#segment" transform="rotate(252)"/>
+                <use href="#segment" transform="rotate(288)"/>
+                <use href="#segment" transform="rotate(324)"/>
+                <path fill="#fff2d0" d="M29 9Q63 9 49 20Q40 24 29 9M-14 29Q-15 59-23 49Q-28 39-14 29M-20-31Q-48-36-39-46Q-30-51-20-31"/>
+              </g>
+            </g>
+            <g transform="translate(315 113)">
+              <g class="blossom">
+                <use href="#petal"/>
+                <use href="#petal" transform="rotate(72)"/>
+                <use href="#petal" transform="rotate(144)"/>
+                <use href="#petal" transform="rotate(216)"/>
+                <use href="#petal" transform="rotate(288)"/>
+                <circle r="12" fill="#ffad22" stroke="#f55f23" stroke-width="7" stroke-dasharray="2 4"/>
+              </g>
+            </g>
+          </svg>
+          <div class="essay">
+            <p>Uma lista de ingredientes, uma sequência de gestos ou a história de um lugar.</p>
+            <p>Quando pesquiso fermentação e cultura alimentar brasileira, a maneira de registrar cada
+            descoberta muda o que consigo fazer com ela depois.</p>
+            <p>Na Biblioteconomia, aprendi a selecionar, descrever e organizar a informação para que
+            alguém consiga encontrá-la. Ao desenhar um site, volto à mesma pergunta. Por onde essa pessoa
+            vai procurar?</p>
+            <a href="gabi.html#contexto">Da foto de uma torta à técnica de Gabriela
+              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
       <section class="wrap" id="qualificacoes">
         <h2 id="qual-title">Conhecimento em prática.</h2>
         <article class="discipline">
@@ -263,8 +329,8 @@
               Sites, direção criativa, prototipagem e sistemas editoriais. Aprendizado tecnológico autodidata,
               demonstrado pelos projetos publicados.
             </p>
-            <a class="qual-link" href="index.html#projetos"
-              >Explorar os projetos publicados
+            <a class="qual-link" href="gabi.html#tecnica"
+              >Como organizei o acervo de Gabriela
               <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
                 <path d="M4 20 20 4M5 4h15v15"></path></svg
             ></a>
@@ -418,6 +484,10 @@
             Veja como organizei o repertório gastronômico de Gabriela, as palestras de Carlos e o site de
             Jackeline.
           </p>
+          <a class="button" href="contato.html"
+            >Conversar sobre um projeto
+            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg
+          ></a>
           <div class="actions">
             <a class="link" href="servicos.html"
               >Conhecer serviços e método
@@ -435,7 +505,17 @@
     <footer class="foot">
       <nav aria-label="Navegação final" class="wrap">
         <a href="index.html">← Início</a
-        ><a href="https://github.com/Heuller"
+        >
+        <a class="album-link" href="gravuras.html#intervalo">
+          <svg viewBox="0 0 50 40" aria-hidden="true" class="binding">
+            <path d="M2 9Q13 8 25 14Q37 8 48 9V37Q34 34 25 39Q16 34 2 37Z" fill="currentColor"/>
+            <path d="M25 35L6 31V4L25 10Z" fill="#ff6626" stroke="var(--paper)"/>
+            <path class="leaf" d="M25 35L43 30V3L25 10Z" fill="#ffc33f" stroke="var(--paper)"/>
+            <path stroke="var(--ink)" d="M11 12L20 15M11 17L20 20M11 22L17 24"/>
+          </svg>
+          Álbum de gravuras
+        </a>
+        <a href="https://github.com/Heuller"
           >GitHub
           <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg
         ></a>

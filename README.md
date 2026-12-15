@@ -1,3 +1,88 @@
+# heuller. · R23 Maracujá
+
+[Revisão ilustrada](AUDITORIA-R23.md) · [Prévias protegidas](CONTEXT.md) · [Plano visual](PLANO-VISUAL.md)
+
+Abra `index.html#metodo` para percorrer as cinco etapas da planta ou `gravuras.html#maracuja` para usar a lupa na décima prancha. A produção segue na R15 com noindex. O caderno e as gravações ficam apenas na prévia de avaliação.
+
+A exportação simples tem 40 arquivos. Rode `python tools/portable.py /tmp/heuller-r23` em uma pasta de destino vazia e sirva com `python -m http.server 8070 --bind 127.0.0.1 --directory /tmp/heuller-r23`. A completa tem 43 arquivos e usa os parâmetros de mídia e contato da R17. Verifique as novas cenas com `python tools/method.py http://127.0.0.1:8070/` e `python tools/album.py`. Para imprimir, use A4 vertical e confira as dez páginas.
+
+# heuller. · R22 Correio aéreo
+
+[Revisão de movimento](AUDITORIA-R22.md) · [Prévias protegidas](CONTEXT.md) · [Plano visual](PLANO-VISUAL.md)
+
+Abra `index.html#convite` para ver a volta do avião. Toque no desenho para seguir até o selo em Contato. Sobre, Serviços e os estudos também têm novas entradas das gravuras. A produção segue na R15 com noindex.
+
+A exportação simples tem 39 arquivos e a completa tem 42. As instruções da R21 continuam válidas com uma pasta de destino vazia. Rode também `python tools/flight.py http://127.0.0.1:8070/` para testar o voo, a partida, o carimbo e as alternativas de leitura. O caderno e as gravações são exclusivos da prévia.
+
+# heuller. · R21 Entrelinhas
+
+[Revisão artística](AUDITORIA-R21.md) · [Prévias protegidas](CONTEXT.md) · [Plano visual](PLANO-VISUAL.md)
+
+A R21 parte da R20 aprovada. O caderno e os vídeos ficam restritos à prévia de avaliação. A produção segue na R15 e o noindex continua ativo.
+
+- Para visitar a versão simples, rode `python tools/portable.py /tmp/heuller-r21` com destino vazio e sirva o resultado com `python -m http.server 8070 --bind 127.0.0.1 --directory /tmp/heuller-r21`. São 38 arquivos. A exportação completa segue os argumentos de mídia e contato da R17 e contém 41 arquivos.
+- Após editar as gravuras embutidas de Sobre, Contato ou Serviços, rode `python tools/prints.py` e confira as quatro matrizes atualizadas. As outras cinco ilustrações usam diretamente os arquivos do site. As notas, a ordem das pranchas e os destinos ficam em `site/gravuras.html`.
+- Ao conjunto de testes das rodadas anteriores, acrescente `python tools/album.py`. Para revisar a impressão, escolha “Imprimir álbum” no rodapé de gravuras.html. Use papel A4 vertical e confira a sequência de nove páginas.
+
+# heuller. · R20 Sobre, Serviços e Contato
+
+[Auditoria das três páginas](AUDITORIA-R20.md) · [Prévias protegidas](CONTEXT.md) · [Plano visual](PLANO-VISUAL.md)
+
+Candidata em revisão. A produção permanece na R15 com noindex. As instruções de exportação da R17 continuam válidas. A exportação completa tem 33 arquivos e a simples tem 30. Com o servidor local ativo, rode também `python tools/practice.py` para percorrer as três páginas e interromper cada animação. A URL local pode ser passada como primeiro argumento. O caderno, as capturas e os vídeos são exclusivos das prévias de avaliação.
+
+# heuller. · R19 Estudos de Carlos e Jackeline
+
+[Auditoria e medições](AUDITORIA-R19.md) · [Prévias protegidas](CONTEXT.md) · [Plano visual](PLANO-VISUAL.md)
+
+A candidata amplia a R18 com dois estudos editoriais. A produção segue na R15 com noindex. A exportação completa tem 31 arquivos. A exportação simples tem 28. Para testar as interações, siga a preparação local da R17 e rode também `python tools/studies.py` com o servidor ativo.
+
+# heuller. · R18 Caderno visual
+
+[Resultado das cinco rodadas](AUDITORIA-R18.md) · [Prévias e histórico](CONTEXT.md) · [Plano visual](PLANO-VISUAL.md)
+
+Candidata para revisão de Heuller. A produção permanece na R15. Os cadernos, capturas e vídeos são materiais de avaliação restritos às prévias. A exportação padrão do site não inclui esses arquivos.
+
+Use as instruções de exportação completa da R17 abaixo, escolhendo uma pasta de destino vazia. Acrescente `python tools/visual.py` à bateria de testes para verificar o retorno pelo Índice e pela Exposição, a leitura pelo teclado, o redimensionamento e o espaçamento de texto. O script também aceita a URL local como primeiro argumento.
+
+# heuller. · R17 Contato
+
+[Plano](ROADMAP.md) · [Auditoria do percurso](AUDITORIA-R17.md) · [Desenho e movimento](DESIGN.md) · [Memória atual](CONTEXT.md)
+
+A R17 integra a capa da R16 e acrescenta Contato. A produção permanece na R15. Manter as prévias protegidas e as páginas com noindex até nova decisão de Heuller.
+
+### Reproduzir a prévia
+
+A pasta `site` contém a versão de desenvolvimento com roteiro e cópia. Para incluir os canais diretos, crie fora do repositório um JSON com duas strings. Use `whatsapp` com país, DDD e celular brasileiro em dígitos e `instagram` com o identificador sem arroba. Esses dados ficam visíveis no HTML exportado. Mantenha o JSON, os três registros e a pasta exportada fora do Git.
+
+Em pasta de saída vazia, execute
+
+```sh
+python tools/portable.py /tmp/heuller-r17 --private-media /caminho/dos/originais --contact /caminho/contato.json
+python -m http.server 8070 --bind 127.0.0.1 --directory /tmp/heuller-r17
+```
+
+Com Chromium e Playwright para Python instalados, execute em outro terminal
+
+```sh
+python tools/check.py
+python tools/contact.py
+python tools/internals.py http://127.0.0.1:8070/ --private-media
+python tools/motion.py
+python tools/flower.py
+```
+
+Para conferir também as regras de acessibilidade selecionadas, defina `AXE_JS` com o caminho local de axe.min.js. O teste de contato requer a opção de exportação `--contact` e intercepta a abertura do WhatsApp. A exportação completa tem 25 arquivos. Sem os dois argumentos opcionais são 22 arquivos de desenvolvimento.
+
+## Histórico de versões
+
+# heuller. · R16 Desdobramento
+
+Integração da flor aprovada para a capa. Ver [direção de arte](DESIGN.md) e [estado da entrega](CONTEXT.md). A R15 abaixo documenta a versão de referência.
+
+- Para regenerar a ilustração estática depois de editar `site/flor.js`, execute `node tools/flower-svg.mjs`. O gerador usa apenas módulos nativos do Node.js.
+- Para conferir pausa, repouso, repetição, toque, teclado, redução de movimento e alternativa sem Canvas, execute `python tools/flower.py` com o servidor local descrito abaixo. Para outro endereço, passe a URL base como argumento.
+- A exportação completa continua usando `tools/portable.py` com os três registros autorizados fora do repositório. Preserve o noindex.
+
 # heuller. · R15 Páginas internas
 
 [Abrir o portfólio](https://heuller-iota.vercel.app/) · [Plano até a conclusão](ROADMAP.md) · [Plano de auditoria e enriquecimento visual](PLANO-VISUAL.md) · [Publicação e restauração](HANDOFF.md) · [Memória do projeto](https://github.com/Heuller/Heuller/blob/context/CONTEXT.md)

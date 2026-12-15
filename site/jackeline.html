@@ -4,12 +4,14 @@
   <head>
     <link rel="icon" href="marca.svg" type="image/svg+xml" />
     <meta charset="utf-8" />
+    <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
     <meta content="width=device-width,initial-scale=1" name="viewport" />
     <meta content="noindex,nofollow" name="robots" />
     <meta content="Estudo de caso de Jackeline Alves — heuller." name="description" />
     <title>Jackeline Alves · heuller.</title>
     <link href="style.css" rel="stylesheet" />
     <link href="inside.css" rel="stylesheet" />
+    <link href="estudos.css" rel="stylesheet" />
     <script defer="" src="ui.js"></script>
     <script defer src="inside.js"></script>
   </head>
@@ -22,7 +24,7 @@
       </button>
       <nav aria-label="Principal" id="menu">
         <a href="index.html#topo">Início</a><a aria-current="page" href="index.html#projetos">Projetos</a
-        ><a href="servicos.html">Serviços</a><a href="sobre.html">Sobre</a>
+        ><a href="servicos.html">Serviços</a><a href="sobre.html">Sobre</a> <a href="contato.html">Contato</a>
       </nav>
       <button aria-label="Tema escuro" aria-pressed="false" class="theme" hidden="">
         <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
@@ -44,11 +46,14 @@
               Antes do primeiro contato, há espaço para conhecer a psicóloga, ler sobre a psicanálise e
               entender como funciona o atendimento.
             </p>
-            <a class="live" href="https://jackelinepsi.vercel.app/"
-              >Visitar site publicado
-              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-                <path d="M4 20 20 4M5 4h15v15"></path></svg
-            ></a>
+            <div class="case-links">
+              <a class="button" href="#contexto">Ler o estudo <span aria-hidden="true">↓</span></a
+              ><a class="live" href="https://jackelinepsi.vercel.app/"
+                >Visitar site publicado
+                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                  <path d="M4 20 20 4M5 4h15v15"></path></svg
+              ></a>
+            </div>
           </div>
           <figure class="case-visual" style="view-transition-name: jackeline">
             <img alt="" height="600" src="jackeline.svg" width="800" />
@@ -69,19 +74,9 @@
           </div>
         </dl>
       </section>
-      <section class="prose" aria-labelledby="contexto">
-        <div class="wrap context">
-          <div><h2 id="contexto">O tempo de uma primeira conversa.</h2></div>
-          <div>
-            <p>
-              O primeiro encontro com o trabalho de Jackeline pode acontecer na tela de um celular. Quem chega
-              quer saber com quem vai conversar e como funciona o atendimento.
-            </p>
-            <p>
-              Alternei retrato, texto e vídeo para dar tempo à leitura. A apresentação da abordagem e os
-              caminhos de contato respeitam os limites da comunicação clínica.
-            </p>
-          </div>
+      <section class="prose listening" aria-labelledby="contexto">
+        <div class="wrap spread">
+          <h2 id="contexto">O tempo de uma <em>primeira conversa.</em></h2>
           <template id="registro"
             ><figure class="record">
               <img
@@ -92,7 +87,8 @@
                 alt="Abertura do site de Jackeline com retrato, ilustração botânica e chamada sobre a escuta."
               />
               <figcaption>
-                Página inicial de Jackeline Alves · computador<button hidden aria-haspopup="dialog">
+                <span>Captura do site de Jackeline Alves</span
+                ><button hidden aria-haspopup="dialog">
                   Ampliar
                   <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
                     <path d="M4 20 20 4M5 4h15v15" />
@@ -100,6 +96,41 @@
                 </button>
               </figcaption></figure
           ></template>
+          <div class="breath">
+            <p class="voice">A primeira conversa pode começar na tela de um celular.</p>
+            <svg
+              class="bridge"
+              aria-hidden="true"
+              viewBox="0 0 200 198"
+              stroke="currentColor"
+              fill="none"
+              stroke-width="1.6"
+            >
+              <path pathLength="1" d="M8 172V100a92 92 0 1 1 184 0v72" />
+              <path pathLength="1" d="M13 172V100a87 87 0 1 1 174 0v72" />
+              <path pathLength="1" d="M18 172V100a82 82 0 1 1 164 0v72" />
+              <path pathLength="1" d="M23 172V100a77 77 0 1 1 154 0v72" />
+              <path pathLength="1" d="M28 172V100a72 72 0 1 1 144 0v72" />
+              <path pathLength="1" d="M33 172V100a67 67 0 1 1 134 0v72" />
+              <path pathLength="1" d="M38 172V100a62 62 0 1 1 124 0v72" />
+              <path pathLength="1" d="M43 172V100a57 57 0 1 1 114 0v72" />
+              <path pathLength="1" d="M48 172V100a52 52 0 1 1 104 0v72" />
+              <path pathLength="1" d="M53 172V100a47 47 0 1 1 94 0v72" />
+              <path pathLength="1" d="M58 172V100a42 42 0 1 1 84 0v72" />
+              <path pathLength="1" d="M63 172V100a37 37 0 1 1 74 0v72" />
+              <circle cx="100" cy="118" r="21" fill="currentColor" />
+              <path d="M8 183h184M42 191h116" stroke-width="1" />
+            </svg>
+            <div>
+              <p>
+                Ao lado do retrato de Jackeline, uma pergunta abre a leitura. Intercalei textos e vídeos para
+                que a pessoa pudesse conhecer a psicóloga e sua abordagem antes de decidir pelo contato.
+              </p>
+              <a class="decision-link" href="#pausas"
+                >Como criei essas pausas <span aria-hidden="true">↓</span></a
+              >
+            </div>
+          </div>
         </div>
       </section>
       <section class="decisions" aria-labelledby="decisoes">
@@ -108,22 +139,58 @@
             <h2 id="decisoes">Por dentro do projeto.</h2>
             <svg
               aria-hidden="true"
-              viewBox="-105 -105 210 210"
+              viewBox="0 0 260 300"
               fill="none"
               stroke="currentColor"
-              stroke-width="2.3"
+              stroke-width="1.85"
+              stroke-linejoin="round"
+              stroke-linecap="round"
             >
-              <path pathLength="1" d="M-92 88V0A92 92 0 0 1 92 0V88Z" />
-              <path pathLength="1" d="M-85 84V0A85 85 0 0 1 85 0V84Z" />
-              <path pathLength="1" d="M-78 80V0A78 78 0 0 1 78 0V80Z" />
-              <path pathLength="1" d="M-71 76V0A71 71 0 0 1 71 0V76Z" />
-              <path pathLength="1" d="M-64 72V0A64 64 0 0 1 64 0V72Z" />
-              <path pathLength="1" d="M-57 68V0A57 57 0 0 1 57 0V68Z" />
-              <path pathLength="1" d="M-50 64V0A50 50 0 0 1 50 0V64Z" />
-              <path pathLength="1" d="M-43 60V0A43 43 0 0 1 43 0V60Z" />
-              <path pathLength="1" d="M-36 56V0A36 36 0 0 1 36 0V56Z" />
-              <path pathLength="1" d="M-29 52V0A29 29 0 0 1 29 0V52Z" />
-              <circle pathLength="1" cy="14" r="16" fill="currentColor" />
+              <defs>
+                <g id="nervuras">
+                  <path stroke-width="1.5" d="M0 0Q-7-40 7-75" />
+                  <path
+                    stroke-width="1.2"
+                    d="M-2-11Q-12-16-16-25M-2-18Q-15-25-17-34M-2-25Q-13-32-15-43M-1-33Q-11-39-12-51M0-42Q-6-47-7-59M2-52Q-3-57-2-67M-1-10Q10-19 14-31M-1-19Q10-29 12-41M-1-29Q9-39 10-50M0-39Q8-47 8-58M2-50Q6-56 7-66"
+                  />
+                </g>
+              </defs>
+              <path pathLength="1" stroke-width="2.8" d="M102 288Q96 237 131 168T124 75" />
+              <path
+                pathLength="1"
+                d="M105 236Q93 210 72 206M111 215Q126 199 157 212M125 181Q120 163 94 155M139 149Q154 133 178 135M147 120Q135 105 104 100M144 98Q144 82 165 78"
+              />
+              <g transform="translate(72 206) rotate(-115) scale(-0.75 0.75)">
+                <path pathLength="1" d="M0 0C-39-18-17-58 9-85C3-54 37-24 0 0Z" />
+                <use href="#nervuras" />
+              </g>
+              <g transform="translate(157 212) rotate(93) scale(1 1)">
+                <path pathLength="1" d="M0 0C-39-18-17-58 9-85C3-54 37-24 0 0Z" />
+                <use href="#nervuras" />
+              </g>
+              <g transform="translate(94 155) rotate(-73) scale(-1.02 1.02)">
+                <path pathLength="1" d="M0 0C-39-18-17-58 9-85C3-54 37-24 0 0Z" />
+                <use href="#nervuras" />
+              </g>
+              <g transform="translate(178 135) rotate(58) scale(0.86 0.86)">
+                <path pathLength="1" d="M0 0C-39-18-17-58 9-85C3-54 37-24 0 0Z" />
+                <use href="#nervuras" />
+              </g>
+              <g transform="translate(104 100) rotate(-64) scale(0.92 0.92)">
+                <path pathLength="1" d="M0 0C-39-18-17-58 9-85C3-54 37-24 0 0Z" />
+                <use href="#nervuras" />
+              </g>
+              <g transform="translate(165 78) rotate(45) scale(-0.84 0.84)">
+                <path pathLength="1" d="M0 0C-39-18-17-58 9-85C3-54 37-24 0 0Z" />
+                <use href="#nervuras" />
+              </g>
+              <g transform="translate(124 75) rotate(-25) scale(0.86 0.86)">
+                <path pathLength="1" d="M0 0C-39-18-17-58 9-85C3-54 37-24 0 0Z" />
+                <use href="#nervuras" />
+              </g>
+              <path pathLength="1" d="M101 271Q74 229 46 241M102 265Q125 237 168 253" />
+              <circle cx="43" cy="242" r="5" />
+              <circle cx="171" cy="254" r="5" />
             </svg>
           </div>
           <div>
@@ -140,7 +207,7 @@
             <article>
               <span class="index">02</span>
               <div>
-                <h3>Pausas entre os textos</h3>
+                <h3 id="pausas">Pausas entre os textos</h3>
                 <p>
                   Distribuí vídeos e registros documentais entre a biografia e os textos sobre a escuta. O
                   busto de Freud permanece estático na composição.
@@ -171,7 +238,20 @@
         </div>
       </section>
       <section class="route wrap" aria-labelledby="percurso">
-        <h2 id="percurso">Percurso de leitura</h2>
+        <div class="path-title">
+          <h2 id="percurso">Percurso de leitura</h2>
+          <svg aria-hidden="true" class="ending" viewBox="0 0 360 100" fill="none">
+            <path pathLength="1" d="M4 54C51 18 118 90 151 53C175 22 113 22 139 59C170 101 221 61 260 78" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <g>
+              <g stroke="#b75e32" stroke-width="3">
+                <path d="M260 78V54a40 40 0 1 1 80 0V78M269 78V54a31 31 0 1 1 62 0V78M278 78V54a22 22 0 1 1 44 0V78"/>
+                <path d="M249 86H348"/>
+              </g>
+              <circle cx="300" cy="64" r="13" fill="#ea7846"/>
+              <path d="M288 60Q297 73 313 65A13 13 0 0 1 288 60" fill="#894436"/>
+            </g>
+          </svg>
+        </div>
         <ol>
           <li><span>01</span>Apresentação</li>
           <li><span>02</span>Escuta e abordagem</li>
@@ -196,6 +276,15 @@
           </div>
         </div>
       </section>
+      <div class="wrap commission">
+        <a class="link" href="servicos.html"
+          >Conhecer os serviços
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg></a
+        ><a class="button" href="contato.html"
+          >Conversar sobre um projeto
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg
+        ></a>
+      </div>
       <a class="wrap next-work" href="gabi.html"
         ><img width="200" height="150" src="gabi.svg" alt="" />
         <div>
@@ -208,7 +297,17 @@
     </main>
     <footer class="case-footer">
       <nav aria-label="Outros projetos" class="wrap">
-        <a href="index.html#projetos">← Projetos</a><a href="gabi.html">Um Gole de Gabi →</a>
+        <a href="index.html#obra2">← Projetos</a>
+        <a class="album-link" href="gravuras.html#eco">
+          <svg viewBox="0 0 50 40" aria-hidden="true" class="binding">
+            <path d="M2 9Q13 8 25 14Q37 8 48 9V37Q34 34 25 39Q16 34 2 37Z" fill="currentColor"/>
+            <path d="M25 35L6 31V4L25 10Z" fill="#ff6626" stroke="var(--paper)"/>
+            <path class="leaf" d="M25 35L43 30V3L25 10Z" fill="#ffc33f" stroke="var(--paper)"/>
+            <path stroke="var(--ink)" d="M11 12L20 15M11 17L20 20M11 22L17 24"/>
+          </svg>
+          Álbum de gravuras
+        </a>
+        <a href="gabi.html">Um Gole de Gabi →</a>
       </nav>
     </footer>
   </body>

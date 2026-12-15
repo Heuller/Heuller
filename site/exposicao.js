@@ -131,6 +131,12 @@ let frame = 0;
 function align() {
   frame = 0;
   if (!stack.isConnected) return;
+  // A rolagem pode chegar antes do evento de mudança da preferência.
+  // Nesse quadro, devolva as capas à sequência de leitura.
+  if (reduced.matches) {
+    layout();
+    return;
+  }
   const middle = window.innerHeight / 2;
   const next = articles.findIndex((article) => article.getBoundingClientRect().bottom > middle);
   const active = next < 0 ? articles.length - 1 : next;
@@ -182,15 +188,50 @@ articles.forEach((article) => {
 });
 document.fonts.ready.then(schedule);
 modes.hidden = false;
-modes.querySelectorAll("button").forEach((button, index, buttons) => {
+// O modo pertence a esta entrada no histórico. Uma visita nova começa na Exposição.
+const buttons = modes.querySelectorAll("button");
+const links = Array.from(gallery.querySelectorAll(".cover, .study"), (link) => [
+  link,
+  link.getAttribute("href"),
+]);
+function setMode(list) {
+  buttons.forEach((button, i) => button.setAttribute("aria-pressed", (i === 1) === list));
+  gallery.classList.toggle("list", list);
+  for (const [link, path] of links) link.setAttribute("href", list ? path + "?via=indice" : path);
+  layout();
+}
+buttons.forEach((button, i) => {
   button.addEventListener("click", () => {
     if (button.getAttribute("aria-pressed") === "true") return;
-    buttons.forEach((item) => item.setAttribute("aria-pressed", item === button));
-    gallery.classList.toggle("list", index === 1);
-    layout();
+    const list = i === 1;
+    setMode(list);
+    const url = new URL(location.href);
+    if (list) url.searchParams.set("modo", "indice");
+    else url.searchParams.delete("modo");
+    if (url.protocol !== "file:") history.replaceState(history.state, "", url);
   });
 });
-layout();
+setMode(new URLSearchParams(location.search).get("modo") === "indice");
+gallery.addEventListener("click", (event) => {
+  const link = event.target.closest(".study, .cover");
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const work = articles.find((item) => item.querySelector(".study").href === link.href);
+  if (work) history.replaceState({ ...history.state, work: work.id }, "");
+});
+window.addEventListener("pageshow", () => {
+  const target = history.state?.work || location.hash.slice(1);
+  const work = articles.find((item) => item.id === target);
+  if (!work) return;
+  // O navegador repõe a rolagem logo após pageshow. Só então conferir a posição.
+  requestAnimationFrame(() => {
+    const study = work.querySelector(".study");
+    study.focus({ preventScroll: true });
+    const rect = study.getBoundingClientRect();
+    if (rect.top < 0 || rect.bottom > innerHeight)
+      work.scrollIntoView({ block: "center", behavior: "instant" });
+  });
+  if (history.state?.work) history.replaceState({ ...history.state, work: null }, "");
+});
 covers.forEach(prepare);
 
 // Um caderno aberto visto de perfil. Cada serviço desloca as folhas.
@@ -299,7 +340,89 @@ const tabs = panels.map((panel, i) => {
   steps.append(tab);
   return tab;
 });
+// Os fragmentos do arquivo funcionam inclusive na exportação local.
+// Ao aproximar a seção, importar o desenho permite animar cada parte.
+const vine = document.querySelector(".vine");
+const advance = document.querySelector(".advance");
+const names = ["Semente", "Rama", "Flor", "Fruto", "Polpa"];
+const stages = ["semente", "rama", "flor", "fruto", "polpa"];
+let branch;
+let phase;
+const growth = {
+  curl: [{ strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDasharray: 1, strokeDashoffset: 0 }],
+  unfold: [{ transform: "rotate(-26deg) scale(.08,.3)" }, { transform: "none" }],
+  petals: [{ transform: "rotate(-32deg) scale(.22)" }, { transform: "none" }],
+  filaments: [{ transform: "rotate(38deg) scale(.32)" }, { transform: "none" }],
+  heart: [{ transform: "scale(.1)" }, { transform: "none" }],
+  disk: [{ transform: "scale(.18)" }, { transform: "none" }],
+  pip: [{ transform: "rotate(12deg) scale(.83)" }, { transform: "none" }],
+  ripen: [{ transform: "translate(0,-36px) rotate(-12deg) scale(.67)" }, { transform: "none" }],
+  slice: [{ transform: "translate(-75px,-4px) rotate(-32deg) scale(.72)" }, { transform: "none" }],
+  gleam: [{ transform: "scale(0)" }, { transform: "scale(1.25)", offset: .68 }, { transform: "none" }],
+};
+function grow() {
+  if (!branch || reduced.matches) return;
+  const delays = { unfold: 200, filaments: 160, heart: 420, slice: 240, gleam: 530 };
+  const offsets = {};
+  for (const part of branch.querySelectorAll("[class]")) {
+    const name = part.getAttribute("class");
+    if (!growth[name]) continue;
+    const delay = offsets[name] ?? delays[name] ?? 0;
+    offsets[name] = delay + 110;
+    part.animate(growth[name], {
+      duration: name === "curl" ? 1430 : name === "gleam" ? 620 : 1110,
+      delay,
+      fill: "backwards",
+      easing: "cubic-bezier(.25,.68,.21,1)",
+    });
+  }
+}
+function stopGrowth() {
+  branch?.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
+}
+let inView = false;
+function illustrate(index) {
+  stopGrowth();
+  phase = stages[index];
+  const image = vine.querySelector("img");
+  if (image) {
+    image.src = "maracuja.svg#" + phase;
+    return;
+  }
+  for (const group of vine.querySelectorAll(".passiflora")) {
+    group.style.display = group.id === phase ? "" : "none";
+    if (group.id === phase) branch = group;
+  }
+  if (inView) grow();
+}
+const germination = new IntersectionObserver(([entry]) => {
+  if (entry.intersectionRatio < .35) return;
+  germination.disconnect();
+  inView = true;
+  grow();
+}, { threshold: .35 });
+germination.observe(vine);
+reduced.addEventListener("change", stopGrowth);
+async function plant() {
+  if (location.protocol === "file:" || !vine.animate) return;
+  try {
+    const response = await fetch("maracuja.svg", { mode: "same-origin" });
+    if (!response.ok || !response.headers.get("content-type")?.startsWith("image/svg+xml")) return;
+    const svg = new DOMParser().parseFromString(await response.text(), "image/svg+xml").documentElement;
+    if (svg.querySelectorAll(".passiflora").length !== stages.length) return;
+    svg.querySelector("style").remove();
+    svg.querySelector(".bunch").remove();
+    vine.replaceChildren(document.importNode(svg, true));
+    illustrate(stages.indexOf(phase));
+  } catch {
+    // Sem acesso ao arquivo, ficam as estampas estáticas por fragmento.
+  }
+}
 function select(index) {
+  illustrate(index);
+  advance.querySelector("span").textContent = names[index];
+  const next = tabs[(index + 1) % tabs.length].textContent;
+  advance.setAttribute("aria-label", names[index] + ". Ver próxima etapa, " + next);
   tabs.forEach((tab, i) => {
     tab.setAttribute("aria-selected", i === index);
     tab.tabIndex = i === index ? 0 : -1;
@@ -307,6 +430,95 @@ function select(index) {
     panels[i].tabIndex = i === index ? 0 : -1;
   });
 }
+advance.addEventListener("click", () => select((stages.indexOf(phase) + 1) % stages.length));
+advance.hidden = false;
 select(0);
 questions.classList.add("scenes");
-questions.before(steps);
+questions.parentElement.before(steps);
+plant();
+
+// Uma visita breve. O desenho estático e o texto não dependem da animação.
+const sky = document.querySelector(".sky");
+const fly = document.querySelector(".fly");
+let flight = [];
+function land() {
+  for (const part of flight) part.cancel();
+  flight = [];
+}
+function visit() {
+  land();
+  if (reduced.matches || !sky.querySelector(".visitor")) return;
+  function move(selector, frames, duration, iterations = 1, easing = "ease-in-out") {
+    flight.push(sky.querySelector(selector).animate(frames, { duration, iterations, easing }));
+  }
+  move(".visitor", [
+    { transform: "translate(-20px, 10px)" },
+    { transform: "translate(-5px, -9px)", offset: .24 },
+    { transform: "translate(10px, -2px)", offset: .52 },
+    { transform: "translate(-5px, 5px)", offset: .8 },
+    { transform: "none" },
+  ], 2580);
+  for (const [name, angle] of [[".wing-near", -23], [".wing-far", 12]]) {
+    move(name, [
+      { transform: "rotate(0deg) scaleY(1)" },
+      { transform: "rotate(" + angle + "deg) scaleY(.7)" },
+      { transform: "rotate(0deg) scaleY(1)" },
+    ], 215, 12);
+  }
+  move(".streamers", [
+    { rotate: "0deg" }, { rotate: "-4deg" }, { rotate: "0deg" },
+  ], 1290, 2);
+  move(".sprig", [
+    { rotate: "0deg" }, { rotate: "1.5deg", offset: .54 }, { rotate: "0deg" },
+  ], 2580);
+}
+async function prepareVisit() {
+  if (location.protocol === "file:" || !("IntersectionObserver" in window)) return;
+  const img = sky.querySelector("img");
+  try {
+    const response = await fetch(img.src, { mode: "same-origin", redirect: "error" });
+    if (!response.ok || !response.headers.get("content-type")?.startsWith("image/svg+xml")) return;
+    const svg = new DOMParser().parseFromString(await response.text(), "image/svg+xml").documentElement;
+    if (svg.localName !== "svg" || !svg.querySelector(".visitor")) return;
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", img.alt);
+    img.replaceWith(document.importNode(svg, true));
+  } catch {
+    return;
+  }
+  const scene = document.querySelector("#sobre");
+  const light = scene.querySelector(".light-study");
+  function illuminate(night) {
+    scene.classList.toggle("night-scene", night);
+    light.textContent = night ? "Ver de dia" : "Ver à noite";
+    sky.querySelector("svg").setAttribute("aria-label", img.alt + (night ? " sob a lua" : " à luz do sol"));
+  }
+  const followTheme = () => illuminate(document.documentElement.classList.contains("dark"));
+  followTheme();
+  light.hidden = false;
+  light.addEventListener("click", () => illuminate(!scene.classList.contains("night-scene")));
+  document.querySelector(".theme").addEventListener("click", followTheme);
+  fly.hidden = reduced.matches;
+  fly.addEventListener("click", visit);
+  reduced.addEventListener("change", () => {
+    fly.hidden = reduced.matches;
+    if (reduced.matches) land();
+  });
+  let visited = false;
+  const arrival = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio >= .38 && !visited) {
+      visited = true;
+      visit();
+    }
+    if (!entry.isIntersecting) land();
+  }, { threshold: [0, .38] });
+  arrival.observe(sky);
+}
+if ("IntersectionObserver" in window) {
+  const nearby = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    nearby.disconnect();
+    prepareVisit();
+  }, { rootMargin: "550px" });
+  nearby.observe(sky);
+}

@@ -69,10 +69,16 @@ with sync_playwright() as api:
         assert "primeiro" in p.get_by_role("tabpanel").inner_text()
         p.emulate_media(reduced_motion="reduce")
         center(p.locator("#obra1"))
-        p.wait_for_timeout(400)
-        assert not p.locator(".stack").count()
+        p.wait_for_selector(".stack", state="detached")
+        assert p.locator(".project > .cover").count() == 3
         assert not p.locator(".projects").evaluate(
             "e=>e.getAnimations({subtree:true}).length"
         )
+        if width >= 900:
+            p.emulate_media(reduced_motion="no-preference")
+            p.wait_for_selector(".stack .cover.current")
+            p.emulate_media(reduced_motion="reduce")
+            p.wait_for_selector(".stack", state="detached")
+            assert p.locator(".project > .cover").count() == 3
         assert not errors, errors
         p.close()

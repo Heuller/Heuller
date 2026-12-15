@@ -6,7 +6,17 @@
 
 **Pergunta central.** O visitante consegue reconhecer a mão de Heuller no modo como as ideias se organizam, entender uma escolha de projeto e encontrar o próximo passo?
 
-O [plano geral](ROADMAP.md) define o que construir. Este plano acompanha a qualidade visual e a experiência de cada entrega. A primeira rodada avalia a R15 e orienta Contato, que continua sendo a próxima funcionalidade. Os experimentos abaixo são propostas para avaliação. Há um estudo isolado de [Floração](#floração-e-o-movimento-das-pétalas). O site publicado permanece intacto.
+O [plano geral](ROADMAP.md) define o que construir. Este plano acompanha a qualidade visual e a experiência de cada entrega. A primeira rodada avaliou a R15. A R16 integrou a flor aprovada e a [auditoria da R17](AUDITORIA-R17.md) registra o percurso de Contato em prévia. Os experimentos abaixo são propostas para avaliação. Há um estudo isolado de [Floração](#floração-e-o-movimento-das-pétalas). O site publicado permanece intacto.
+
+**R23 em avaliação.** [Maracujá](AUDITORIA-R23.md) leva o desenho botânico às cinco perguntas do método. No celular, verificar se a pessoa percebe que pode tocar na própria estampa e se consegue explorar uma semente com a lupa, fechar e passar de prancha. Conferir as dez folhas no papel. Permanecem abertas as validações com leitores, aparelhos físicos e leitor de tela.
+
+**R22 em avaliação.** [Correio aéreo](AUDITORIA-R22.md) dá movimento ao convite, ao selo e às gravuras internas. Em celular, rolar normalmente até o convite, partir durante a volta e acompanhar a chegada. Conferir se o tempo do voo permite notar a curva sem atrapalhar a leitura. Comparar com movimento reduzido e verificar o retorno pelo navegador.
+
+**R21 em avaliação.** A [revisão artística transversal](AUDITORIA-R21.md) aproxima o índice ilustrado, a visita do beija-flor, os detalhes nos percursos e o álbum de gravuras. Conferir se o livro no rodapé é fácil de encontrar, se as notas ajudam a olhar cada imagem e se a troca para movimento reduzido funciona durante a rolagem. Próxima validação em aparelhos físicos e com leitor de tela.
+
+**R20 aprovada por Heuller.** A [auditoria das três páginas](AUDITORIA-R20.md) registra a seção sobre pesquisa, as amostras de entregas em Serviços e a correspondência de Contato. Ao comparar as duas versões no celular, verificar se a pessoa encontra o caminho de uma receita até um projeto, consegue escolher uma área e entende quando uma mensagem sai do site. O próximo passo de validação é conferir as transições e os controles em aparelho físico e leitor de tela.
+
+**R19.** A [primeira aplicação em cinco rodadas](AUDITORIA-R18.md) abriu a direção editorial com Gabi. A [rodada seguinte](AUDITORIA-R19.md) explora o cartaz interativo de Carlos Braghin e a pausa depois do retrato de Jackeline Alves. Rever os três trabalhos em sequência, com e sem movimento. Conferir se cada estudo deixa clara uma decisão de Heuller e se o acesso à obra publicada continua fácil de encontrar. As [prévias de cada etapa](CONTEXT.md) estão protegidas.
 
 ## 1. O que preservar e o que investigar
 
@@ -57,7 +67,9 @@ Cada rodada termina com uma decisão documentada. O esforço começa pelo percur
 
 ### Floração e o movimento das pétalas
 
-**Decisão em aberto.** A flor é a assinatura da capa. O estudo *Desdobramento* investiga se o visitante percebe melhor o gesto de florescer quando a base de cada pétala se estende antes da ponta. A versão publicada continua disponível como referência. A avaliação pode resultar em manter a R15, adotar parte do gesto ou reservar o experimento para o Laboratório.
+**R16 · Aplicação aprovada.** Heuller escolheu aplicar Desdobramento à capa. A R15 permanece como referência para comparação. As anotações abaixo preservam o raciocínio do estudo.
+
+A flor é a assinatura da capa. O estudo *Desdobramento* investiga se o visitante percebe melhor o gesto de florescer quando a base de cada pétala se estende antes da ponta. A versão publicada continua disponível como referência. A avaliação pode resultar em manter a R15, adotar parte do gesto ou reservar o experimento para o Laboratório.
 
 **O que se compara.** Na [R15](site/flor.js), as pétalas já aparecem abertas no primeiro quadro. A flor gira e o comprimento delas varia em ondas. No estudo, a silhueta parte de um botão compacto e se expande do anel externo para o centro azul. Ambas as versões conservam 34 pétalas, 13 nervuras por pétala, o passo angular de 2,4 radianos e uma abertura de 3,2 segundos.
 
@@ -100,7 +112,7 @@ Manter uma navegação comum entre os projetos. Na primeira rodada, ensaiar **ap
 
 | Quando | Hipótese de composição | Estados a desenhar e testar |
 |---|---|---|
-| Contato, agora no plano geral | Uma entrada direta e um roteiro opcional com aparência de correspondência editorial. O canal escolhido por Heuller deve ser fácil de localizar. | Vazio, edição, erro, texto longo, revisão, cópia, aplicativo indisponível, retorno. Distinguir mensagem preparada de mensagem entregue. |
+| Contato em prévia na R17 | Uma entrada direta e um roteiro opcional com aparência de correspondência editorial. O canal escolhido por Heuller deve ser fácil de localizar. | Vazio, edição, erro, texto longo, revisão, cópia, aplicativo indisponível, retorno. Distinguir mensagem preparada de mensagem entregue. |
 | Atlas, com acervo real | Usar o índice da exposição para orientar a entrada. Fazer relações entre assuntos aparecerem perto das obras. | Filtros, seleção, ausência de resultados, limpar, vínculo entre entradas, retorno com contexto. |
 | Laboratório, com experimento funcional | Usar Floração para mostrar como uma escolha altera uma pétala. Dar espaço à obra e aproximar o controle do efeito. | Instrução, toque, teclado, pausa, reinício, redução de movimento e alternativa estática. |
 
