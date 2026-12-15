@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" color="#111628" viewBox="0 0 600 536" aria-hidden="true" fill="none" stroke-width="3" stroke-linejoin="round">
+            <defs>
+              <g id="volume" stroke="currentColor">
+                <path d="M-23 0L240 -92L511 -34L245 69Z" fill="currentColor" />
+                <path d="M-15 9L-15 61L249 126L249 72Z" fill="#fff9e8" />
+                <g transform="translate(-13 -3) scale(.99 1)" opacity=".73">
+                  <path d="M-1 16l260 63" stroke-width="2.6" />
+                  <path d="M-1 21l260 63" stroke-width="1" />
+                  <path d="M-1 26l260 63" stroke-width="1" />
+                  <path d="M-1 31l260 63" stroke-width="2.6" />
+                  <path d="M-1 36l260 63" stroke-width="1" />
+                  <path d="M-1 41l260 63" stroke-width="1" />
+                  <path d="M-1 46l260 63" stroke-width="2.6" />
+                  <path d="M-1 51l260 63" stroke-width="1" />
+                  <path d="M-1 56l260 63" stroke-width="1" />
+                </g>
+                <path
+                  d="M-18 4Q-44 32 -18 64L249 131L249 120L-10 57Q-26 34 -10 13L249 76L249 65Z"
+                  fill="currentColor"
+                />
+                <path d="M248 65L511 -34Q532 -12 512 26L248 131Q272 96 248 65Z" fill="currentColor" />
+                <path
+                  d="M275 67Q292 81 277 110M285 63Q302 78 287 106M474 -7Q490 8 476 36M484 -11Q500 4 486 32"
+                  stroke="#fff4c9"
+                />
+                <path d="M319 72L447 24M321 81L411 47" stroke="#fff4c9" stroke-width="6" />
+              </g>
+            </defs>
+            <g transform="translate(305 455) rotate(-4)" stroke="#274cff" stroke-width="1.5">
+              <ellipse rx="244" ry="49.0" />
+              <ellipse rx="237" ry="46.4" />
+              <ellipse rx="230" ry="43.8" />
+              <ellipse rx="223" ry="41.2" />
+              <ellipse rx="216" ry="38.6" />
+              <ellipse rx="209" ry="36.0" />
+              <ellipse rx="202" ry="33.4" />
+              <ellipse rx="195" ry="30.8" />
+              <ellipse rx="188" ry="28.2" />
+              <ellipse rx="181" ry="25.599999999999998" />
+              <ellipse rx="174" ry="23.0" />
+              <ellipse rx="167" ry="20.4" />
+              <ellipse rx="160" ry="17.799999999999997" />
+              <ellipse rx="153" ry="15.199999999999996" />
+              <ellipse rx="146" ry="12.600000000000001" />
+              <ellipse rx="139" ry="10.0" />
+              <ellipse rx="132" ry="7.399999999999999" />
+            </g>
+            <use href="#volume" transform="translate(77 369) rotate(1) scale(.94 1)" color="#f43c16" />
+            <path d="M144 400L197 413L154 480L141 454L107 468Z" fill="#234cff" />
+            <use href="#volume" transform="translate(47 327) rotate(-8) scale(.9 .96)" color="#2145ec" />
+            <g class="cup">
+              <ellipse cx="299" cy="269" rx="170" ry="48" fill="#fff9e8" stroke="#1b40f9" />
+              <ellipse cx="299" cy="269" rx="152" ry="37" stroke="#1b40f9" />
+              <ellipse cx="299" cy="272" rx="111" ry="26" fill="#2540ec" />
+              <path d="M414 160C540 105 502 240 382 244" stroke="#ff451c" stroke-width="23" />
+              <path d="M414 156C536 101 498 231 382 238" stroke="#ffcca0" stroke-width="3" />
+              <path
+                d="M161 142Q166 244 246 275Q294 290 348 275Q428 240 433 142Z"
+                stroke="#f13e15"
+                fill="#ff4619"
+              />
+              <g stroke="#aa2019" stroke-width="2.2">
+                <path d="M162.0 144 Q169.0 231 241.0 268" />
+                <path d="M165.8 144 Q173.0 231 243.3 268" />
+                <path d="M169.6 144 Q177.0 231 245.6 268" />
+                <path d="M173.4 144 Q181.0 231 247.9 268" />
+                <path d="M177.2 144 Q185.0 231 250.2 268" />
+                <path d="M181.0 144 Q189.0 231 252.5 268" />
+                <path d="M184.8 144 Q193.0 231 254.8 268" />
+                <path d="M188.6 144 Q197.0 231 257.1 268" />
+                <path d="M192.4 144 Q201.0 231 259.4 268" />
+                <path d="M196.2 144 Q205.0 231 261.7 268" />
+                <path d="M200.0 144 Q209.0 231 264.0 268" />
+                <path d="M203.8 144 Q213.0 231 266.3 268" />
+                <path d="M207.6 144 Q217.0 231 268.6 268" />
+                <path d="M211.4 144 Q221.0 231 270.9 268" />
+                <path d="M215.2 144 Q225.0 231 273.2 268" />
+                <path d="M219.0 144 Q229.0 231 275.5 268" />
+                <path d="M222.8 144 Q233.0 231 277.8 268" />
+                <path d="M226.6 144 Q237.0 231 280.1 268" />
+                <path d="M230.4 144 Q241.0 231 282.4 268" />
+              </g>
+              <path d="M397 197Q389 220 367 239" stroke="#fff6d9" stroke-width="9" />
+              <ellipse cx="297" cy="142" rx="136" ry="38" stroke="#ff481a" fill="#fff7df" />
+              <ellipse cx="297" cy="149" rx="116" ry="24" fill="#321923" />
+              <path d="M207 151Q250 128 360 143" stroke="#ffb330" stroke-width="3" />
+              <g class="steam" stroke="#274cff" stroke-width="2">
+                <path pathLength="1" d="M282 119 C345 59 184 78 300 13" />
+                <path pathLength="1" d="M288 119 C353 59 194 78 304 13" />
+                <path pathLength="1" d="M294 119 C361 59 204 78 308 13" />
+                <path pathLength="1" d="M300 119 C369 59 214 78 312 13" />
+                <path pathLength="1" d="M306 119 C377 59 224 78 316 13" />
+                <path pathLength="1" d="M312 119 C385 59 234 78 320 13" />
+                <path pathLength="1" d="M318 119 C393 59 244 78 324 13" />
+              </g>
+            </g>
+            <path
+              d="M89 201v56M61 229h56M69 209l40 40m-40 0 40-40M476 45v60M446 75h60M455 54l42 42M455 96l42-42"
+              stroke="#274cff"
+              stroke-width="5"
+            />
+          </svg>

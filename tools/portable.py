@@ -64,6 +64,13 @@ if output.exists() and any(output.iterdir()):
     raise SystemExit("Use uma pasta de saída vazia.")
 paths = [
     "index.html",
+    "gravuras.html",
+    "gravuras.css",
+    "gravuras.js",
+    "camadas.svg",
+    "intervalo.svg",
+    "correio.svg",
+    "corte.svg",
     "contato.html",
     "contato.css",
     "contato.js",

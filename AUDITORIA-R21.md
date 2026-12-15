@@ -17,3 +17,11 @@ Na R20, entre as perguntas do método e o avião de papel, a biografia era apena
 voo.svg é uma ilustração vetorial original. A troca local de iluminação acompanha inicialmente o tema do site e não grava preferências. Asa próxima, asa distante, corpo, cauda e ramo têm movimentos separados por 2,58 s, uma vez ao entrar em cena. Repetição por botão, interrupção ao sair do campo de leitura ou reduzir movimento. Sem script ou falha de carregamento da versão interativa, vê-se a gravura diurna estática. O arquivo é solicitado perto da seção. Nenhum quadro da flor original foi alterado.
 
 Na primeira prova, a asa distante passava do limite superior. Aumentamos o campo do desenho e verificamos os dois temas em 390 e 1366 px, a troca local, o reinício e a interrupção. A nova cena aumenta o percurso no celular. A chamada para Contato continua no menu principal.
+
+## 03 · Álbum de gravuras
+
+Cada uma das sete páginas ganhou no rodapé um livro aberto. Ele leva à prancha correspondente, com um título, uma breve observação sobre a imagem e um link de retorno ao trabalho. Os quatro primeiros títulos retomam as legendas das aberturas. Gomo, Grão e Eco nomeiam as três capas. Corte e Visita aproximam a laranja, o beija-flor e a flor da primeira página. A ordem é uma proposta editorial.
+
+A página gravuras.html tem endereços individuais e navegação por setas, miniaturas, teclado e gesto horizontal na imagem. A URL muda sem encher o histórico a cada troca. O álbum sem JavaScript dispõe as nove peças em sequência. O texto não aguarda a animação. Em movimento reduzido, a troca é imediata. As gravuras de Camadas, Intervalo, Correio e Corte são reproduções locais de SVGs existentes, extraídas com tools/prints.py. O gerador lê os HTMLs de origem do repositório, sem dados de contato. As demais usam os arquivos originais.
+
+As capturas das nove pranchas foram inspecionadas no conjunto. tools/album.py verificou as sete entradas, o gesto emulado em 390 px, teclado, troca de luz, duas preferências de movimento e leitura sem JavaScript. tools/check.py passou nas oito páginas, 51 destinos, sem erros. Um aviso intermitente de transição na exposição da capa reapareceu no teste separado de retorno. Inspecionar na revisão final.

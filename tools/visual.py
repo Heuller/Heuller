@@ -100,6 +100,7 @@ def layouts(browser):
         "sobre",
         "servicos",
         "contato",
+        "gravuras",
     ):
         p.goto(base + name + ".html")
         p.evaluate("document.fonts.ready")
@@ -135,7 +136,7 @@ def layouts(browser):
                 ), (name, width, rules)
             style.evaluate("node=>node.remove()")
     p.close()
-    print("7 páginas e limites da pilha OK")
+    print("8 páginas e limites da pilha OK")
 
 
 with sync_playwright() as api:

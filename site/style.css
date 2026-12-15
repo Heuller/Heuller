@@ -1298,3 +1298,32 @@ a.live .icon,
   .moonlight, .daylight { transition: opacity .46s; }
   #sobre { transition: background-color .46s, color .46s; }
 }
+
+/* O livro se abre no desenho daquela página. */
+.album-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .72em;
+  min-height: 44px;
+}
+.binding {
+  width: 2.1em;
+  flex: none;
+  color: var(--blue);
+}
+.binding .leaf { transform-origin: 25px 20px; }
+@media (prefers-reduced-motion: no-preference) {
+  .binding .leaf { transition: transform .44s cubic-bezier(.22,.68,.2,1); }
+  .album-link:is(:hover, :focus-visible) .leaf { transform: skewY(-12deg) scaleX(.6); }
+}
+@media (max-width: 760px) {
+  footer nav { flex-wrap: wrap; }
+  footer .album-link {
+    order: 1;
+    width: 100%;
+    justify-content: center;
+    border-top: 1px solid var(--line);
+    margin-top: .45rem;
+    padding-top: 1.2rem;
+  }
+}
