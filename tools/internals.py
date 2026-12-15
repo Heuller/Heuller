@@ -46,6 +46,8 @@ with sync_playwright() as api:
             assert page.locator(".engraving").evaluate(
                 "e=>e.getAnimations({subtree:true}).length>0"
             )
+            detail = ".steam path" if slug == "sobre" else ".top-plate ellipse"
+            assert page.locator(detail).last.evaluate("e=>e.getAnimations().length > 0")
             page.emulate_media(reduced_motion="reduce")
             page.wait_for_selector(".again", state="hidden")
             assert page.locator(".engraving").evaluate(
@@ -61,6 +63,12 @@ with sync_playwright() as api:
             assert min(spacing) >= 60, spacing
             audit(page)
             page.emulate_media(reduced_motion="no-preference")
+            page.locator(".prints").evaluate(
+                'el=>el.scrollIntoView({block:"center", behavior:"instant"})'
+            )
+            page.wait_for_function(
+                "Array.from(document.querySelectorAll('.prints img')).every(e=>e.getAnimations().length)"
+            )
         page.emulate_media(reduced_motion="reduce")
         page.goto(base + "index.html")
         shortcuts = page.locator("#servicos .rows a").evaluate_all(
