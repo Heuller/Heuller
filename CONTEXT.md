@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · Prisma P3.1 · prancha botânica em avaliação** — Branch preview/prisma-p31 · produção R23 preservada · [prévia](https://heuller-frtcqvjdi-heullers-projects.vercel.app/prisma.html#composicao). Ver PRISMA-P31.md.
+**Atualização 2026-12-15 · Prisma P3.2 · conhecimento aplicado em avaliação** — Branch preview/prisma-p32 · produção R23 preservada · [prévia](https://heuller-ne1k7yj00-heullers-projects.vercel.app/prisma.html#autoria). Ver PRISMA-P32.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -455,3 +455,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 
 - Heuller aprovou a identidade editorial P3 e pediu polimento da ilustração da camisa estampada com movimento. Refinada FIG. 03: camisa vetorial botânica detalhada, trama, costuras, botões, gola, sombreamento; chamadas numeradas, legenda acessível para base, motivos, acentos e campo próximo ao rosto. Varredura ilustrativa, chamadas progressivas, repouso em 2410 ms, entrada em visão uma vez, replay, cancelamento e movimento reduzido. Sem medição, dados privados, alteração do Giroscópio ou início da P4. Referência metodológica: skill Prisma análise de estampas. Skill Ateliê Web engenharia-criativa retornou erro.
 - Commit 86938edbc6344af03bb1f1041b6259e4e70aa4b9; Vercel dpl_8HpruyXDuNreuj5sirMRaWME4NhQ READY, target null, sem aliases, 63 arquivos, 60 preservados por UID, três alterados (prisma.html, prisma.css, prisma-scene.js). CI [49658830722](https://github.com/Heuller/Heuller/actions/runs/49658830722) in_progress/pendente. CI P3 49657807085 in_progress/pendente na consulta; P0 regressão geral pendente. Próximo: avaliação da prancha, QA e P4 após autorização. Produção intocada.
+
+
+## 2026-12-15 · Prisma · P3.2 · Conhecimento aplicado
+
+- Heuller aprovou a P3.1 e pediu explicitar a contribuição de sua formação na criação do sistema para além de engenharia de prompts, em linguagem compreensível a clientes. Inserida seção 06 / Conhecimento aplicado, entre arquitetura e decisões, com analogia biblioteca/atlas, exemplo de uma pergunta isolada versus método estruturado, três competências (classificar, definir critérios, preservar conhecimento) e aplicações comerciais possíveis. Redação em primeira pessoa para revisão do autor, sem atribuir resultados não comprovados. Link para trajetória. Renumeração das seções posteriores. Padrão para futuros estudos: explicitar contribuição autoral, exemplo concreto, benefício traduzido para o cliente e limites; não apenas lista de ferramentas ou jargão.
+- Commit ff9366c60c53d09c72ec7a90685e805d3182ee25, branch preview/prisma-p32; Vercel dpl_13VdD2Te3ppMcqC5vD5pcq2BjhQa READY, target null, 63 arquivos, 61 preservados por UID, dois alterados (prisma.html, prisma.css). Camisa, movimento Giroscópio, matriz, home, demais páginas e produção intactos. CI P3.1 49658830722 sucesso. CI P3.2 49659426346 in_progress/pendente na consulta. Skill Ateliê Web manutencao-editorial/coordenacao retornou erro, conteúdo ancorado em sobre.html, servicos.html e metodologia Prisma. Próximo: aprovação P3.2, QA, P4; P0 regressão geral pendente.
