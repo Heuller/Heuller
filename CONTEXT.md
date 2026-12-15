@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R23 · 01 · Cinco perguntas, uma planta** — Branch preview/r23-maracuja · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-fzzga20wa-heullers-projects.vercel.app/index.html#metodo). Ver AUDITORIA-R23.md.
+**Atualização 2026-12-15 · R23 · 02 · Olhar de perto** — Branch preview/r23-maracuja · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-8mcsisepb-heullers-projects.vercel.app/gravuras.html#maracuja). Ver AUDITORIA-R23.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -352,3 +352,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - 096ae296b9f0a0bd96f4ecc4c5752d95f547479b · dpl_2uUyGAumeR4wNy5d1qvz9qmeG9qB · https://heuller-fzzga20wa-heullers-projects.vercel.app/index.html#metodo · READY. Os 43 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
 - Heuller gostou do Correio aéreo e pediu continuidade da revisão artística. R23 parte de 350e13e. No método da capa, as cinco perguntas conduzem da semente ao maracujá aberto. Toque na estampa ou escolha as etapas. A flor de abertura e o avião foram preservados.
 - Gravuras e altura verificadas a 390 e 1366 px. Próxima etapa no álbum, com uma nova prancha e ampliação dos detalhes.
+
+## 2026-12-15 · R23 · 02 · Olhar de perto
+
+- f5cdd3fbdfd6acd310431329c698ba1a5de54987 · dpl_HbPPRUtb91FzVyd5Wd4LKk3LAVDX · https://heuller-8mcsisepb-heullers-projects.vercel.app/gravuras.html#maracuja · READY. Os 43 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Maracujá entrou no álbum como prancha 10. A lupa de 2,6 vezes percorre as dez gravuras por toque, ponteiro e teclado. Verificados retorno, tema, troca de prancha, controles nos links diretos e impressão A4.
+- Próxima etapa de revisão integrada, com atenção à chegada pelo Índice. Gravar o método e a lupa para o caderno de avaliação.
