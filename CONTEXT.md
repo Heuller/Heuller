@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R18 · Início da auditoria visual** — Branch preview/r18-visual · produção R15 preservada · noindex mantido. Executar as cinco rodadas com prévias independentes. Última versão do site em avaliação, R17.
+**Atualização 2026-12-15 · R18 · 01 · Primeira leitura** — Branch preview/r18-visual · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-haeo8xxkn-heullers-projects.vercel.app/caderno.html). Ver AUDITORIA-R18.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -211,3 +211,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 
 - Heuller autorizou avançar automaticamente de uma rodada à próxima, com prévia ao fim de cada uma e manutenção contínua desta memória. Aplicar PLANO-VISUAL.md na ordem. Variantes ficam em avaliação até a revisão de Heuller. Sem autorização de publicação, indexação, mensagens de teste ou pesquisa com terceiros.
 - Base 8060dc1f39e99e34237030b610f8c8a3b6c5d558. A exportação completa confere com os arquivos da R17 já verificados na Vercel. Incluímos a sétima página, Contato. A primeira comparação editorial será em Gabi. A próxima ação é documentar a leitura da versão atual.
+
+## 2026-12-15 · R18 · 01 · Primeira leitura
+
+- 08cff074934de184b6bc51900368aefa8dfd68b1 · dpl_6KyeQuavCXPefjTJpsbaF7ws2VDC · https://heuller-haeo8xxkn-heullers-projects.vercel.app/caderno.html · READY. Os 54 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Fixada R17 completa. AUDITORIA-R18.md reúne a medição dos títulos e da oferta. Caderno interativo com 28 capturas das sete páginas em dois temas e tamanhos. Fluxo e animação ainda precisam de ensaios separados.
+- Próxima etapa autorizada, testar retorno pela Exposição e pelo Índice, foco, método, leitura de Gabi e passagem para Serviços e Contato.
