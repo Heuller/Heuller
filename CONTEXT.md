@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R19 · 04 · Integração dos estudos** — Branch preview/r19-estudos · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-nv3j2m7xl-heullers-projects.vercel.app/caderno.html). Ver AUDITORIA-R19.md.
+**Atualização 2026-12-15 · R19 · 05 · Revisão integrada** — Branch preview/r19-estudos · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-bj5uedia6-heullers-projects.vercel.app/caderno.html). Ver AUDITORIA-R19.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -271,3 +271,10 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - cc084e2ef5d970a058324ad8a00bd394f9cf4a8e · dpl_DKGcQJyptNqnQXCrYQS3Tia4qqyp · https://heuller-nv3j2m7xl-heullers-projects.vercel.app/caderno.html · READY. Os 36 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
 - Integrados site/braghin.html, jackeline.html, estudos.css, tipografia local licenciada e animações em inside.js. tools/portable.py exporta 31 arquivos completos. tools/studies.py passou nos dois tamanhos, com e sem JavaScript e sem fontes no segundo cenário. Comparação de telas em 320, 390, 761 e 1366 px.
 - Próxima ação, reduzir a repetição de arcos em Jackeline, conferir o conjunto e registrar os movimentos e a avaliação de laboratório.
+
+## 2026-12-15 · R19 · 05 · Revisão integrada
+
+- e60a7885dcd1a2b4f833c52608fc5b97d98dacda · dpl_8wRvz9LmVGE4tgkAQ5k2jv3d5yDK · https://heuller-bj5uedia6-heullers-projects.vercel.app/caderno.html · READY. Os 38 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Ramo e nervuras em Jackeline, escolha de Carlos estável em 13 larguras. Caderno com quatro capturas e dois vídeos. Os 31 arquivos da exportação completa foram comparados à candidata. Registro técnico em AUDITORIA-R19.md.
+- Na simulação local, LCP mediano passou de 700 para 856 ms em Carlos e de 640 para 696 ms em Jackeline. Transição cancelada intermitentemente na automação rápida de Contato. Teste de links separado da troca de movimento. Sem envio real. Falta avaliação em aparelhos físicos e leitores de tela.
+- Próximo passo de direção, revisar os dois estudos em conjunto com Gabi. Sem merge, alteração da produção ou liberação da indexação nesta rodada.
