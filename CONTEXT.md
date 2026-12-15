@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R18 · 02 · Jornadas** — Branch preview/r18-visual · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-h7fr52i75-heullers-projects.vercel.app/caderno.html). Ver AUDITORIA-R18.md.
+**Atualização 2026-12-15 · R18 · 03 · Direção de arte** — Branch preview/r18-visual · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-q8gyht14x-heullers-projects.vercel.app/caderno.html). Ver AUDITORIA-R18.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -223,3 +223,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - d23bfa0f936331312b70ada6e832fcacb5ed00dd · dpl_G5RR1fqJTEo9gT3whiina7kFSUSW · https://heuller-h7fr52i75-heullers-projects.vercel.app/caderno.html · READY. Os 30 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
 - Evidências e rotas em AUDITORIA-R18.md. Voltar de Carlos pelo Índice reabriu a Exposição com Gabi em 390 e 1366 px. O rodapé também voltou ao início da coleção. Método estável, foco devolvido ao fechar fotografia, assunto recebido em Contato.
 - Próxima ação, comparar alternativas de direção para Gabi e oferta da capa. Corrigir o retorno na integração. As decisões visuais são provisórias.
+
+## 2026-12-15 · R18 · 03 · Direção de arte
+
+- 49b78f388d8d0a1d914407124ed3c7b25221dd6e · dpl_8KhumWvSgEBFwLCukAhB8jE4pHQH · https://heuller-q8gyht14x-heullers-projects.vercel.app/caderno.html · READY. Os 39 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Comparador de Gabi com a R15, opção A de legenda e opção B com foto junto à pergunta, cerejas originais e acesso à decisão de galeria. Estudo separado de ênfase na oferta da R17. Fontes, limites e critérios no relatório. Sem alteração do site de produção ou dos originais.
+- Próxima ação, integrar provisoriamente B em Gabi, revisar o fluxo de teclado e corrigir a volta aos projetos. Sem extrapolar o experimento aos outros dois casos nem presumir preferência de Heuller.
