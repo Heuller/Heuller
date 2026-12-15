@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R19 · Retomada dos estudos** — Branch preview/r19-estudos · produção R15 preservada · noindex mantido. R18 elogiada. Próxima etapa, comparar as páginas de Carlos e Jackeline.
+**Atualização 2026-12-15 · R19 · 01 · Leitura das duas páginas** — Branch preview/r19-estudos · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-17mulgac5-heullers-projects.vercel.app/caderno.html). Ver AUDITORIA-R19.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -247,3 +247,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 
 - Heuller gostou da R18 e pediu a continuidade dos refinamentos visuais. Manter o estudo B de Gabi como referência e seguir PLANO-VISUAL.md em cinco etapas com prévias protegidas. Avaliar Carlos e Jackeline individualmente. Sem pedido de merge, publicação ou mudança de indexação.
 - Base 3b025475f5aa85e29fdf552f43c8abe970a8de3d. Os 25 arquivos da exportação local conferem com a candidata R18. Próxima ação, registrar a leitura das duas páginas em ambos os temas.
+
+## 2026-12-15 · R19 · 01 · Leitura das duas páginas
+
+- b2894c9a87ead6d461c18dde4e2f80c92c517394 · dpl_JCZcwGG6MAGVbiqiPPYvbLrdhL9Q · https://heuller-17mulgac5-heullers-projects.vercel.app/caderno.html · READY. Os 34 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Os dois estudos repetem o mesmo esqueleto na R18. Aberturas medidas em 390 × 844 e 1366 × 840, dois temas, movimento reduzido. O caderno permite alternar telas e temas.
+- A seguir, revisar a passagem da capa à autoria, a abertura dos registros e a volta ao teclado.
