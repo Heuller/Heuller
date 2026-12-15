@@ -68,6 +68,7 @@ paths = [
     "contato.css",
     "contato.js",
     "servicos.html",
+    "oficina.css",
     "sobre.html",
     "pratica.css",
     "braghin.html",

@@ -10,6 +10,7 @@
     <title>Serviços e método · heuller.</title>
     <link href="style.css" rel="stylesheet" />
     <link href="inside.css" rel="stylesheet" />
+    <link href="oficina.css" rel="stylesheet" />
     <script defer="" src="ui.js"></script>
     <script defer src="inside.js"></script>
   </head>
@@ -215,11 +216,27 @@
       <div class="directory">
         <div class="wrap">
           <section class="group" id="principais">
-            <h2>Serviços principais</h2>
+            <div class="guide">
+              <h2>Serviços principais</h2>
+              <p>Abra uma ou mais áreas para comparar as entregas e ver exemplos.</p>
+            </div>
             <div>
               <details id="sites">
                 <summary>
-                  <span class="number">01</span><span id="title-sites">Sites e experiências digitais</span>
+                  <svg viewBox="0 0 80 80" aria-hidden="true" class="tool">
+                    <defs>
+                      <pattern id="screen" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(33)">
+                        <path stroke="currentColor" stroke-width="3" d="M0 0V4"/>
+                      </pattern>
+                    </defs>
+                    <path fill="currentColor" d="M6 17H69V63H6Z"/>
+                    <path fill="var(--white)" d="M10 27H65V59H10Z"/>
+                    <path stroke="var(--white)" stroke-dasharray="3 3" stroke-width="3" d="M11 22H28"/>
+                    <path d="M14 32H36V54H14Z" fill="url(#screen)"/>
+                    <path stroke="currentColor" stroke-width="3" d="M40 33H60M40 39H55M40 45H49"/>
+                    <path class="move" fill="var(--vermillion)" stroke="var(--white)" stroke-width="2" d="M47 43L74 54L62 58L69 69L61 74L55 62L47 72Z"/>
+                  </svg>
+                  <span id="title-sites">Sites e experiências digitais<span class="sample">Mapa do site, telas e navegação</span></span>
                 </summary>
                 <div class="scope">
                   <p class="short">Do primeiro esboço do mapa do site à navegação no celular.</p>
@@ -257,7 +274,12 @@
               </details>
               <details id="direcao">
                 <summary>
-                  <span class="number">02</span><span id="title-direcao">Direção criativa</span>
+                  <svg viewBox="0 0 80 80" aria-hidden="true" class="tool">
+                    <circle cx="30" cy="32" r="23" fill="url(#screen)" stroke="currentColor"/>
+                    <path fill="currentColor" d="M6 65L31 25L56 65Z"/>
+                    <path class="move" fill="var(--vermillion)" d="M54 16L58 32L71 22L64 38L79 41L63 46L73 59L57 52L54 68L49 51L36 61L43 46L27 41L43 37L34 24L50 32Z"/>
+                  </svg>
+                  <span id="title-direcao">Direção criativa<span class="sample">Identidade visual, tipografia e aplicações</span></span>
                 </summary>
                 <div class="scope">
                   <p class="short">Como reconhecer a sua marca antes mesmo de ler o nome?</p>
@@ -297,11 +319,20 @@
             </div>
           </section>
           <section class="group" id="complementares">
-            <h2>Áreas complementares</h2>
+            <div class="guide">
+              <h2>Áreas complementares</h2>
+              <p>Estas escolhas dependem do material que você já tem e do que precisa produzir.</p>
+            </div>
             <div>
               <details id="arquitetura">
                 <summary>
-                  <span class="number">03</span><span id="title-arquitetura">Arquitetura da informação</span>
+                  <svg viewBox="0 0 80 80" aria-hidden="true" class="tool">
+                    <path d="M40 19V41M13 57V37H67V57M40 37V57" fill="none" stroke="currentColor" stroke-width="3"/>
+                    <path fill="currentColor" d="M3 51H23V71H3ZM57 51H77V71H57Z"/>
+                    <path fill="url(#screen)" stroke="currentColor" d="M30 51H50V71H30Z"/>
+                    <circle class="move" cx="40" cy="17" r="13" fill="var(--vermillion)"/>
+                  </svg>
+                  <span id="title-arquitetura">Arquitetura da informação<span class="sample">Categorias, filtros e mapas de conteúdo</span></span>
                 </summary>
                 <div class="scope">
                   <p class="short">
@@ -343,7 +374,13 @@
               </details>
               <details id="editorial">
                 <summary>
-                  <span class="number">04</span><span id="title-editorial">Sistemas editoriais</span>
+                  <svg viewBox="0 0 80 80" aria-hidden="true" class="tool">
+                    <path fill="currentColor" d="M4 20L41 28L74 18V63L42 71L4 63Z"/>
+                    <path fill="url(#screen)" stroke="currentColor" d="M9 13L40 22V65L9 58Z"/>
+                    <path class="move" fill="var(--vermillion)" stroke="var(--white)" d="M41 22L69 7V52L41 65Z"/>
+                    <path stroke="var(--white)" stroke-width="2" d="M47 28L63 20M47 34L63 26M47 40L59 34"/>
+                  </svg>
+                  <span id="title-editorial">Sistemas editoriais<span class="sample">Revistas digitais, roteiros e modelos</span></span>
                 </summary>
                 <div class="scope">
                   <p class="short">Planejo o que se repete e o que muda de uma edição para outra.</p>
@@ -381,8 +418,13 @@
               </details>
               <details id="audiovisual">
                 <summary>
-                  <span class="number">05</span
-                  ><span id="title-audiovisual">Produção visual e audiovisual</span>
+                  <svg viewBox="0 0 80 80" aria-hidden="true" class="tool">
+                    <path fill="url(#screen)" stroke="currentColor" d="M4 13H61V57H4Z"/>
+                    <path fill="currentColor" d="M14 23H75V67H14Z"/>
+                    <path stroke="var(--white)" stroke-width="4" stroke-dasharray="5 4" d="M19 28H72M19 62H72"/>
+                    <path class="move" fill="var(--vermillion)" stroke="var(--white)" stroke-width="1.5" d="M36 33L59 45L36 57Z"/>
+                  </svg>
+                  <span id="title-audiovisual">Produção visual e audiovisual<span class="sample">Tratamento de imagem e edição de vídeo</span></span>
                 </summary>
                 <div class="scope">
                   <p class="short">
@@ -423,7 +465,16 @@
               </details>
               <details id="ia">
                 <summary>
-                  <span class="number">06</span><span id="title-ia">Inteligência artificial aplicada</span>
+                  <svg viewBox="0 0 80 80" aria-hidden="true" class="tool">
+                    <g fill="none" stroke="currentColor" stroke-width="2">
+                      <ellipse cx="40" cy="40" rx="36" ry="14"/>
+                      <ellipse cx="40" cy="40" rx="36" ry="14" transform="rotate(60 40 40)"/>
+                      <ellipse cx="40" cy="40" rx="36" ry="14" transform="rotate(-60 40 40)"/>
+                    </g>
+                    <circle class="move" cx="40" cy="40" r="11" fill="var(--vermillion)"/>
+                    <circle cx="15" cy="30" r="5" fill="currentColor"/>
+                  </svg>
+                  <span id="title-ia">Inteligência artificial aplicada<span class="sample">Protótipos e testes de automação</span></span>
                 </summary>
                 <div class="scope">
                   <p class="short">
