@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R23 · 03 · Maracujá e a lupa** — Branch preview/r23-maracuja · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-4ivoa3cdf-heullers-projects.vercel.app/caderno.html). Ver AUDITORIA-R23.md.
+**Atualização 2026-12-15 · R23 publicada** — [Site](https://heuller-iota.vercel.app/) · main · merge 5ff2ae9 · [registro e restauração](HANDOFF.md) · noindex mantido.
 
 ## 1. Como retomar e manter esta memória
 
@@ -46,7 +46,7 @@ Trabalhos:
 
 ## 5. Estado técnico
 
-Produção R15 em main, com implantação direta e manifesto RELEASE-R15.sha256. O registro cronológico mais recente e HANDOFF.md em main prevalecem sobre as restrições históricas específicas da primeira publicação. A autorização de 14/12 cobre o merge e a publicação da R15, não futuras implantações. Preservar a proteção das prévias e dos endereços individuais de implantação. Não divulgar outros materiais ou canais sem confirmação.
+Produção R23 em main, com implantação direta e manifesto RELEASE-R23.sha256. As autorizações de 14/12 e 15/12 cobrem respectivamente a R15 e a R23. Novas publicações e a liberação dos buscadores dependem de decisão de Heuller. Preservar a proteção das prévias e dos endereços individuais. Ver HANDOFF.md.
 
 ### Referência histórica da R12.2, substituída pela entrega R15
 
@@ -364,3 +364,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - 19df9dd1b5c2613de7d5cb165f70a9a5047c94a1 · dpl_F2SCYCBBgGZybL2YzQXsgZTF32p1 · https://heuller-4ivoa3cdf-heullers-projects.vercel.app/caderno.html · READY. Os 48 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
 - Caderno com vídeos de Meu método em 390 × 844 e da lupa em 1280 × 850. Abrir index.html#metodo e gravuras.html#maracuja. As dez páginas do álbum foram conferidas no PDF A4. A chegada direta por âncora agora é imediata. Corrigida a medição da volta do avião em tools/flight.py sem alterar o voo.
 - Oito páginas, 53 destinos, axe, texto a 200%, ida e volta na exposição, álbum, voo, movimento reduzido e leitura sem scripts conferidos. Ver AUDITORIA-R23.md. Próxima validação com Heuller e em aparelhos físicos, Safari e leitor de tela. Sem merge ou publicação. R15 e noindex mantidos.
+
+## 2026-12-15 · R23 aprovada, merge e publicação
+
+- Heuller aprovou o conjunto até Maracujá e solicitou merge, push e publicação antes de prosseguir. Merge 5ff2ae933da73b6336da7f2c7e8ab94ce4b5a75c em main, pais afe71e9 e 7e7321f. GitHub confirmado. Implantação dpl_834cbMKBwSt9w6GArdknctJHepe3 em https://heuller-iota.vercel.app/ com estado READY.
+- Os 43 arquivos públicos correspondem à parte do site da prévia aprovada e ao manifesto RELEASE-R23.sha256, conferidos por HTTPS. Caderno e vídeos apenas na prévia. Noindex mantido nas oito páginas. Chromium em 390 e 1366 px confirmou as páginas públicas, os links de contato, a lupa, o método e o convite. Sem envio de mensagens.
+- Próxima retomada em main, a partir da R23. Ver ROADMAP.md e HANDOFF.md para validação em aparelhos físicos, Safari, leitor de tela e canais de contato. Aguardar decisão específica para indexação ou nova publicação.

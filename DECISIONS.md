@@ -1,3 +1,9 @@
+# Decisão de 15/12/2026 · R23
+
+Heuller aprovou a publicação do conjunto até Maracujá, com merge e push em main. Manter noindex e nofollow nas oito páginas, prévias protegidas e mídias de avaliação fora do site. A autorização vale para esta entrega. Ver [registro](HANDOFF.md).
+
+## Histórico de publicação
+
 # Decisão vigente em 14/12/2026
 
 R15 aprovada para merge e publicação, incluindo a foto da torta e as capturas de Carlos e Jackeline no site. Manter prévias protegidas e noindex até a decisão após Contato. Ver ROADMAP.md e HANDOFF.md.

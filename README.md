@@ -1,10 +1,14 @@
 # heuller. · R23 Maracujá
 
-[Revisão ilustrada](AUDITORIA-R23.md) · [Prévias protegidas](CONTEXT.md) · [Plano visual](PLANO-VISUAL.md)
+[Site publicado](https://heuller-iota.vercel.app/) · [Registro da publicação](HANDOFF.md) · [Revisão ilustrada](AUDITORIA-R23.md) · [Prévias protegidas](CONTEXT.md) · [Plano visual](PLANO-VISUAL.md)
 
-Abra `index.html#metodo` para percorrer as cinco etapas da planta ou `gravuras.html#maracuja` para usar a lupa na décima prancha. A produção segue na R15 com noindex. O caderno e as gravações ficam apenas na prévia de avaliação.
+Abra `index.html#metodo` para percorrer as cinco etapas da planta ou `gravuras.html#maracuja` para usar a lupa na décima prancha. A R23 foi publicada em 15/12/2026 com noindex nas oito páginas. O caderno e as gravações ficam apenas na prévia de avaliação.
 
 A exportação simples tem 40 arquivos. Rode `python tools/portable.py /tmp/heuller-r23` em uma pasta de destino vazia e sirva com `python -m http.server 8070 --bind 127.0.0.1 --directory /tmp/heuller-r23`. A completa tem 43 arquivos e usa os parâmetros de mídia e contato da R17. Verifique as novas cenas com `python tools/method.py http://127.0.0.1:8070/` e `python tools/album.py`. Para imprimir, use A4 vertical e confira as dez páginas.
+
+[Manifesto de produção](RELEASE-R23.sha256) · [Plano geral](ROADMAP.md)
+
+## Histórico das versões
 
 # heuller. · R22 Correio aéreo
 

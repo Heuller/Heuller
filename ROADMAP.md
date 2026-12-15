@@ -4,7 +4,7 @@ Atualizado em 15/12/2026 · [Site](https://heuller-iota.vercel.app/) · [Plano d
 
 O objetivo é que um profissional ou uma marca autoral entenda o que Heuller faz, examine um trabalho relevante e consiga iniciar uma conversa sobre seu projeto. O acervo também deve mostrar como a pesquisa, a criação digital e a gastronomia se relacionam.
 
-**Contato em prévia na R17.** A R16 trouxe a flor aprovada para a capa. A R17 acrescenta os canais, o percurso de proposta e o roteiro opcional. A produção continua na R15. A [auditoria de Contato](AUDITORIA-R17.md) separa o que já foi verificado do que exige um aparelho e uma conversa reais.
+**R23 em produção.** O site incorpora a flor, os canais de contato, o roteiro opcional, os estudos revistos, as gravuras e o método ilustrado. A [entrega](HANDOFF.md) registra a publicação e os testes. Seguem abertas a validação dos canais em aparelho real e a decisão sobre indexação.
 
 ## O que já existe
 
@@ -12,13 +12,13 @@ O objetivo é que um profissional ou uma marca autoral entenda o que Heuller faz
 - [x] Três estudos publicados, com a foto da torta e as capturas de Carlos e Jackeline autorizadas para o site.
 - [x] Seis áreas de serviço, método em cinco etapas e explicação da proposta personalizada.
 - [x] Perfil, formação e trajetória. Sem currículo em PDF.
-- [x] Versão pública para compartilhar por link. As seis páginas mantêm noindex por decisão de Heuller.
+- [x] Versão pública para compartilhar por link. As oito páginas mantêm noindex por decisão de Heuller.
 
 As revisões R13 a R15 executadas priorizaram o redesenho. Os números do plano original no fim deste documento indicam o que se pretendia construir à época. As etapas abaixo acompanham as entregas reais.
 
 ## Marco 1 · Portfólio pronto para receber pedidos
 
-### 1. Contato e proposta — em validação
+### 1. Contato e proposta — publicados, com validação em aparelho real pendente
 
 - [x] Heuller forneceu WhatsApp e Instagram para o site. O WhatsApp aparece primeiro pela ordem informada.
 - [x] Criar Contato e incluir acesso pelo menu, pela capa, por Serviços, pelos estudos e por Sobre. Disponibilizar os dois canais sem roteiro.

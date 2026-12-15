@@ -1,3 +1,29 @@
+# Produção · R23 Maracujá · 15/12/2026
+
+[Site](https://heuller-iota.vercel.app/) · [Contato](https://heuller-iota.vercel.app/contato.html) · [Método](https://heuller-iota.vercel.app/index.html#metodo) · [Álbum](https://heuller-iota.vercel.app/gravuras.html#maracuja) · [Manifesto](RELEASE-R23.sha256) · [Próximas etapas](ROADMAP.md)
+
+Heuller autorizou o merge, o push e a publicação de todas as revisões acumuladas até a R23. Mantidos noindex e nofollow nas oito páginas. Os cadernos de avaliação, as gravações e os cartazes permanecem nas prévias protegidas.
+
+## Origem e implantação
+
+- [Merge](https://github.com/Heuller/Heuller/commit/5ff2ae933da73b6336da7f2c7e8ab94ce4b5a75c) direto em main. Pais afe71e9 e 7e7321f de preview/r23-maracuja. Árvore 95d885e707adf855a9d516487bfb649d2e8bb38f idêntica à candidata. GitHub sem PR aberto ou fluxo de Actions configurado na verificação. A documentação posterior preserva o código implantado.
+- Vercel heullers-projects/heuller, implantação de produção dpl_834cbMKBwSt9w6GArdknctJHepe3, READY, com sourceSha 5ff2ae933da73b6336da7f2c7e8ab94ce4b5a75c. Domínio heuller-iota.vercel.app. Nenhuma mudança de DNS ou proteção. O deploy automático por Git permanece desativado.
+- A exportação de produção contém os 43 arquivos do site da [prévia aprovada](https://heuller-4ivoa3cdf-heullers-projects.vercel.app/caderno.html), sem os cinco itens de revisão. Para reproduzir, usar tools/portable.py com --private-media e --contact conforme o README. Manter a configuração de canais e os três originais autorizados fora do repositório. Conferir o pacote exportado com sha256sum -c e o caminho absoluto de RELEASE-R23.sha256.
+
+## Conferências
+
+Os testes locais contact, method, flight, album e check passaram no pacote do merge. Foram conferidos 53 destinos internos, movimento reduzido, toque, teclado e alternativas sem JavaScript. O teste de Contato interceptou a passagem ao aplicativo. Nenhuma mensagem enviada.
+
+O domínio respondeu com HTTP 200 e SHA-256 idêntico ao manifesto para os 43 arquivos. A raiz corresponde a index.html. HSTS ativo. Caderno, gravações, configuração privada e arquivos de desenvolvimento testados devolveram 404. A prévia e a URL individual de produção exigiram autenticação por redirecionamento HTTP 302.
+
+No domínio público, o Chromium conferiu as oito páginas em 390 e 1366 px, os links de contato, a abertura direta de Serviços, a lupa, o método e o voo até Contato. Restam testes em aparelhos físicos, Safari e leitor de tela, além de validar o recebimento real com autorização. A liberação dos buscadores depende de decisão de Heuller.
+
+## Restauração
+
+Esta versão é a referência de produção. A anterior era a R15, implantação dpl_B8X7Na9P8Kj3eTZsdYEyp1BHvxR9. Se uma reversão for autorizada, restaurar essa implantação no mesmo projeto e conferir o domínio com RELEASE-R15.sha256. Preservar a proteção das prévias e registrar a operação sem reescrever o histórico Git.
+
+## Histórico anterior à R23
+
 # Produção · R15 · 14/12/2026
 
 [Site](https://heuller-iota.vercel.app/) · [Plano e pendências](ROADMAP.md) · [Integridade dos arquivos](RELEASE-R15.sha256)
