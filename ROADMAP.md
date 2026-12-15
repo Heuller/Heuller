@@ -81,3 +81,7 @@ Cada revisão: escopo congelado, comparação visual mobile/desktop, testes de t
 
 ## Frente Prisma — P5 em avaliação (15/12/2026)
 P1.1 Espectro, P2.1 Giroscópio, P3/P3.1/P3.2 narrativa, camisa e autoria, P4 instrumentos (CI aprovada), P5 integração (ver PRISMA-P5.md). P6 exige homologação geral, correção de regressões e autorização específica para publicar. A produção continua R23; não confundir base de prévia com aceite da frente de refinamento visual.
+
+
+## Prisma — P6
+Auditoria final da candidata protegida; ver PRISMA-P6.md. Publicação e indexação exigem decisão explícita, sem merge automático.

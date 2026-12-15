@@ -1,0 +1,60 @@
+name: Prisma P6 final verification
+on:
+  push:
+    branches: ['preview/prisma-p6']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  final:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Static and export
+        run: |
+          for f in site/*.js; do node --check "$f"; done
+          python tools/prisma_p0.py
+      - name: Browser and accessibility dependencies
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          npm install --prefix "$RUNNER_TEMP/axe" --no-audit --no-fund axe-core@4.10.3
+      - name: General regression and accessibility
+        run: AXE_JS="$RUNNER_TEMP/axe/node_modules/axe-core/axe.min.js" python tools/prisma_p6.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p6-general
+          path: p6-evidence/
+          if-no-files-found: warn
+  journeys:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [prisma_p32, prisma_p31, prisma_p4, prisma_p5, prisma_p0_browser]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python tools/${{ matrix.test }}.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p6-${{ matrix.test }}
+          path: '*-evidence/'
+          if-no-files-found: ignore

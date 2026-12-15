@@ -1,7 +1,7 @@
 (() => {
   const stage = document.querySelector("#espectro-stage");
   const replay = document.querySelector("#espectro-replay");
-  if (!stage || !replay || typeof window.espectroMotion !== "function" || typeof window.espectroGyro !== "function") return;
+  if (!stage || !replay || !window.IntersectionObserver || !Element.prototype.animate || typeof window.espectroGyro !== "function") return;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let running = [], loading = null;
   function stop() { for (const effect of running) effect.cancel(); running=[]; }
@@ -14,7 +14,8 @@
         const response=await fetch(img.src,{mode:"same-origin",redirect:"error"});
         if(!response.ok || !response.headers.get("content-type")?.startsWith("image/svg+xml")) return false;
         const svg=new DOMParser().parseFromString(await response.text(),"image/svg+xml").documentElement;
-        if(svg.localName!=="svg" || !img.isConnected) return false;
+        if(svg.localName!=="svg" || !img.isConnected || reduced.matches) return false;
+        svg.setAttribute("aria-label",img.alt);
         img.replaceWith(document.importNode(svg,true)); return true;
       } catch { return false; }
       finally { loading=null; }
@@ -36,7 +37,11 @@
     replay.hidden=true;
     if (!reduced.matches && await prepare() && !reduced.matches) replay.hidden=false;
   }
-  replay.addEventListener("click",()=>play(window.espectroGyro));
+  replay.addEventListener("click",()=>{
+    const rect=stage.getBoundingClientRect();
+    if(rect.top<0||rect.bottom>innerHeight)stage.scrollIntoView({block:"center",behavior:"instant"});
+    play(window.espectroGyro);
+  });
   reduced.addEventListener("change",configure);
   document.addEventListener("visibilitychange",()=>{if(document.hidden){++generation;stop()}});
   window.addEventListener("pagehide",()=>{++generation;stop()});
@@ -66,7 +71,7 @@
   }
   const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting&&entry.intersectionRatio>=.42;if(visible&&!seen&&!still.matches&&!document.hidden){seen=true;play();}else if(!visible)stop();},{threshold:.42});
   observer.observe(svg);
-  button.addEventListener("click",()=>{seen=true;play();});
+  button.addEventListener("click",()=>{seen=true;const rect=svg.getBoundingClientRect();if(rect.top<0||rect.bottom>innerHeight)svg.scrollIntoView({block:"center",behavior:"instant"});play();});
   function configure(){stop();button.hidden=still.matches;if(!still.matches&&visible&&!seen&&!document.hidden){seen=true;play();}}
   still.addEventListener("change",configure);
   document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});

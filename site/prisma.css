@@ -130,7 +130,7 @@
 .case-prisma .exp-foot{font:500 clamp(12px,.95vw,15px)/1.6 monospace;color:var(--prisma-muted);margin-top:1.2rem}
 .case-prisma .exp-foot a{text-decoration:underline;text-underline-offset:.2em}
 .case-prisma .lab-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(1rem,3vw,3rem);align-items:start;background:var(--paper);padding:clamp(.8rem,2.4vw,2.5rem);border:1px solid var(--line)}
-.case-prisma .lab-visual{min-width:0;--lab-color:#529d68;--lab-bg1:#202a39;--lab-bg2:#f1e6c9}
+.case-prisma .lab-visual{min-width:0;--lab-color:#53A367;--lab-bg1:#202a39;--lab-bg2:#f1e6c9}
 .case-prisma .lab-pair{display:grid;grid-template-columns:1fr 1fr;min-width:0}
 .case-prisma .lab-field{aspect-ratio:1;display:grid;place-items:center}
 .case-prisma .lab-dark{background:var(--lab-bg1)}.case-prisma .lab-light{background:var(--lab-bg2)}
@@ -184,3 +184,9 @@
 @media(max-width:900px){.case-prisma .atlas-records{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.case-prisma .exp-head,.case-prisma .lab-grid,.case-prisma .atlas-demo-grid{grid-template-columns:1fr;gap:1rem}.case-prisma .atlas-controls{grid-template-columns:1fr 1fr;gap:.8em}.case-prisma .atlas-detail{display:grid;grid-template-columns:1fr 1.1fr;gap:.75em;align-items:center;grid-row:1}.case-prisma .atlas-records{grid-template-columns:repeat(3,minmax(0,1fr))}.case-prisma .pattern-options{grid-template-columns:1fr}.case-prisma .pattern-choice{grid-template-columns:1fr 1.15fr;gap:.5em .8em}.case-prisma .pattern-choice svg{grid-row:1/4}.case-prisma .decision-result dl>div{grid-template-columns:1fr;gap:.25em}}
 @media(max-width:360px){.case-prisma .atlas-controls{grid-template-columns:1fr}.case-prisma .atlas-records{grid-template-columns:repeat(2,minmax(0,1fr))}.case-prisma .intent-options label{width:100%}}
+
+/* P6: keep focus usable, including dark ink over mineral paper and native forms. */
+.case-prisma .prisma-experiment :is(button,input,select):focus-visible,.case-prisma .spec-replay:focus-visible,.case-prisma .prisma-replay:focus-visible {outline-offset:3px}
+.case-prisma .prisma-system a:focus-visible,.case-prisma .author-example a:focus-visible {outline-color:#ffcc19}
+.case-prisma .prisma-replay,.case-prisma .spec-replay,.case-prisma .exp-reset {min-height:44px}
+.case-prisma .atlas-lamina>span {font-size:clamp(10px,.75vw,12px)}

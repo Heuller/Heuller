@@ -53,8 +53,7 @@ function play(cover) {
 // Cada obra registra a própria coreografia; sem registro, permanece estática.
 const projectMotions = {
   espectro(svg, animate) {
-    const chosen = new URLSearchParams(location.search).get("movimento") === "radial" ? window.espectroMotion : window.espectroGyro;
-    if (typeof chosen === "function") chosen(svg, animate);
+    if (typeof window.espectroGyro === "function") window.espectroGyro(svg, animate);
   },
   gomo(svg, animate) {
     const groups = svg.querySelectorAll(":scope > g");

@@ -26,7 +26,7 @@ with TemporaryDirectory() as temp:
                 expect(page.locator("#lab-controls")).to_be_visible()
                 expect(page.locator("#atlas-controls")).to_be_visible()
                 expect(page.locator("#decision-controls")).to_be_visible()
-                expect(page.locator("main section")).to_have_count(10)
+                expect(page.locator("main section")).to_have_count(11)
                 for dark in (False,True):
                     if dark: page.locator(".theme").click()
                     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),(width,dark)

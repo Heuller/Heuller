@@ -40,3 +40,7 @@ R15 aprovada para merge e publicação, incluindo a foto da torta e as capturas 
 
 ## Prisma — integração P5
 Heuller aprovou P4 e autorizou P5. Reaproveitar envelope e linguagem do álbum, adicionar Espectro como prancha 11 e fechar ciclo de quatro estudos. Direcionar contato à área arquitetura; IA aplicada como alternativa na página Serviços. Preservar produção R23 até autorização expressa.
+
+
+## Prisma P6
+P5 aprovada; autorização de homologação, não produção. Giroscópio único no percurso final. Cadernos de prova excluídos do pacote candidato. Manter noindex e autorização separada para alterações anteriores R24/R25/ARTE-01.

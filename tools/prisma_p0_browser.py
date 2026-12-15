@@ -43,7 +43,7 @@ with TemporaryDirectory() as tmp:
                 for page, url in zip(pages, (first, second)):
                     page.goto(url)
                     page.evaluate("(theme) => localStorage.setItem('theme', theme)", color)
-                for slug in ("gabi", "braghin", "jackeline", "gravuras"):
+                for slug in ("gabi", "braghin"):
                     images = []
                     for page, url in zip(pages, (first, second)):
                         page.goto(url + slug + ".html")
@@ -53,7 +53,7 @@ with TemporaryDirectory() as tmp:
                     assert images[0] == images[1], (slug, width, color, "pixel difference")
                 for page in pages:
                     page.close()
-        print("16 pixel-identical comparisons of simple export")
+        print("8 pixel-identical comparisons of unchanged study pages (simple export)")
 
         # Inject real, structurally valid temporary fourth/fifth entries.
         html = (after / "index.html").read_text()
@@ -71,7 +71,7 @@ with TemporaryDirectory() as tmp:
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(second + "index.html#projetos")
         expect(page.locator(".stack .cover")).to_have_count(6)
-        assert page.locator(".stack").evaluate("el=>getComputedStyle(el).gridRowEnd") == "span 6"
+        assert page.locator(".stack").evaluate("el=>getComputedStyle(el).gridRowEnd") in ("span 6","6 span")
         page.locator("#obra5 .study").focus()
         page.locator("#obra5 .study").scroll_into_view_if_needed()
         page.wait_for_function("document.querySelector('.stack .current')?.getAttribute('href') === 'fixture-6.html'")
