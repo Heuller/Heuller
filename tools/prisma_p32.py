@@ -20,6 +20,7 @@ with TemporaryDirectory() as temp:
             browser=pw.chromium.launch()
             for width in (320,390,768,1366):
                 page=browser.new_page(viewport={"width":width,"height":844},reduced_motion="reduce")
+                page.set_default_timeout(8000)
                 errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
                 page.goto(base+"prisma.html")
                 page.evaluate("document.fonts.ready")
@@ -27,7 +28,7 @@ with TemporaryDirectory() as temp:
                 expect(page.locator("#espectro-replay")).to_be_hidden()
                 for dark in (False,True):
                     if dark: page.locator(".theme").click()
-                    assert page.evaluate("Promise.all([...document.images].map(i=>i.decode())).then(()=>true)")
+                    assert page.evaluate("Promise.race([Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()})).then(()=>true),new Promise((_,reject)=>setTimeout(()=>reject(new Error('image decode timeout')),10000))])")
                     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),(width,dark)
                     assert page.locator(".context-fields span").evaluate_all("nodes=>getComputedStyle(nodes[0]).backgroundColor===getComputedStyle(nodes[1]).backgroundColor")
                     if width in (390,1366): page.locator(".prisma-authorship").screenshot(path=str(evidence/f"{width}-{'dark' if dark else 'light'}.png"))

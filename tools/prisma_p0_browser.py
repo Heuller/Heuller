@@ -46,9 +46,10 @@ with TemporaryDirectory() as tmp:
                 for slug in ("gabi", "braghin"):
                     images = []
                     for page, url in zip(pages, (first, second)):
+                        page.set_default_timeout(8000)
                         page.goto(url + slug + ".html")
                         page.evaluate("document.fonts.ready")
-                        page.evaluate("Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))")
+                        page.evaluate("Promise.race([Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode().catch(()=>{})})),new Promise((_,reject)=>setTimeout(()=>reject(new Error('image decode timeout')),10000))])")
                         images.append(page.screenshot(full_page=True, animations="disabled"))
                     assert images[0] == images[1], (slug, width, color, "pixel difference")
                 for page in pages:

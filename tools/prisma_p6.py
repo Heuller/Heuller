@@ -30,6 +30,7 @@ with TemporaryDirectory() as temp:
                 for dark in (False,True):
                     page=browser.new_page(viewport={"width":390,"height":844},reduced_motion="reduce")
                     page.add_init_script("localStorage.setItem('theme','"+("dark" if dark else "light")+"')")
+                    page.set_default_timeout(8000)
                     errors=[];http_errors=[]
                     page.on("pageerror",lambda e:errors.append(str(e)))
                     page.on("response",lambda r:http_errors.append((r.status,urlsplit(r.url).path)) if r.status>=400 else None)
@@ -59,7 +60,7 @@ with TemporaryDirectory() as temp:
                             report=page.evaluate("""async()=> (await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}})).violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))""")
                             for v in report:issues.append({"page":name,"dark":dark,"width":width,**v})
                     if name=="prisma.html":
-                        page.evaluate("Promise.all([...document.images].map(i=>i.decode()))")
+                        page.evaluate("Promise.race([Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()})).then(()=>true),new Promise((_,reject)=>setTimeout(()=>reject(new Error('image decode timeout')),10000))])")
                         page.locator(".prisma-opening").screenshot(path=str(evidence/f"prisma-{dark}.png"))
                         for selector in (".prisma-authorship",".prisma-specimen","#laboratorio","#atlas-interativo","#decisao-interativa","#convite"):
                             page.locator(selector).screenshot(path=str(evidence/f"{selector[1:]}-{dark}.png"))
