@@ -57,7 +57,9 @@ Cada rodada termina com uma decisão documentada. O esforço começa pelo percur
 
 ### Floração e o movimento das pétalas
 
-**Decisão em aberto.** A flor é a assinatura da capa. O estudo *Desdobramento* investiga se o visitante percebe melhor o gesto de florescer quando a base de cada pétala se estende antes da ponta. A versão publicada continua disponível como referência. A avaliação pode resultar em manter a R15, adotar parte do gesto ou reservar o experimento para o Laboratório.
+**R16 · Aplicação aprovada.** Heuller escolheu aplicar Desdobramento à capa. A R15 permanece como referência para comparação. As anotações abaixo preservam o raciocínio do estudo.
+
+A flor é a assinatura da capa. O estudo *Desdobramento* investiga se o visitante percebe melhor o gesto de florescer quando a base de cada pétala se estende antes da ponta. A versão publicada continua disponível como referência. A avaliação pode resultar em manter a R15, adotar parte do gesto ou reservar o experimento para o Laboratório.
 
 **O que se compara.** Na [R15](site/flor.js), as pétalas já aparecem abertas no primeiro quadro. A flor gira e o comprimento delas varia em ondas. No estudo, a silhueta parte de um botão compacto e se expande do anel externo para o centro azul. Ambas as versões conservam 34 pétalas, 13 nervuras por pétala, o passo angular de 2,4 radianos e uma abertura de 3,2 segundos.
 

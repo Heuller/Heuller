@@ -1,3 +1,11 @@
+# R16 · Desdobramento
+
+Heuller aprovou a aplicação do estudo Desdobramento na capa. A composição, a órbita, a legenda Floração e o manifesto permanecem como na R15. O estudo de origem está descrito no [plano visual](PLANO-VISUAL.md#floração-e-o-movimento-das-pétalas).
+
+A animação dura 3,2 segundos. As 34 pétalas se estendem a partir da base, em defasagem do anel externo para o miolo azul. Em cada pétala, a inclinação de 28 segmentos conduz as 13 nervuras pela superfície curva. Sombras, bordas e nervuras compartilham a mesma projeção. O ponteiro ajusta rotação e extensão. Ao sair, a gravura volta à posição neutra. Repetição por clique, toque, Enter, barra de espaço ou controle junto da legenda.
+
+O tempo de abertura pausa fora da área visível e em aba oculta. A animação cessa no repouso. Movimento reduzido exibe o quadro final e oculta os controles de repetição. Sem Canvas ou JavaScript, a gravura vetorial preserva o estado aberto. Na revisão, conferir botão inicial, abertura externa, miolo e repouso em 0, 1, 1,8 e 3,2 segundos, além da saída e do retorno à capa.
+
 # R15 · Páginas internas
 
 Heuller gostou da R14 e trouxe duas capturas de Serviços no celular. O conteúdo se estendia em uma sequência de blocos parecidos e a proposta tocava os limites da seção. A capa permanece intacta. A revisão concentra a identidade gráfica nas páginas internas e conserva os endereços anteriores.

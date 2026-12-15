@@ -74,4 +74,4 @@ if args.private_media:
     for name in [photo] + [item["name"] for item in captures]:
         copyfile(args.private_media / name, output / name)
         paths.append(name)
-print(f"R15 • {len(paths)} arquivos • {output}")
+print(f"R16 • {len(paths)} arquivos • {output}")

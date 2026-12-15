@@ -1,3 +1,11 @@
+# heuller. · R16 Desdobramento
+
+Integração da flor aprovada para a capa. Ver [direção de arte](DESIGN.md) e [estado da entrega](CONTEXT.md). A R15 abaixo documenta a versão de referência.
+
+- Para regenerar a ilustração estática depois de editar `site/flor.js`, execute `node tools/flower-svg.mjs`. O gerador usa apenas módulos nativos do Node.js.
+- Para conferir pausa, repouso, repetição, toque, teclado, redução de movimento e alternativa sem Canvas, execute `python tools/flower.py` com o servidor local descrito abaixo. Para outro endereço, passe a URL base como argumento.
+- A exportação completa continua usando `tools/portable.py` com os três registros autorizados fora do repositório. Preserve o noindex.
+
 # heuller. · R15 Páginas internas
 
 [Abrir o portfólio](https://heuller-iota.vercel.app/) · [Plano até a conclusão](ROADMAP.md) · [Plano de auditoria e enriquecimento visual](PLANO-VISUAL.md) · [Publicação e restauração](HANDOFF.md) · [Memória do projeto](https://github.com/Heuller/Heuller/blob/context/CONTEXT.md)
