@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · Prisma P2.1 · Giroscópio em avaliação** — Branch preview/prisma-p21 · produção R23 preservada · [prévia](https://heuller-7ev7og0n3-heullers-projects.vercel.app/prisma.html). Ver PRISMA-P21.md.
+**Atualização 2026-12-15 · Prisma P3 · identidade editorial em avaliação** — Branch preview/prisma-p3 · produção R23 preservada · [prévia](https://heuller-n0pap9uc6-heullers-projects.vercel.app/prisma.html). Ver PRISMA-P3.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -443,3 +443,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 
 - Heuller gostou da P2 radial e solicitou uma segunda forma de movimento mais giratória, com sensação de interface holográfica de Homem de Ferro. Criada alternativa Giroscópio, volta externa com sombra solidária, contra-rotação interna, calibração dos índices, núcleo fixo e registro das amostras. Duração máxima 3149 ms, WAAPI, sem loop ou dependências. A P2 radial permanece acessível na mesma página por segundo botão, na home via ?movimento=radial e na prévia anterior. A nova prévia inicia a exposição com Giroscópio; decisão definitiva pendente.
 - Commit eb8a037211547c10da20934d6b220f1202f3489b. Vercel dpl_8n6jycSsyJzdD9CAkeG33QbPeJXw READY, target null, sem aliases, 63 arquivos, 58 preservados por UID, cinco alterados (exposicao.js, prisma-motion.js, prisma-scene.js, prisma.css, prisma.html). Matriz SVG exatamente igual, produção intacta. P2 CI 49656564118 falhou em comparação de pixels após emular redução de movimento; não atribuir causa sem investigação. P2.1 CI [49657132431](https://github.com/Heuller/Heuller/actions/runs/49657132431) in_progress/pendente na última consulta; testa ambos os movimentos, estilos computados e DOM em repouso e cancelamento, quadros temporais e fallback sem JS. Não presumir homologação visual. Próxima ação: Heuller escolher movimento, verificar QA, corrigir pendências antes de P3.
+
+
+## 2026-12-15 · Prisma · P3 · Identidade editorial
+
+- Heuller aprovou Giroscópio P2.1 e autorizou avançar. CI P2.1 49657132431 concluída com sucesso, incluindo dois movimentos, cancelamento, estilos computados e fallback; a comparação anterior de pixels P2 falhou e a regressão geral P0 foi cancelada, não presumir resolução. P3: Atlas Operacional, abertura em papel mineral, assinatura óptica, oito capítulos editoriais, lâminas ilustrativas, estampa sintética, diagrama metodológico e referências. Mantém matriz Espectro e código da coreografia aprovados; replay único Giroscópio, comparação anterior permanece na P2.1. Nenhum dado pessoal divulgado. Conteúdo baseado nas habilidades Prisma atlas-cromatico, analise-de-estampas e laboratorio-cromatico; direção criativa e engenharia-frontend do Ateliê Web retornaram erro de leitura.
+- Commit c8a153735af1500985fcb5882f1df7f4e5aab22b. Vercel dpl_DBZ1WSzQX7EsXJksEEJ8HAYrXZXy READY, target null, sem aliases, 63 arquivos, 60 preservados por UID, três alterados (prisma.html, prisma.css, prisma-scene.js). Matriz e prisma-motion.js com UIDs idênticos. CI [49657807085](https://github.com/Heuller/Heuller/actions/runs/49657807085) in_progress/pendente na última consulta; não presumir inspeção visual. P4 laboratórios interativos, P5 álbum/serviços/envelope e P6 homologação/publicação pendentes. Página marcada data-publishable=false, produção intocada. Próximo: avaliação editorial e QA antes da P4.
