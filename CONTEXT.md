@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R18 · 01 · Primeira leitura** — Branch preview/r18-visual · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-haeo8xxkn-heullers-projects.vercel.app/caderno.html). Ver AUDITORIA-R18.md.
+**Atualização 2026-12-15 · R18 · 02 · Jornadas** — Branch preview/r18-visual · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-h7fr52i75-heullers-projects.vercel.app/caderno.html). Ver AUDITORIA-R18.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -217,3 +217,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - 08cff074934de184b6bc51900368aefa8dfd68b1 · dpl_6KyeQuavCXPefjTJpsbaF7ws2VDC · https://heuller-haeo8xxkn-heullers-projects.vercel.app/caderno.html · READY. Os 54 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
 - Fixada R17 completa. AUDITORIA-R18.md reúne a medição dos títulos e da oferta. Caderno interativo com 28 capturas das sete páginas em dois temas e tamanhos. Fluxo e animação ainda precisam de ensaios separados.
 - Próxima etapa autorizada, testar retorno pela Exposição e pelo Índice, foco, método, leitura de Gabi e passagem para Serviços e Contato.
+
+## 2026-12-15 · R18 · 02 · Jornadas
+
+- d23bfa0f936331312b70ada6e832fcacb5ed00dd · dpl_G5RR1fqJTEo9gT3whiina7kFSUSW · https://heuller-h7fr52i75-heullers-projects.vercel.app/caderno.html · READY. Os 30 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Evidências e rotas em AUDITORIA-R18.md. Voltar de Carlos pelo Índice reabriu a Exposição com Gabi em 390 e 1366 px. O rodapé também voltou ao início da coleção. Método estável, foco devolvido ao fechar fotografia, assunto recebido em Contato.
+- Próxima ação, comparar alternativas de direção para Gabi e oferta da capa. Corrigir o retorno na integração. As decisões visuais são provisórias.
