@@ -29,3 +29,11 @@ Com o texto a 200%, o título da gravura ultrapassava a área de leitura em 320,
 Passaram os testes locais de noite, exposição, páginas, álbum, método, serviços, internas, avião, flor e contato. Foram oito páginas, onze larguras entre 320 e 1920 px e 53 destinos internos. Houve inspeção automatizada com axe em 390 e 1280 px e testes específicos sem scripts e sem Canvas. A abertura de WhatsApp foi interceptada localmente. Não houve envio de mensagem.
 
 Faltam observação em aparelhos físicos, Safari e leitura com tecnologia assistiva. A descoberta espontânea da mariposa precisa ser observada com pessoas. A R23 permanece em produção e o noindex continua ativo.
+
+## 04 · Voo da mariposa
+
+Heuller percebeu que a mariposa subia de costas. A inclinação fixa da gravura se somava à rotação do botão e deixava a cabeça voltada para trás em 43 dos 56 trechos medidos em 390 px. O teste anterior só verificava o batimento das asas.
+
+Na correção, a mariposa sobe, contorna a flor e aponta as antenas para o miolo ao pousar. Uma curva contínua determina a posição e a direção do corpo em cada trecho. A pose de repouso e os 2,28 segundos de voo foram mantidos.
+
+Em tools/night.py, a orientação do SVG na tela é comparada ao deslocamento em 60 intervalos, descartando movimentos menores que 0,2 px. Nenhum trecho de costas em 320, 390 e 1366 px. Conferi também 12 quadros da aproximação, a abertura por toque e teclado e o modo com movimento reduzido. O vídeo da visita no caderno foi regravado.

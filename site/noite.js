@@ -22,18 +22,35 @@
       ], { iterations: count, duration: period, easing: "ease-in-out" });
     });
   }
+  // Coordenadas em porcentagens do botão. O último trecho aponta para
+  // a flor e termina com a mesma inclinação da mariposa em repouso.
+  function approach() {
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", "M14 204 C23 130 -65 114 -65 47 C-65 -9 -36 -39 -9 -39 C21 -39 21 -15.26 0 0");
+    const length = path.getTotalLength();
+    const point = distance => path.getPointAtLength(Math.max(0, Math.min(length, distance)));
+    return Array.from({ length: 97 }, (_, i) => {
+      const progress = i / 96;
+      const distance = progress * length;
+      const { x, y } = point(distance);
+      const before = point(distance - .1);
+      const after = point(distance + .1);
+      // O desenho aponta para cima. Usar a tangente evita voar de ré na curva.
+      const angle = Math.atan2(after.y - before.y, after.x - before.x) * 180 / Math.PI + 90;
+      const scale = .48 + .52 * progress;
+      return {
+        transform: `translate(${x}%, ${y}%) rotate(${angle}deg) scale(${scale})`,
+        opacity: Math.min(1, progress * 9),
+      };
+    });
+  }
+  let route;
   function land() {
     visitor.hidden = !night();
     cancel(visitor);
     if (visitor.hidden || !entered || reduced.matches) return;
-    // Uma curva pela borda da flor. O botão acompanha o desenho inteiro.
-    visitor.animate([
-      { transform: "translate(14%,204%) rotate(-80deg) scale(.48)", opacity: 0 },
-      { transform: "translate(12%,112%) rotate(-28deg) scale(.67)", opacity: 1, offset: .27 },
-      { transform: "translate(-52%,39%) rotate(-15deg) scale(.86)", offset: .58 },
-      { transform: "translate(-5%,-10%) rotate(9deg)", offset: .85 },
-      { transform: "none" },
-    ], { duration: 2280, easing: "ease-in-out" });
+    route ??= approach();
+    visitor.animate(route, { duration: 2280, easing: "ease-in-out" });
     flutter(visitor, 9, 260);
   }
   if ("IntersectionObserver" in window) {

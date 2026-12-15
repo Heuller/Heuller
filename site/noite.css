@@ -25,11 +25,11 @@
   min-height: 44px;
   border-radius: 50%;
   touch-action: manipulation;
+  transform: rotate(-126deg);
 }
 .moth > svg {
   display: block;
   width: 100%;
-  transform: rotate(-126deg);
   overflow: visible;
 }
 .moth .wing { transform-origin: 0 0; }
@@ -113,7 +113,7 @@ body:has(.nocturne[open]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .moth > svg { transition: transform .4s ease-out; }
-  .moth:is(:hover, :focus-visible) > svg { transform: rotate(-112deg) scale(1.1); }
+  .moth:is(:hover, :focus-visible) > svg { transform: rotate(14deg) scale(1.1); }
   .proof-art .wing { transition: transform .88s cubic-bezier(.25,.63,.18,1); }
   .dark .firmament { animation: moonrise 1.4s ease-out; }
   .nocturne[open] { animation: unseal .42s cubic-bezier(.25,.76,.16,1); }

@@ -33,6 +33,30 @@ with sync_playwright() as pw:
         expect(moth).to_be_visible()
         p.locator(".plate").evaluate("el => el.scrollIntoView({behavior:'instant'})")
         p.wait_for_function("() => document.querySelector('.moth .wing').getAnimations().length")
+        # A cabeça fica acima do abdômen no SVG. Compare esse eixo na tela
+        # com o deslocamento entre quadros, incluindo a curva antes do pouso.
+        alignment = moth.evaluate("""el => {
+            const flight = el.getAnimations()[0];
+            flight.pause();
+            const svg = el.querySelector("svg");
+            let previous;
+            const scores = [];
+            for (let i = 0; i <= 60; i++) {
+                flight.currentTime = flight.effect.getTiming().duration * i / 60;
+                const {c,d,e,f} = svg.getScreenCTM();
+                if (previous) {
+                    const dx = e - previous.e, dy = f - previous.f;
+                    const length = Math.hypot(dx,dy);
+                    if (length > .2) {
+                        const x = -c - previous.c, y = -d - previous.d;
+                        scores.push((x*dx + y*dy) / (length * Math.hypot(x,y)));
+                    }
+                }
+                previous = {c,d,e,f};
+            }
+            return scores;
+        }""")
+        assert len(alignment) > 40 and min(alignment) > .94, (width, min(alignment, default=0))
         p.evaluate("document.querySelector('.moth').getAnimations({subtree:true}).forEach(a=>a.finish())")
         if mobile:
             moth.tap()
