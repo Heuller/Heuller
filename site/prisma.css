@@ -8,3 +8,7 @@
 .case-prisma #espectro-replay[hidden] { display:none; }
 .case-prisma .p2-note { border-top:1px solid var(--line); padding-block:clamp(2rem,5vw,5rem); }
 .case-prisma .p2-note p { max-width:65ch; }
+
+.case-prisma #espectro-radial { min-height:44px; cursor:pointer; }
+.case-prisma #espectro-radial[hidden] { display:none; }
+.case-prisma .case-links { flex-wrap:wrap; }

@@ -52,3 +52,48 @@
     strip.forEach((el,i)=>opacity(el,2300+i*23,358));
   };
 })();
+/* P2.1 — Giroscópio: concentric mechanisms calibrate against a fixed optical core.
+   Temporary transforms only; the original approved SVG is not modified. */
+(() => {
+  "use strict";
+  window.espectroGyro = (svg, animate) => {
+    if (!svg || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const q = s => svg.querySelector(s), all = s => [...svg.querySelectorAll(s)];
+    const outer = q(".wheel"), shadow = q(".wheel-depth"), inner = q(".inner-wheel");
+    const ticks = q(".index-marks"), core = q(".optical-core");
+    if (!outer || !shadow || !inner || !ticks || !core) return;
+    // Explicit pivot in SVG user coordinates. Matching front/depth angles retain material coherence.
+    const pivot = (x,y,angle,sx,sy) => `translate(${x}px,${y}px) rotate(${angle}deg) scale(${sx},${sy}) translate(${-x}px,${-y}px)`;
+    function rotor(el,x,y,angles,scales,offsets,duration,delay=0) {
+      animate(el, angles.map((angle,i)=>({
+        transformBox:"view-box", transformOrigin:"0px 0px",
+        transform:pivot(x,y,angle,scales[i][0],scales[i][1]),
+        opacity:i===0?.18:1,offset:offsets[i],
+        easing:i===0?"cubic-bezier(.45,.03,.8,.6)":i===1?"linear":"cubic-bezier(.12,.72,.18,1)"
+      })),duration,delay,"linear");
+    }
+    // A complete clockwise turn, accelerating into the scan, then braking to the exact registered angle.
+    const angles=[-360,-290,-86,3,0], offsets=[0,.25,.68,.91,1];
+    const scales=[[.82,.72],[.95,.88],[1,1],[1,1],[1,1]];
+    rotor(outer,400,286,angles,scales,offsets,2500,180);
+    rotor(shadow,404,297,angles,scales,offsets,2500,180);
+    // Inner instrument counter-rotates; fixed central prism and stationary annotations remain legible.
+    rotor(inner,400,286,[360,276,94,-3,0],[[.82,.82],[.95,.95],[1,1],[1,1],[1,1]],offsets,2160,340);
+    rotor(ticks,400,286,[-90,-66,-21,1,0],[[1,1],[1,1],[1,1],[1,1],[1,1]],offsets,2380,100);
+    const optical=all(".optical-core > path");
+    optical.slice(0,5).forEach((p,i)=>{
+      const length=p.getTotalLength();
+      animate(p,[{strokeDasharray:String(length),strokeDashoffset:length,opacity:0},{strokeDasharray:String(length),strokeDashoffset:0,opacity:1}],360,i<2?i*160:520+(i-2)*100,"cubic-bezier(.18,.7,.22,1)");
+    });
+    // A small core pulse, no whole-picture flash or looping.
+    animate(core,[{opacity:.55},{opacity:1,offset:.42},{opacity:.82,offset:.72},{opacity:1}],660,90,"ease-in-out");
+    // The archive registers colors from the center outward, then rests.
+    const labels=all("g").find(g=>g.children.length===4&&[...g.children].every(n=>n.localName==="text"));
+    const callouts=labels?.previousElementSibling;
+    for(const node of [callouts,labels]) if(node) animate(node,[{opacity:0},{opacity:getComputedStyle(node).opacity}],410,2350,"ease-out");
+    all(".atlas-strip > rect").forEach((node,i)=>{
+      const rank=Math.abs(i-7);
+      animate(node,[{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"translateY(0px)"}],330,2490+rank*47,"cubic-bezier(.2,.7,.2,1)");
+    });
+  };
+})();

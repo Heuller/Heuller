@@ -1,7 +1,8 @@
 (() => {
   const stage = document.querySelector("#espectro-stage");
   const replay = document.querySelector("#espectro-replay");
-  if (!stage || !replay || typeof window.espectroMotion !== "function") return;
+  const radial = document.querySelector("#espectro-radial");
+  if (!stage || !replay || !radial || typeof window.espectroMotion !== "function" || typeof window.espectroGyro !== "function") return;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let running = [], loading = null;
   function stop() { for (const effect of running) effect.cancel(); running=[]; }
@@ -22,25 +23,26 @@
     return loading;
   }
   let generation=0;
-  async function play() {
+  async function play(motion) {
     const token=++generation;
     stop();
     if (reduced.matches || !(await prepare()) || token!==generation || reduced.matches || document.hidden) return;
-    window.espectroMotion(stage.querySelector("svg"),(node,frames,duration,delay=0,easing="linear")=>{
+    motion(stage.querySelector("svg"),(node,frames,duration,delay=0,easing="linear")=>{
       running.push(node.animate(frames,{duration,delay,easing,fill:"backwards"}));
     });
   }
   async function configure() {
     ++generation;
     stop();
-    replay.hidden=true;
-    if (!reduced.matches && await prepare() && !reduced.matches) replay.hidden=false;
+    replay.hidden=radial.hidden=true;
+    if (!reduced.matches && await prepare() && !reduced.matches) replay.hidden=radial.hidden=false;
   }
-  replay.addEventListener("click",play);
+  replay.addEventListener("click",()=>play(window.espectroGyro));
+  radial.addEventListener("click",()=>play(window.espectroMotion));
   reduced.addEventListener("change",configure);
-  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
-  window.addEventListener("pagehide",stop);
-  const observer=new IntersectionObserver(entries=>{if(!entries.some(e=>e.isIntersecting))stop()},{threshold:.15});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){++generation;stop()}});
+  window.addEventListener("pagehide",()=>{++generation;stop()});
+  const observer=new IntersectionObserver(entries=>{if(!entries.some(e=>e.isIntersecting)){++generation;stop()}},{threshold:.15});
   observer.observe(stage);
   // Arrival is intentionally still: preserve the shared sheet transition. Replay is explicit.
   configure();
