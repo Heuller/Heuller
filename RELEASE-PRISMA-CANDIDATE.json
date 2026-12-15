@@ -1,0 +1,368 @@
+{
+  "status": "candidate-not-approved-for-production",
+  "production": {
+    "deployment": "dpl_834cbMKBwSt9w6GArdknctJHepe3",
+    "commit": "5a2270277bfee3552bcddb7f4e3c104d6649ec99"
+  },
+  "candidate": {
+    "deployment": "dpl_AbDX8evbYhiYZAGJfdmukiM2moPQ",
+    "url": "https://heuller-pmc795xxs-heullers-projects.vercel.app/",
+    "sourceCommit": "2c448fbf22a5a4aebe42a46914aafee587c075f4",
+    "qaCommit": "8990d676c64b799a3a572fde992663f4d45277f6",
+    "files": [
+      {
+        "path": "braghin-interface.webp",
+        "sha1": "7e3a7feba617c41a87ff8bc99b2366111d87e8a4",
+        "relativeToR23": "identical"
+      },
+      {
+        "path": "braghin.html",
+        "sha1": "ed9a0f2439486204b8802b26a541ec04f55ad805",
+        "relativeToR23": "changed"
+      },
+      {
+        "path": "braghin.svg",
+        "sha1": "c3b447eee93fd9696318186a860e8c8884068394",
+        "relativeToR23": "identical"
+      },
+      {
+        "path": "camadas.svg",
+        "sha1": "22d8e4e10c69e05feade141a03b9763edc8507a6",
+        "relativeToR23": "identical"
+      },
+      {
+        "path": "contato.css",
+        "sha1": "89c3006613bd890605edea52123491f7c93f31bd",
+        "relativeToR23": "identical"
+      },
+      {
+        "path": "contato.html",
+        "sha1": "17df4825247c65acb647e0b19aa93c85f4d7c196",
+        "relativeToR23": "changed"
+      },
+      {
+        "path": "contato.js",
+        "sha1": "eec97f85d0b42f546d74d84ac5c243cc15a25132",
+        "relativeToR23": "changed"
+      },
+      {
+        "path": "correio.js",
+        "sha1": "542db40c368b01f20b7b55bc6ae50a3957bd4b87",
+        "relativeToR23": "identical"
+      },
+      {
+        "path": "correio.svg",
+        "sha1": "878a4d679bb402028dd4d40a62ea01de21f3fac5",
+        "relativeToR23": "changed"
+      },
+      {
+        "path": "corte.svg",
+        "sha1": "1d2715087f18fa8515c87572a8a20cab173b9af4",
+        "relativeToR23": "identical"
+      },
+      {
+        "path": "envelope.svg",
+        "sha1": "196848b436c77d2d0dcbf747076cfc676d755859",
+        "relativeToR23": "added"
+      },
+      {
+        "path": "estudos.css",
+        "sha1": "b4210ecbdf56cfdd6518f4ef2fd5ca13556b499b",
+        "relativeToR23": "identical"
+      },
+      {
+        "path": "exposicao.js",
+        "sha1": "4a24f44d3ea7ee223b8c13e7c888c1be30bf1f50",
+        "relativeToR23": "changed"
+      },
+      {
+        "path": "flor.js",
+        "sha1": "26e6f0da2c0f14043bcfc201c95ed985cf37f10d",
+        "relativeToR23": "identical"
+      },
+      {
+        "path": "flor.svg",
+        "sha1": "37a1ee728758faad6379d3e321353fd7b6022c00",
+        "relativeToR23": "identical"
+      },
+      {
+        "path": "fonts/OFL",
+        "sha1": "74a6033fd182ed48ea6214d198d78a1031ef7166",
+        "relativeToR23": "identical"
+      },
+      {
+        "path": "fonts/anton/OFL",
+        "sha1": "1dc43590a4940e2df9f51280324048c4780648e4",
+        "relativeToR23": "identical"
+      },
+      {
+        "path": "fonts/anton/anton.woff2",
+        "sha1": "b9beea08045a9cbadc819734ff402abe8c081bfb",
+        "relativeToR23": "identical"
+      },
+      {
+        "path": "fonts/dm-sans.woff2",
+        "sha1": "c57593e0adc4cf99dd9e67cb782242220a061a9d",
+        "relativeToR23": "identical"
+      },
+      {
+        "path": "fonts/instrument/OFL",
+        "sha1": "da916812f71161b08a751133c74ac356a374585b",
+        "relativeToR23": "identical"
+      },
+      {
+        "path": "fonts/instrument/instrument.woff2",
+        "sha1": "37ddf465bbcc252776a37dcf28179a3ca590363b",
+        "relativeToR23": "identical"
+      },
+      {
+        "path": "fonts/instrument/italic.woff2",
+        "sha1": "24e6c99ca08b1e5acc92cf106c586f491ed15151",
+        "relativeToR23": "identical"
+      },
+      {
+        "path": "gabi.html",
+        "sha1": "f29ba9b02256e7ff30ef370c78867eb52dd50daa",
+        "relativeToR23": "changed"
+      },
+      {
+        "path": "gabi.svg",
+        "sha1": "48d1357f15be36740378a502a92c11e457431e1c",
+        "relativeToR23": "identical"
+      },
+      {
+        "path": "gravuras.css",
+        "sha1": "5cef4ce64dfdb331a8742455e83a7f4c4904261b",
+        "relativeToR23": "changed"
+      },
+      {
+        "path": "gravuras.html",
+        "sha1": "2de4823552fc0be9092adf973edc16f93a70aa82",
+        "relativeToR23": "changed"
+      },
+      {
+        "path": "gravuras.js",
+        "sha1": "1c1a96b87d2c67164f608140aa299c11b37f31ea",
+        "relativeToR23": "changed"
+      },
+      {
+        "path": "index.html",
+        "sha1": "45d2d8ce7902d41e4fb5049a34411d1d1ad6dfa6",
+        "relativeToR23": "changed"
+      },
+      {
+        "path": "inside.css",
+        "sha1": "b729bec60f9f36c1f5e3ad0c1129c38f53d5e4c7",
+        "relativeToR23": "changed"
+      },
+      {
+        "path": "inside.js",
+        "sha1": "deb3957dd7e2b16288d797d1f0137e597db01f07",
+        "relativeToR23": "changed"
+      },
+      {
+        "path": "intervalo.svg",
+        "sha1": "c54bb95846efa42848ba2ea70bb330a44c2ad0b6",
+        "relativeToR23": "identical"
+      },
+      {
+        "path": "jackeline-desktop.webp",
+        "sha1": "76efa04ad093389b492c9a2bf38de5ba3bde6468",
+        "relativeToR23": "identical"
+      },
+      {
+        "path": "jackeline.html",
+        "sha1": "6100e310bc5bdd68a6488b0a78f1f79c28f09ce3",
+        "relativeToR23": "changed"
+      },
+      {
+        "path": "jackeline.svg",
+        "sha1": "f8d3713ff5186f24dcd3427ca98c50b986cdbdf8",
+        "relativeToR23": "identical"
+      },
+      {
+        "path": "maracuja.svg",
+        "sha1": "f61507ff25b7d46ba5851c6e78e51f730c10fe41",
+        "relativeToR23": "identical"
+      },
+      {
+        "path": "marca.svg",
+        "sha1": "f3f36e2cf4e28f320dd14ee12997bef895c074e4",
+        "relativeToR23": "identical"
+      },
+      {
+        "path": "noite.css",
+        "sha1": "1652a43598eb29938597cc98693d909e946fbe47",
+        "relativeToR23": "added"
+      },
+      {
+        "path": "noite.js",
+        "sha1": "044c09e96cf5f8e00aeb43db80dd19d3bfbf8997",
+        "relativeToR23": "added"
+      },
+      {
+        "path": "oficina.css",
+        "sha1": "ed6fa9da77b7458eabd934ef7f60ccc0da065091",
+        "relativeToR23": "identical"
+      },
+      {
+        "path": "pratica.css",
+        "sha1": "c5cf35774dbc9814c7018094c22c117153654651",
+        "relativeToR23": "identical"
+      },
+      {
+        "path": "prisma-lab.js",
+        "sha1": "a60923e6639d8138191d48f1a19743a732bf7bd2",
+        "relativeToR23": "added"
+      },
+      {
+        "path": "prisma-motion.js",
+        "sha1": "10783210578bade1bb294923256cda87d3f5b767",
+        "relativeToR23": "added"
+      },
+      {
+        "path": "prisma-scene.js",
+        "sha1": "dc5cf87f01662920fea76da9b6a2231deb27a7d4",
+        "relativeToR23": "added"
+      },
+      {
+        "path": "prisma.css",
+        "sha1": "83d29fddc433206616f9ef65ca4182999a93c726",
+        "relativeToR23": "added"
+      },
+      {
+        "path": "prisma.html",
+        "sha1": "318da322031e081d349a65cbbbc5c647d1ea1891",
+        "relativeToR23": "added"
+      },
+      {
+        "path": "prisma.svg",
+        "sha1": "987dcda7eb2db8f261c0a1506d8df6a8b413a5d1",
+        "relativeToR23": "added"
+      },
+      {
+        "path": "servicos.html",
+        "sha1": "4442b084521db8efe9c9da8f6688cafc1d7a6136",
+        "relativeToR23": "changed"
+      },
+      {
+        "path": "sobre.html",
+        "sha1": "1c0622bc8aba4f743962c709ff182decf86192a2",
+        "relativeToR23": "changed"
+      },
+      {
+        "path": "style.css",
+        "sha1": "1bf1bd1ab657d431326ab7028ddfe28efc669999",
+        "relativeToR23": "changed"
+      },
+      {
+        "path": "tintas.css",
+        "sha1": "b999083e2d9a3dc64efdd2e0ca01e8bde2207b31",
+        "relativeToR23": "added"
+      },
+      {
+        "path": "torta-frutas.webp",
+        "sha1": "dd16ef8a451b1a4d2476bbb2046e4b9bb7b30da4",
+        "relativeToR23": "identical"
+      },
+      {
+        "path": "ui.js",
+        "sha1": "db38e371a61bbd00e419df5776732264a6fa92b9",
+        "relativeToR23": "changed"
+      },
+      {
+        "path": "voo.svg",
+        "sha1": "aac11743f901781aba60f9cb5b0b7281b856682a",
+        "relativeToR23": "identical"
+      }
+    ]
+  },
+  "scope": "Prisma plus inherited R24/R25/ARTE-01; separate approval required",
+  "staticCheck": {
+    "pages": 9,
+    "internalLinks": 143,
+    "broken": 0,
+    "duplicateIds": 0,
+    "noindex": true
+  },
+  "qa": {
+    "run": 49662326075,
+    "jobs": [
+      {
+        "name": "final",
+        "status": "in_progress",
+        "conclusion": null,
+        "id": 152964002380
+      },
+      {
+        "name": "journeys (prisma_p5)",
+        "status": "in_progress",
+        "conclusion": null,
+        "id": 152964002846
+      },
+      {
+        "name": "journeys (prisma_p4)",
+        "status": "in_progress",
+        "conclusion": null,
+        "id": 152964002937
+      },
+      {
+        "name": "journeys (prisma_p31)",
+        "status": "in_progress",
+        "conclusion": null,
+        "id": 152964002962
+      },
+      {
+        "name": "journeys (prisma_p32)",
+        "status": "in_progress",
+        "conclusion": null,
+        "id": 152964003017
+      },
+      {
+        "name": "journeys (prisma_p0_browser)",
+        "status": "in_progress",
+        "conclusion": null,
+        "id": 152964003175
+      }
+    ],
+    "previousRun": 49662082805,
+    "previousJobs": [
+      {
+        "name": "final",
+        "status": "in_progress",
+        "conclusion": null,
+        "id": 152963130392
+      },
+      {
+        "name": "journeys (prisma_p4)",
+        "status": "in_progress",
+        "conclusion": null,
+        "id": 152963131069
+      },
+      {
+        "name": "journeys (prisma_p31)",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 152963131104
+      },
+      {
+        "name": "journeys (prisma_p5)",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 152963131194
+      },
+      {
+        "name": "journeys (prisma_p32)",
+        "status": "in_progress",
+        "conclusion": null,
+        "id": 152963131317
+      },
+      {
+        "name": "journeys (prisma_p0_browser)",
+        "status": "completed",
+        "conclusion": "failure",
+        "id": 152963131411
+      }
+    ]
+  }
+}
