@@ -1,3 +1,11 @@
+# heuller. · R23 Maracujá
+
+[Revisão ilustrada](AUDITORIA-R23.md) · [Prévias protegidas](CONTEXT.md) · [Plano visual](PLANO-VISUAL.md)
+
+Abra `index.html#metodo` para percorrer as cinco etapas da planta ou `gravuras.html#maracuja` para usar a lupa na décima prancha. A produção segue na R15 com noindex. O caderno e as gravações ficam apenas na prévia de avaliação.
+
+A exportação simples tem 40 arquivos. Rode `python tools/portable.py /tmp/heuller-r23` em uma pasta de destino vazia e sirva com `python -m http.server 8070 --bind 127.0.0.1 --directory /tmp/heuller-r23`. A completa tem 43 arquivos e usa os parâmetros de mídia e contato da R17. Verifique as novas cenas com `python tools/method.py http://127.0.0.1:8070/` e `python tools/album.py`. Para imprimir, use A4 vertical e confira as dez páginas.
+
 # heuller. · R22 Correio aéreo
 
 [Revisão de movimento](AUDITORIA-R22.md) · [Prévias protegidas](CONTEXT.md) · [Plano visual](PLANO-VISUAL.md)

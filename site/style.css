@@ -419,7 +419,8 @@ footer nav {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html:not(:has(:focus-visible)) {
+  /* Ao entrar por um endereço com âncora, pousar antes do primeiro toque. */
+  html:has(a[href^="#"]:focus:not(:focus-visible)) {
     scroll-behavior: smooth;
   }
   a,

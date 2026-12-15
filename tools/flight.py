@@ -17,9 +17,21 @@ def check_flight(p, mobile):
     link = p.locator(".invitation a")
     moving = 'document.querySelector(".plane").getAnimations().length > 0'
     p.wait_for_function(moving)
-    center = plane.bounding_box()["x"]
-    p.wait_for_timeout(520)
-    assert plane.bounding_box()["x"] > center
+    # Durante a volta o avião também se desloca para a esquerda. Com a câmera
+    # fixa na própria gravura, medir nos dois eixos e aguardar um quadro de voo.
+    p.wait_for_function(
+        """() => {
+          const plane = document.querySelector(".plane");
+          const animation = plane.getAnimations()[0];
+          if (!animation) return false;
+          const {x, y} = plane.getBoundingClientRect();
+          const art = plane.ownerSVGElement.getBoundingClientRect();
+          const point = [x - art.x, y - art.y];
+          window.startPoint ??= point;
+          const [x0, y0] = window.startPoint;
+          return animation.currentTime > 520 && Math.hypot(point[0] - x0, point[1] - y0) > 8;
+        }"""
+    )
     if mobile:
         box = p.locator(".flight").bounding_box()
         p.touchscreen.tap(box["x"] + box["width"] * .8, box["y"] + box["height"] * .45)
