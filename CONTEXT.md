@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R24 · 03 · Noturno e conferência da produção** — Branch preview/r24-noturno · produção R23 preservada · noindex mantido. [Caderno protegido](https://heuller-io6e7r0le-heullers-projects.vercel.app/caderno.html) · [Produção](https://heuller.vercel.app/).
+**Atualização 2026-12-15 · R24 · 04 · Voo da mariposa** — Branch preview/r24-noturno · produção R23 preservada · noindex mantido. [Prévia protegida](https://heuller-qxgn4icu5-heullers-projects.vercel.app/index.html?luz=noite). Ver AUDITORIA-R24.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -392,3 +392,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 ## 2026-12-15 · R24 · 03 · Noturno e conferência da produção
 
 - A Vercel já aponta heuller.vercel.app para a R23, implantação dpl_834cbMKBwSt9w6GArdknctJHepe3. Conferidos a raiz e os 43 arquivos por HTTPS e SHA-256 com RELEASE-R23.sha256. O endereço antigo heuller-iota.vercel.app devolve 404. Atualizei os links da documentação na branch de prévia. Nenhuma alteração de domínio, DNS ou produção. A R24 segue em avaliação.
+
+## 2026-12-15 · R24 · 04 · Voo da mariposa
+
+- 7dc66d6a773bdfba47649c2bd30b600f6cfe4ce6 · dpl_2ySsumDK6Q9zfg9aajAF47sTYjtz · https://heuller-qxgn4icu5-heullers-projects.vercel.app/index.html?luz=noite · READY. Os 50 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- A mariposa voava de costas. O corpo agora acompanha a curva com a cabeça à frente até o pouso. tools/night.py mede a direção da gravura durante o voo em 320, 390 e 1366 px. Caderno da mesma prévia com o vídeo atualizado.
+- Usar a etapa 04 para a revisão. As anteriores registram o movimento antigo. Produção em https://heuller.vercel.app/ preservada na R23, sem alteração de domínio ou indexação.
