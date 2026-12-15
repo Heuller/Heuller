@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · Refinamento visual · 01/05 · Provas de cor** — Branch preview/arte-transversal · produção R23 preservada · noindex mantido. [Prévia protegida](https://heuller-c5ppxevzd-heullers-projects.vercel.app/caderno.html). Ver ARTE-01.md.
+**Atualização 2026-12-15 · Prisma P0 · infraestrutura implementada; homologação pendente** — Branch preview/prisma-p0 · produção R23 preservada · noindex e proteção mantidos. [Prévia protegida](https://heuller-1smv9kmnh-heullers-projects.vercel.app/). Ver PRISMA-P0.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -416,3 +416,6 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 
 - Heuller solicitou expandir o portfólio com estudos personalizados e aprovou começar pela infraestrutura P0. Prisma é projeto autoral experimental de recomendação cromática e apoio à decisão; a gravura Espectro e as interações seguem em proposta, não implementadas nesta etapa.
 - Branch preview/prisma-p0, base 13416abb (Provas de cor, ainda em avaliação). Preservar produção R23, noindex e proteção. Generalização da pilha, registro de movimentos por obra, transições e exportação. Ver PRISMA-P0.md. Nenhum novo caso ou mídia privada incluído. Testes e prévia a registrar após verificação efetiva; próxima etapa P1 somente após aceite.
+
+- Implementação e correção: e5258ef4a1cf34d070d4aee77f7ef2b337b8b4f1. Prévia dpl_HmtsrDFzn7FeWNtyLengXCqypKmp, READY, target null, sem aliases; 47 arquivos, 42 UIDs iguais à prévia Provas de cor, cinco alterados (index.html, exposicao.js, style.css, gravuras.css, gravuras.js), nenhum ausente. Caderno excluído intencionalmente. Proteção SSO do projeto cobre todas as prévias. Main permanece 5a2270277bfee3552bcddb7f4e3c104d6649ec99. Não houve promoção nem publicação.
+- CI [49652282410](https://github.com/Heuller/Heuller/actions/runs/49652282410): etapa de sintaxe, catálogo, exportação e cinco projetos temporários concluída com sucesso; dependências de navegador instaladas; regressão em navegador ainda em execução na última consulta. Não alegar equivalência visual definitiva sem resultado. A prévia completa reaproveita mídias e canais autorizados; a CI testa exportação simples sem mídias privadas. P1 após avaliação e aceite; a frente de arte transversal continua sem homologação da etapa 01/05.
