@@ -1,0 +1,25 @@
+name: Prisma P3.2 authorship
+on:
+  push:
+    branches: ['preview/prisma-p32']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/prisma_p0.py
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python tools/prisma_p32.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p32-screens
+          path: p32-evidence/
+          if-no-files-found: warn
