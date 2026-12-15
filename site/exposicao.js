@@ -44,7 +44,9 @@ function play(cover) {
   const running = [];
   animations.set(cover, running);
   const animate = (node, frames, duration, delay = 0, easing = "cubic-bezier(.2,.7,.18,1)") => {
-    running.push(node.animate(frames, { duration, delay, easing, fill: "backwards" }));
+    const effect=node.animate(frames, { duration, delay, easing, fill: "backwards" });
+    if (cover.dataset.motion === "espectro") effect.onfinish=()=>effect.cancel();
+    running.push(effect);
   };
   const motion = Object.hasOwn(projectMotions, cover.dataset.motion) && projectMotions[cover.dataset.motion];
   if (motion) motion(svg, animate);

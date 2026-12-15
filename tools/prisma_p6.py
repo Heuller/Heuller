@@ -6,7 +6,8 @@ from functools import partial
 from threading import Thread
 from urllib.parse import urlsplit,unquote
 from playwright.sync_api import sync_playwright,expect
-import subprocess,sys,json,re,gzip,os
+import subprocess,sys,json,re,gzip,os,io
+from PIL import Image, ImageChops
 root=Path(__file__).resolve().parents[1]
 evidence=root/"p6-evidence";evidence.mkdir(exist_ok=True)
 assert (root/"site/prisma.svg").read_bytes()==(root/"experimentos/prisma-p11/hibrido.svg").read_bytes()
@@ -74,22 +75,41 @@ with TemporaryDirectory() as temp:
                 dest=unquote(u.path) or name
                 frag=unquote(u.fragment)
                 if dest not in ids or (frag and frag not in ids[dest]):failures.append((name,"broken link",href))
-            # A fixed-size isolated stage prevents layout changes from invalidating the pixel comparison.
-            p=browser.new_page(viewport={"width":900,"height":760},reduced_motion="no-preference")
-            p.goto(base+"prisma.html")
-            expect(p.locator("#espectro-replay")).to_be_visible()
-            p.evaluate("""()=>{const original=document.querySelector('#espectro-stage svg');const stage=document.createElement('div');stage.id='qa-stage';stage.style.cssText='position:fixed;z-index:9999;left:0;top:0;width:800px;height:600px;background:#064c38';const copy=original.cloneNode(true);for(const n of copy.querySelectorAll('[id]')){const old=n.id;n.id='qa-'+old;for(const el of copy.querySelectorAll('*'))for(const attr of [...el.attributes])if(attr.value.includes('url(#'+old+')'))el.setAttribute(attr.name,attr.value.replaceAll('url(#'+old+')','url(#qa-'+old+')'));}copy.style.cssText='display:block;width:800px;height:600px';stage.append(copy);document.body.append(stage);window.qaPlay=()=>window.espectroGyro(copy,(n,f,d,delay,easing)=>n.animate(f,{duration:d,delay,easing,fill:'backwards'}));}""")
+            # No page CSS, overlays, duplicate IDs or responsive changes in this pixel harness.
+            p=browser.new_page(viewport={"width":800,"height":600},device_scale_factor=1,reduced_motion="no-preference")
+            source=(root/"site/prisma.svg").read_text()
+            p.set_content("<!doctype html><html><body style='margin:0;background:#064c38'><div id='qa-stage' style='width:800px;height:600px'>"+source+"</div></body></html>")
+            p.add_script_tag(path=str(root/"site/prisma-motion.js"))
+            p.evaluate("""()=>{const svg=document.querySelector('#qa-stage svg');svg.style.cssText='display:block;width:800px;height:600px';window.qaEffects=[];window.qaPlay=()=>{window.qaEffects.forEach(a=>a.cancel());window.qaEffects=[];window.espectroGyro(svg,(n,f,d,delay,easing)=>{const a=n.animate(f,{duration:d,delay,easing,fill:'backwards'});a.onfinish=()=>a.cancel();window.qaEffects.push(a);});};}""")
             stage=p.locator("#qa-stage")
-            still=stage.screenshot()
+            snapshot="el=>[...el.querySelectorAll('*')].map(n=>{let s=getComputedStyle(n);return [s.transform,s.opacity,s.strokeDasharray,s.strokeDashoffset,s.transformOrigin,s.transformBox]})"
+            def settle():
+                p.evaluate("document.fonts.ready.then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))")
+            settle()
+            still=stage.screenshot(path=str(evidence/"gyro-before.png"))
+            static=stage.evaluate(snapshot)
+            def compare(name):
+                settle()
+                actual=stage.screenshot(path=str(evidence/("gyro-"+name+".png")))
+                x=Image.open(io.BytesIO(still)).convert("RGB")
+                y=Image.open(io.BytesIO(actual)).convert("RGB")
+                diff=ImageChops.difference(x,y)
+                count=sum(1 for px in diff.getdata() if any(px))
+                if count:diff.save(evidence/("gyro-diff-"+name+".png"))
+                print("Gyro",name,"different pixels:",count,"of",x.width*x.height,flush=True)
+                if count or stage.evaluate(snapshot)!=static:failures.append(("gyro",name,"pixel or computed state divergence",count))
             p.evaluate("qaPlay()")
             p.wait_for_function("document.querySelector('#qa-stage').getAnimations({subtree:true}).length>20")
             p.wait_for_function("!document.querySelector('#qa-stage').getAnimations({subtree:true}).length")
-            assert stage.screenshot()==still,"gyro natural end pixel mismatch"
+            compare("natural-end")
             p.evaluate("qaPlay()")
             p.wait_for_function("document.querySelector('#qa-stage').getAnimations({subtree:true}).length>20")
-            p.evaluate("document.querySelector('#qa-stage').getAnimations({subtree:true}).forEach(a=>a.cancel())")
-            assert stage.screenshot()==still,"gyro isolated cancellation pixel mismatch"
-            p.locator("#qa-stage").evaluate("el=>el.remove()")
+            p.evaluate("qaEffects.forEach(a=>a.cancel())")
+            compare("cancelled")
+            p.close()
+            p=browser.new_page(viewport={"width":900,"height":760},reduced_motion="no-preference")
+            p.goto(base+"prisma.html")
+            expect(p.locator("#espectro-replay")).to_be_visible()
             p.locator("#espectro-replay").click()
             p.wait_for_function("document.querySelector('#espectro-stage svg').getAnimations({subtree:true}).length>20")
             p.emulate_media(reduced_motion="reduce")
@@ -108,6 +128,7 @@ with TemporaryDirectory() as temp:
         print("P6 scripts gzip:",{x:sizes[x]["gzip"] for x in ("prisma-lab.js","prisma-motion.js","prisma-scene.js")},flush=True)
         print("P6 functional failures:",failures,flush=True)
         assert not failures,failures
+        assert not issues,issues
     finally:
         (evidence/"audit.json").write_text(json.dumps({"sizes":sizes,"metrics":metrics,"axe":issues,"failures":failures},ensure_ascii=False,indent=2))
         server.shutdown();server.server_close();worker.join()

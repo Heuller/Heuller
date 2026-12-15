@@ -28,7 +28,9 @@
     stop();
     if (reduced.matches || !(await prepare()) || token!==generation || reduced.matches || document.hidden) return;
     motion(stage.querySelector("svg"),(node,frames,duration,delay=0,easing="linear")=>{
-      running.push(node.animate(frames,{duration,delay,easing,fill:"backwards"}));
+      const effect=node.animate(frames,{duration,delay,easing,fill:"backwards"});
+      effect.onfinish=()=>effect.cancel();
+      running.push(effect);
     });
   }
   async function configure() {

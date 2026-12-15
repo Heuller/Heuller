@@ -1247,10 +1247,12 @@ a.live .icon,
   color: #122e32;
 }
 #sobre:not(.night-scene) {
+  --muted: #485064;
   --blue: #274cff;
   --white: #fcfdff;
 }
 #sobre.night-scene {
+  --muted: #c0c6db;
   --blue: #adc1ff;
   --white: #191f34;
   background: #0d1731;
