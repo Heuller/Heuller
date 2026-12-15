@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R17 Contato em validação** — [Prévia protegida](https://heuller-p9gub5szv-heullers-projects.vercel.app/contato.html) · [Produção R15](https://heuller-iota.vercel.app/). Branch preview/r17-contato, inclui a flor da R16. Aguardar aceite específico para publicar. Manter noindex.
+**Atualização 2026-12-15 · R18 · Início da auditoria visual** — Branch preview/r18-visual · produção R15 preservada · noindex mantido. Executar as cinco rodadas com prévias independentes. Última versão do site em avaliação, R17.
 
 ## 1. Como retomar e manter esta memória
 
@@ -206,3 +206,8 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - Prévia Vercel READY em https://heuller-p9gub5szv-heullers-projects.vercel.app/contato.html · dpl_DHnKRq2qZB2kSaDo4vNniDCKyyLz. Os 25 arquivos conferem por SHA-256 via API. Resposta anônima 302. Sem inspeção autenticada no navegador. Produção R15 confirmada em dpl_B8X7Na9P8Kj3eTZsdYEyp1BHvxR9. Sem mudança de acesso, domínio ou indexação.
 - Chromium local, sete páginas, 11 larguras, 32 destinos internos e regras selecionadas do axe-core. Testados os estudos, páginas internas, flor e Contato. Em 390 e 1280 px, roteiro, revisão, troca de área, recuperação de texto, vazio, mensagem longa, cópia negada e permitida em simulação, destinos sem JavaScript e redução de movimento. Capturas da página em celular emulado e computador entregues fora do repositório.
 - O teste interceptou a abertura do WhatsApp. Nenhum envio realizado nem recebimento confirmado. Próximos passos incluem abrir os canais em aparelhos reais, confirmar o recebimento de uma mensagem com autorização, revisar credenciais e escopo e concluir a auditoria do marco 1. Aguardar aceite de Heuller para merge e produção. A liberação dos buscadores é uma decisão separada.
+
+## 2026-12-15 · R18 · Início da auditoria visual
+
+- Heuller autorizou avançar automaticamente de uma rodada à próxima, com prévia ao fim de cada uma e manutenção contínua desta memória. Aplicar PLANO-VISUAL.md na ordem. Variantes ficam em avaliação até a revisão de Heuller. Sem autorização de publicação, indexação, mensagens de teste ou pesquisa com terceiros.
+- Base 8060dc1f39e99e34237030b610f8c8a3b6c5d558. A exportação completa confere com os arquivos da R17 já verificados na Vercel. Incluímos a sétima página, Contato. A primeira comparação editorial será em Gabi. A próxima ação é documentar a leitura da versão atual.
