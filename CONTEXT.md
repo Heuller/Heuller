@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R19 · 01 · Leitura das duas páginas** — Branch preview/r19-estudos · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-17mulgac5-heullers-projects.vercel.app/caderno.html). Ver AUDITORIA-R19.md.
+**Atualização 2026-12-15 · R19 · 02 · Autoria e ampliação** — Branch preview/r19-estudos · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-r7ld39e09-heullers-projects.vercel.app/caderno.html). Ver AUDITORIA-R19.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -253,3 +253,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - b2894c9a87ead6d461c18dde4e2f80c92c517394 · dpl_JCZcwGG6MAGVbiqiPPYvbLrdhL9Q · https://heuller-17mulgac5-heullers-projects.vercel.app/caderno.html · READY. Os 34 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
 - Os dois estudos repetem o mesmo esqueleto na R18. Aberturas medidas em 390 × 844 e 1366 × 840, dois temas, movimento reduzido. O caderno permite alternar telas e temas.
 - A seguir, revisar a passagem da capa à autoria, a abertura dos registros e a volta ao teclado.
+
+## 2026-12-15 · R19 · 02 · Autoria e ampliação
+
+- d4c3644c0c53f6810f0adb2701c4a363c1abcdf7 · dpl_574Df4EoCTp2SQ5CaMYKMMJ8T6vS · https://heuller-r7ld39e09-heullers-projects.vercel.app/caderno.html · READY. Os 34 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- A única ação na abertura levava aos sites dos clientes. Diálogos e recuperação de foco aprovados nos testes locais. Manter a ampliação original e implementar entrada explícita para a leitura.
+- A seguir, comparar a referência com um cartaz de duas entradas e uma composição com pausa gráfica entre retrato e texto.
