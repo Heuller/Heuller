@@ -2,6 +2,7 @@
 const prints = [...document.querySelectorAll(".print")];
 const proofs = [...document.querySelectorAll(".proofs a")];
 const turn = document.querySelector(".turn");
+document.querySelector(".proofs").style.setProperty("--plate-count", String(prints.length));
 let current = 0;
 // A lente reutiliza a matriz vetorial. A posição relativa sobre a impressão
 // mantém o detalhe sob a lente quando a página muda de tamanho.

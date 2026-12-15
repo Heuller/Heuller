@@ -132,7 +132,7 @@ main { overflow-wrap: anywhere; }
 .note .button { margin-top: 1.3em; }
 .proofs {
   display: grid;
-  grid-template-columns: repeat(10,minmax(0,1fr));
+  grid-template-columns: repeat(var(--plate-count, 10),minmax(0,1fr));
   border-top: 1px solid var(--line);
   gap: 1.5%;
   padding-block: 1.5em 2.5em;

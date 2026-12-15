@@ -410,3 +410,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - 51cca569bbe434830df026b36bf26fabc826bdee · dpl_3Wnb2RHoZNRWXVLfw9MX9dHWERu3 · https://heuller-c5ppxevzd-heullers-projects.vercel.app/caderno.html · READY. Os 112 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção local no Chromium e no WebKit.
 - Oito páginas, dez legendas ligadas ao álbum e quatro tintas por obra. Caderno exclusivo da prévia com antes e depois, dia e noite, celular e computador. Testes de destino, paleta e retorno no Chromium e WebKit. Ver ARTE-01.md.
 - Esperar revisão de Heuller antes de iniciar 02/05 Tipografia editorial. Depois vêm coreografia das animações, personalidade e originalidade e acabamento responsivo. Manter noindex e produção R23.
+
+
+## 2026-12-15 · Prisma · P0 · Fundação
+
+- Heuller solicitou expandir o portfólio com estudos personalizados e aprovou começar pela infraestrutura P0. Prisma é projeto autoral experimental de recomendação cromática e apoio à decisão; a gravura Espectro e as interações seguem em proposta, não implementadas nesta etapa.
+- Branch preview/prisma-p0, base 13416abb (Provas de cor, ainda em avaliação). Preservar produção R23, noindex e proteção. Generalização da pilha, registro de movimentos por obra, transições e exportação. Ver PRISMA-P0.md. Nenhum novo caso ou mídia privada incluído. Testes e prévia a registrar após verificação efetiva; próxima etapa P1 somente após aceite.

@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import re
+from project_registry import projects
 
 site = Path(__file__).resolve().parents[1] / "site"
 parser = argparse.ArgumentParser(description=__doc__)
@@ -62,6 +63,7 @@ if args.private_media:
         raise SystemExit("Fotografia não confere.")
 if output.exists() and any(output.iterdir()):
     raise SystemExit("Use uma pasta de saída vazia.")
+studies = projects(site)
 paths = [
     "index.html",
     "gravuras.html",
@@ -80,9 +82,6 @@ paths = [
     "oficina.css",
     "sobre.html",
     "pratica.css",
-    "braghin.html",
-    "jackeline.html",
-    "gabi.html",
     "style.css",
     "tintas.css",
     "inside.css",
@@ -102,12 +101,12 @@ paths = [
     "voo.svg",
     "maracuja.svg",
     "marca.svg",
-    "gabi.svg",
-    "braghin.svg",
-    "jackeline.svg",
     "fonts/dm-sans.woff2",
     "fonts/OFL",
 ]
+for study in studies:
+    paths.extend([study["route"], study["cover"], *study["assets"]])
+paths = list(dict.fromkeys(paths))
 for path in paths:
     target = output / path
     target.parent.mkdir(exist_ok=True, parents=True)
@@ -119,8 +118,11 @@ for path in paths:
     else:
         copyfile(site / path, target)
 if args.private_media:
-    for page in ("gabi", "braghin", "jackeline"):
-        path = output / (page + ".html")
+    for study in studies:
+        if not study["record"]:
+            continue
+        page = study["route"]
+        path = output / page
         source = path.read_text()
         marker = re.compile(r'<template id="registro"\s*>')
         if len(marker.findall(source)) != 1 or source.count("</template>") != 1:
@@ -129,4 +131,4 @@ if args.private_media:
     for name in [photo] + [item["name"] for item in captures]:
         copyfile(args.private_media / name, output / name)
         paths.append(name)
-print(f"R25.2 • {len(paths)} arquivos • {output}")
+print(f"P0 • {len(paths)} arquivos • {output}")

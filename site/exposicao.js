@@ -7,6 +7,7 @@ const covers = articles.map((article) => article.querySelector(".cover"));
 const modes = document.querySelector(".modes");
 const stack = document.createElement("div");
 stack.className = "stack";
+gallery.style.setProperty("--project-count", String(articles.length));
 const animations = new Map();
 
 // As gravuras pertencem ao site. A imagem estática permanece até a leitura
@@ -44,8 +45,15 @@ function play(cover) {
   const animate = (node, frames, duration, delay = 0, easing = "cubic-bezier(.2,.7,.18,1)") => {
     running.push(node.animate(frames, { duration, delay, easing, fill: "backwards" }));
   };
-  const groups = svg.querySelectorAll(":scope > g");
-  if (svg.querySelector("#slice")) {
+  const motion = Object.hasOwn(projectMotions, cover.dataset.motion) && projectMotions[cover.dataset.motion];
+  if (motion) motion(svg, animate);
+}
+
+// Cada obra registra a própria coreografia; sem registro, permanece estática.
+const projectMotions = {
+  gomo(svg, animate) {
+    const groups = svg.querySelectorAll(":scope > g");
+    if (!svg.querySelector("#slice") || !groups[0]) return;
     const fruit = groups[0];
     // Manter o centro da rotação em coordenadas locais da fruta.
     let wheel = fruit.querySelector("g");
@@ -60,13 +68,19 @@ function play(cover) {
     });
     const spark = svg.lastElementChild;
     animate(spark, [{ opacity: 1 }, { opacity: 0.1 }, { opacity: 1 }], 760, 400);
-  } else if (svg.querySelector("#bean")) {
+  },
+  grao(svg, animate) {
+    const groups = svg.querySelectorAll(":scope > g");
+    if (!svg.querySelector("#bean") || !groups[0]) return;
     Array.from(groups[0].children).forEach((ring, i) => {
       animate(ring, [{ rotate: "-38deg" }, { rotate: "0deg" }], 1150, i * 24);
     });
-  } else if (svg.querySelector("#ball")) {
+  },
+  eco(svg, animate) {
+    if (!svg.querySelector("#ball")) return;
     const sphere = svg.querySelector("circle");
     const shadow = svg.querySelector("ellipse");
+    if (!sphere || !shadow) return;
     shadow.style.transformOrigin = "320px 454px";
     const ease = "cubic-bezier(.37,0,.63,1)";
     animate(
@@ -93,8 +107,8 @@ function play(cover) {
       0,
       ease,
     );
-  }
-}
+  },
+};
 const visible = new Set();
 const observer = new IntersectionObserver(
   (entries) => {
@@ -130,7 +144,7 @@ function carryPrint(url) {
   const path = url && new URL(url).pathname;
   for (const cover of covers) {
     const linked = new URL(cover.href).pathname;
-    cover.style.viewTransitionName = path === linked ? linked.split("/").pop().split(".")[0] : "";
+    cover.style.viewTransitionName = path === linked ? cover.dataset.transition || linked.split("/").pop().split(".")[0] : "";
   }
 }
 window.addEventListener("pageswap", event => {
