@@ -4,6 +4,7 @@
   <head>
     <link rel="icon" href="marca.svg" type="image/svg+xml" />
     <meta charset="utf-8" />
+    <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
     <meta content="width=device-width,initial-scale=1" name="viewport" />
     <meta content="noindex,nofollow" name="robots" />
     <meta content="Estudo de caso de Carlos Braghin — heuller." name="description" />
@@ -376,7 +377,23 @@
         </div>
       </section>
       <section class="route wrap" aria-labelledby="percurso">
-        <h2 id="percurso">Percurso de leitura</h2>
+        <div class="path-title">
+          <h2 id="percurso">Percurso de leitura</h2>
+          <svg aria-hidden="true" class="ending" viewBox="0 0 360 100" fill="none">
+            <path pathLength="1" d="M4 70C96 4 186 90 122 85C70 80 131 8 179 27S224 81 262 58" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <g>
+              <g transform="translate(280 48) rotate(30)">
+                <ellipse rx="23" ry="35" fill="#365624" stroke="#badb32" stroke-width="2"/>
+                <path fill="#ddff4b" d="M0-35C-34-9 29 6 0 35C16 5-34-10 0-35"/>
+                <path d="M-18 2Q-18 17-9 24M7-29Q18-22 18-7" stroke="#bfdf50" stroke-width="2"/>
+              </g>
+              <g transform="translate(326 67) rotate(-29)">
+                <ellipse rx="18" ry="25" fill="#233419" stroke="#c1e732" stroke-width="2"/>
+                <path fill="#c9f133" d="M1-25C-24-5 18 5 0 25C10 6-26-7 1-25"/>
+              </g>
+            </g>
+          </svg>
+        </div>
         <ol>
           <li><span>01</span>Apresentação</li>
           <li><span>02</span>Serviços</li>

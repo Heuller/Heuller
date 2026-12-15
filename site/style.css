@@ -989,9 +989,6 @@ a.live .icon,
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
   ::view-transition-group(*) {
     animation-duration: 0.52s;
     animation-timing-function: cubic-bezier(0.22, 0.8, 0.24, 1);

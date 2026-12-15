@@ -1,3 +1,13 @@
+# heuller. · R21 Entrelinhas
+
+[Revisão artística](AUDITORIA-R21.md) · [Prévias protegidas](CONTEXT.md) · [Plano visual](PLANO-VISUAL.md)
+
+A R21 parte da R20 aprovada. O caderno e os vídeos ficam restritos à prévia de avaliação. A produção segue na R15 e o noindex continua ativo.
+
+- Para visitar a versão simples, rode `python tools/portable.py /tmp/heuller-r21` com destino vazio e sirva o resultado com `python -m http.server 8070 --bind 127.0.0.1 --directory /tmp/heuller-r21`. São 38 arquivos. A exportação completa segue os argumentos de mídia e contato da R17 e contém 41 arquivos.
+- Após editar as gravuras embutidas de Sobre, Contato ou Serviços, rode `python tools/prints.py` e confira as quatro matrizes atualizadas. As outras cinco ilustrações usam diretamente os arquivos do site. As notas, a ordem das pranchas e os destinos ficam em `site/gravuras.html`.
+- Ao conjunto de testes das rodadas anteriores, acrescente `python tools/album.py`. Para revisar a impressão, escolha “Imprimir álbum” no rodapé de gravuras.html. Use papel A4 vertical e confira a sequência de nove páginas.
+
 # heuller. · R20 Sobre, Serviços e Contato
 
 [Auditoria das três páginas](AUDITORIA-R20.md) · [Prévias protegidas](CONTEXT.md) · [Plano visual](PLANO-VISUAL.md)

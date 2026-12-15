@@ -56,3 +56,7 @@ edition.addEventListener("pointerup", (event) => {
   }
   start = null;
 });
+
+const printBook = document.querySelector(".print-book");
+printBook.hidden = false;
+printBook.addEventListener("click", () => window.print());

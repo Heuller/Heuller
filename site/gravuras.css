@@ -105,3 +105,46 @@ main { overflow-wrap: anywhere; }
     from { opacity: .35; transform: perspective(960px) rotateY(var(--angle, -26deg)) scale(.93); }
   }
 }
+.print-book {
+  min-height: 44px;
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+/* Uma gravura por folha, inclusive se a tela só mostra a selecionada. */
+@page { size: A4 portrait; margin: 0; }
+@media print {
+  body, .dark body {
+    print-color-adjust: exact;
+    --ink: #1b242f;
+    --blue: #274cff;
+    background: #fff9eb;
+  }
+  header, footer, .skip, .spine, .proofs, .note .button { display: none; }
+  main.wrap { width: 100%; }
+  .edition .print {
+    display: block !important;
+    padding: 16mm 19mm;
+    break-after: page;
+  }
+  .edition .print:last-child { break-after: auto; }
+  .print::before {
+    display: block;
+    content: "heuller.     /     Álbum de gravuras";
+    font: 630 13pt DM,sans-serif;
+    letter-spacing: -.035em;
+    word-spacing: .12em;
+    border-bottom: .3mm solid #b3b1a6;
+    padding-bottom: 4mm;
+  }
+  .impression {
+    height: 151mm;
+    margin: 10mm 0;
+    animation: none;
+  }
+  .print .note { max-width: 152mm; }
+  .note h2 { font-size: 53pt; margin-block: 2mm 4mm; }
+  .note p { font-size: 14pt; line-height: 1.4; }
+  .note .byline { font-size: 10pt; }
+}

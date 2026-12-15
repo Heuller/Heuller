@@ -901,3 +901,22 @@ body:has(dialog[open]) {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+
+.path-title {
+  display: flex;
+  align-items: center;
+  gap: 3vw;
+}
+.ending {
+  color: var(--blue);
+  width: min(29%, 22rem);
+  flex-shrink: 0;
+}
+.ending > g {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (max-width: 760px) {
+  .ending { width: 37%; }
+  .path-title { justify-content: space-between; }
+}

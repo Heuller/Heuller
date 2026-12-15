@@ -131,6 +131,12 @@ let frame = 0;
 function align() {
   frame = 0;
   if (!stack.isConnected) return;
+  // A rolagem pode chegar antes do evento de mudança da preferência.
+  // Nesse quadro, devolva as capas à sequência de leitura.
+  if (reduced.matches) {
+    layout();
+    return;
+  }
   const middle = window.innerHeight / 2;
   const next = articles.findIndex((article) => article.getBoundingClientRect().bottom > middle);
   const active = next < 0 ? articles.length - 1 : next;
