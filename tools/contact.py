@@ -45,12 +45,12 @@ def run(browser, width):
         for selector in ("#menu", "main"):
             assert at(selector + ' a[href="contato.html"]').count()
     p.goto(base + "gabi.html")
-    at('main a[href="servicos.html"]').first.click()
+    at('.commission a[href="servicos.html#sites"]').click()
+    expect(at("#sites")).to_have_attribute("open", "")
     choices = at('.scope a[href^="contato.html?"]').evaluate_all(
         'els=>els.map(e=>e.getAttribute("href"))'
     )
     assert len(set(choices)) == 6
-    at("#sites summary").click()
     at('#sites a[href^="contato"]').click()
     expect(at("#area")).to_have_value("sites")
     if mobile:

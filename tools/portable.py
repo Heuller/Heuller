@@ -70,6 +70,7 @@ paths = [
     "camadas.svg",
     "intervalo.svg",
     "correio.svg",
+    "envelope.svg",
     "corte.svg",
     "contato.html",
     "contato.css",
@@ -127,4 +128,4 @@ if args.private_media:
     for name in [photo] + [item["name"] for item in captures]:
         copyfile(args.private_media / name, output / name)
         paths.append(name)
-print(f"R24 • {len(paths)} arquivos • {output}")
+print(f"R25 • {len(paths)} arquivos • {output}")

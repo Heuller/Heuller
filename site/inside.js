@@ -12,7 +12,8 @@ if (returnLink && new URLSearchParams(location.search).get("via") === "indice") 
   returnLink.textContent = "← Índice";
 }
 
-// Um link vindo da capa pode apontar diretamente a um serviço fechado.
+// Abrir o serviço antes da navegação pela âncora. Posicionar o foco
+// depois que o navegador terminar de localizar o fragmento.
 function showService() {
   const target = document.getElementById(location.hash.slice(1));
   const item = target?.closest("details");
@@ -20,9 +21,21 @@ function showService() {
     item.open = true;
     item.scrollIntoView({ block: "start", behavior: "instant" });
   }
+  return item && target === item ? item : null;
 }
-showService();
-window.addEventListener("hashchange", showService);
+function focusService(item) {
+  if (!item) return;
+  // No WebKit a âncora ainda pode retirar o foco no primeiro quadro.
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (location.hash === "#" + item.id && document.activeElement === document.body)
+      item.querySelector("summary").focus({ preventScroll: true });
+  }));
+}
+const firstService = showService();
+window.addEventListener("pageshow", event => {
+  if (!event.persisted) focusService(firstService);
+});
+window.addEventListener("hashchange", () => focusService(showService()));
 
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const replay = document.querySelector(".again");
@@ -103,6 +116,14 @@ if ("IntersectionObserver" in window) {
           playPrint();
           continue;
         }
+        if (entry.target.matches(".case-envelope")) {
+          animate(entry.target.querySelector(".insert"), [
+            { translate: "0 32%", rotate: "8deg" },
+            { translate: "0 -5%", rotate: "-2deg", offset: .7 },
+            { translate: "0 0", rotate: "0deg" },
+          ], 1100);
+          continue;
+        }
         if (entry.target.matches(".prints")) {
           entry.target.querySelectorAll("img").forEach((card, i) => {
             animate(card, [
@@ -166,7 +187,7 @@ if ("IntersectionObserver" in window) {
     { threshold: 0.45 },
   );
   document
-    .querySelectorAll(".engraving>svg,.prints,.next-work img,.ending,.orange,.study-mark svg,.discipline>svg,.decisions .aside>svg")
+    .querySelectorAll(".engraving>svg,.case-envelope,.prints,.next-work img,.ending,.orange,.study-mark svg,.discipline>svg,.decisions .aside>svg")
     .forEach((el) => reveal.observe(el));
 }
 

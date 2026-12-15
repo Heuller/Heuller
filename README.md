@@ -1,3 +1,9 @@
+# heuller. · R25 Do estudo à conversa
+
+[Auditoria de navegação](AUDITORIA-R25.md) · [Prévias protegidas](CONTEXT.md) · [Produção R23](https://heuller.vercel.app/)
+
+Em avaliação na branch preview/r25-percursos. Os três estudos agora ligam o trabalho ao serviço correspondente. Abrir `gabi.html#convite`, `braghin.html#convite` e `jackeline.html#convite`. A exportação simples tem 43 arquivos e a completa, 46. Para a jornada com canais reais na exportação local, executar `python tools/paths.py http://127.0.0.1:8070/`. Usar `--webkit` para conferir o segundo motor.
+
 # heuller. · R24 Noturno em avaliação
 
 [Caderno de auditoria](AUDITORIA-R24.md) · [Prévias protegidas](CONTEXT.md) · [Plano visual](PLANO-VISUAL.md)

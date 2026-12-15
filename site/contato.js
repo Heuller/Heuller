@@ -9,6 +9,11 @@ const goal = get("goal");
 const requested = new URLSearchParams(location.search).get("area");
 if (requested && [...area.options].some((opt) => opt.value === requested)) {
   area.value = requested;
+  const back = document.querySelector('footer a[href="servicos.html"]');
+  if (back && requested !== "outro") {
+    back.hash = requested;
+    back.textContent = "← " + area.selectedOptions[0].textContent;
+  }
   document.querySelector(".correspondence .lead").textContent =
     "Você escolheu “" +
     area.selectedOptions[0].textContent +

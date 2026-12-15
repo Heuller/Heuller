@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 230" fill="none">
+  <defs>
+    <pattern id="fibres" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path stroke="#152daa" stroke-width="2" d="M1 0v5"/>
+    </pattern>
+    <pattern id="airmail" width="40" height="12" patternUnits="userSpaceOnUse">
+      <path d="M-4 12 4 0h12L8 12zm40 0 8-12h12l-8 12z" fill="#ff6023"/>
+      <path d="M16 12 24 0h12l-8 12z" fill="#273bb2"/>
+    </pattern>
+    <path id="petal" d="M0 0Q-25-21 0-37Q25-21 0 0" fill="#ff5826" stroke="#ffac32" stroke-width="1.4"/>
+    <path id="fold" d="M0 0 194 138 0 230Z"/>
+  </defs>
+  <use href="#fold" fill="#2444cc"/>
+  <use href="#fold" fill="url(#fibres)"/>
+  <g transform="translate(360) scale(-1 1)">
+    <use href="#fold" fill="#3f63ed"/>
+    <use href="#fold" fill="url(#fibres)" opacity=".65"/>
+  </g>
+  <path fill="#15228b" d="M0 227 180 95 360 227Z"/>
+  <path fill="#3052e5" d="M0 230V216L168 105Q180 97 192 105L360 216V230Z"/>
+  <path stroke="#ffdb83" stroke-width="2" d="m9 219 162-107q9-6 18 0l162 107"/>
+  <path fill="#fff2d3" d="M0 215h360v15H0z"/>
+  <path fill="url(#airmail)" d="M0 216h360v12H0z"/>
+  <g transform="translate(180 126)">
+    <circle cy="5" r="45" fill="#0d2477" opacity=".5"/>
+    <circle r="45" fill="#ffb623"/>
+    <circle r="40" fill="#ffe7a0" stroke="#cb542e" stroke-dasharray="1 4" stroke-width="4"/>
+    <use href="#petal"/><use href="#petal" transform="rotate(45)"/>
+    <use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(135)"/>
+    <use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(225)"/>
+    <use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(315)"/>
+    <circle r="12" fill="#1729aa"/>
+    <path d="M0-11Q1-1 9 0Q1 1 0 11Q-1 1-9 0Q-1-1 0-11" fill="#ffe889"/>
+  </g>
+</svg>

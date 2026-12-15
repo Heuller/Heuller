@@ -948,3 +948,103 @@ body:has(dialog[open]) {
   /* A capa em trânsito já traz a inclinação da exposição. */
   .from-gallery .case-visual { animation: none; }
 }
+
+/* A capa do estudo sai do envelope que acompanha o convite. */
+@font-face {
+  font-family: Carta;
+  src: url("fonts/instrument/italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+.commission {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30%;
+  grid-template-areas: "copy letter";
+  position: relative;
+  padding-block: var(--space);
+  padding-right: 6%;
+}
+.commission h2 {
+  max-width: 17ch;
+  margin-bottom: .65em;
+  font-size: clamp(36px, 4.1vw, 72px);
+  text-wrap: balance;
+  line-height: 1.06;
+}
+.commission h2 em {
+  display: inline-block;
+  font: italic 1.18em/.97 Carta, Georgia, serif;
+  letter-spacing: -.04em;
+  color: var(--blue);
+}
+.commission a:is(.button, .link) {
+  display: flex;
+  width: fit-content;
+  gap: .7em;
+  padding: .55em 0;
+  font-size: clamp(17px, 1.35vw, 23px);
+  line-height: 1.32;
+}
+.commission .link { color: var(--ink); font-weight: 530; }
+.commission .link .icon { color: var(--blue); }
+.commission .button { margin-top: .5em; }
+.commission .button::after, .case-envelope {
+  grid-area: letter;
+  width: min(100%, 400px);
+  aspect-ratio: 1.08;
+  align-self: center;
+}
+.commission .button::after {
+  inset-block: 0;
+  margin-block: auto;
+  position: absolute;
+  content: "";
+  inset-inline-start: 0;
+  cursor: pointer;
+}
+.case-envelope {
+  position: relative;
+  transform: rotate(7deg);
+  filter: drop-shadow(0 12px 9px #13206b26);
+  pointer-events: none;
+}
+.case-envelope::before, .case-envelope img {
+  position: absolute;
+  width: 100%;
+  height: auto;
+  bottom: 0;
+  left: 0;
+}
+.case-envelope::before {
+  content: "";
+  height: 100%;
+  clip-path: polygon(0 31%, 50% 0, 100% 31%, 100% 100%, 0 100%);
+  background: repeating-linear-gradient(145deg,#152a99 0 2px,#1d36af 2px 4px);
+}
+.case-envelope .insert {
+  width: 83%;
+  left: 7%;
+  bottom: 29%;
+  border: clamp(5px, .7vw, 11px) solid #fff7e2;
+  transform: rotate(-15deg);
+  box-shadow: 1px 3px 9px #07144255;
+}
+@media (max-width: 760px) {
+  .commission {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "letter" "copy";
+    padding: 2.7rem 0 3.1rem;
+    gap: 1.65rem;
+  }
+  .commission .button::after, .case-envelope {
+    width: min(42%, 190px);
+    margin-left: 4%;
+  }
+  .commission h2 { font-size: clamp(32px, 8.6vw, 48px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .case-envelope .insert { transition: transform .45s ease-out; }
+  .commission:has(.button:is(:hover,:focus-visible)) .insert {
+    transform: translateY(-10%) rotate(-9deg);
+  }
+}
