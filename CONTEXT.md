@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R22 · 01 · Voo e chegada** — Branch preview/r22-correio · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-kseqboshi-heullers-projects.vercel.app/index.html#convite). Ver AUDITORIA-R22.md.
+**Atualização 2026-12-15 · R22 · 02 · Intervalo e Camadas** — Branch preview/r22-correio · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-1y9xjk5th-heullers-projects.vercel.app/sobre.html). Ver AUDITORIA-R22.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -334,3 +334,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - 348ec440eee48d3bf0a8fcae119447bca2565653 · dpl_4HEVr1HfmjNx3bccS3EqJVsoTyGj · https://heuller-kseqboshi-heullers-projects.vercel.app/index.html#convite · READY. Os 42 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
 - O avião segue a própria curva. Toque no desenho ou no título para partir mesmo durante o voo. A chegada espera o selo entrar na tela em Contato. Conferidos toque, teclado, retorno, repetição e redução de movimento.
 - Próximo passo em Sobre, Serviços e nos estudos. Preservar a composição estática e as escolhas de leitura.
+
+## 2026-12-15 · R22 · 02 · Intervalo e Camadas
+
+- 031158e254361d356338ab947eba18501331cd84 · dpl_C1WnvLx2qV2Gm7zeZizQssufAoZp · https://heuller-1y9xjk5th-heullers-projects.vercel.app/sobre.html · READY. Os 42 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Sobre tem ondas no café e sete fios de vapor. Em Serviços a roseta abre no plano da chapa. As miniaturas em leque e as entradas dos estudos respondem à rolagem. Conferidos os desenhos em 390 e 1366 px e os percursos internos com axe e sem JavaScript.
+- Próximo passo de integração, gravação dos dois percursos e revisão do conjunto.
