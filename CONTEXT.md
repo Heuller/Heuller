@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R22 · 02 · Intervalo e Camadas** — Branch preview/r22-correio · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-1y9xjk5th-heullers-projects.vercel.app/sobre.html). Ver AUDITORIA-R22.md.
+**Atualização 2026-12-15 · R22 · 03 · Correio aéreo integrado** — Branch preview/r22-correio · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-d6hq2jg5n-heullers-projects.vercel.app/caderno.html). Ver AUDITORIA-R22.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -340,3 +340,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - 031158e254361d356338ab947eba18501331cd84 · dpl_C1WnvLx2qV2Gm7zeZizQssufAoZp · https://heuller-1y9xjk5th-heullers-projects.vercel.app/sobre.html · READY. Os 42 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
 - Sobre tem ondas no café e sete fios de vapor. Em Serviços a roseta abre no plano da chapa. As miniaturas em leque e as entradas dos estudos respondem à rolagem. Conferidos os desenhos em 390 e 1366 px e os percursos internos com axe e sem JavaScript.
 - Próximo passo de integração, gravação dos dois percursos e revisão do conjunto.
+
+## 2026-12-15 · R22 · 03 · Correio aéreo integrado
+
+- 5f6af35287df5cf745881867aee8741560a97e0f · dpl_9imvJa1zkoXLwYf5gqKJkAHHDWKt · https://heuller-d6hq2jg5n-heullers-projects.vercel.app/caderno.html · READY. Os 47 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Caderno de avaliação com voo no celular e gravuras no computador. Abrir index.html#convite, tocar no avião e acompanhar a chegada em contato.html. Também conferir sobre.html, servicos.html e a passagem entre estudos. O caderno, dois vídeos e dois cartazes ficam apenas na prévia protegida.
+- Oito páginas, 51 destinos, axe, texto ampliado, álbum, modos de exposição, toque, teclado e leitura sem movimento conferidos em Chromium. Pendem revisão de Heuller, aparelho físico, Safari e leitor de tela. Sem merge, produção R15 e noindex preservados.
