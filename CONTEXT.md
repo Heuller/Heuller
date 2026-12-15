@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R24 · 03 · Noturno** — Branch preview/r24-noturno · produção R23 preservada · noindex mantido. [Prévia protegida](https://heuller-io6e7r0le-heullers-projects.vercel.app/caderno.html). Ver AUDITORIA-R24.md.
+**Atualização 2026-12-15 · R24 · 03 · Noturno e conferência da produção** — Branch preview/r24-noturno · produção R23 preservada · noindex mantido. [Caderno protegido](https://heuller-io6e7r0le-heullers-projects.vercel.app/caderno.html) · [Produção](https://heuller.vercel.app/).
 
 ## 1. Como retomar e manter esta memória
 
@@ -388,3 +388,7 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - 64ddf311b5770d65151876ac7dcb49351bbde6c1 · dpl_4eKrEJA3WwdvA4Ji768UKx4oTwCH · https://heuller-io6e7r0le-heullers-projects.vercel.app/caderno.html · READY. Os 50 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
 - Caderno Noturno com dois filmes, gravura em 390 × 844 e estudos em 1280 × 850. Atalhos index.html?luz=noite e index.html#projetos. O caderno e os filmes ficam fora da exportação do site.
 - Ajustado título com texto a 200%. Dez conjuntos de testes locais passaram. Próxima revisão com Heuller, aparelhos físicos, Safari e leitor de tela. R23 em produção e noindex mantido. Sem merge ou publicação da R24.
+
+## 2026-12-15 · R24 · 03 · Noturno e conferência da produção
+
+- A Vercel já aponta heuller.vercel.app para a R23, implantação dpl_834cbMKBwSt9w6GArdknctJHepe3. Conferidos a raiz e os 43 arquivos por HTTPS e SHA-256 com RELEASE-R23.sha256. O endereço antigo heuller-iota.vercel.app devolve 404. Atualizei os links da documentação na branch de prévia. Nenhuma alteração de domínio, DNS ou produção. A R24 segue em avaliação.
