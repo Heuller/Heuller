@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R20 · 02 · Serviços e entregas** — Branch preview/r20-internas · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-m5pe0364e-heullers-projects.vercel.app/servicos.html#principais). Ver AUDITORIA-R20.md.
+**Atualização 2026-12-15 · R20 · 03 · Correspondência** — Branch preview/r20-internas · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-fxt2qceb3-heullers-projects.vercel.app/contato.html). Ver AUDITORIA-R20.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -290,3 +290,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - e0d5863773aee440b6d44771efc45f4fe7f6b897 · dpl_D19rfm4G4jsFPgoSxxJhUpXwFcvf · https://heuller-m5pe0364e-heullers-projects.vercel.app/servicos.html#principais · READY. Os 33 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
 - Serviços tem seis novas gravuras, amostras visíveis e movimento controlado pela abertura das áreas. Os testes de links internos, seis destinos, temas, teclado e modo sem script passaram em Chromium.
 - Conferir a densidade das áreas no celular. Segue Contato, preservando os canais externos ao Git e o preparo local da mensagem.
+
+## 2026-12-15 · R20 · 03 · Correspondência
+
+- a4537c272f5bc749adaa8b40eb86634afa57c2dc · dpl_3MtXL54jQ5QTGW315Te3YvVG9JxY · https://heuller-fxt2qceb3-heullers-projects.vercel.app/contato.html · READY. Os 33 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- WhatsApp em destaque. Roteiro como correspondência, com movimento do envelope ao revisar e voltar. Mantidos selo e canais externos ao repositório. Testes de Contato e do novo percurso passaram sem envio.
+- A seguir, caderno com comparações e vídeos. Um cancelamento de transição do Chromium reapareceu em tools/visual.py na navegação da exposição. Repetir a verificação.
