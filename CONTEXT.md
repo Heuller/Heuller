@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R21 · 04 · Revisão artística integrada** — Branch preview/r21-entrelinhas · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-ajtriey9s-heullers-projects.vercel.app/caderno.html). Ver AUDITORIA-R21.md.
+**Atualização 2026-12-15 · R22 · 01 · Voo e chegada** — Branch preview/r22-correio · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-kseqboshi-heullers-projects.vercel.app/index.html#convite). Ver AUDITORIA-R22.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -328,3 +328,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - Quarta etapa, traços de encerramento nos três estudos e edição impressa do álbum. Caderno com dois vídeos. Exportação completa de 41 arquivos. Os outros três são materiais da avaliação. Referência anterior em preview/r20-internas.
 - O alinhamento das capas agora respeita movimento reduzido mesmo ao rolar imediatamente. Dez repetições locais com a pilha desfeita. Oito páginas, 51 destinos e nove pranchas A4. A abertura das transições é declarada no início dos documentos. Detalhes e limites em AUDITORIA-R21.md.
 - Para retomar, conferir o conjunto com Heuller e validar em aparelho físico e leitor de tela. Sem alteração na produção R15, sem merge nem liberação de indexação. Não houve envio real.
+
+## 2026-12-15 · R22 · 01 · Voo e chegada
+
+- 348ec440eee48d3bf0a8fcae119447bca2565653 · dpl_4HEVr1HfmjNx3bccS3EqJVsoTyGj · https://heuller-kseqboshi-heullers-projects.vercel.app/index.html#convite · READY. Os 42 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- O avião segue a própria curva. Toque no desenho ou no título para partir mesmo durante o voo. A chegada espera o selo entrar na tela em Contato. Conferidos toque, teclado, retorno, repetição e redução de movimento.
+- Próximo passo em Sobre, Serviços e nos estudos. Preservar a composição estática e as escolhas de leitura.
