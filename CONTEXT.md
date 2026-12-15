@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R20 · 04 · Da pesquisa à conversa** — Branch preview/r20-internas · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-kzbs5jxys-heullers-projects.vercel.app/caderno.html). Ver AUDITORIA-R20.md.
+**Atualização 2026-12-15 · R21 · 01 · Índice em miniatura** — Branch preview/r21-entrelinhas · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-59zk3v0zr-heullers-projects.vercel.app/index.html). Ver AUDITORIA-R21.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -303,3 +303,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - Caderno interativo, 12 capturas e 2 vídeos. O portfólio isolado tem 33 arquivos, idênticos à etapa 03. A versão simples tem 30. A R19 permanece como referência e nenhuma página de produção foi modificada.
 - Checagem local das sete páginas, 41 destinos, teclado, toque emulado, dois temas, zoom de texto e movimento reduzido. O teste de navegação passou ao aguardar pagereveal e o fim da transição. Em cliques automatizados rápidos houve cancelamento intermitente no Chromium. Conferir em aparelho físico e com leitor de tela. Sem envio real.
 - Próxima decisão de Heuller, revisar o conjunto, especialmente a extensão das áreas de Serviços no celular. Aguardar nova autorização para merge, produção ou mudança de indexação.
+
+## 2026-12-15 · R21 · 01 · Índice em miniatura
+
+- 7d7df0db6d4d577e1c15bb42b273de383b2e98fd · dpl_Gy8y3QbWSyPzJXzygEJmFRYfGdj8 · https://heuller-59zk3v0zr-heullers-projects.vercel.app/index.html · READY. Os 33 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- R20 aprovada, base 2f8c528. Três novos gestos no menu das sete páginas, miniaturas ilustradas no celular, traço ao focar e deslocamento do ponto entre documentos no computador.
+- Inspeção de capturas, Escape e transição. Seguem a nova gravura na capa, a reunião das ilustrações e a revisão integrada.
