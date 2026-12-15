@@ -16,10 +16,22 @@ def visits(browser, width):
     p.set_default_timeout(5000)
     errors = []
     p.on("pageerror", lambda e: errors.append(str(e)))
+    # Em uma navegação entre documentos, o fim do carregamento pode vir
+    # antes de pagereveal. Aguarde também a animação, quando disponível.
+    p.add_init_script(
+        """if ("onpagereveal" in window) {
+          window.revealed = false;
+          addEventListener("pagereveal", async event => {
+            await event.viewTransition?.finished;
+            window.revealed = true;
+          });
+        }"""
+    )
     item = p.locator("#obra1 .study")
 
     def settled():
         # Concluir a transição atual antes da próxima navegação.
+        p.wait_for_function("window.revealed !== false")
         p.evaluate("new Promise(resolve => requestAnimationFrame(() => resolve()))")
         p.wait_for_function("!document.activeViewTransition")
 

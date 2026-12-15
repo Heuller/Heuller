@@ -27,3 +27,15 @@ A primeira ação da R19 usava o mesmo peso do Instagram e o roteiro terminava e
 Mantidos os dois canais sem script, a seleção por área e os avisos junto aos campos, com base nas orientações de [notificações de formulário da WAI](https://www.w3.org/WAI/tutorials/forms/notifications/) consultadas em 15/12/2026. O roteiro permanece opcional, inteiramente local até a ação da pessoa. Contato não grava o texto no histórico de navegação. O arquivo de configuração dos canais permanece fora do Git.
 
 tools/contact.py passou em 390 e 1280 px, com simulações de cópia, falha de cópia, restauração e abertura do aplicativo interceptada. tools/practice.py percorreu as três páginas em 390 e 1366 px e verificou a interrupção das animações. Capturas da revisão em 320, 390 e 1366 px, nos dois temas. Sem mensagem real.
+
+## 04 · Revisão integrada
+
+O caderno da quarta prévia compara três trechos em 390 e 1366 px, antes e depois. As doze capturas e os dois vídeos ficam fora da exportação padrão. Os arquivos de vídeo foram decodificados com FFmpeg, reproduzidos em Chromium e conferidos por amostragem. As gravações usam o mesmo roteiro e uma mensagem fictícia. O comparador foi exercitado nas doze combinações em janelas de 320 e 1366 px.
+
+O pacote completo do portfólio passou de 658.870 para 675.936 bytes sem compressão, com duas folhas de estilo novas. Sobre reutiliza uma fonte já distribuída com a R19 e pode solicitá-la na primeira visita. O tamanho do pacote não mede a velocidade de carregamento. A capa, os três estudos, a flor, os canais e os originais estão preservados. A exportação simples, sem os registros nem os canais, contém 30 arquivos.
+
+A verificação local passou pelas sete páginas, 41 destinos, menus, retornos, temas, suporte sem JS, controle de movimento, roteiro de contato, estudos e flor com alternativa sem Canvas. Regras automatizadas de acessibilidade não cobrem toda a experiência. Faltam uso em telefone físico, leitor de tela e avaliação com visitantes. O envio real não foi testado.
+
+Em navegação rápida automatizada pela exposição, o Chromium voltou a emitir “ViewTransition opt-in disabled” em parte das execuções. A instrumentação mostrou que pagereveal às vezes ocorre depois de pageshow. O teste agora aguarda o evento de exibição e o fim da transição, quando disponíveis, antes da próxima ação. Não mudamos as transições do site nem filtramos erros do navegador. Verificar a navegação rápida em aparelho físico.
+
+Para retomar, consultar a última entrada da [memória](CONTEXT.md) e os testes do [README](README.md). A referência anterior continua na branch preview/r19-estudos. Esta rodada não altera a produção e pode ser descartada sem reversão no domínio público.

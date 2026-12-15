@@ -1,3 +1,9 @@
+# heuller. · R20 Sobre, Serviços e Contato
+
+[Auditoria das três páginas](AUDITORIA-R20.md) · [Prévias protegidas](CONTEXT.md) · [Plano visual](PLANO-VISUAL.md)
+
+Candidata em revisão. A produção permanece na R15 com noindex. As instruções de exportação da R17 continuam válidas. A exportação completa tem 33 arquivos e a simples tem 30. Com o servidor local ativo, rode também `python tools/practice.py` para percorrer as três páginas e interromper cada animação. A URL local pode ser passada como primeiro argumento. O caderno, as capturas e os vídeos são exclusivos das prévias de avaliação.
+
 # heuller. · R19 Estudos de Carlos e Jackeline
 
 [Auditoria e medições](AUDITORIA-R19.md) · [Prévias protegidas](CONTEXT.md) · [Plano visual](PLANO-VISUAL.md)

@@ -8,7 +8,9 @@
 
 O [plano geral](ROADMAP.md) define o que construir. Este plano acompanha a qualidade visual e a experiência de cada entrega. A primeira rodada avaliou a R15. A R16 integrou a flor aprovada e a [auditoria da R17](AUDITORIA-R17.md) registra o percurso de Contato em prévia. Os experimentos abaixo são propostas para avaliação. Há um estudo isolado de [Floração](#floração-e-o-movimento-das-pétalas). O site publicado permanece intacto.
 
-**R19 em avaliação.** A [primeira aplicação em cinco rodadas](AUDITORIA-R18.md) abriu a direção editorial com Gabi. A [rodada seguinte](AUDITORIA-R19.md) explora o cartaz interativo de Carlos Braghin e a pausa depois do retrato de Jackeline Alves. Rever os três trabalhos em sequência, com e sem movimento. Conferir se cada estudo deixa clara uma decisão de Heuller e se o acesso à obra publicada continua fácil de encontrar. As [prévias de cada etapa](CONTEXT.md) estão protegidas.
+**R20 em avaliação.** A [auditoria das três páginas](AUDITORIA-R20.md) registra a seção sobre pesquisa, as amostras de entregas em Serviços e a correspondência de Contato. Ao comparar as duas versões no celular, verificar se a pessoa encontra o caminho de uma receita até um projeto, consegue escolher uma área e entende quando uma mensagem sai do site. O próximo passo de validação é conferir as transições e os controles em aparelho físico e leitor de tela.
+
+**R19.** A [primeira aplicação em cinco rodadas](AUDITORIA-R18.md) abriu a direção editorial com Gabi. A [rodada seguinte](AUDITORIA-R19.md) explora o cartaz interativo de Carlos Braghin e a pausa depois do retrato de Jackeline Alves. Rever os três trabalhos em sequência, com e sem movimento. Conferir se cada estudo deixa clara uma decisão de Heuller e se o acesso à obra publicada continua fácil de encontrar. As [prévias de cada etapa](CONTEXT.md) estão protegidas.
 
 ## 1. O que preservar e o que investigar
 
