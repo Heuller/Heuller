@@ -1109,14 +1109,11 @@ a.live .icon,
   width: fit-content;
   margin-top: 1.5em;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .flight {
-    transition: transform 0.55s cubic-bezier(0.18, 0.72, 0.22, 1);
-  }
-  .invitation:has(a:is(:hover, :focus-visible)) .flight {
-    transform: translate(2%, -6%) rotate(-3deg);
-  }
-}
+/* O convite inteiro compartilha o destino do texto, inclusive o avião. */
+.invitation { overflow: clip; }
+.invitation .wrap { position: relative; }
+.invitation h2 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.flight { overflow: visible; pointer-events: none; }
 @media (max-width: 760px) {
   .invitation .wrap,
   .commission {

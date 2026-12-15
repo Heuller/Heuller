@@ -17,29 +17,6 @@ if (requested && [...area.options].some((opt) => opt.value === requested)) {
 get("roteiro").hidden = false;
 document.querySelector(".draft-link").hidden = false;
 
-const motion = matchMedia("(prefers-reduced-motion: reduce)");
-const replay = document.querySelector(".again");
-const drawing = document.querySelector(".engraving");
-function printStamp() {
-  drawing.getAnimations({ subtree: true }).forEach((anim) => anim.cancel());
-  replay.hidden = motion.matches;
-  if (motion.matches) return;
-  drawing
-    .querySelector(".plane")
-    .animate([{ transform: "translate(-69px,38px)" }, { transform: "translate(0)" }], {
-      duration: 1080,
-      easing: "cubic-bezier(.17,.64,.24,1)",
-    });
-  drawing.querySelector(".postmark").animate(
-    [
-      { opacity: 0, transform: "translateY(-18px)" },
-      { opacity: 1, transform: "translateY(4px)", offset: 0.7 },
-      { opacity: 1, transform: "translateY(0)" },
-    ],
-    { duration: 330, delay: 770, fill: "backwards", easing: "ease-out" },
-  );
-}
-
 async function copy(text, node, status, success) {
   try {
     await navigator.clipboard.writeText(text);
@@ -161,8 +138,3 @@ get("open-chat").onclick = () => {
   get("feedback").textContent =
     "Se a conversa não abrir, copie a mensagem e use o número no início da página.";
 };
-if (typeof drawing.animate === "function") {
-  replay.onclick = printStamp;
-  motion.addEventListener("change", printStamp);
-  printStamp();
-}

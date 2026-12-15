@@ -14,6 +14,7 @@
     <title>Heuller Richard — Sites e direção criativa</title>
     <link href="style.css" rel="stylesheet" />
     <script defer src="ui.js"></script>
+    <script defer src="correio.js"></script>
     <script defer src="exposicao.js"></script>
   </head>
   <body>
@@ -282,7 +283,7 @@
           </div>
         </div>
       </section>
-      <section class="invitation">
+      <section class="invitation" id="convite">
         <div class="wrap">
           <div>
             <p class="byline">Contato</p>
@@ -296,15 +297,20 @@
           </div>
           <svg class="flight" viewBox="0 0 380 138" aria-hidden="true" fill="none">
             <path
+              class="postal-route"
               d="M4 119C109 135 216 38 139 36C65 33 107 177 275 69"
               stroke="currentColor"
               stroke-dasharray="7 6"
               stroke-width="2.5"
             />
-            <path fill="#ff481a" d="M231 39 377 4 301 103 284 62Z" />
-            <path fill="#ff9c2f" d="M242 40 377 4 283 61Z" />
-            <path fill="#203ec7" d="M280 59 377 4 295 67 277 85Z" />
-            <path fill="#122068" d="M277 85 295 67 302 75Z" />
+            <g class="departure">
+              <g class="plane">
+                <path fill="#ff481a" d="M231 39 377 4 301 103 284 62Z" />
+                <path fill="#ff9c2f" d="M242 40 377 4 283 61Z" />
+                <path fill="#203ec7" d="M280 59 377 4 295 67 277 85Z" />
+                <path fill="#122068" d="M277 85 295 67 302 75Z" />
+              </g>
+            </g>
           </svg>
         </div>
       </section>
