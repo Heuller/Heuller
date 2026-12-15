@@ -77,3 +77,7 @@ As revisões R13 a R15 executadas priorizaram o redesenho. Os números do plano 
 | R16 | Orquestração visual, editorial e temporal, regressões |
 | R17 | Homologação, SEO, segurança, acessibilidade, desempenho e release autorizado |
 Cada revisão: escopo congelado, comparação visual mobile/desktop, testes de teclado/toque, reflow, texto ampliado, movimento reduzido, evidências, documentação, Vercel protegido e aceite. Sub-revisões se necessárias. Não avançar por inércia nem reabrir a identidade aprovada.
+
+
+## Frente Prisma — P5 em avaliação (15/12/2026)
+P1.1 Espectro, P2.1 Giroscópio, P3/P3.1/P3.2 narrativa, camisa e autoria, P4 instrumentos (CI aprovada), P5 integração (ver PRISMA-P5.md). P6 exige homologação geral, correção de regressões e autorização específica para publicar. A produção continua R23; não confundir base de prévia com aceite da frente de refinamento visual.

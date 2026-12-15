@@ -32,3 +32,7 @@ Fonte curricular: HTML fornecido pelo proprietário, atualizado em maio de 2026.
 ### 2026-12-14 — R12.2 — apresentação profissional integrada
 - Proprietário autorizou implementar a retirada do currículo PDF. Dois níveis: síntese na home e aprofundamento em Sobre. Home: chamada única para trajetória e qualificações; UFG 2015–2018 e experiência desde 2019. Sobre: navegação para qualificações, vínculos com serviços e projetos reais, UFG antes da Gastronomia, cursos e trajetória preservados; encerramento com acesso a trabalhos e serviços. Sem retrato provisório.
 - Arquivos: site/index.html, site/sobre.html, site/about.css, tools/portable.py e documentos de continuidade. DOCUMENTS.json e fonte de impressão removidos da árvore ativa; PDF permanece apenas em histórico anterior protegido, não no novo deploy. Exportador não depende de PDF e rejeita saída que ainda o contenha. Sem alteração à flor, projetos, serviços, método, contatos ou produção. Validação estática de âncoras e ausência de chamadas PDF; QA visual e deploy a registrar.
+
+
+## Prisma — escopo autoral
+Projeto experimental, atlas documentado 1.2, recorte sintético de 24 referências, regras didáticas e ilustrações originais. Nenhum dado pessoal, classificação individual ou acesso ao plugin publicado. Serviços de arquitetura da informação e IA aplicada remetem ao estudo como evidência de método, não garantia de resultado. Prancha Espectro autorizada na prévia; produção depende de aceite P6.

@@ -116,3 +116,5 @@ body[data-proof] main > section:first-child::before {
   .fruit-print { margin-block: 1.8rem; }
   .fruit-print .orange { margin-block: 0; }
 }
+
+[data-proof="espectro"], .print#espectro { --ink-1: #064c38; --ink-2: #ffcc19; --ink-3: #199de9; --ink-4: #b63be1; }

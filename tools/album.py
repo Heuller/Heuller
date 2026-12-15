@@ -44,7 +44,7 @@ with sync_playwright() as pw:
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         at = page.locator
-        for slug in ["index", "sobre", "servicos", "contato", "gabi", "braghin", "jackeline"]:
+        for slug in ["index", "sobre", "servicos", "contato", "gabi", "braghin", "jackeline", "prisma"]:
             page.goto(base + slug + ".html")
             link = at(".album-link")
             fragment = link.get_attribute("href").split("#")[1]
@@ -53,7 +53,7 @@ with sync_playwright() as pw:
             expect(at(".turn")).to_be_in_viewport()
         page.goto(base + "gravuras.html#visita")
         page.evaluate("Promise.all(Array.from(document.images, image => image.decode()))")
-        for _ in range(10):
+        for _ in range(11):
             page.keyboard.press("ArrowRight")
             expect(at(".print:visible")).to_have_count(1)
             assert page.url.endswith(at(".proofs [aria-current]").get_attribute("href"))
@@ -62,6 +62,8 @@ with sync_playwright() as pw:
         if width == 390:
             swipe(page)
             expect(at("#maracuja")).to_be_visible()
+            swipe(page)
+            expect(at("#espectro")).to_be_visible()
             swipe(page)
             expect(at("#floracao")).to_be_visible()
         at('.proofs a[href="#maracuja"]').click()
@@ -103,11 +105,11 @@ with sync_playwright() as pw:
         expect(at(".fly")).to_be_hidden()
         assert not at(".sky").evaluate("el=>el.getAnimations({subtree:true}).length")
         assert not errors, errors
-        print(width, "OK · entradas, dez gravuras, luz e interrupção")
+        print(width, "OK · entradas, onze gravuras, luz e interrupção")
         page.close()
     page = browser.new_page(java_script_enabled=False)
     page.goto(base + "gravuras.html#visita")
-    expect(page.locator(".print:visible")).to_have_count(10)
+    expect(page.locator(".print:visible")).to_have_count(11)
     expect(page.locator("#visita")).to_be_in_viewport()
     expect(page.locator(".turn")).to_be_hidden()
     print("Sem JS OK")

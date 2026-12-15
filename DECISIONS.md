@@ -36,3 +36,7 @@ R15 aprovada para merge e publicação, incluindo a foto da torta e as capturas 
 ### 2026-12-14 — R12.2 — apresentação profissional integrada
 - Proprietário autorizou implementar a retirada do currículo PDF. Dois níveis: síntese na home e aprofundamento em Sobre. Home: chamada única para trajetória e qualificações; UFG 2015–2018 e experiência desde 2019. Sobre: navegação para qualificações, vínculos com serviços e projetos reais, UFG antes da Gastronomia, cursos e trajetória preservados; encerramento com acesso a trabalhos e serviços. Sem retrato provisório.
 - Arquivos: site/index.html, site/sobre.html, site/about.css, tools/portable.py e documentos de continuidade. DOCUMENTS.json e fonte de impressão removidos da árvore ativa; PDF permanece apenas em histórico anterior protegido, não no novo deploy. Exportador não depende de PDF e rejeita saída que ainda o contenha. Sem alteração à flor, projetos, serviços, método, contatos ou produção. Validação estática de âncoras e ausência de chamadas PDF; QA visual e deploy a registrar.
+
+
+## Prisma — integração P5
+Heuller aprovou P4 e autorizou P5. Reaproveitar envelope e linguagem do álbum, adicionar Espectro como prancha 11 e fechar ciclo de quatro estudos. Direcionar contato à área arquitetura; IA aplicada como alternativa na página Serviços. Preservar produção R23 até autorização expressa.
