@@ -1,3 +1,11 @@
+# heuller. · R24 Noturno em avaliação
+
+[Caderno de auditoria](AUDITORIA-R24.md) · [Prévias protegidas](CONTEXT.md) · [Plano visual](PLANO-VISUAL.md)
+
+A produção permanece na R23. Em `index.html?luz=noite`, toque na mariposa junto à flor para explorar as asas. Confira a passagem para os três estudos e o retorno em `index.html#projetos`. O caderno com os filmes só integra a terceira prévia.
+
+A exportação simples da R24 contém 42 arquivos. Rode `python tools/portable.py /tmp/heuller-r24` em um destino vazio e sirva com `python -m http.server 8070 --bind 127.0.0.1 --directory /tmp/heuller-r24`. Use `python tools/night.py http://127.0.0.1:8070/` e `python tools/visual.py http://127.0.0.1:8070/` para verificar as novidades. A exportação completa tem 45 arquivos e inclui as mídias e os canais autorizados.
+
 # heuller. · R23 Maracujá
 
 [Site publicado](https://heuller-iota.vercel.app/) · [Registro da publicação](HANDOFF.md) · [Revisão ilustrada](AUDITORIA-R23.md) · [Prévias protegidas](CONTEXT.md) · [Plano visual](PLANO-VISUAL.md)

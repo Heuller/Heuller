@@ -8,6 +8,8 @@
 
 O [plano geral](ROADMAP.md) define o que construir. Este plano acompanha a qualidade visual e a experiência de cada entrega. A primeira rodada avaliou a R15. A R16 integrou a flor aprovada e a [auditoria da R17](AUDITORIA-R17.md) registra o percurso de Contato em prévia. Os experimentos abaixo são propostas para avaliação. Há um estudo isolado de [Floração](#floração-e-o-movimento-das-pétalas). A [publicação da R23](HANDOFF.md) reúne as intervenções aprovadas até Maracujá. Os cadernos de avaliação continuam restritos às prévias.
 
+**R24 · em avaliação.** [Noturno](AUDITORIA-R24.md) reúne a visita da mariposa e a passagem entre exposição e estudos. Na revisão com leitores, observar se descobrem a gravura sem instrução, se conseguem fechar o detalhe e se identificam a obra ao voltar. Repetir com movimento reduzido e em aparelho físico.
+
 **R23 · incorporada à publicação de 15/12.** [Maracujá](AUDITORIA-R23.md) leva o desenho botânico às cinco perguntas do método. No celular, verificar se a pessoa percebe que pode tocar na própria estampa e se consegue explorar uma semente com a lupa, fechar e passar de prancha. Conferir as dez folhas no papel. Permanecem abertas as validações com leitores, aparelhos físicos e leitor de tela.
 
 **R22 · incorporada à publicação de 15/12.** [Correio aéreo](AUDITORIA-R22.md) dá movimento ao convite, ao selo e às gravuras internas. Em celular, rolar normalmente até o convite, partir durante a volta e acompanhar a chegada. Conferir se o tempo do voo permite notar a curva sem atrapalhar a leitura. Comparar com movimento reduzido e verificar o retorno pelo navegador.

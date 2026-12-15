@@ -61,6 +61,12 @@ with sync_playwright() as pw:
         moth.click()
         fold.click()
         assert not sheet.evaluate(moving)
+        text = p.add_style_tag(content="html{font-size:200% !important}")
+        for size in (width, 768):
+            p.set_viewport_size(dict(width=size, height=690))
+            assert sheet.evaluate("el => el.scrollWidth === el.clientWidth"), size
+        text.evaluate("el=>el.remove()")
+        p.set_viewport_size(dict(width=width, height=844))
         p.mouse.click(2, 3)
         expect(sheet).to_be_hidden()
         moth.click()
