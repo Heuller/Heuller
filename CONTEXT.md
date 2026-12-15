@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R18 · 03 · Direção de arte** — Branch preview/r18-visual · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-q8gyht14x-heullers-projects.vercel.app/caderno.html). Ver AUDITORIA-R18.md.
+**Atualização 2026-12-15 · R18 · 04 · Interface candidata** — Branch preview/r18-visual · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-7kzyzz3w7-heullers-projects.vercel.app/caderno.html). Ver AUDITORIA-R18.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -229,3 +229,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - 49b78f388d8d0a1d914407124ed3c7b25221dd6e · dpl_8KhumWvSgEBFwLCukAhB8jE4pHQH · https://heuller-q8gyht14x-heullers-projects.vercel.app/caderno.html · READY. Os 39 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
 - Comparador de Gabi com a R15, opção A de legenda e opção B com foto junto à pergunta, cerejas originais e acesso à decisão de galeria. Estudo separado de ênfase na oferta da R17. Fontes, limites e critérios no relatório. Sem alteração do site de produção ou dos originais.
 - Próxima ação, integrar provisoriamente B em Gabi, revisar o fluxo de teclado e corrigir a volta aos projetos. Sem extrapolar o experimento aos outros dois casos nem presumir preferência de Heuller.
+
+## 2026-12-15 · R18 · 04 · Interface candidata
+
+- d209a8e9a4bdad4d3b31d06b94a96443cc3218f1 · dpl_Ei7baMv4QqPnRoQsoTekyMfhUY6K · https://heuller-7kzyzz3w7-heullers-projects.vercel.app/caderno.html · READY. Os 30 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Mudanças em site/gabi.html e inside.css, navegação em exposicao.js, inside.js e rodapés, vínculo em Sobre e peso da oferta em style.css. tools/visual.py verificou retorno com foco por navegador e rodapé, diálogo, aba seguinte, sete páginas em 13 larguras e limiares da pilha. Foto, gravuras dos outros casos e flor preservadas.
+- Próxima ação, resolver transbordamento na capa com espaçamento ampliado, repetir auditoria de regressão, medir em laboratório e gravar os dois modos de movimento.
