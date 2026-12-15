@@ -12,3 +12,11 @@ Comparamos os 25 arquivos exportados com o pacote da R17 já verificado na Verce
 - **Acesso, manter.** Serviços já oferece proposta e retorno ao acervo. Em Contato os canais precedem o selo no celular. O atalho para o rascunho permite pular a gravura.
 
 Não houve sessão com participantes. Os efeitos em compreensão e conversão permanecem hipóteses.
+
+## 02 · Jornadas
+
+**P1 · Perda do modo no retorno.** Abrir /index.html#projetos, escolher Índice, centralizar Carlos, abrir o estudo e voltar pelo navegador no Chromium local. Em 390 × 844, a posição vertical do link mudou de 399 para 1423 px. Em 1366 × 844, de 410 para 1248 px. A Exposição substituiu o Índice e Gabi ficou em destaque. A abertura pela Exposição manteve a posição nas duas telas. Aceite para a correção na etapa 04, preservar modo e obra, inclusive pelo teclado.
+
+**P2 · Rodapé sem referência à obra.** O link Projetos no estudo de Carlos leva sempre ao início da coleção. Testar uma volta específica a Carlos com o modo de origem. O menu geral continua oferecendo acesso ao início da coleção.
+
+**Preservar.** A primeira aba do método permaneceu na coordenada vertical 400 no celular e 385 no computador ao selecionar as cinco em sequência. Escape na foto devolveu foco a Ampliar. Gabi → Serviços → Sites → Contato selecionou Sites nas duas larguras, sem envio. O que as pessoas entendem do trabalho de autoria continua como pergunta de pesquisa.
