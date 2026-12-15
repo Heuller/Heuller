@@ -21,7 +21,7 @@ def audit(page):
 
 def swipe(page):
     cdp = page.context.new_cdp_session(page)
-    bounds = page.locator(".print:visible img").bounding_box()
+    bounds = page.locator(".print:visible .impression > img").bounding_box()
     y = bounds["y"] + bounds["height"] / 2
     for event, x in [("touchStart", 250), ("touchMove", 130), ("touchEnd", None)]:
         cdp.send(
@@ -53,7 +53,7 @@ with sync_playwright() as pw:
             expect(at(".turn")).to_be_in_viewport()
         page.goto(base + "gravuras.html#visita")
         page.evaluate("Promise.all(Array.from(document.images, image => image.decode()))")
-        for _ in range(9):
+        for _ in range(10):
             page.keyboard.press("ArrowRight")
             expect(at(".print:visible")).to_have_count(1)
             assert page.url.endswith(at(".proofs [aria-current]").get_attribute("href"))
@@ -61,7 +61,28 @@ with sync_playwright() as pw:
         expect(at("#visita")).to_be_visible()
         if width == 390:
             swipe(page)
+            expect(at("#maracuja")).to_be_visible()
+            swipe(page)
             expect(at("#floracao")).to_be_visible()
+        at('.proofs a[href="#maracuja"]').click()
+        at(".loupe").click()
+        expect(at("#maracuja .impression")).to_be_focused()
+        lens = at(".lens")
+        expect(lens).to_be_visible()
+        start = lens.bounding_box()["x"]
+        page.keyboard.press("ArrowRight")
+        assert lens.bounding_box()["x"] > start
+        if width == 390:
+            swipe(page)
+            expect(at("#maracuja")).to_be_visible()
+        audit(page)
+        page.keyboard.press("Escape")
+        expect(at(".loupe")).to_be_focused()
+        expect(lens).to_have_count(0)
+        at(".loupe").click()
+        at(".turn button").first.click()
+        expect(lens).to_have_count(0)
+        expect(at("#visita")).to_be_visible()
         at('.proofs a[href="#corte"]').click()
         expect(at("#corte")).to_be_visible()
         at(".turn button").last.click()
@@ -82,11 +103,11 @@ with sync_playwright() as pw:
         expect(at(".fly")).to_be_hidden()
         assert not at(".sky").evaluate("el=>el.getAnimations({subtree:true}).length")
         assert not errors, errors
-        print(width, "OK · entradas, nove gravuras, luz e interrupção")
+        print(width, "OK · entradas, dez gravuras, luz e interrupção")
         page.close()
     page = browser.new_page(java_script_enabled=False)
     page.goto(base + "gravuras.html#visita")
-    expect(page.locator(".print:visible")).to_have_count(9)
+    expect(page.locator(".print:visible")).to_have_count(10)
     expect(page.locator("#visita")).to_be_in_viewport()
     expect(page.locator(".turn")).to_be_hidden()
     print("Sem JS OK")
