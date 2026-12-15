@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R24 · 01 · Visita noturna** — Branch preview/r24-noturno · produção R23 preservada · noindex mantido. [Prévia protegida](https://heuller-6d6ogzyvt-heullers-projects.vercel.app/index.html?luz=noite). Ver AUDITORIA-R24.md.
+**Atualização 2026-12-15 · R24 · 02 · Folhas soltas** — Branch preview/r24-noturno · produção R23 preservada · noindex mantido. [Prévia protegida](https://heuller-5s7gjvqjv-heullers-projects.vercel.app/index.html#projetos). Ver AUDITORIA-R24.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -376,3 +376,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - b11f4077adfd73086bc54c11bc7d96c41bb1a273 · dpl_J6vjRrbuDG51brkqXeUVqy6pMBYw · https://heuller-6d6ogzyvt-heullers-projects.vercel.app/index.html?luz=noite · READY. Os 45 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
 - Mariposa inédita na órbita da flor no tema escuro. Toque para abrir a gravura, fechar as asas e seguir para o beija-flor. Atalho de avaliação por aba. Teste tools/night.py em 320, 390 e 1366 px com axe.
 - Próxima etapa na passagem da exposição para cada estudo e no regresso à mesma obra.
+
+## 2026-12-15 · R24 · 02 · Folhas soltas
+
+- b79182579a37ad74f835dd8d1c1d53492c5f1481 · dpl_CSxk7RyaW11oQuB9xzBDhBPdTVfg · https://heuller-5s7gjvqjv-heullers-projects.vercel.app/index.html#projetos · READY. Os 45 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Uma capa por travessia e três vinhetas desenhadas para os estudos. Corrigidas a sobreposição no meio da troca e a captura tardia da folha no retorno. Doze percursos conferidos, além de tools/visual.py em 390 e 1366 px.
+- Próxima etapa na revisão integrada, gravações e caderno reservado à prévia.
