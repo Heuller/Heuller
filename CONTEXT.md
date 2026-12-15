@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · Prisma P3.2 · conhecimento aplicado em avaliação** — Branch preview/prisma-p32 · produção R23 preservada · [prévia](https://heuller-ne1k7yj00-heullers-projects.vercel.app/prisma.html#autoria). Ver PRISMA-P32.md.
+**Atualização 2026-12-15 · Prisma P4 · laboratório interativo em avaliação** — Branch preview/prisma-p4 · produção R23 preservada · [prévia](https://heuller-6qc1gc3l8-heullers-projects.vercel.app/prisma.html). Ver PRISMA-P4.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -461,3 +461,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 
 - Heuller aprovou a P3.1 e pediu explicitar a contribuição de sua formação na criação do sistema para além de engenharia de prompts, em linguagem compreensível a clientes. Inserida seção 06 / Conhecimento aplicado, entre arquitetura e decisões, com analogia biblioteca/atlas, exemplo de uma pergunta isolada versus método estruturado, três competências (classificar, definir critérios, preservar conhecimento) e aplicações comerciais possíveis. Redação em primeira pessoa para revisão do autor, sem atribuir resultados não comprovados. Link para trajetória. Renumeração das seções posteriores. Padrão para futuros estudos: explicitar contribuição autoral, exemplo concreto, benefício traduzido para o cliente e limites; não apenas lista de ferramentas ou jargão.
 - Commit ff9366c60c53d09c72ec7a90685e805d3182ee25, branch preview/prisma-p32; Vercel dpl_13VdD2Te3ppMcqC5vD5pcq2BjhQa READY, target null, 63 arquivos, 61 preservados por UID, dois alterados (prisma.html, prisma.css). Camisa, movimento Giroscópio, matriz, home, demais páginas e produção intactos. CI P3.1 49658830722 sucesso. CI P3.2 49659426346 in_progress/pendente na consulta. Skill Ateliê Web manutencao-editorial/coordenacao retornou erro, conteúdo ancorado em sobre.html, servicos.html e metodologia Prisma. Próximo: aprovação P3.2, QA, P4; P0 regressão geral pendente.
+
+
+## 2026-12-15 · Prisma · P4 · Laboratório interativo
+
+- Heuller aprovou provisoriamente P3.2 e autorizou P4. Três instrumentos didáticos incorporados aos capítulos 02–04, mantendo conteúdo, gravuras, animações e seção autoral. Laboratório OKLCH com três atributos, dois entornos idênticos em cor central, três pares de fundos, conversão sRGB por redução de croma simplificada, HEX e reset. Atlas sintético de 24 registros D01–D24, seis famílias, busca por nome/ID/HEX e filtros combináveis. Comparador de três estampas sintéticas e três intenções, nove regras qualitativas com razões e encaminhamento. Sem IA em execução, sem dados privados, rede, persistência, percentuais de harmonia ou medições. Fontes: habilidades Prisma laboratório, atlas e análise de estampas; CSS Color 4 do W3C. Ateliê Web coordenacao/engenharia-criativa retornaram erro de leitura.
+- Commit 2f49b84ff96c011c96c12205618ebbdc36b3acd3. Vercel dpl_5RH8g1PRgZWsBWAAUqoUrFvvqZ8L READY, target null, sem aliases, 64 arquivos, 60 preservados por UID, três alterados (index.html somente metadado de exportação, prisma.html, prisma.css), um novo (prisma-lab.js). CI P4 [49660572058](https://github.com/Heuller/Heuller/actions/runs/49660572058) completed/success; P3.2 49659426346 in_progress/pendente; P3 49657807085 cancelada; P3.1 e P2.1 aprovadas. P0 regressão geral pendente. P5 álbum/serviços/navegação e P6 homologação/publicação ainda não iniciadas. Próxima ação: avaliação P4 e QA, corrigir regressões antes de avançar. Produção intacta.
