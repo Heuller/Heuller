@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · Prisma P3 · identidade editorial em avaliação** — Branch preview/prisma-p3 · produção R23 preservada · [prévia](https://heuller-n0pap9uc6-heullers-projects.vercel.app/prisma.html). Ver PRISMA-P3.md.
+**Atualização 2026-12-15 · Prisma P3.1 · prancha botânica em avaliação** — Branch preview/prisma-p31 · produção R23 preservada · [prévia](https://heuller-frtcqvjdi-heullers-projects.vercel.app/prisma.html#composicao). Ver PRISMA-P31.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -449,3 +449,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 
 - Heuller aprovou Giroscópio P2.1 e autorizou avançar. CI P2.1 49657132431 concluída com sucesso, incluindo dois movimentos, cancelamento, estilos computados e fallback; a comparação anterior de pixels P2 falhou e a regressão geral P0 foi cancelada, não presumir resolução. P3: Atlas Operacional, abertura em papel mineral, assinatura óptica, oito capítulos editoriais, lâminas ilustrativas, estampa sintética, diagrama metodológico e referências. Mantém matriz Espectro e código da coreografia aprovados; replay único Giroscópio, comparação anterior permanece na P2.1. Nenhum dado pessoal divulgado. Conteúdo baseado nas habilidades Prisma atlas-cromatico, analise-de-estampas e laboratorio-cromatico; direção criativa e engenharia-frontend do Ateliê Web retornaram erro de leitura.
 - Commit c8a153735af1500985fcb5882f1df7f4e5aab22b. Vercel dpl_DBZ1WSzQX7EsXJksEEJ8HAYrXZXy READY, target null, sem aliases, 63 arquivos, 60 preservados por UID, três alterados (prisma.html, prisma.css, prisma-scene.js). Matriz e prisma-motion.js com UIDs idênticos. CI [49657807085](https://github.com/Heuller/Heuller/actions/runs/49657807085) in_progress/pendente na última consulta; não presumir inspeção visual. P4 laboratórios interativos, P5 álbum/serviços/envelope e P6 homologação/publicação pendentes. Página marcada data-publishable=false, produção intocada. Próximo: avaliação editorial e QA antes da P4.
+
+
+## 2026-12-15 · Prisma · P3.1 · Prancha botânica
+
+- Heuller aprovou a identidade editorial P3 e pediu polimento da ilustração da camisa estampada com movimento. Refinada FIG. 03: camisa vetorial botânica detalhada, trama, costuras, botões, gola, sombreamento; chamadas numeradas, legenda acessível para base, motivos, acentos e campo próximo ao rosto. Varredura ilustrativa, chamadas progressivas, repouso em 2410 ms, entrada em visão uma vez, replay, cancelamento e movimento reduzido. Sem medição, dados privados, alteração do Giroscópio ou início da P4. Referência metodológica: skill Prisma análise de estampas. Skill Ateliê Web engenharia-criativa retornou erro.
+- Commit 86938edbc6344af03bb1f1041b6259e4e70aa4b9; Vercel dpl_8HpruyXDuNreuj5sirMRaWME4NhQ READY, target null, sem aliases, 63 arquivos, 60 preservados por UID, três alterados (prisma.html, prisma.css, prisma-scene.js). CI [49658830722](https://github.com/Heuller/Heuller/actions/runs/49658830722) in_progress/pendente. CI P3 49657807085 in_progress/pendente na consulta; P0 regressão geral pendente. Próximo: avaliação da prancha, QA e P4 após autorização. Produção intocada.
