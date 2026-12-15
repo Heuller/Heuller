@@ -76,6 +76,9 @@ if ("IntersectionObserver" in window) {
               1050 + i * 52,
             ),
           );
+          entry.target.querySelectorAll('use[href="#nervuras"]').forEach((leaf, i) => {
+            animate(leaf, [{ opacity: 0 }, { opacity: 1 }], 560, 350 + i * 65);
+          });
           continue;
         }
         animate(entry.target, [{ transform: "rotate(-40deg) scale(.82)" }, { transform: "none" }], 1150);

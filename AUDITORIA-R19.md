@@ -30,3 +30,24 @@ O caderno põe a R18 e as propostas no mesmo enquadramento. A alternativa mais s
 - Carlos usa duas opções nativas dentro de um grupo com pergunta. O exemplo muda na própria página sem navegação, gravação ou envio. As duas descrições ocupam o mesmo espaço de grade. A opção não selecionada fica fora da leitura. Jackeline mantém o retrato e o texto acessíveis durante todo o efeito.
 - Arquivos locais do Fontsource, pacotes @fontsource/anton e @fontsource/instrument-serif, versão 5.3.1, alfabeto latino, peso 400. As licenças SIL OFL 1.1 acompanham as famílias. Carlos solicita 18.612 bytes de fonte adicional e Jackeline 43.160 bytes entre romana e itálica. Sem nova biblioteca de execução. As capturas autorizadas seguem fora do Git.
 - tools/studies.py passou em 390 e 1366 px com e sem JavaScript. No segundo cenário também bloqueamos as fontes. Foram verificados os dois sentidos de escolha, os destinos, os desenhos em movimento, a mudança para movimento reduzido e o tema escuro com as regras selecionadas do axe-core. O ensaio revelou uma repetição visual de arcos entre a pausa e a seção seguinte de Jackeline. Avaliar uma gravura botânica para a segunda seção.
+
+## 05 · Revisão integrada
+
+Em Jackeline, os arcos marcam uma pausa depois do retrato. A seção de decisões agora tem um ramo desenhado para a página. As nervuras das folhas aparecem aos poucos. Assim, a gravura muda junto com o assunto. Em Carlos, alternar o exemplo manteve a posição dos controles e do próximo link nas 13 larguras verificadas entre 320 e 1440 px.
+
+O caderno reúne duas gravações silenciosas do mesmo percurso, com movimento normal e reduzido, e quatro capturas dos trechos. As sete peças de revisão, incluindo o próprio caderno, acompanham somente a prévia. A flor, a capa e o estudo de Gabi permanecem como na R18.
+
+### Custo observado em laboratório
+
+| Estudo | LCP mediano R18 | LCP mediano R19 | Maior CLS na R19 |
+| --- | ---: | ---: | ---: |
+| Carlos Braghin | 700 ms | 856 ms | 0 |
+| Jackeline Alves | 640 ms | 696 ms | 0,00213 |
+
+Três aberturas alternadas por versão e página, sem cache, em servidor local e Chromium com tela de 390 × 844, densidade 2, latência de 100 ms, download de 200 kB/s e envio de 90 kB/s. Medição inicial até 720 ms depois de as fontes ficarem prontas. A maior imagem apareceu mais tarde na mediana das duas páginas. A amostra é pequena e não permite atribuir a diferença a um recurso específico. O ensaio de pré-carregamento não trouxe ganho consistente nas duas páginas. Mantivemos as fontes locais sob demanda. Repetir em aparelhos reais e acompanhar a resposta a interações após a publicação.
+
+### Verificação e limites
+
+- Chromium local, sete páginas e 41 destinos internos verificados. Conferimos a ampliação, os retornos à exposição, a navegação por teclado, o tema escuro, o movimento da flor e as regras selecionadas do axe-core. O teste dos dois estudos passou nas exportações completa e simples, com toque emulado e teclado, inclusive sem JavaScript e sem fontes externas ao sistema.
+- Em algumas execuções rápidas de Contato, o Chromium cancelou uma transição entre documentos com o aviso “ViewTransition opt-in disabled”. O teste agora verifica os links com movimento reduzido e liga e desliga o movimento já em Contato. A simulação intercepta a abertura do WhatsApp. Nenhuma mensagem foi enviada. A mudança isola o teste e não altera as transições do site.
+- Ainda faltam aparelhos físicos, leitores de tela e observação de pessoas em uso. Em particular, verificar se quem organiza um evento entende os dois caminhos de Carlos e se a pausa em Jackeline ajuda a perceber a passagem do registro à explicação.

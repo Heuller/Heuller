@@ -8,7 +8,7 @@
 
 O [plano geral](ROADMAP.md) define o que construir. Este plano acompanha a qualidade visual e a experiência de cada entrega. A primeira rodada avaliou a R15. A R16 integrou a flor aprovada e a [auditoria da R17](AUDITORIA-R17.md) registra o percurso de Contato em prévia. Os experimentos abaixo são propostas para avaliação. Há um estudo isolado de [Floração](#floração-e-o-movimento-das-pétalas). O site publicado permanece intacto.
 
-**R18 em avaliação.** As cinco rodadas da primeira aplicação estão no [caderno de auditoria](AUDITORIA-R18.md). As referências anteriores permanecem para comparação. A proposta editorial foi aplicada somente em Gabi. O próximo passo de direção é a revisão de Heuller. Os ensaios específicos de Carlos e Jackeline continuam no plano.
+**R19 em avaliação.** A [primeira aplicação em cinco rodadas](AUDITORIA-R18.md) abriu a direção editorial com Gabi. A [rodada seguinte](AUDITORIA-R19.md) explora o cartaz interativo de Carlos Braghin e a pausa depois do retrato de Jackeline Alves. Rever os três trabalhos em sequência, com e sem movimento. Conferir se cada estudo deixa clara uma decisão de Heuller e se o acesso à obra publicada continua fácil de encontrar. As [prévias de cada etapa](CONTEXT.md) estão protegidas.
 
 ## 1. O que preservar e o que investigar
 

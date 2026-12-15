@@ -61,7 +61,9 @@ with sync_playwright() as pw:
                 ("braghin", ".drinks", "escolha", 3),
                 ("jackeline", ".bridge", "pausas", 12),
             ]:
-                page.emulate_media(reduced_motion="no-preference")
+                page.emulate_media(
+                    reduced_motion="no-preference" if javascript else "reduce"
+                )
                 page.goto(base + key + ".html")
                 page.evaluate("document.fonts.ready")
                 if javascript:

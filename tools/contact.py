@@ -27,7 +27,9 @@ def run(browser, width):
     params = dict(
         viewport=dict(width=width, height=844), is_mobile=mobile, has_touch=mobile
     )
-    p = browser.new_page(**params)
+    # Verificar os destinos com movimento reduzido. O teste muda a preferência
+    # apenas no documento de Contato, fora de uma transição entre páginas.
+    p = browser.new_page(**params, reduced_motion="reduce")
     p.set_default_timeout(4000)
     p.on("pageerror", lambda e: errors.append(str(e)))
     p.route(
@@ -56,6 +58,8 @@ def run(browser, width):
         p.keyboard.press("Escape")
         expect(at(".toggle")).to_be_focused()
     at(".theme").click()
+    expect(at(".again")).to_be_hidden()
+    p.emulate_media(reduced_motion="no-preference")
     at(".again").click()
     p.emulate_media(reduced_motion="reduce")
     expect(at(".again")).to_be_hidden()

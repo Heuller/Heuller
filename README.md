@@ -1,3 +1,9 @@
+# heuller. · R19 Estudos de Carlos e Jackeline
+
+[Auditoria e medições](AUDITORIA-R19.md) · [Prévias protegidas](CONTEXT.md) · [Plano visual](PLANO-VISUAL.md)
+
+A candidata amplia a R18 com dois estudos editoriais. A produção segue na R15 com noindex. A exportação completa tem 31 arquivos. A exportação simples tem 28. Para testar as interações, siga a preparação local da R17 e rode também `python tools/studies.py` com o servidor ativo.
+
 # heuller. · R18 Caderno visual
 
 [Resultado das cinco rodadas](AUDITORIA-R18.md) · [Prévias e histórico](CONTEXT.md) · [Plano visual](PLANO-VISUAL.md)
