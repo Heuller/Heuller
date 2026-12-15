@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R25 · 01 · Do estudo à conversa** — Branch preview/r25-percursos · produção R23 preservada · noindex mantido. [Prévia protegida](https://heuller-54sawr5g2-heullers-projects.vercel.app/gabi.html#convite). Ver AUDITORIA-R25.md.
+**Atualização 2026-12-15 · Refinamento visual · 01/05 · Provas de cor** — Branch preview/arte-transversal · produção R23 preservada · noindex mantido. [Prévia protegida](https://heuller-c5ppxevzd-heullers-projects.vercel.app/caderno.html). Ver ARTE-01.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -404,3 +404,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - d2dd1a500807075de72b978e7bc925614ca8b391 · dpl_AcHHmiWRDMoyNGuLGvMwYGz2LK8m · https://heuller-54sawr5g2-heullers-projects.vercel.app/gabi.html#convite · READY. Os 46 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
 - Heuller aprovou o voo corrigido da R24. A R25 parte de 136edda. Gabi, Carlos e Jackeline ganharam perguntas, envelopes com as capas e atalhos para Sites, Arquitetura e Direção criativa. Conferir também braghin.html#convite e jackeline.html#convite.
 - Corrigidos o foco na chegada à área e a volta pelo rodapé de Contato. Chromium e WebKit em 390, 768 e 1366 px, 18 combinações. Sem envio de mensagens. A revisar em aparelhos físicos, Safari e leitor de tela. Produção R23 preservada em https://heuller.vercel.app/ com noindex.
+
+## 2026-12-15 · Refinamento visual · 01/05 · Provas de cor
+
+- 51cca569bbe434830df026b36bf26fabc826bdee · dpl_3Wnb2RHoZNRWXVLfw9MX9dHWERu3 · https://heuller-c5ppxevzd-heullers-projects.vercel.app/caderno.html · READY. Os 112 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção local no Chromium e no WebKit.
+- Oito páginas, dez legendas ligadas ao álbum e quatro tintas por obra. Caderno exclusivo da prévia com antes e depois, dia e noite, celular e computador. Testes de destino, paleta e retorno no Chromium e WebKit. Ver ARTE-01.md.
+- Esperar revisão de Heuller antes de iniciar 02/05 Tipografia editorial. Depois vêm coreografia das animações, personalidade e originalidade e acabamento responsivo. Manter noindex e produção R23.
