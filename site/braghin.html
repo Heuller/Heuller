@@ -10,6 +10,7 @@
     <title>Carlos Braghin · heuller.</title>
     <link href="style.css" rel="stylesheet" />
     <link href="inside.css" rel="stylesheet" />
+    <link href="estudos.css" rel="stylesheet" />
     <script defer="" src="ui.js"></script>
     <script defer src="inside.js"></script>
   </head>
@@ -44,11 +45,14 @@
               Quem organiza um evento precisa escolher um tema, ouvir o palestrante e entender o que cabe na
               programação.
             </p>
-            <a class="live" href="https://carlosbraghin.vercel.app/"
-              >Visitar site publicado
-              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-                <path d="M4 20 20 4M5 4h15v15"></path></svg
-            ></a>
+            <div class="case-links">
+              <a class="button" href="#contexto">Ler o estudo <span aria-hidden="true">↓</span></a
+              ><a class="live" href="https://carlosbraghin.vercel.app/"
+                >Visitar site publicado
+                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                  <path d="M4 20 20 4M5 4h15v15"></path></svg
+              ></a>
+            </div>
           </div>
           <figure class="case-visual" style="view-transition-name: braghin">
             <img alt="" height="600" src="braghin.svg" width="800" />
@@ -69,18 +73,89 @@
           </div>
         </dl>
       </section>
-      <section class="prose" aria-labelledby="contexto">
-        <div class="wrap context">
-          <div><h2 id="contexto">Um palco para três bebidas.</h2></div>
-          <div>
-            <p>
-              Quem contrata Carlos para um evento pode chegar com uma bebida em mente ou com uma equipe
-              inteira para treinar.
-            </p>
-            <p>
-              Separei serviços e especialidades para acolher os dois percursos. Entrevistas e vídeos deixam o
-              visitante ouvir Carlos antes de decidir pelo contato.
-            </p>
+      <section class="prose poster" aria-labelledby="contexto">
+        <div class="wrap bill">
+          <div class="bill-head">
+            <h2 id="contexto">Um palco para <span>três bebidas.</span></h2>
+            <svg
+              viewBox="0 0 440 222"
+              aria-hidden="true"
+              class="drinks"
+              fill="none"
+              stroke="currentColor"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <defs>
+                <pattern
+                  id="riscas"
+                  patternUnits="userSpaceOnUse"
+                  width="6"
+                  height="6"
+                  patternTransform="rotate(25)"
+                >
+                  <path d="M1 0v6" stroke-width="2.5" />
+                </pattern>
+                <pattern id="pontos" patternUnits="userSpaceOnUse" width="7" height="7">
+                  <circle fill="currentColor" stroke="none" cx="3" cy="3" r="1.65" />
+                </pattern>
+                <path
+                  id="brilho"
+                  fill="currentColor"
+                  stroke="none"
+                  d="M0-22Q2-2 14 0Q2 2 0 22Q-2 2-14 0Q-2-2 0-22"
+                />
+              </defs>
+              <g class="glass" stroke-width="4">
+                <ellipse cx="226" cy="199" rx="44" ry="6" fill="currentColor" />
+                <path d="M196 194Q225 188 222 169L214 142H238L230 169Q227 188 256 194Z" fill="currentColor" />
+                <path
+                  d="M181 39Q182 62 174 91C166 126 186 157 226 157S286 126 278 91Q270 62 271 39Z"
+                  fill="var(--stock)"
+                />
+                <path
+                  d="M178 81Q177 86 175 95C171 127 192 154 225 154C266 154 283 126 276 94L273 79Z"
+                  fill="currentColor"
+                />
+                <path d="M181 76H270M183 70H269" />
+                <path
+                  d="M180 43Q169 24 192 23Q205 5 224 17Q251 2 262 24Q283 22 272 44Z"
+                  fill="var(--stock)"
+                />
+                <path d="M195 37Q202 26 213 32M235 24Q246 19 252 32" stroke-width="2.4" />
+                <path stroke="none" fill="url(#pontos)" d="M183 48H268V67H183Z" />
+                <g stroke="var(--stock)" stroke-width="3">
+                  <path d="M188 86Q175 123 206 141M195 85Q184 111 202 131M264 86Q279 128 244 144" />
+                  <circle cx="221" cy="118" r="2" />
+                  <circle cx="232" cy="98" r="4" />
+                  <circle cx="204" cy="91" r="1" />
+                </g>
+              </g>
+              <g class="glass" stroke-width="4">
+                <path d="M10 177H164Q148 204 87 201Q25 204 10 177Z" fill="currentColor" />
+                <path d="M32 185Q94 194 146 185" stroke="var(--stock)" stroke-width="2" />
+                <path d="M130 128Q171 104 157 139Q146 156 121 153" stroke-width="15" />
+                <path d="M130 128Q171 104 157 139Q146 156 121 153" stroke="var(--stock)" />
+                <path d="M28 110H139Q138 158 107 167V175H60V167Q29 158 28 110Z" fill="var(--stock)" />
+                <path d="M30 116H137Q130 168 87 167Q43 168 30 116Z" fill="url(#riscas)" stroke="none" />
+                <path d="M30 115Q38 160 91 166H61Q30 152 30 115" fill="currentColor" />
+                <ellipse cx="83.5" cy="110" rx="55.5" ry="10" fill="var(--stock)" />
+                <ellipse cx="83.5" cy="114" rx="44" ry="4.5" fill="currentColor" stroke="none" />
+                <path d="M66 87C42 60 85 62 66 41M83 87C52 62 106 56 82 30M99 86C82 64 122 61 102 46" />
+              </g>
+              <g class="glass" stroke-width="4">
+                <path d="M317 103H415L403 191C399 205 333 205 329 191Z" fill="var(--stock)" />
+                <ellipse cx="366" cy="103" rx="49" ry="8" fill="var(--stock)" />
+                <path d="M326 128L333 181Q364 191 399 181L406 128Z" fill="url(#pontos)" />
+                <ellipse cx="366" cy="128" rx="40" ry="6" fill="var(--stock)" />
+                <path d="M326 115L334 182M335 118L343 183M403 116L395 181M353 185H376" />
+                <path d="M334 190Q364 199 399 190" stroke-width="5" />
+              </g>
+              <use href="#brilho" x="144" y="69" />
+              <use href="#brilho" x="330" y="43" />
+              <use href="#brilho" transform="translate(303 80) scale(.53)" />
+              <path d="M368 70l20-23M385 80l28-10M353 62l4-16" stroke-width="3.4" />
+            </svg>
           </div>
           <template id="registro"
             ><figure class="record">
@@ -92,7 +167,8 @@
                 alt="Página de Carlos com chamada sobre formação de equipes ao lado de uma foto de demonstração."
               />
               <figcaption>
-                Página inicial de Carlos Braghin · arquivo<button hidden aria-haspopup="dialog">
+                <span>Captura do site de Carlos Braghin</span
+                ><button hidden aria-haspopup="dialog">
                   Ampliar
                   <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
                     <path d="M4 20 20 4M5 4h15v15" />
@@ -100,6 +176,35 @@
                 </button>
               </figcaption></figure
           ></template>
+          <div class="choice">
+            <p>Organizei o site para quem já sabe qual serviço contratar e para quem só escolheu a bebida.</p>
+            <fieldset>
+              <legend>Por onde você começaria?</legend>
+              <div class="choices">
+                <label><input type="radio" name="percurso" value="servico" checked />Pelo serviço</label>
+                <label><input type="radio" name="percurso" value="bebida" />Pela bebida</label>
+              </div>
+              <div class="routes" aria-live="polite" aria-atomic="true">
+                <div class="by-service">
+                  <h3>Preciso treinar minha equipe.</h3>
+                  <p>
+                    Em Serviços, quem organiza o evento compara treinamentos, palestras e consultorias antes
+                    de escolher o tema.
+                  </p>
+                </div>
+                <div class="by-drink">
+                  <h3>Quero saber mais sobre café.</h3>
+                  <p>
+                    Em Especialidades, a visita começa pelo café, pela cerveja ou pela cachaça. Depois vêm as
+                    possibilidades de harmonização.
+                  </p>
+                </div>
+              </div>
+            </fieldset>
+            <a class="decision-link" href="#escolha"
+              >Onde os caminhos se encontram <span aria-hidden="true">↓</span></a
+            >
+          </div>
         </div>
       </section>
       <section class="decisions" aria-labelledby="decisoes">
@@ -249,10 +354,11 @@
             <article>
               <span class="index">03</span>
               <div>
-                <h3>Ouvir o palestrante</h3>
+                <h3 id="escolha">Ouvir o palestrante</h3>
                 <p>
-                  Reuni trechos de entrevistas, podcasts e vídeos para que a pessoa que está montando a
-                  programação possa conhecer a voz e o ritmo de Carlos.
+                  Os dois caminhos levam à mesma pergunta. Como Carlos fala com o público? Reuni trechos de
+                  entrevistas, podcasts e vídeos para que quem monta a programação possa ouvir a voz e o ritmo
+                  dele.
                 </p>
               </div>
             </article>

@@ -74,6 +74,12 @@ paths = [
     "gabi.html",
     "style.css",
     "inside.css",
+    "estudos.css",
+    "fonts/anton/anton.woff2",
+    "fonts/anton/OFL",
+    "fonts/instrument/instrument.woff2",
+    "fonts/instrument/italic.woff2",
+    "fonts/instrument/OFL",
     "inside.js",
     "ui.js",
     "exposicao.js",
@@ -107,4 +113,4 @@ if args.private_media:
     for name in [photo] + [item["name"] for item in captures]:
         copyfile(args.private_media / name, output / name)
         paths.append(name)
-print(f"R18 • {len(paths)} arquivos • {output}")
+print(f"R19 • {len(paths)} arquivos • {output}")

@@ -143,3 +143,39 @@ if (record && typeof HTMLDialogElement !== "undefined") {
     if (dialog.classList.contains("zoom")) toggleZoom();
   });
 }
+
+// A gravura entra uma vez. O texto e as capturas já estão à vista.
+const engraving = document.querySelector(".drinks, .bridge");
+if (engraving && !still.matches && "IntersectionObserver" in window) {
+  const ink = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      ink.disconnect();
+      engraving.querySelectorAll(".glass").forEach((glass, i) => {
+        animate(
+          glass,
+          [
+            { transform: "translateY(15px)" },
+            { transform: "translateY(-4px)", offset: 0.72 },
+            { transform: "translateY(0)" },
+          ],
+          500,
+          i * 105,
+        );
+      });
+      engraving.querySelectorAll("[pathLength]").forEach((arc, i) => {
+        animate(
+          arc,
+          [
+            { strokeDasharray: 1, strokeDashoffset: 1 },
+            { strokeDasharray: 1, strokeDashoffset: 0 },
+          ],
+          1280,
+          i * 55,
+        );
+      });
+    },
+    { threshold: 0.4 },
+  );
+  ink.observe(engraving);
+}

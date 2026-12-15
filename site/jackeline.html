@@ -10,6 +10,7 @@
     <title>Jackeline Alves · heuller.</title>
     <link href="style.css" rel="stylesheet" />
     <link href="inside.css" rel="stylesheet" />
+    <link href="estudos.css" rel="stylesheet" />
     <script defer="" src="ui.js"></script>
     <script defer src="inside.js"></script>
   </head>
@@ -44,11 +45,14 @@
               Antes do primeiro contato, há espaço para conhecer a psicóloga, ler sobre a psicanálise e
               entender como funciona o atendimento.
             </p>
-            <a class="live" href="https://jackelinepsi.vercel.app/"
-              >Visitar site publicado
-              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-                <path d="M4 20 20 4M5 4h15v15"></path></svg
-            ></a>
+            <div class="case-links">
+              <a class="button" href="#contexto">Ler o estudo <span aria-hidden="true">↓</span></a
+              ><a class="live" href="https://jackelinepsi.vercel.app/"
+                >Visitar site publicado
+                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                  <path d="M4 20 20 4M5 4h15v15"></path></svg
+              ></a>
+            </div>
           </div>
           <figure class="case-visual" style="view-transition-name: jackeline">
             <img alt="" height="600" src="jackeline.svg" width="800" />
@@ -69,19 +73,9 @@
           </div>
         </dl>
       </section>
-      <section class="prose" aria-labelledby="contexto">
-        <div class="wrap context">
-          <div><h2 id="contexto">O tempo de uma primeira conversa.</h2></div>
-          <div>
-            <p>
-              O primeiro encontro com o trabalho de Jackeline pode acontecer na tela de um celular. Quem chega
-              quer saber com quem vai conversar e como funciona o atendimento.
-            </p>
-            <p>
-              Alternei retrato, texto e vídeo para dar tempo à leitura. A apresentação da abordagem e os
-              caminhos de contato respeitam os limites da comunicação clínica.
-            </p>
-          </div>
+      <section class="prose listening" aria-labelledby="contexto">
+        <div class="wrap spread">
+          <h2 id="contexto">O tempo de uma <em>primeira conversa.</em></h2>
           <template id="registro"
             ><figure class="record">
               <img
@@ -92,7 +86,8 @@
                 alt="Abertura do site de Jackeline com retrato, ilustração botânica e chamada sobre a escuta."
               />
               <figcaption>
-                Página inicial de Jackeline Alves · computador<button hidden aria-haspopup="dialog">
+                <span>Captura do site de Jackeline Alves</span
+                ><button hidden aria-haspopup="dialog">
                   Ampliar
                   <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
                     <path d="M4 20 20 4M5 4h15v15" />
@@ -100,6 +95,41 @@
                 </button>
               </figcaption></figure
           ></template>
+          <div class="breath">
+            <p class="voice">A primeira conversa pode começar na tela de um celular.</p>
+            <svg
+              class="bridge"
+              aria-hidden="true"
+              viewBox="0 0 200 198"
+              stroke="currentColor"
+              fill="none"
+              stroke-width="1.6"
+            >
+              <path pathLength="1" d="M8 172V100a92 92 0 1 1 184 0v72" />
+              <path pathLength="1" d="M13 172V100a87 87 0 1 1 174 0v72" />
+              <path pathLength="1" d="M18 172V100a82 82 0 1 1 164 0v72" />
+              <path pathLength="1" d="M23 172V100a77 77 0 1 1 154 0v72" />
+              <path pathLength="1" d="M28 172V100a72 72 0 1 1 144 0v72" />
+              <path pathLength="1" d="M33 172V100a67 67 0 1 1 134 0v72" />
+              <path pathLength="1" d="M38 172V100a62 62 0 1 1 124 0v72" />
+              <path pathLength="1" d="M43 172V100a57 57 0 1 1 114 0v72" />
+              <path pathLength="1" d="M48 172V100a52 52 0 1 1 104 0v72" />
+              <path pathLength="1" d="M53 172V100a47 47 0 1 1 94 0v72" />
+              <path pathLength="1" d="M58 172V100a42 42 0 1 1 84 0v72" />
+              <path pathLength="1" d="M63 172V100a37 37 0 1 1 74 0v72" />
+              <circle cx="100" cy="118" r="21" fill="currentColor" />
+              <path d="M8 183h184M42 191h116" stroke-width="1" />
+            </svg>
+            <div>
+              <p>
+                Ao lado do retrato de Jackeline, uma pergunta abre a leitura. Intercalei textos e vídeos para
+                que a pessoa pudesse conhecer a psicóloga e sua abordagem antes de decidir pelo contato.
+              </p>
+              <a class="decision-link" href="#pausas"
+                >Como criei essas pausas <span aria-hidden="true">↓</span></a
+              >
+            </div>
+          </div>
         </div>
       </section>
       <section class="decisions" aria-labelledby="decisoes">
@@ -140,7 +170,7 @@
             <article>
               <span class="index">02</span>
               <div>
-                <h3>Pausas entre os textos</h3>
+                <h3 id="pausas">Pausas entre os textos</h3>
                 <p>
                   Distribuí vídeos e registros documentais entre a biografia e os textos sobre a escuta. O
                   busto de Freud permanece estático na composição.

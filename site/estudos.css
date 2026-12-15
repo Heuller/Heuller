@@ -1,0 +1,334 @@
+/* Duas aberturas para os registros de arquivo. */
+@font-face {
+  font-family: Anton;
+  src: url("fonts/anton/anton.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("fonts/instrument/instrument.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  src: url("fonts/instrument/italic.woff2") format("woff2");
+  font-display: swap;
+}
+.decision-link {
+  display: inline-flex;
+  gap: 0.75em;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 630;
+  border-bottom: 1px solid currentColor;
+  margin-top: 1em;
+}
+.decision-link span {
+  font-size: 1.25em;
+}
+.decision-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+:is(#escolha, #pausas) {
+  scroll-margin-top: 18vh;
+}
+:is(.poster, .listening) #contexto {
+  scroll-margin-top: clamp(50px, 5.4vw, 115px);
+}
+main .poster,
+main .listening {
+  padding-block: clamp(50px, 5.4vw, 115px);
+}
+:is(.poster, .listening) :focus-visible {
+  outline-color: currentColor;
+}
+:is(.poster, .listening) .record figcaption {
+  font:
+    500 clamp(0.9rem, 1.15vw, 1.15rem) / 1.4 DM,
+    sans-serif;
+  letter-spacing: -0.012em;
+  color: inherit;
+  gap: 1.5em;
+  text-wrap: balance;
+}
+:is(.poster, .listening) .record button {
+  color: inherit;
+}
+:is(.poster, .listening) button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+/* Cartaz de Carlos */
+.poster {
+  --stock: #d6fa4a;
+  background: var(--stock);
+  color: #17190f;
+}
+.dark .poster {
+  --stock: #26301b;
+  color: #e1ff85;
+}
+.poster .bill {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 2.9vw 6vw;
+  align-items: center;
+}
+.bill-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1em;
+  grid-column: 1/-1;
+  padding-bottom: clamp(28px, 3vw, 60px);
+  border-bottom: 2px solid;
+}
+.bill h2 {
+  font:
+    400 min(7.85vw, 141px) / 1.06 Anton,
+    Impact,
+    sans-serif;
+  letter-spacing: -0.018em;
+  text-transform: uppercase;
+  max-width: 65%;
+}
+.bill h2 span {
+  display: block;
+}
+.drinks {
+  width: 35%;
+  height: auto;
+  max-width: 550px;
+  overflow: visible;
+}
+.bill .record {
+  grid-column: 1/2;
+  align-self: start;
+  width: min(100%, 720px);
+  margin-top: 0.25rem;
+}
+.bill:not(:has(.record)) .choice {
+  grid-column: 1/-1;
+  max-width: 50em;
+}
+.choice fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  margin: 1.6em 0 0;
+}
+.choice legend {
+  padding: 0;
+  font-weight: 600;
+}
+.choices {
+  display: flex;
+  gap: 0.5em 1.8em;
+  flex-wrap: wrap;
+  border-bottom: 1px solid currentColor;
+  padding: 0.4em 0 1em;
+}
+.choices label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  min-height: 44px;
+  cursor: pointer;
+}
+.choices input {
+  width: 1.05em;
+  height: 1.05em;
+  margin: 0;
+  appearance: none;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  padding: 0.16em;
+  background-clip: content-box;
+  flex-shrink: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.choices input:checked {
+  background-color: currentColor;
+}
+@media (forced-colors: active) {
+  .choices input {
+    appearance: auto;
+  }
+}
+.choices label:has(:checked) {
+  font-weight: 730;
+}
+.choices label:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.choice .routes {
+  display: grid;
+  margin-top: 1.25em;
+}
+.routes > div {
+  grid-area: 1/1;
+}
+.routes h3 {
+  font-size: clamp(23px, 2.1vw, 38px);
+  line-height: 1.16;
+}
+.routes p {
+  margin-top: 0.55em;
+}
+.choice:has([value="servico"]:checked) .by-drink,
+.choice:has([value="bebida"]:checked) .by-service {
+  visibility: hidden;
+}
+@supports not selector(:has(*)) {
+  .choice .routes {
+    display: block;
+  }
+  .routes > div + div {
+    margin-top: 1.25em;
+  }
+  .choices,
+  .choice legend {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .choice:has([value="servico"]:checked) .by-service,
+  .choice:has([value="bebida"]:checked) .by-drink {
+    animation: ink-in 0.35s ease-out;
+  }
+  @keyframes ink-in {
+    from {
+      translate: 0 6px;
+      opacity: 0.35;
+    }
+  }
+}
+/* Intervalo de Jackeline */
+.listening {
+  background: #faf2e5;
+  color: #4e3029;
+  --copper: #9b4329;
+}
+.dark .listening {
+  background: #31211f;
+  color: #f9e8d7;
+  --copper: #ffbb98;
+}
+.listening .spread {
+  display: block;
+}
+.listening h2 {
+  text-align: center;
+  font:
+    400 min(6.95vw, 124px) / 1.02 "Instrument Serif",
+    Georgia,
+    serif;
+  letter-spacing: -0.034em;
+}
+.listening em {
+  font-weight: 400;
+  color: var(--copper);
+}
+.listening .record {
+  max-width: 1110px;
+  width: 88%;
+  margin: clamp(36px, 4.3vw, 82px) auto 0;
+}
+.listening .record img {
+  box-shadow:
+    0 9px 36px #411f191c,
+    0 0 0 1px #74453430;
+}
+.listening .breath {
+  display: grid;
+  grid-template-columns: 1fr minmax(140px, 16%) 1fr;
+  align-items: center;
+  gap: 5%;
+  margin: clamp(48px, 5.3vw, 110px) auto 0;
+  max-width: 1250px;
+}
+.listening .breath > div p {
+  font: inherit;
+  letter-spacing: inherit;
+}
+.listening .breath .voice {
+  font:
+    400 clamp(35px, 3.45vw, 68px) / 1.1 "Instrument Serif",
+    Georgia,
+    serif;
+  letter-spacing: -0.025em;
+}
+.bridge {
+  width: 100%;
+  color: var(--copper);
+  height: auto;
+  display: block;
+}
+@media (max-width: 960px) {
+  .poster .bill {
+    gap: 2rem 4vw;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .choices {
+    column-gap: 1.1em;
+  }
+  .listening .record {
+    width: 100%;
+  }
+  .listening .breath {
+    gap: 3%;
+    grid-template-columns: 1fr 15% 1fr;
+  }
+  .choice > p:first-child {
+    font-size: 1.13em;
+  }
+}
+@media (max-width: 760px) {
+  .poster .bill {
+    grid-template-columns: 100%;
+    gap: 1.65rem;
+  }
+  .bill-head {
+    gap: 0;
+  }
+  .bill h2 {
+    font-size: 8.4vw;
+  }
+  .bill .record {
+    margin: 0;
+  }
+  .choice fieldset {
+    margin-top: 1.25em;
+  }
+  .choice .routes {
+    margin-top: 1.05em;
+  }
+  .listening h2 {
+    font-size: clamp(43px, 11.9vw, 70px);
+    max-width: 14ch;
+    margin-inline: auto;
+  }
+  .listening em {
+    display: block;
+  }
+  .listening .breath {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 1.25rem;
+    margin: 2.15rem auto 0;
+    max-width: 32rem;
+  }
+  .bridge {
+    width: min(28%, 132px);
+    align-self: center;
+  }
+  .listening .breath .voice {
+    font-size: clamp(33px, 7vw, 44px);
+  }
+}
