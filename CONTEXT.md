@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R20 · 03 · Correspondência** — Branch preview/r20-internas · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-fxt2qceb3-heullers-projects.vercel.app/contato.html). Ver AUDITORIA-R20.md.
+**Atualização 2026-12-15 · R20 · 04 · Da pesquisa à conversa** — Branch preview/r20-internas · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-kzbs5jxys-heullers-projects.vercel.app/caderno.html). Ver AUDITORIA-R20.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -296,3 +296,10 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - a4537c272f5bc749adaa8b40eb86634afa57c2dc · dpl_3MtXL54jQ5QTGW315Te3YvVG9JxY · https://heuller-fxt2qceb3-heullers-projects.vercel.app/contato.html · READY. Os 33 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
 - WhatsApp em destaque. Roteiro como correspondência, com movimento do envelope ao revisar e voltar. Mantidos selo e canais externos ao repositório. Testes de Contato e do novo percurso passaram sem envio.
 - A seguir, caderno com comparações e vídeos. Um cancelamento de transição do Chromium reapareceu em tools/visual.py na navegação da exposição. Repetir a verificação.
+
+## 2026-12-15 · R20 · 04 · Da pesquisa à conversa
+
+- 5191bc80d26d5c2a28771afedf5078124a7bec13 · dpl_FaovVAS1VDH5GyHqjqwNL2ywzzpp · https://heuller-kzbs5jxys-heullers-projects.vercel.app/caderno.html · READY. Os 48 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Caderno interativo, 12 capturas e 2 vídeos. O portfólio isolado tem 33 arquivos, idênticos à etapa 03. A versão simples tem 30. A R19 permanece como referência e nenhuma página de produção foi modificada.
+- Checagem local das sete páginas, 41 destinos, teclado, toque emulado, dois temas, zoom de texto e movimento reduzido. O teste de navegação passou ao aguardar pagereveal e o fim da transição. Em cliques automatizados rápidos houve cancelamento intermitente no Chromium. Conferir em aparelho físico e com leitor de tela. Sem envio real.
+- Próxima decisão de Heuller, revisar o conjunto, especialmente a extensão das áreas de Serviços no celular. Aguardar nova autorização para merge, produção ou mudança de indexação.
