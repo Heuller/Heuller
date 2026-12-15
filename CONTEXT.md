@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R23 publicada** — [Site](https://heuller-iota.vercel.app/) · main · merge 5ff2ae9 · [registro e restauração](HANDOFF.md) · noindex mantido.
+**Atualização 2026-12-15 · R24 · 01 · Visita noturna** — Branch preview/r24-noturno · produção R23 preservada · noindex mantido. [Prévia protegida](https://heuller-6d6ogzyvt-heullers-projects.vercel.app/index.html?luz=noite). Ver AUDITORIA-R24.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -370,3 +370,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - Heuller aprovou o conjunto até Maracujá e solicitou merge, push e publicação antes de prosseguir. Merge 5ff2ae933da73b6336da7f2c7e8ab94ce4b5a75c em main, pais afe71e9 e 7e7321f. GitHub confirmado. Implantação dpl_834cbMKBwSt9w6GArdknctJHepe3 em https://heuller-iota.vercel.app/ com estado READY.
 - Os 43 arquivos públicos correspondem à parte do site da prévia aprovada e ao manifesto RELEASE-R23.sha256, conferidos por HTTPS. Caderno e vídeos apenas na prévia. Noindex mantido nas oito páginas. Chromium em 390 e 1366 px confirmou as páginas públicas, os links de contato, a lupa, o método e o convite. Sem envio de mensagens.
 - Próxima retomada em main, a partir da R23. Ver ROADMAP.md e HANDOFF.md para validação em aparelhos físicos, Safari, leitor de tela e canais de contato. Aguardar decisão específica para indexação ou nova publicação.
+
+## 2026-12-15 · R24 · 01 · Visita noturna
+
+- b11f4077adfd73086bc54c11bc7d96c41bb1a273 · dpl_J6vjRrbuDG51brkqXeUVqy6pMBYw · https://heuller-6d6ogzyvt-heullers-projects.vercel.app/index.html?luz=noite · READY. Os 45 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Mariposa inédita na órbita da flor no tema escuro. Toque para abrir a gravura, fechar as asas e seguir para o beija-flor. Atalho de avaliação por aba. Teste tools/night.py em 320, 390 e 1366 px com axe.
+- Próxima etapa na passagem da exposição para cada estudo e no regresso à mesma obra.
