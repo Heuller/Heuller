@@ -1,3 +1,11 @@
+# heuller. · R22 Correio aéreo
+
+[Revisão de movimento](AUDITORIA-R22.md) · [Prévias protegidas](CONTEXT.md) · [Plano visual](PLANO-VISUAL.md)
+
+Abra `index.html#convite` para ver a volta do avião. Toque no desenho para seguir até o selo em Contato. Sobre, Serviços e os estudos também têm novas entradas das gravuras. A produção segue na R15 com noindex.
+
+A exportação simples tem 39 arquivos e a completa tem 42. As instruções da R21 continuam válidas com uma pasta de destino vazia. Rode também `python tools/flight.py http://127.0.0.1:8070/` para testar o voo, a partida, o carimbo e as alternativas de leitura. O caderno e as gravações são exclusivos da prévia.
+
 # heuller. · R21 Entrelinhas
 
 [Revisão artística](AUDITORIA-R21.md) · [Prévias protegidas](CONTEXT.md) · [Plano visual](PLANO-VISUAL.md)

@@ -19,3 +19,12 @@ Sobre e Serviços compartilhavam um movimento vertical que começava ao carregar
 - As três miniaturas de projeto se abrem em leque ao entrar em vista. Nos estudos, a próxima capa se acomoda com uma inclinação breve. Folhas, copos e arcos recuperam os intervalos já previstos no código de cada estudo.
 
 As cenas de abertura respondem à rolagem e ao controle de repetição. As entradas são finitas. A preferência de movimento reduzido interrompe também as etapas ainda em espera. Conferidos quatro instantes das duas aberturas e a entrada das miniaturas em 390 e 1366 px. A navegação interna passou em Chromium com axe em 390 e 1280 px e sem scripts em 320 px.
+
+## 03 · Revisão integrada
+
+O caderno de avaliação tem atalho para a capa em #convite, uma cópia interativa do avião e dois vídeos sem áudio. Gravações do navegador local em 390 × 844 e 1280 × 850. A exportação completa foi comparada com uma segunda geração limpa. Os cinco arquivos adicionais são exclusivos do caderno protegido, sem mudanças nos 42 arquivos do site.
+
+- tools/check.py conferiu as oito páginas em onze larguras de 320 a 1920 px e conferiu 51 destinos de links internos. Sem violações detectadas pelo recorte do axe em 390 e 1280. O caderno passou pelo mesmo recorte em 320, 390, 768 e 1280 px.
+- tools/visual.py passou com texto a 200%, espaçamentos ampliados, limites da pilha e navegação entre Índice, Exposição e o estudo de Carlos. Na primeira execução houve um tempo de espera excedido para abrir o estudo. Repetição integral aprovada com os mesmos limites de tempo, por toque e teclado.
+- tools/internals.py passou após mover a verificação do leque para a primeira entrada, antes de rolar pelos itens com movimento reduzido. tools/flight.py, tools/motion.py, tools/practice.py e tools/album.py também passaram. A verificação dos canais de contato foi feita na etapa 01, sem qualquer envio.
+- Limites da revisão incluem emulação no Chromium e inspeção de quadros locais. Falta observar em aparelho físico, em Safari e com leitor de tela. A validação dos arquivos na Vercel usa hashes e verificação de proteção. Produção R15 preservada. Manter noindex até nova decisão de Heuller.
