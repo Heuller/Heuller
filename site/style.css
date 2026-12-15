@@ -616,7 +616,7 @@ a.live .icon,
     0 10px 22px -12px #1217284f,
     0 2px 6px #1217280f;
 }
-.projects:not(.list) .cover[data-tilt="right"] {
+.projects:not(.list) .project > .cover[data-tilt="right"] {
   transform: rotate(2deg);
 }
 .story {

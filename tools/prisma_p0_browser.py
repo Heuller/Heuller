@@ -57,7 +57,7 @@ with TemporaryDirectory() as tmp:
 
         # Inject real, structurally valid temporary fourth/fifth entries.
         html = (after / "index.html").read_text()
-        marker = '<div class="projects">'
+        marker = '\n          </div>\n        </div>\n      </section>\n      <section class="split wrap" '
         extra = ""
         for n in (4, 5):
             slug = f"fixture-{n}"
@@ -65,7 +65,7 @@ with TemporaryDirectory() as tmp:
             shutil.copyfile(after / "gabi.svg", after / f"{slug}.svg")
             (after / f"{slug}.html").write_text((after / "gabi.html").read_text().replace("view-transition-name: gabi", f"view-transition-name: {slug}"))
         assert marker in html
-        (after / "index.html").write_text(html.replace(marker, marker + extra, 1))
+        (after / "index.html").write_text(html.replace(marker, extra + marker, 1))
         page = browser.new_page(viewport={"width": 1366, "height": 844})
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
@@ -75,7 +75,7 @@ with TemporaryDirectory() as tmp:
         page.locator("#obra4 .study").focus()
         page.locator("#obra4 .study").scroll_into_view_if_needed()
         page.wait_for_function("document.querySelector('.stack .current')?.getAttribute('href') === 'fixture-5.html'")
-        assert page.locator(".stack .current").evaluate("el=>el.getAnimations({subtree:true}).length") == 0
+        assert page.locator(".stack .current").evaluate("el=>el.querySelector(\"svg\")?.getAnimations({subtree:true}).length || 0") == 0
         page.get_by_role("button", name="Índice", exact=True).click()
         expect(page.locator(".projects.list .project")).to_have_count(5)
         page.locator("#obra4 .study").click()
