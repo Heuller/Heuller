@@ -811,8 +811,45 @@ a.live .icon,
   align-items: center;
   gap: 0.6em;
 }
-.questions {
+.method-body {
   margin-top: 3.5em;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34%;
+  gap: 3%;
+  align-items: center;
+}
+.specimen {
+  position: relative;
+  text-align: center;
+}
+.advance:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: .9em;
+  min-height: 44px;
+  font: 600 .875rem/1.45 "Courier New", monospace;
+  text-transform: uppercase;
+  letter-spacing: .085em;
+  color: #ffe8ae;
+}
+.advance::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.advance:is(:hover,:focus-visible) .icon { transform: translateX(4px); }
+.vine :is(img, svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 420 / 330;
+}
+.question { min-width: 0; overflow-wrap: anywhere; }
+.question .pencil { max-width: 100%; }
+@media (min-width: 761px) {
+  .method-body .question p:first-of-type {
+    font-size: clamp(34px, 4.35vw, 80px);
+  }
 }
 .question h3 {
   margin: 1rem 0;
@@ -972,9 +1009,12 @@ a.live .icon,
     bottom: 0;
     height: 2px;
   }
-  .questions {
-    margin-top: 2.2em;
+  .method-body {
+    grid-template-columns: 100%;
+    margin-top: 1.85em;
+    gap: 1.35em;
   }
+  .specimen { width: min(61vw, 260px); justify-self: center; }
   .question p:first-of-type {
     font-size: clamp(29px, 7.65vw, 46px);
   }

@@ -96,6 +96,7 @@ paths = [
     "flor.js",
     "flor.svg",
     "voo.svg",
+    "maracuja.svg",
     "marca.svg",
     "gabi.svg",
     "braghin.svg",
@@ -124,4 +125,4 @@ if args.private_media:
     for name in [photo] + [item["name"] for item in captures]:
         copyfile(args.private_media / name, output / name)
         paths.append(name)
-print(f"R22 • {len(paths)} arquivos • {output}")
+print(f"R23 • {len(paths)} arquivos • {output}")

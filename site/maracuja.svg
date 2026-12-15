@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 330" stroke-linejoin="round" stroke-linecap="round">
+<style>
+  .passiflora { display:none }
+  .passiflora:target { display:inline }
+  .passiflora:target ~ .bunch { display:none }
+</style>
+<defs>
+  <pattern id="m-dots" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
+    <circle r="1.45" cx="4" cy="4" fill="#54216e"/>
+  </pattern>
+  <pattern id="m-stipple" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(23)">
+    <path d="M1 0V6" stroke="#0a463a" stroke-width="2.4"/>
+  </pattern>
+  <pattern id="m-speck" width="12" height="12" patternUnits="userSpaceOnUse">
+    <path fill="none" stroke="#f5a672" stroke-width="1.25" d="M4 2L6 5 3 8 1 5Z M9 9l1 1"/>
+  </pattern>
+  <path id="m-star" d="M0-22Q1-1 16 0Q1 1 0 22Q-1 1-16 0Q-1-1 0-22" fill="#fff5c9"/>
+  <!-- Foliage. Each blade starts at its petiole. -->
+  <g id="m-blade">
+    <path fill="#bde990" d="M0 0C-61-28-57-79-5-157C21-130 72-47 0 0"/>
+    <path fill="#17805f" d="M0 0Q19-52-5-157C21-130 72-47 0 0"/>
+    <path fill="url(#m-stipple)" d="M0 0Q19-52-5-157C21-130 72-47 0 0"/>
+    <path fill="none" d="M0-1Q16-69-5-154M3-14Q-25-31-37-55M5-26Q-26-53-38-70M6-40Q-24-66-34-82M6-55Q-20-81-29-96M5-70Q-14-89-23-108M4-85L-17-119M2-105L-10-131" stroke="#104534" stroke-width="1.9"/>
+    <path fill="none" d="M2-10Q28-34 35-53M5-26L38-72M7-43L35-84M7-58L31-96M6-72L27-107M4-88L20-119M2-103L12-130" stroke="#e1f59a" stroke-width="1.7"/>
+  </g>
+  <g id="m-leaf">
+    <use href="#m-blade" transform="rotate(-51) scale(.88 .72)"/>
+    <use href="#m-blade" transform="rotate(52) scale(.9 .79)"/>
+    <use href="#m-blade"/>
+  </g>
+  <g id="m-petal">
+    <path fill="#fff6d6" stroke="#402471" stroke-width="1.7" d="M0 0C-9-56-63-120-6-143Q1-147 8-141C57-118 13-72 0 0"/>
+    <path fill="none" stroke="#f0988f" stroke-width="1.4" d="M-4-30Q-28-113-12-132M0-40Q-14-112-5-137M2-30Q10-118 2-140M4-40Q28-116 11-133M4-39Q37-120 16-129"/>
+  </g>
+  <g id="m-ray">
+    <path fill="none" stroke="#fffdeb" stroke-width="4" d="M0-40Q-2-63 4-74C13-92-11-93 5-109"/>
+    <path fill="none" stroke="#8b63f9" stroke-width="5" d="M0-62Q1-70 4-74C13-92-11-93 5-109"/>
+    <path fill="none" stroke="#402173" stroke-width="3" d="M0-62Q1-70 4-74M4-87Q0-91 1-96"/>
+    <circle cx="5" cy="-109" r="2.7" fill="#f76847"/>
+  </g>
+  <g id="m-stamen">
+    <path d="M0 0L0-43" stroke="#e6ff99" stroke-width="6"/>
+    <ellipse cy="-42" rx="13" ry="5.8" fill="#ffbe25" stroke="#4a1644" stroke-width="2" transform="rotate(14 0 -42)"/>
+  </g>
+  <g id="m-pistil"><path d="M0 0L0-29" stroke="#95274b" stroke-width="6"/><ellipse rx="7" ry="5" cy="-29" fill="#ff6f45" stroke="#732049" stroke-width="2"/></g>
+  <g id="m-fruit">
+    <ellipse rx="106" ry="121" fill="#ffb616"/>
+    <path d="M-38-113C-130-26-27 146 103 21C82 161-108 154-106-5Q-102-80-38-113" fill="#f45725"/>
+    <ellipse rx="106" ry="121" fill="url(#m-dots)" opacity=".58"/>
+    <path fill="none" stroke="#fff7ac" d="M-11-92Q45-108 78-42" stroke-width="8"/>
+    <path fill="#c4ee80" d="M0-119l-37 15 22-18-26-6 33 2 15-13 4 12 34-1-25 8 15 15Z"/>
+    <path d="M0-118Q16-151 41-160" stroke="#cded81" stroke-width="7" fill="none"/>
+  </g>
+  <g id="m-pip">
+    <path fill="#ffc220" stroke="#ff7021" stroke-width="1.5" d="M-10-5C-6-23 10-10 10 0S2 19-6 10Q-13 5-10-5"/>
+    <ellipse fill="#31193c" rx="5.7" ry="8.5" transform="rotate(-17)"/>
+    <path d="M-3-3q1-4 4-3" stroke="#ffea8d" stroke-width="2" fill="none"/>
+  </g>
+  <g id="m-half">
+    <ellipse rx="113" ry="105" cy="12" fill="#ff6827"/>
+    <ellipse rx="113" ry="105" cy="12" fill="url(#m-dots)"/>
+    <ellipse rx="113" ry="105" fill="#fff3bb" stroke="#ffba27" stroke-width="5"/>
+    <ellipse rx="92" ry="83" fill="#ff7517"/>
+    <use href="#m-pip" transform="translate(0 -68) rotate(0)"/>
+    <use href="#m-pip" transform="translate(22 -65) rotate(-6)"/>
+    <use href="#m-pip" transform="translate(42 -57) rotate(61)"/>
+    <use href="#m-pip" transform="translate(59 -45) rotate(34)"/>
+    <use href="#m-pip" transform="translate(71 -28) rotate(57)"/>
+    <use href="#m-pip" transform="translate(77 -10) rotate(108)"/>
+    <use href="#m-pip" transform="translate(77 10) rotate(72)"/>
+    <use href="#m-pip" transform="translate(70 28) rotate(122)"/>
+    <use href="#m-pip" transform="translate(58 45) rotate(147)"/>
+    <use href="#m-pip" transform="translate(41 57) rotate(119)"/>
+    <use href="#m-pip" transform="translate(20 65) rotate(185)"/>
+    <use href="#m-pip" transform="translate(-2 68) rotate(181)"/>
+    <use href="#m-pip" transform="translate(-24 65) rotate(174)"/>
+    <use href="#m-pip" transform="translate(-45 57) rotate(241)"/>
+    <use href="#m-pip" transform="translate(-62 44) rotate(214)"/>
+    <use href="#m-pip" transform="translate(-74 28) rotate(237)"/>
+    <use href="#m-pip" transform="translate(-80 10) rotate(288)"/>
+    <use href="#m-pip" transform="translate(-80 -10) rotate(252)"/>
+    <use href="#m-pip" transform="translate(-73 -28) rotate(302)"/>
+    <use href="#m-pip" transform="translate(-61 -45) rotate(327)"/>
+    <use href="#m-pip" transform="translate(-44 -57) rotate(298)"/>
+    <use href="#m-pip" transform="translate(-23 -65) rotate(365)"/>
+    <use href="#m-pip" transform="translate(16 -44) rotate(0)"/>
+    <use href="#m-pip" transform="translate(36 -34) rotate(2)"/>
+    <use href="#m-pip" transform="translate(49 -18) rotate(77)"/>
+    <use href="#m-pip" transform="translate(54 1) rotate(56)"/>
+    <use href="#m-pip" transform="translate(50 20) rotate(88)"/>
+    <use href="#m-pip" transform="translate(36 36) rotate(146)"/>
+    <use href="#m-pip" transform="translate(16 45) rotate(118)"/>
+    <use href="#m-pip" transform="translate(-7 47) rotate(176)"/>
+    <use href="#m-pip" transform="translate(-29 41) rotate(208)"/>
+    <use href="#m-pip" transform="translate(-46 27) rotate(187)"/>
+    <use href="#m-pip" transform="translate(-56 9) rotate(262)"/>
+    <use href="#m-pip" transform="translate(-56 -11) rotate(265)"/>
+    <use href="#m-pip" transform="translate(-47 -30) rotate(266)"/>
+    <use href="#m-pip" transform="translate(-30 -43) rotate(341)"/>
+    <use href="#m-pip" transform="translate(-8 -49) rotate(321)"/>
+    <use href="#m-pip" transform="translate(18 -20) rotate(0)"/>
+    <use href="#m-pip" transform="translate(31 -5) rotate(18)"/>
+    <use href="#m-pip" transform="translate(29 13) rotate(109)"/>
+    <use href="#m-pip" transform="translate(13 26) rotate(104)"/>
+    <use href="#m-pip" transform="translate(-9 27) rotate(152)"/>
+    <use href="#m-pip" transform="translate(-27 16) rotate(226)"/>
+    <use href="#m-pip" transform="translate(-33 -2) rotate(214)"/>
+    <use href="#m-pip" transform="translate(-24 -20) rotate(288)"/>
+    <use href="#m-pip" transform="translate(-5 -28) rotate(336)"/>
+    <use href="#m-pip" transform="translate(9 -4) rotate(0)"/>
+    <use href="#m-pip" transform="translate(1 11) rotate(98)"/>
+    <use href="#m-pip" transform="translate(-11 -2) rotate(269)"/>
+  </g>
+  <g id="m-seed">
+    <path fill="#241531" stroke="#ffbd52" stroke-width="2" d="M-60 0C-54-32 4-49 39-35C94-11 55 44 5 39Q-42 35-60 0"/>
+    <path fill="url(#m-speck)" d="M-52-4Q-7-46 37-31C89-5 38 38 5 35Q-30 32-52-4"/>
+    <path d="M-43-7Q7-44 42-20M-38 2Q0 35 32 23" stroke="#ffb34d" fill="none" stroke-width="3"/>
+  </g>
+  <g id="m-petals"><use href="#m-petal" transform="rotate(8)"/>
+<use href="#m-petal" transform="rotate(44)"/>
+<use href="#m-petal" transform="rotate(80)"/>
+<use href="#m-petal" transform="rotate(116)"/>
+<use href="#m-petal" transform="rotate(152)"/>
+<use href="#m-petal" transform="rotate(188)"/>
+<use href="#m-petal" transform="rotate(224)"/>
+<use href="#m-petal" transform="rotate(260)"/>
+<use href="#m-petal" transform="rotate(296)"/>
+<use href="#m-petal" transform="rotate(332)"/></g>
+  <g id="m-rays"><use href="#m-ray" transform="rotate(0)"/>
+<use href="#m-ray" transform="rotate(6.92308)"/>
+<use href="#m-ray" transform="rotate(13.8462)"/>
+<use href="#m-ray" transform="rotate(20.7692)"/>
+<use href="#m-ray" transform="rotate(27.6923)"/>
+<use href="#m-ray" transform="rotate(34.6154)"/>
+<use href="#m-ray" transform="rotate(41.5385)"/>
+<use href="#m-ray" transform="rotate(48.4615)"/>
+<use href="#m-ray" transform="rotate(55.3846)"/>
+<use href="#m-ray" transform="rotate(62.3077)"/>
+<use href="#m-ray" transform="rotate(69.2308)"/>
+<use href="#m-ray" transform="rotate(76.1538)"/>
+<use href="#m-ray" transform="rotate(83.0769)"/>
+<use href="#m-ray" transform="rotate(90)"/>
+<use href="#m-ray" transform="rotate(96.9231)"/>
+<use href="#m-ray" transform="rotate(103.846)"/>
+<use href="#m-ray" transform="rotate(110.769)"/>
+<use href="#m-ray" transform="rotate(117.692)"/>
+<use href="#m-ray" transform="rotate(124.615)"/>
+<use href="#m-ray" transform="rotate(131.538)"/>
+<use href="#m-ray" transform="rotate(138.462)"/>
+<use href="#m-ray" transform="rotate(145.385)"/>
+<use href="#m-ray" transform="rotate(152.308)"/>
+<use href="#m-ray" transform="rotate(159.231)"/>
+<use href="#m-ray" transform="rotate(166.154)"/>
+<use href="#m-ray" transform="rotate(173.077)"/>
+<use href="#m-ray" transform="rotate(180)"/>
+<use href="#m-ray" transform="rotate(186.923)"/>
+<use href="#m-ray" transform="rotate(193.846)"/>
+<use href="#m-ray" transform="rotate(200.769)"/>
+<use href="#m-ray" transform="rotate(207.692)"/>
+<use href="#m-ray" transform="rotate(214.615)"/>
+<use href="#m-ray" transform="rotate(221.538)"/>
+<use href="#m-ray" transform="rotate(228.462)"/>
+<use href="#m-ray" transform="rotate(235.385)"/>
+<use href="#m-ray" transform="rotate(242.308)"/>
+<use href="#m-ray" transform="rotate(249.231)"/>
+<use href="#m-ray" transform="rotate(256.154)"/>
+<use href="#m-ray" transform="rotate(263.077)"/>
+<use href="#m-ray" transform="rotate(270)"/>
+<use href="#m-ray" transform="rotate(276.923)"/>
+<use href="#m-ray" transform="rotate(283.846)"/>
+<use href="#m-ray" transform="rotate(290.769)"/>
+<use href="#m-ray" transform="rotate(297.692)"/>
+<use href="#m-ray" transform="rotate(304.615)"/>
+<use href="#m-ray" transform="rotate(311.538)"/>
+<use href="#m-ray" transform="rotate(318.462)"/>
+<use href="#m-ray" transform="rotate(325.385)"/>
+<use href="#m-ray" transform="rotate(332.308)"/>
+<use href="#m-ray" transform="rotate(339.231)"/>
+<use href="#m-ray" transform="rotate(346.154)"/>
+<use href="#m-ray" transform="rotate(353.077)"/></g>
+  <g id="m-heart">
+    <circle r="40" fill="#813ac5" stroke="#ffb76a" stroke-width="3"/>
+    <use href="#m-stamen" transform="rotate(17)"/>
+<use href="#m-stamen" transform="rotate(89)"/>
+<use href="#m-stamen" transform="rotate(161)"/>
+<use href="#m-stamen" transform="rotate(233)"/>
+<use href="#m-stamen" transform="rotate(305)"/><use href="#m-pistil" transform="rotate(12)"/>
+<use href="#m-pistil" transform="rotate(132)"/>
+<use href="#m-pistil" transform="rotate(252)"/>
+    <circle r="13" stroke="#582647" stroke-width="2.5" fill="#d0ed59"/>
+    <circle r="6" fill="#fff399"/>
+  </g>
+  <g id="m-flower"><use href="#m-petals"/><circle r="87" fill="#341554"/><use href="#m-rays"/><use href="#m-heart"/></g>
+</defs>
+<g class="passiflora" id="semente">
+<path class="curl" pathLength="1" d="M218 168C122 181 128 223 175 231C260 244 197 273 200 305" fill="none" stroke="#ffd5a2" stroke-width="7"/><path class="curl" pathLength="1" d="M153 224Q97 224 89 263M159 228Q140 242 136 273M210 257Q253 264 263 301M202 281Q171 280 161 302" fill="none" stroke="#fda36f" stroke-width="2.3"/><g transform="translate(223 174) rotate(-25) scale(1.29)"><g class="pip"><use href="#m-seed"/></g></g><path class="curl" pathLength="1" d="M157 203C148 144 222 115 210 80" fill="none" stroke="#cbef77" stroke-width="8"/><g transform="translate(210 85) rotate(-59) scale(.59 .74)"><g class="unfold"><use href="#m-blade"/></g></g><g transform="translate(210 85) rotate(72) scale(.52 .62)"><g class="unfold"><use href="#m-blade"/></g></g><g transform="translate(75 157) rotate(0) scale(0.8)"><g class="gleam"><use href="#m-star"/></g></g><g transform="translate(326 103) rotate(0) scale(0.56)"><g class="gleam"><use href="#m-star"/></g></g><g transform="translate(300 244) rotate(0) scale(1)"><g class="gleam"><use href="#m-star"/></g></g>
+</g>
+<g class="passiflora" id="rama">
+<path class="curl" pathLength="1" d="M123 316Q175 240 198 177T218 63" fill="none" stroke="#bfe483" stroke-width="8"/><path class="curl" pathLength="1" d="M183 204C214 91 313 15 365 83C421 160 279 178 310 112C326 82 368 109 347 122C337 129 328 122 331 115" fill="none" stroke="#ffca64" stroke-width="4"/><g transform="translate(195 181) rotate(-39) scale(1.15)"><g class="unfold"><use href="#m-leaf"/></g></g><g transform="translate(170 230) rotate(96) scale(1.05)"><g class="unfold"><use href="#m-leaf"/></g></g><g transform="translate(210 100) rotate(34) scale(.55 .64)"><g class="unfold"><use href="#m-blade"/></g></g><g transform="translate(57 219) rotate(0) scale(0.95)"><g class="gleam"><use href="#m-star"/></g></g><g transform="translate(302 28) rotate(0) scale(0.57)"><g class="gleam"><use href="#m-star"/></g></g><g transform="translate(354 204) rotate(0) scale(0.75)"><g class="gleam"><use href="#m-star"/></g></g>
+</g>
+<g class="passiflora" id="flor">
+<g transform="translate(193 157) rotate(-59) scale(1.15)"><g class="unfold"><use href="#m-blade"/></g></g><g transform="translate(233 190) rotate(120) scale(1.12)"><g class="unfold"><use href="#m-blade"/></g></g><g transform="translate(209 163)"><g transform="translate(0 0) rotate(0) scale(1)"><g class="petals"><use href="#m-petals"/></g></g><circle r="87" fill="#341554" class="disk"/><g transform="translate(0 0) rotate(0) scale(1)"><g class="filaments"><use href="#m-rays"/></g></g><g transform="translate(0 0) rotate(0) scale(1)"><g class="heart"><use href="#m-heart"/></g></g></g><g transform="translate(58 235) rotate(0) scale(1)"><g class="gleam"><use href="#m-star"/></g></g><g transform="translate(348 58) rotate(0) scale(0.8)"><g class="gleam"><use href="#m-star"/></g></g>
+</g>
+<g class="passiflora" id="fruto">
+<g transform="translate(191 81) rotate(-122) scale(1)"><g class="unfold"><use href="#m-leaf"/></g></g><path class="curl" pathLength="1" d="M202 93C263 3 382 60 343 117C314 154 265 85 312 87Q330 90 320 105" fill="none" stroke="#ffd172" stroke-width="4"/><g transform="translate(215 183) rotate(-16) scale(1)"><g class="ripen"><use href="#m-fruit"/></g></g><g transform="translate(66 239) rotate(0) scale(0.7)"><g class="gleam"><use href="#m-star"/></g></g><g transform="translate(356 181) rotate(0) scale(0.85)"><g class="gleam"><use href="#m-star"/></g></g><g transform="translate(94 57) rotate(0) scale(0.68)"><g class="gleam"><use href="#m-star"/></g></g>
+</g>
+<g class="passiflora" id="polpa">
+<g transform="translate(249 140) rotate(46) scale(0.91)"><g class="unfold"><use href="#m-leaf"/></g></g><g transform="translate(149 138) rotate(-31) scale(0.92)"><g class="ripen"><use href="#m-fruit"/></g></g><g transform="translate(251 204) rotate(19) scale(1)"><g class="slice"><use href="#m-half"/></g></g><g transform="translate(53 244) rotate(0) scale(0.8)"><g class="gleam"><use href="#m-star"/></g></g><g transform="translate(369 94) rotate(0) scale(0.75)"><g class="gleam"><use href="#m-star"/></g></g>
+</g>
+<g class="bunch"><g transform="translate(225 143) rotate(53) scale(1.17)"><g class="unfold"><use href="#m-blade"/></g></g><g transform="translate(178 186) rotate(-117) scale(1.03)"><g class="unfold"><use href="#m-blade"/></g></g><g transform="translate(142 133) rotate(-8) scale(0.84)"><g class="unfold"><use href="#m-flower"/></g></g><g transform="translate(276 198) rotate(22) scale(1)"><g class="unfold"><use href="#m-half"/></g></g></g>
+</svg>

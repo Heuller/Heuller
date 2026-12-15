@@ -340,7 +340,89 @@ const tabs = panels.map((panel, i) => {
   steps.append(tab);
   return tab;
 });
+// Os fragmentos do arquivo funcionam inclusive na exportação local.
+// Ao aproximar a seção, importar o desenho permite animar cada parte.
+const vine = document.querySelector(".vine");
+const advance = document.querySelector(".advance");
+const names = ["Semente", "Rama", "Flor", "Fruto", "Polpa"];
+const stages = ["semente", "rama", "flor", "fruto", "polpa"];
+let branch;
+let phase;
+const growth = {
+  curl: [{ strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDasharray: 1, strokeDashoffset: 0 }],
+  unfold: [{ transform: "rotate(-26deg) scale(.08,.3)" }, { transform: "none" }],
+  petals: [{ transform: "rotate(-32deg) scale(.22)" }, { transform: "none" }],
+  filaments: [{ transform: "rotate(38deg) scale(.32)" }, { transform: "none" }],
+  heart: [{ transform: "scale(.1)" }, { transform: "none" }],
+  disk: [{ transform: "scale(.18)" }, { transform: "none" }],
+  pip: [{ transform: "rotate(12deg) scale(.83)" }, { transform: "none" }],
+  ripen: [{ transform: "translate(0,-36px) rotate(-12deg) scale(.67)" }, { transform: "none" }],
+  slice: [{ transform: "translate(-75px,-4px) rotate(-32deg) scale(.72)" }, { transform: "none" }],
+  gleam: [{ transform: "scale(0)" }, { transform: "scale(1.25)", offset: .68 }, { transform: "none" }],
+};
+function grow() {
+  if (!branch || reduced.matches) return;
+  const delays = { unfold: 200, filaments: 160, heart: 420, slice: 240, gleam: 530 };
+  const offsets = {};
+  for (const part of branch.querySelectorAll("[class]")) {
+    const name = part.getAttribute("class");
+    if (!growth[name]) continue;
+    const delay = offsets[name] ?? delays[name] ?? 0;
+    offsets[name] = delay + 110;
+    part.animate(growth[name], {
+      duration: name === "curl" ? 1430 : name === "gleam" ? 620 : 1110,
+      delay,
+      fill: "backwards",
+      easing: "cubic-bezier(.25,.68,.21,1)",
+    });
+  }
+}
+function stopGrowth() {
+  branch?.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
+}
+let inView = false;
+function illustrate(index) {
+  stopGrowth();
+  phase = stages[index];
+  const image = vine.querySelector("img");
+  if (image) {
+    image.src = "maracuja.svg#" + phase;
+    return;
+  }
+  for (const group of vine.querySelectorAll(".passiflora")) {
+    group.style.display = group.id === phase ? "" : "none";
+    if (group.id === phase) branch = group;
+  }
+  if (inView) grow();
+}
+const germination = new IntersectionObserver(([entry]) => {
+  if (entry.intersectionRatio < .35) return;
+  germination.disconnect();
+  inView = true;
+  grow();
+}, { threshold: .35 });
+germination.observe(vine);
+reduced.addEventListener("change", stopGrowth);
+async function plant() {
+  if (location.protocol === "file:" || !vine.animate) return;
+  try {
+    const response = await fetch("maracuja.svg", { mode: "same-origin" });
+    if (!response.ok || !response.headers.get("content-type")?.startsWith("image/svg+xml")) return;
+    const svg = new DOMParser().parseFromString(await response.text(), "image/svg+xml").documentElement;
+    if (svg.querySelectorAll(".passiflora").length !== stages.length) return;
+    svg.querySelector("style").remove();
+    svg.querySelector(".bunch").remove();
+    vine.replaceChildren(document.importNode(svg, true));
+    illustrate(stages.indexOf(phase));
+  } catch {
+    // Sem acesso ao arquivo, ficam as estampas estáticas por fragmento.
+  }
+}
 function select(index) {
+  illustrate(index);
+  advance.querySelector("span").textContent = names[index];
+  const next = tabs[(index + 1) % tabs.length].textContent;
+  advance.setAttribute("aria-label", names[index] + ". Ver próxima etapa, " + next);
   tabs.forEach((tab, i) => {
     tab.setAttribute("aria-selected", i === index);
     tab.tabIndex = i === index ? 0 : -1;
@@ -348,9 +430,12 @@ function select(index) {
     panels[i].tabIndex = i === index ? 0 : -1;
   });
 }
+advance.addEventListener("click", () => select((stages.indexOf(phase) + 1) % stages.length));
+advance.hidden = false;
 select(0);
 questions.classList.add("scenes");
-questions.before(steps);
+questions.parentElement.before(steps);
+plant();
 
 // Uma visita breve. O desenho estático e o texto não dependem da animação.
 const sky = document.querySelector(".sky");
