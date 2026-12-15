@@ -11,3 +11,11 @@ Desenhei uma mariposa imaginária, com nervuras que retomam as da flor. As duas 
 Para revisar, alternar o tema no início, tocar na mariposa e experimentar as asas. O atalho index.html?luz=noite abre a cena nessa aba, preservando a preferência gravada. A escolha explícita no cabeçalho volta a valer em todas as páginas. O tema é lido antes da primeira pintura.
 
 Em Chromium local, tools/night.py verificou 320, 390 e 1366 px, toque emulado, teclado, foco de retorno, Escape, fundo, link para Sobre, persistência e mudança de preferência de movimento. Com AXE_JS, axe não apontou violações com a gravura aberta. Impressões visuais conferidas em 390 e 1366 px, com asas abertas e recolhidas.
+
+## 02 · Folhas soltas
+
+A ilustração escolhida orienta o percurso. Na Exposição e no Índice, a capa se levanta, cruza a página e pousa no estudo. Na volta, faz o caminho inverso. A inclinação de Carlos acompanha o sentido do grão de café. Uma linha se desenha ao lado do número de cada trabalho e faz surgir um gomo, um grão ou um arco com a esfera. O título da exposição ganhou quebras equilibradas. Ao focar o link, o filete do número se alonga.
+
+Comparei a leitura estática, a passagem simultânea das capas e a viagem de uma única folha. O quadro aos 350 ms revelou uma sobreposição das gravuras de fundo na segunda opção. A versão escolhida só destaca a folha ligada ao destino. A interpolação entre documentos leva 790 ms e usa [View Transitions](https://developer.chrome.com/docs/web-platform/view-transitions/cross-document). O navegador conduz a navegação. Sem suporte, os links continuam diretos. Com movimento reduzido, a vinheta já aparece completa.
+
+Na volta, a primeira pintura às vezes antecedia a preparação da exposição. Os scripts das quatro páginas envolvidas agora registram os eventos antes dessa pintura em navegadores compatíveis. Em Chromium, conferi os dois lados da transição e a ausência de capas alheias em 12 percursos, três estudos em 390 e 1280 px, ida e volta. tools/visual.py confere ainda Índice, Exposição, foco, histórico e rodapé em 390 e 1366 px.

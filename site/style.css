@@ -658,6 +658,7 @@ a.live .icon,
   background: currentColor;
 }
 .story h3 {
+  text-wrap: balance;
   font-size: clamp(52px, 6vw, 108px);
   line-height: 0.946;
   max-width: 9ch;
@@ -1360,5 +1361,51 @@ a.live .icon,
     border-top: 1px solid var(--line);
     margin-top: .45rem;
     padding-top: 1.2rem;
+  }
+}
+
+/* Na travessia, o navegador interpola os dois enquadramentos.
+   A inclinação e a sombra estão só no par de imagens, como ao levantar uma folha. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(gabi),
+  ::view-transition-group(braghin),
+  ::view-transition-group(jackeline) {
+    animation-duration: .79s;
+    animation-timing-function: cubic-bezier(.42,.02,.16,1);
+    z-index: 2;
+  }
+  ::view-transition-image-pair(gabi),
+  ::view-transition-image-pair(braghin),
+  ::view-transition-image-pair(jackeline) {
+    animation: lift-print .79s ease-in-out both;
+  }
+  ::view-transition-image-pair(braghin) { animation-name: lift-coffee; }
+  :root:has(.projects)::view-transition-image-pair(*) { animation-direction: reverse; }
+  @keyframes lift-print {
+    38% {
+      rotate: -4deg;
+      scale: 1.055;
+      box-shadow: 0 30px 35px -15px #09102c55;
+    }
+  }
+  @keyframes lift-coffee {
+    38% {
+      rotate: 4deg;
+      scale: 1.055;
+      box-shadow: 0 30px 35px -15px #09102c55;
+    }
+  }
+  :root:has(.opening-case)::view-transition-new(root) {
+    animation: enter-case .56s .16s ease-out both;
+  }
+  @keyframes enter-case {
+    from { opacity: 0; translate: -18px 0; }
+  }
+  .folio span::after {
+    transform-origin: left;
+    transition: transform .42s cubic-bezier(.25,.76,.28,1);
+  }
+  .story:has(.study:is(:hover, :focus-visible)) .folio span::after {
+    transform: scaleX(1.27);
   }
 }

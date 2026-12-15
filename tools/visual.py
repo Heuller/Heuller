@@ -22,7 +22,14 @@ def visits(browser, width):
         """if ("onpagereveal" in window) {
           window.revealed = false;
           addEventListener("pagereveal", async event => {
-            await event.viewTransition?.finished;
+            window.sheets = null;
+            if (event.viewTransition) {
+              await event.viewTransition.ready;
+              window.sheets = [...new Set(document.getAnimations()
+                .map(a => a.effect.pseudoElement)
+                .filter(name => name && /gabi|braghin|jackeline/.test(name)))];
+              await event.viewTransition.finished;
+            }
             window.revealed = true;
           });
         }"""
@@ -34,6 +41,14 @@ def visits(browser, width):
         p.wait_for_function("window.revealed !== false")
         p.evaluate("new Promise(resolve => requestAnimationFrame(() => resolve()))")
         p.wait_for_function("!document.activeViewTransition")
+
+    def check_sheet():
+        # Uma só capa deve ligar os dois documentos, inclusive na volta.
+        names = p.evaluate("window.sheets")
+        if names is not None:
+            assert all("(braghin)" in name for name in names), names
+            for layer in ("old", "new"):
+                assert f"::view-transition-{layer}(braghin)" in names, names
 
     def returned(mode):
         settled()
@@ -55,8 +70,10 @@ def visits(browser, width):
             item.press("Enter")
         p.wait_for_url("**/braghin.html*")
         settled()
+        check_sheet()
         p.go_back()
         returned(mode)
+        check_sheet()
         item.click()
         p.wait_for_url("**/braghin.html*")
         settled()

@@ -1,3 +1,10 @@
+window.addEventListener("pagereveal", event => {
+  const origin = window.navigation?.activation?.from?.url;
+  if (event.viewTransition && origin && /\/(index\.html)?$/.test(new URL(origin).pathname)) {
+    document.documentElement.classList.add("from-gallery");
+  }
+});
+
 // Só os estudos abertos pelo Índice oferecem esse caminho de volta.
 const returnLink = document.querySelector(".case-footer a");
 if (returnLink && new URLSearchParams(location.search).get("via") === "indice") {

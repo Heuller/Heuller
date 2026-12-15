@@ -112,7 +112,6 @@ const observer = new IntersectionObserver(
   { threshold: 0.24 },
 );
 covers.forEach((cover, i) => {
-  cover.style.viewTransitionName = cover.getAttribute("href").split(".")[0];
   cover.style.zIndex = covers.length - i;
   observer.observe(cover);
   cover.addEventListener("pointerenter", (event) => {
@@ -123,6 +122,22 @@ covers.forEach((cover, i) => {
     )
       play(cover);
   });
+});
+
+// Só retirar da pilha a gravura que atravessa os dois documentos.
+// Nomear as três faria as de baixo aparecerem através da folha em movimento.
+function carryPrint(url) {
+  const path = url && new URL(url).pathname;
+  for (const cover of covers) {
+    const linked = new URL(cover.href).pathname;
+    cover.style.viewTransitionName = path === linked ? linked.split("/").pop().split(".")[0] : "";
+  }
+}
+window.addEventListener("pageswap", event => {
+  if (event.viewTransition) carryPrint(event.activation?.entry?.url);
+});
+window.addEventListener("pagereveal", event => {
+  carryPrint(event.viewTransition && window.navigation?.activation?.from?.url);
 });
 
 // Leitura vertical nativa. Só há uma pilha quando a altura comporta a gravura.

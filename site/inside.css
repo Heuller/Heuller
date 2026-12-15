@@ -920,3 +920,31 @@ body:has(dialog[open]) {
   .ending { width: 37%; }
   .path-title { justify-content: space-between; }
 }
+
+/* Vinhetas dos estudos, desenhadas a partir de cada capa. */
+.case-index {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+.flourish {
+  width: clamp(54px, 6.8vw, 116px);
+  flex: none;
+  margin-block: -.55em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flourish > :last-child {
+    stroke-dasharray: 1;
+    animation: sign 1.07s .39s cubic-bezier(.45,0,.25,1) backwards;
+  }
+  .flourish > :not(:last-child) {
+    transform-origin: 60% 60%;
+    animation: vignette .65s .72s cubic-bezier(.2,.8,.36,1.22) backwards;
+  }
+  .flourish > :nth-child(2) { animation-delay: .81s; }
+  .flourish > :nth-child(3) { animation-delay: .89s; }
+  @keyframes sign { from { stroke-dashoffset: 1; } }
+  @keyframes vignette { from { scale: .36; rotate: -16deg; opacity: 0; } }
+  /* A capa em trânsito já traz a inclinação da exposição. */
+  .from-gallery .case-visual { animation: none; }
+}
