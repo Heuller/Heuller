@@ -1,0 +1,34 @@
+name: Prisma P0 regression
+on:
+  push:
+    branches: ['preview/prisma-p0']
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Static and catalog regression
+        run: |
+          node --check site/exposicao.js
+          node --check site/gravuras.js
+          python tools/prisma_p0.py
+          python tools/portable.py /tmp/heuller-p0
+      - name: Browser dependencies
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Browser regression
+        run: |
+          python tools/prisma_p0_browser.py
+          python -m http.server 8070 --bind 127.0.0.1 --directory /tmp/heuller-p0 >/tmp/p0-server.log 2>&1 &
+          python tools/check.py
+          python tools/visual.py
+          python tools/album.py
