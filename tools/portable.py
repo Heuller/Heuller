@@ -87,6 +87,7 @@ paths = [
     "exposicao.js",
     "flor.js",
     "flor.svg",
+    "voo.svg",
     "marca.svg",
     "gabi.svg",
     "braghin.svg",

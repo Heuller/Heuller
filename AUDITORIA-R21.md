@@ -9,3 +9,11 @@ Revisão artística transversal em prévias protegidas, sobre a R20 aprovada por
 Aberturas conferidas em Chromium local em 390 e 1366 px. O menu estreito da R20 apresentava os cinco títulos centralizados. Agora os títulos formam uma coluna junto à margem do texto e cada verbete antecipa uma gravura. As pequenas figuras aparecem em sequência, com intervalo de 45 ms. O menu continua rolável em telas baixas. No computador, um traço de caneta acompanha o foco e o ponteiro. O ponto da página atual pode viajar entre os itens nas transições nativas entre documentos.
 
 Em site/ui.js e site/style.css, a sinalização é decorativa. Sem JavaScript, continuam disponíveis os links normais. Sem suporte a View Transitions, a navegação é direta. Sem movimento, os desenhos continuam visíveis e os traços respondem imediatamente. A captura de movimento no Chromium confirmou o grupo do marcador na passagem de Contato a Sobre. Escape fecha o índice e devolve o foco. Preservada a ligação entre capas e estudos.
+
+## 02 · Visita
+
+Na R20, entre as perguntas do método e o avião de papel, a biografia era apenas tipográfica. A nova gravura é um intervalo nesse caminho. As penas repetem as nervuras da flor de abertura. Um beija-flor de cauda bifurcada se aproxima de uma corola e toca com o bico a extremidade do desenho. O sol traz a cor da fruta. À noite, aparecem uma lua e pontos de luz.
+
+voo.svg é uma ilustração vetorial original. A troca local de iluminação acompanha inicialmente o tema do site e não grava preferências. Asa próxima, asa distante, corpo, cauda e ramo têm movimentos separados por 2,58 s, uma vez ao entrar em cena. Repetição por botão, interrupção ao sair do campo de leitura ou reduzir movimento. Sem script ou falha de carregamento da versão interativa, vê-se a gravura diurna estática. O arquivo é solicitado perto da seção. Nenhum quadro da flor original foi alterado.
+
+Na primeira prova, a asa distante passava do limite superior. Aumentamos o campo do desenho e verificamos os dois temas em 390 e 1366 px, a troca local, o reinício e a interrupção. A nova cena aumenta o percurso no celular. A chamada para Contato continua no menu principal.

@@ -345,3 +345,89 @@ function select(index) {
 select(0);
 questions.classList.add("scenes");
 questions.before(steps);
+
+// Uma visita breve. O desenho estático e o texto não dependem da animação.
+const sky = document.querySelector(".sky");
+const fly = document.querySelector(".fly");
+let flight = [];
+function land() {
+  for (const part of flight) part.cancel();
+  flight = [];
+}
+function visit() {
+  land();
+  if (reduced.matches || !sky.querySelector(".visitor")) return;
+  function move(selector, frames, duration, iterations = 1, easing = "ease-in-out") {
+    flight.push(sky.querySelector(selector).animate(frames, { duration, iterations, easing }));
+  }
+  move(".visitor", [
+    { transform: "translate(-20px, 10px)" },
+    { transform: "translate(-5px, -9px)", offset: .24 },
+    { transform: "translate(10px, -2px)", offset: .52 },
+    { transform: "translate(-5px, 5px)", offset: .8 },
+    { transform: "none" },
+  ], 2580);
+  for (const [name, angle] of [[".wing-near", -23], [".wing-far", 12]]) {
+    move(name, [
+      { transform: "rotate(0deg) scaleY(1)" },
+      { transform: "rotate(" + angle + "deg) scaleY(.7)" },
+      { transform: "rotate(0deg) scaleY(1)" },
+    ], 215, 12);
+  }
+  move(".streamers", [
+    { rotate: "0deg" }, { rotate: "-4deg" }, { rotate: "0deg" },
+  ], 1290, 2);
+  move(".sprig", [
+    { rotate: "0deg" }, { rotate: "1.5deg", offset: .54 }, { rotate: "0deg" },
+  ], 2580);
+}
+async function prepareVisit() {
+  if (location.protocol === "file:" || !("IntersectionObserver" in window)) return;
+  const img = sky.querySelector("img");
+  try {
+    const response = await fetch(img.src, { mode: "same-origin", redirect: "error" });
+    if (!response.ok || !response.headers.get("content-type")?.startsWith("image/svg+xml")) return;
+    const svg = new DOMParser().parseFromString(await response.text(), "image/svg+xml").documentElement;
+    if (svg.localName !== "svg" || !svg.querySelector(".visitor")) return;
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", img.alt);
+    img.replaceWith(document.importNode(svg, true));
+  } catch {
+    return;
+  }
+  const scene = document.querySelector("#sobre");
+  const light = scene.querySelector(".light-study");
+  function illuminate(night) {
+    scene.classList.toggle("night-scene", night);
+    light.textContent = night ? "Ver de dia" : "Ver à noite";
+    sky.querySelector("svg").setAttribute("aria-label", img.alt + (night ? " sob a lua" : " à luz do sol"));
+  }
+  const followTheme = () => illuminate(document.documentElement.classList.contains("dark"));
+  followTheme();
+  light.hidden = false;
+  light.addEventListener("click", () => illuminate(!scene.classList.contains("night-scene")));
+  document.querySelector(".theme").addEventListener("click", followTheme);
+  fly.hidden = reduced.matches;
+  fly.addEventListener("click", visit);
+  reduced.addEventListener("change", () => {
+    fly.hidden = reduced.matches;
+    if (reduced.matches) land();
+  });
+  let visited = false;
+  const arrival = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio >= .38 && !visited) {
+      visited = true;
+      visit();
+    }
+    if (!entry.isIntersecting) land();
+  }, { threshold: [0, .38] });
+  arrival.observe(sky);
+}
+if ("IntersectionObserver" in window) {
+  const nearby = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    nearby.disconnect();
+    prepareVisit();
+  }, { rootMargin: "550px" });
+  nearby.observe(sky);
+}
