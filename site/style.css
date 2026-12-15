@@ -306,19 +306,6 @@ a.live {
   text-transform: none;
   letter-spacing: 0;
 }
-.art figcaption span {
-  color: var(--muted);
-  text-transform: uppercase;
-  font-size: 0.9em;
-}
-.art figcaption span:after {
-  content: "";
-  display: inline-block;
-  width: 26px;
-  height: 1px;
-  margin: 0 0 0.35em 12px;
-  background: currentColor;
-}
 .replay {
   font-size: 15px;
   position: relative;

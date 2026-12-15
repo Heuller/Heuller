@@ -84,6 +84,7 @@ paths = [
     "jackeline.html",
     "gabi.html",
     "style.css",
+    "tintas.css",
     "inside.css",
     "estudos.css",
     "fonts/anton/anton.woff2",
@@ -128,4 +129,4 @@ if args.private_media:
     for name in [photo] + [item["name"] for item in captures]:
         copyfile(args.private_media / name, output / name)
         paths.append(name)
-print(f"R25 • {len(paths)} arquivos • {output}")
+print(f"R25.2 • {len(paths)} arquivos • {output}")

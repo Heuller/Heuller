@@ -1,0 +1,118 @@
+/* As quatro cores de cada gravura acompanham a obra no álbum. */
+[data-proof="floracao"], .print#floracao { --ink-1: #253fba; --ink-2: #ff5722; --ink-3: #ffac26; --ink-4: #192658; }
+[data-proof="camadas"], .print#camadas { --ink-1: #142ca0; --ink-2: #4266ff; --ink-3: #a6beff; --ink-4: #ff481c; }
+[data-proof="intervalo"], .print#intervalo { --ink-1: #30213a; --ink-2: #f1491b; --ink-3: #ffac3e; --ink-4: #2449f0; }
+[data-proof="correio"], .print#correio { --ink-1: #2439b8; --ink-2: #ff6c1a; --ink-3: #ffca56; --ink-4: #243253; }
+[data-proof="gomo"], .print#gomo { --ink-1: #ffabbe; --ink-2: #ff4422; --ink-3: #ffbd29; --ink-4: #1b6c49; }
+[data-proof="grao"], .print#grao { --ink-1: #181910; --ink-2: #565e21; --ink-3: #b5cb26; --ink-4: #d3ff36; }
+[data-proof="eco"], .print#eco { --ink-1: #57332d; --ink-2: #a66354; --ink-3: #efb99c; --ink-4: #f6a255; }
+[data-proof="corte"], .print#corte { --ink-1: #104035; --ink-2: #84b642; --ink-3: #fa6821; --ink-4: #ffd978; }
+[data-proof="visita"], .print#visita { --ink-1: #0a4449; --ink-2: #2247ec; --ink-3: #ff4619; --ink-4: #ffcc35; }
+[data-proof="maracuja"], .print#maracuja { --ink-1: #237453; --ink-2: #8942ae; --ink-3: #f8cf54; --ink-4: #262040; }
+
+/* Quatro passadas de tinta com as bordas da espátula. */
+.ink-sample {
+  flex: none;
+  width: 56px;
+  height: 18px;
+  transform: skewX(-12deg);
+  background: linear-gradient(90deg, var(--ink-1) 25%, var(--ink-2) 25% 50%, var(--ink-3) 50% 75%, var(--ink-4) 75%);
+  clip-path: polygon(0 14%, 4% 9%, 6% 14%, 20% 3%, 25% 7%, 25% 15%, 32% 12%, 38% 16%, 50% 8%, 50% 2%, 58% 6%, 61% 0, 75% 9%, 75% 15%, 87% 11%, 100% 15%, 99% 87%, 95% 83%, 91% 92%, 85% 85%, 75% 91%, 75% 98%, 65% 94%, 60% 98%, 50% 93%, 50% 87%, 41% 94%, 36% 86%, 25% 93%, 25% 100%, 12% 95%, 7% 100%, 0 93%);
+}
+.plate-link, .note .byline:has(.ink-sample) {
+  display: inline-flex;
+  align-items: center;
+  gap: .85em;
+}
+.plate-link {
+  color: var(--ink);
+  font: 500 clamp(.8rem, 1vw, 1rem)/1.35 "Courier New", monospace;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.plate-link .icon { color: var(--blue); }
+.plate-link:is(:hover,:focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: .3em;
+  text-decoration-color: var(--blue);
+}
+.engraving figcaption, .art figcaption, .mount figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .8rem;
+}
+.art figcaption { width: 100%; }
+@media (max-width: 760px) {
+  .opening { padding-bottom: 37px; }
+  .art figcaption { position: static; margin-top: 4px; }
+}
+.mount { width: 100%; display: grid; justify-items: center; }
+.mount figcaption { margin-top: clamp(12px, 2vw, 32px); }
+.front.opening-case { padding-bottom: clamp(28px, 4vw, 72px); }
+
+/* O papel da abertura continua sob o cabeçalho. */
+[data-proof="gomo"] { --sheet: #fff0ed; --night-sheet: #241925; --title: #38182a; }
+[data-proof="grao"] { --sheet: #f1f4df; --night-sheet: #1b2118; --title: #1b2618; }
+[data-proof="eco"] { --sheet: #fbefe3; --night-sheet: #281c22; --title: #482b29; }
+[data-proof="intervalo"] { --sheet: #fff5e1; --night-sheet: #0d2029; --title: #142c31; }
+[data-proof="camadas"] { --sheet: #eaf0ff; --night-sheet: #101831; --title: #14224b; }
+[data-proof="correio"] { --sheet: #eff3fc; --night-sheet: #121728; --title: #111628; }
+body[data-proof] main > section:first-child {
+  position: relative;
+  isolation: isolate;
+}
+body[data-proof] main > section:first-child::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -240px 0 0;
+  background: var(--sheet, var(--paper));
+  box-shadow: 0 0 0 100vmax var(--sheet, var(--paper));
+  clip-path: inset(0 -100vmax);
+}
+:root:not(.dark) [data-proof] h1 { color: var(--title, var(--ink)); }
+.dark [data-proof] { --sheet: var(--night-sheet, var(--paper)); }
+.dark .mount .case-visual { border-color: #f5eadb; }
+@media (max-width: 760px) {
+  .engraving figcaption, .art figcaption { gap: .35rem; }
+  .plate-link { gap: .6em; }
+  .ink-sample { width: 44px; height: 15px; }
+  .engraving { width: min(92%, 360px); }
+  .engraving > svg { width: 92%; margin-inline: auto; }
+}
+@media print {
+  .ink-sample { display: none; }
+}
+
+/* As margens retomam o tema de cada matriz. */
+.sunproof {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  pointer-events: none;
+}
+.dark .sunproof { display: none; }
+.coffee-ring, .sun-ink { color: #f0a220; }
+.coffee-ring { opacity: .77; }
+.dark .coffee-ring { opacity: .4; }
+.fruit-print { align-self: center; grid-area: 1 / 1 / 3; }
+.fruit-print figcaption { text-align: center; }
+:is(.fruit-print, .bird, .specimen) .plate-link { color: inherit; }
+:is(.fruit-print, .specimen) .plate-link .icon,
+:is(.fruit-print, .specimen) .plate-link:focus-visible { color: #ffe6a5; outline-color: currentColor; }
+:is(.fruit-print, .specimen) .plate-link:hover { text-decoration-color: currentColor; }
+.specimen .plate-link {
+  max-width: 100%;
+  position: relative;
+  width: fit-content;
+  margin-inline: auto;
+  display: flex;
+}
+@media (max-width: 760px) {
+  .fruit-print { margin-block: 1.8rem; }
+  .fruit-print .orange { margin-block: 0; }
+}

@@ -20,8 +20,9 @@
     <link href="oficina.css" rel="stylesheet" />
     <script defer="" src="ui.js"></script>
     <script defer src="inside.js"></script>
+    <link href="tintas.css" rel="stylesheet" />
   </head>
-  <body>
+  <body data-proof="camadas">
     <a class="skip" href="#conteudo">Ir para o conteúdo</a>
     <header class="wrap" id="topo">
       <a aria-label="Heuller, início" class="wordmark" href="index.html#topo">heuller<i>.</i></a>
@@ -86,7 +87,16 @@
                 id="ticks"
                 d="M-18 0H13M0 -18V13M308 0h30M320 -18V13M-18 320H13M0 307V338M308 320h30M320 307V338"
               />
+              <pattern id="plot" color="var(--blue)" width="24" height="24" patternUnits="userSpaceOnUse">
+                <circle cx="12" cy="12" r="1.55" fill="currentColor"/>
+              </pattern>
             </defs>
+            <g color="var(--blue)">
+              <path d="M0 0H600V536H0Z" fill="url(#plot)" opacity=".24"/>
+              <path d="M12 98v-86h86M502 524h86v-86" stroke="currentColor" opacity=".55"/>
+              <circle cx="588" cy="12" r="5" fill="#ff5b20"/>
+              <circle cx="12" cy="524" r="5" stroke="currentColor" stroke-width="1.5"/>
+            </g>
             <g stroke="currentColor" stroke-width="1" opacity=".48" stroke-dasharray="4 5">
               <path d="M44 119V420M556 119V420M300 4V530" />
             </g>
@@ -211,8 +221,12 @@
             </g>
           </svg>
           <figcaption>
-            <span>Fig. 02 — Camadas</span
-            ><button hidden class="again" aria-label="Repetir animação da gravura">
+            <a class="plate-link" href="gravuras.html#camadas" aria-label="Fig. 02 — Camadas, abrir no álbum de gravuras">
+              <span class="ink-sample" aria-hidden="true"></span>
+              Fig. 02 — Camadas
+              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg>
+            </a>
+            <button hidden class="again" aria-label="Repetir animação da gravura">
               <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
                 <path d="M4 10a8 8 0 1 1 1 7M4 3v7h7" />
               </svg>

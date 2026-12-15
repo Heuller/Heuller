@@ -1,3 +1,9 @@
+# heuller. · Provas de cor
+
+[Direção de arte transversal](ARTE-01.md) · [Plano em cinco etapas](PLANO-VISUAL.md) · [Prévia protegida](CONTEXT.md)
+
+Etapa 1 em avaliação na branch `preview/arte-transversal`. A exportação simples tem 44 arquivos e a completa, 47. O caderno de comparação é exclusivo da prévia. A produção permanece na R23.
+
 # heuller. · R25 Do estudo à conversa
 
 [Auditoria de navegação](AUDITORIA-R25.md) · [Prévias protegidas](CONTEXT.md) · [Produção R23](https://heuller.vercel.app/)

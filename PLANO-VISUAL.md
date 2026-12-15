@@ -8,6 +8,18 @@
 
 O [plano geral](ROADMAP.md) define o que construir. Este plano acompanha a qualidade visual e a experiência de cada entrega. A primeira rodada avaliou a R15. A R16 integrou a flor aprovada e a [auditoria da R17](AUDITORIA-R17.md) registra o percurso de Contato em prévia. Os experimentos abaixo são propostas para avaliação. Há um estudo isolado de [Floração](#floração-e-o-movimento-das-pétalas). A [publicação da R23](HANDOFF.md) reúne as intervenções aprovadas até Maracujá. Os cadernos de avaliação continuam restritos às prévias.
 
+## Refinamento visual em cinco etapas
+
+Heuller revisa cada prévia antes de começarmos a próxima etapa. A rodada parte da R25 e preserva a produção R23.
+
+1. **Direção de arte transversal** — [Provas de cor](ARTE-01.md) em avaliação. Comparar as oito aberturas e a passagem das gravuras ao álbum.
+2. **Tipografia editorial** — hierarquia, ritmo de leitura e quebras de linha.
+3. **Coreografia das animações** — sequência, pausas, interação e movimento reduzido.
+4. **Personalidade e originalidade** — rever escolhas genéricas e detalhes autorais.
+5. **Acabamento responsivo** — conferir enquadramentos, leitura e interação em diferentes telas.
+
+## Prévias anteriores
+
 **R25 · em avaliação.** [Do estudo à conversa](AUDITORIA-R25.md) liga a pergunta de cada estudo ao serviço correspondente. Observar se o leitor distingue conhecer o escopo de iniciar uma conversa e se reconhece a ilustração que sai do envelope. Heuller aprovou a correção do voo da mariposa na etapa anterior.
 
 **R24 · em avaliação.** [Noturno](AUDITORIA-R24.md) reúne a visita da mariposa e a passagem entre exposição e estudos. Na revisão com leitores, observar se descobrem a gravura sem instrução, se conseguem fechar o detalhe e se identificam a obra ao voltar. Repetir com movimento reduzido e em aparelho físico.
