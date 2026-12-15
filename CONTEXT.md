@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R18 · 05 · Revisão visual completa** — Branch preview/r18-visual · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-nx4jjvkr0-heullers-projects.vercel.app/caderno.html). Ver AUDITORIA-R18.md.
+**Atualização 2026-12-15 · R19 · Retomada dos estudos** — Branch preview/r19-estudos · produção R15 preservada · noindex mantido. R18 elogiada. Próxima etapa, comparar as páginas de Carlos e Jackeline.
 
 ## 1. Como retomar e manter esta memória
 
@@ -242,3 +242,8 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - Cinco rodadas de PLANO-VISUAL.md executadas em prévias, sem merge, publicação, alteração de noindex ou envio. O caderno da etapa 05 abre as comparações e dois vídeos. A raiz da mesma prévia mostra a candidata. Os 25 arquivos do portfólio foram separados dos materiais de revisão. AUDITORIA-R18.md, README e PLANO-VISUAL atualizados. O contexto estável acompanha a branch de trabalho.
 - Correções em site/index.html e style.css para texto ampliado, menu e rolagem com teclado. tools/visual.py verificou modo, foco, volta e refluxo. Sete páginas, 13 larguras, 37 destinos, dois temas, regras selecionadas do axe-core, ensaios sem JavaScript, sem fonte e sem SVG, diálogo e teclado. Houve cancelamentos intermitentes de transição em navegação automatizada rápida. A verificação final de percursos completos passou. Medianas de LCP inicial na candidata em laboratório local de 596, 532 e 536 ms para capa, Gabi e Contato. Sem estimativas de campo.
 - Próximo passo, revisão de Heuller da oferta da capa, do estudo B em Gabi e da volta pelo Índice. Não houve aceite da proposta nem ensaio com participantes. Manter Carlos e Jackeline como referência até decidir sobre Gabi. Continuam pendentes testes físicos, leitor de tela, zoom real, confirmação de contato autorizada e decisões separadas para produção e indexação.
+
+## 2026-12-15 · R19 · Retomada dos estudos
+
+- Heuller gostou da R18 e pediu a continuidade dos refinamentos visuais. Manter o estudo B de Gabi como referência e seguir PLANO-VISUAL.md em cinco etapas com prévias protegidas. Avaliar Carlos e Jackeline individualmente. Sem pedido de merge, publicação ou mudança de indexação.
+- Base 3b025475f5aa85e29fdf552f43c8abe970a8de3d. Os 25 arquivos da exportação local conferem com a candidata R18. Próxima ação, registrar a leitura das duas páginas em ambos os temas.
