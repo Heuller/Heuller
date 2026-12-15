@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R19 · 03 · Cartaz e pausa** — Branch preview/r19-estudos · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-ku4j7jjls-heullers-projects.vercel.app/caderno.html). Ver AUDITORIA-R19.md.
+**Atualização 2026-12-15 · R19 · 04 · Integração dos estudos** — Branch preview/r19-estudos · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-nv3j2m7xl-heullers-projects.vercel.app/caderno.html). Ver AUDITORIA-R19.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -265,3 +265,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - 30955c69179559f21b68c65c347be41bc0e431fb · dpl_35rPs54ZkMWHeN3pVPLtbXm8aUn3 · https://heuller-ku4j7jjls-heullers-projects.vercel.app/caderno.html · READY. Os 52 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
 - Comparador R18 e R19 em 390 e 1366 px e dois temas. Cartaz de Carlos com Anton e três bebidas, seleção de exemplos de serviço ou bebida. Jackeline com Instrument Serif e captura integral maior, seguida de arcos. Os estudos isolados ainda não são decisões aprovadas.
 - A seguir, integrar os estudos na candidata e validar dimensões, teclado, ampliação e movimento.
+
+## 2026-12-15 · R19 · 04 · Integração dos estudos
+
+- cc084e2ef5d970a058324ad8a00bd394f9cf4a8e · dpl_DKGcQJyptNqnQXCrYQS3Tia4qqyp · https://heuller-nv3j2m7xl-heullers-projects.vercel.app/caderno.html · READY. Os 36 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Integrados site/braghin.html, jackeline.html, estudos.css, tipografia local licenciada e animações em inside.js. tools/portable.py exporta 31 arquivos completos. tools/studies.py passou nos dois tamanhos, com e sem JavaScript e sem fontes no segundo cenário. Comparação de telas em 320, 390, 761 e 1366 px.
+- Próxima ação, reduzir a repetição de arcos em Jackeline, conferir o conjunto e registrar os movimentos e a avaliação de laboratório.
