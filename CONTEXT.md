@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · Prisma P2 · coreografia em avaliação** — Branch preview/prisma-p2 · produção R23 preservada · [exposição protegida](https://heuller-elmo4u8n8-heullers-projects.vercel.app/index.html#obra3) · [prova individual](https://heuller-elmo4u8n8-heullers-projects.vercel.app/prisma.html). Ver PRISMA-P2.md.
+**Atualização 2026-12-15 · Prisma P2.1 · Giroscópio em avaliação** — Branch preview/prisma-p21 · produção R23 preservada · [prévia](https://heuller-7ev7og0n3-heullers-projects.vercel.app/prisma.html). Ver PRISMA-P21.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -437,3 +437,9 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 
 - Heuller aprovou expressamente a opção 1 da P1.1 (Disco de decomposição) e autorizou P2. Matriz Espectro site/prisma.svg preservada byte a byte (blob 87049507ab8b29d5c0a9f868cdee6ab949c613fc); entrada como quarta obra na exposição, abertura provisória data-publishable=false, botão de replay. WAAPI: feixe, raios, expansão radial individual das 48 lâminas e sombras, classificação, repouso em 2980 ms. Sem rotação global, dependência nova ou simulação física. P3 editorial, P4 e P5 ainda pendentes.
 - Commit de código 7ae968857509b292e6df948db9c47fc2fb3ad263, branch preview/prisma-p2. Vercel dpl_BvX4cpLBNrHWYnxxZoDEJ2NJSo2W READY, target null, sem aliases, 63 arquivos, 55 da P1.1 preservados por UID, 3 alterados e 5 novos; nenhuma ausência. A matriz publicada na prévia tem o mesmo UID da candidata aprovada. Sem produção ou mudança de proteção. P1.1 CI 49654783108 sucesso. P0 CI 49652282410 cancelada na regressão visual, não homologada. P2 CI [49656564118](https://github.com/Heuller/Heuller/actions/runs/49656564118) in_progress/pendente na última consulta; validação visual e temporal não presumida. Próxima ação: avaliação P2, leitura de QA e correções se necessárias antes da P3.
+
+
+## 2026-12-15 · Prisma · P2.1 · Giroscópio
+
+- Heuller gostou da P2 radial e solicitou uma segunda forma de movimento mais giratória, com sensação de interface holográfica de Homem de Ferro. Criada alternativa Giroscópio, volta externa com sombra solidária, contra-rotação interna, calibração dos índices, núcleo fixo e registro das amostras. Duração máxima 3149 ms, WAAPI, sem loop ou dependências. A P2 radial permanece acessível na mesma página por segundo botão, na home via ?movimento=radial e na prévia anterior. A nova prévia inicia a exposição com Giroscópio; decisão definitiva pendente.
+- Commit eb8a037211547c10da20934d6b220f1202f3489b. Vercel dpl_8n6jycSsyJzdD9CAkeG33QbPeJXw READY, target null, sem aliases, 63 arquivos, 58 preservados por UID, cinco alterados (exposicao.js, prisma-motion.js, prisma-scene.js, prisma.css, prisma.html). Matriz SVG exatamente igual, produção intacta. P2 CI 49656564118 falhou em comparação de pixels após emular redução de movimento; não atribuir causa sem investigação. P2.1 CI [49657132431](https://github.com/Heuller/Heuller/actions/runs/49657132431) in_progress/pendente na última consulta; testa ambos os movimentos, estilos computados e DOM em repouso e cancelamento, quadros temporais e fallback sem JS. Não presumir homologação visual. Próxima ação: Heuller escolher movimento, verificar QA, corrigir pendências antes de P3.
