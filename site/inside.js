@@ -64,6 +64,17 @@ if ("IntersectionObserver" in window) {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         reveal.unobserve(entry.target);
+        if (entry.target.matches(".orange")) {
+          animate(entry.target.querySelector(".wheel"), [
+            { transform: "translate(48px, -8px) rotate(28deg)" },
+            { transform: "none" },
+          ], 1250);
+          animate(entry.target.querySelector(".blossom"), [
+            { transform: "scale(.42) rotate(-56deg)" },
+            { transform: "none" },
+          ], 1750);
+          continue;
+        }
         if (entry.target.closest(".decisions")) {
           const lines = entry.target.querySelectorAll("[pathLength]");
           lines.forEach((line, i) =>
@@ -87,7 +98,7 @@ if ("IntersectionObserver" in window) {
     { threshold: 0.45 },
   );
   document
-    .querySelectorAll(".study-mark svg,.discipline>svg,.decisions .aside>svg")
+    .querySelectorAll(".orange,.study-mark svg,.discipline>svg,.decisions .aside>svg")
     .forEach((el) => reveal.observe(el));
 }
 
