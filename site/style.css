@@ -1410,3 +1410,14 @@ a.live .icon,
   ::view-transition-image-pair(braghin) { animation-name: lift-coffee; }
   :root:has(.projects)::view-transition-image-pair(*.project-print) { animation-direction: reverse; }
 }
+
+/* P2: native named transition fallback for the new approved matrix. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(prisma) {
+    animation-duration: .79s;
+    animation-timing-function: cubic-bezier(.42,.02,.16,1);
+    z-index: 2;
+  }
+  ::view-transition-image-pair(prisma) { animation: lift-print .79s ease-in-out both; }
+  :root:has(.projects)::view-transition-image-pair(prisma) { animation-direction: reverse; }
+}

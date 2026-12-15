@@ -51,6 +51,9 @@ function play(cover) {
 
 // Cada obra registra a própria coreografia; sem registro, permanece estática.
 const projectMotions = {
+  espectro(svg, animate) {
+    if (typeof window.espectroMotion === "function") window.espectroMotion(svg, animate);
+  },
   gomo(svg, animate) {
     const groups = svg.querySelectorAll(":scope > g");
     if (!svg.querySelector("#slice") || !groups[0]) return;
@@ -132,6 +135,7 @@ covers.forEach((cover, i) => {
     if (
       event.pointerType === "mouse" &&
       visible.has(cover) &&
+      (cover.dataset.motion !== "espectro" || !gallery.classList.contains("stacked") || cover.classList.contains("current")) &&
       !animations.get(cover)?.some((a) => a.playState === "running")
     )
       play(cover);
@@ -148,7 +152,13 @@ function carryPrint(url) {
   }
 }
 window.addEventListener("pageswap", event => {
-  if (event.viewTransition) carryPrint(event.activation?.entry?.url);
+  if (event.viewTransition) {
+    const destination = event.activation?.entry?.url;
+    if (destination) for (const cover of covers) {
+      if (cover.dataset.motion === "espectro" && new URL(cover.href).pathname === new URL(destination).pathname) stop(cover);
+    }
+    carryPrint(destination);
+  }
 });
 window.addEventListener("pagereveal", event => {
   carryPrint(event.viewTransition && window.navigation?.activation?.from?.url);
