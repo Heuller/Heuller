@@ -62,12 +62,13 @@ with TemporaryDirectory() as tmp:
         extra = ""
         for n in (5, 6):
             slug = f"fixture-{n}"
-            extra += f'<article class="project" id="obra{n-1}"><a class="cover" tabindex="-1" href="{slug}.html" data-motion="static" data-transition="{slug}"><img src="{slug}.svg" width="800" height="600" alt=""></a><div class="story"><p class="folio"><span>0{n}</span> Teste</p><h3>Fixture {n}</h3><p class="story-text">Teste isolado</p><a class="study" href="{slug}.html">Ver projeto</a></div></article>'
+            extra += f'<article class="project" id="obra{n-1}"><a class="cover" tabindex="-1" href="{slug}.html" data-motion="static" data-transition="{slug}"><img src="{slug}.svg" width="800" height="600" alt=""></a><div class="story"><p class="folio"><span>0{n}</span> Teste</p><h3>Fixture {n}</h3><p class="story-text">Teste isolado</p><a class="study" href="{slug}.html" aria-label="Ver projeto Fixture {n}">Ver projeto <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div></article>'
             shutil.copyfile(after / "gabi.svg", after / f"{slug}.svg")
             (after / f"{slug}.html").write_text((after / "gabi.html").read_text().replace("view-transition-name: gabi", f"view-transition-name: {slug}"))
         assert marker in html
         (after / "index.html").write_text(html.replace(marker, extra + marker, 1))
         page = browser.new_page(viewport={"width": 1366, "height": 844})
+        page.set_default_timeout(8000)
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(second + "index.html#projetos")
