@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · R21 · 03 · Álbum de gravuras** — Branch preview/r21-entrelinhas · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-csg5r6r54-heullers-projects.vercel.app/gravuras.html#visita). Ver AUDITORIA-R21.md.
+**Atualização 2026-12-15 · R21 · 04 · Revisão artística integrada** — Branch preview/r21-entrelinhas · produção R15 preservada · noindex mantido. [Prévia protegida](https://heuller-ajtriey9s-heullers-projects.vercel.app/caderno.html). Ver AUDITORIA-R21.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -321,3 +321,10 @@ Acrescentar uma entrada por rodada relevante, sem apagar a cronologia acima.
 - da4c747563b49794d733ad4dd63f9af3f977b335 · dpl_D5M2QXmPWXEDgPcYvNtZCuDfnFtS · https://heuller-csg5r6r54-heullers-projects.vercel.app/gravuras.html#visita · READY. Os 41 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
 - Álbum com nove pranchas. Entradas pelos sete rodapés, fundo em papel claro ou noturno, navegação por teclado, toque e miniaturas. A versão sem JavaScript apresenta a sequência inteira. tools/prints.py regenera as quatro cópias de SVG.
 - Passaram tools/album.py e tools/check.py, 51 destinos. Segue revisão de transições, movimento e regressões nas oito páginas.
+
+## 2026-12-15 · R21 · 04 · Revisão artística integrada
+
+- 9534d7d97b2b8c83590c8e3e4f899fd023f4801c · dpl_35QKznD58hTkv7vRw1FZ3Cv9Hb32 · https://heuller-ajtriey9s-heullers-projects.vercel.app/caderno.html · READY. Os 44 arquivos conferem por SHA-256 via API. Resposta anônima 302. Inspeção no Chromium local.
+- Quarta etapa, traços de encerramento nos três estudos e edição impressa do álbum. Caderno com dois vídeos. Exportação completa de 41 arquivos. Os outros três são materiais da avaliação. Referência anterior em preview/r20-internas.
+- O alinhamento das capas agora respeita movimento reduzido mesmo ao rolar imediatamente. Dez repetições locais com a pilha desfeita. Oito páginas, 51 destinos e nove pranchas A4. A abertura das transições é declarada no início dos documentos. Detalhes e limites em AUDITORIA-R21.md.
+- Para retomar, conferir o conjunto com Heuller e validar em aparelho físico e leitor de tela. Sem alteração na produção R15, sem merge nem liberação de indexação. Não houve envio real.
