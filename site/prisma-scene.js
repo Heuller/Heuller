@@ -1,8 +1,7 @@
 (() => {
   const stage = document.querySelector("#espectro-stage");
   const replay = document.querySelector("#espectro-replay");
-  const radial = document.querySelector("#espectro-radial");
-  if (!stage || !replay || !radial || typeof window.espectroMotion !== "function" || typeof window.espectroGyro !== "function") return;
+  if (!stage || !replay || typeof window.espectroMotion !== "function" || typeof window.espectroGyro !== "function") return;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let running = [], loading = null;
   function stop() { for (const effect of running) effect.cancel(); running=[]; }
@@ -34,11 +33,10 @@
   async function configure() {
     ++generation;
     stop();
-    replay.hidden=radial.hidden=true;
-    if (!reduced.matches && await prepare() && !reduced.matches) replay.hidden=radial.hidden=false;
+    replay.hidden=true;
+    if (!reduced.matches && await prepare() && !reduced.matches) replay.hidden=false;
   }
   replay.addEventListener("click",()=>play(window.espectroGyro));
-  radial.addEventListener("click",()=>play(window.espectroMotion));
   reduced.addEventListener("change",configure);
   document.addEventListener("visibilitychange",()=>{if(document.hidden){++generation;stop()}});
   window.addEventListener("pagehide",()=>{++generation;stop()});

@@ -1,0 +1,7 @@
+# Prisma P3 — Identidade editorial / Atlas operacional
+
+Heuller aprovou expressamente Giroscópio P2.1. Base 9943a7892f6edcac47290cd9480000abe8f7ad57. CI P2.1 49657132431 sucesso, ambas as coreografias e cancelamento/estilos estáticos; não equivale a resolver comparação pixel anterior da P2 nem regressão geral P0 cancelada. Matriz e prisma-motion.js intactos; P3 só altera HTML/CSS/controlador do replay da página individual. O movimento radial permanece no código e na prévia P2.1 para comparação, mas a página editorial expõe apenas Giroscópio aprovado.
+
+Abertura em papel verde mineral, assinatura óptica, gravura original, ficha e leitura. Oito capítulos: contexto, atributos, atlas, composição, arquitetura, decisões, evidências, síntese. Gramática: linhas de registro, amostras, papel de arquivo, diagramas, contraste entre superfícies claras e prancha verde escura, tipografia DM e metadados monoespaçados. Ilustrações próprias em SVG/HTML; contexto de cor idêntica, lâminas sintéticas, estampa sintética, selo óptico. Nenhum dado pessoal, fotografia ou registro canônico privado foi exposto. Quantidade de referências/famílias da documentação Prisma 1.2 (164/12); amostras explicitamente ilustrativas. Referências metodológicas provenientes do skill laboratório-cromático; não alegar validação científica do sistema.
+
+P4 acrescentará interações didáticas (laboratório, fragmento de atlas e decisão multicritério); P5 conectará álbum, navegação comercial e envelope. Por isso main mantém data-publishable=false. Produção intocada. 
