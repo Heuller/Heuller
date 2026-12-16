@@ -1,3 +1,7 @@
+# heuller. — candidato RE6
+
+[Prévia RE5](https://heuller-rjlr0atsr-heullers-projects.vercel.app/) · [Auditoria RE6](RE6-AUDITORIA.md) · [Contexto](CONTEXT.md). RE5 validada no escopo laboratorial. RE6 sem alterações no site; publicação depende de aceite explícito. Histórico abaixo.
+
 # heuller. · Provas de cor
 
 [Direção de arte transversal](ARTE-01.md) · [Plano em cinco etapas](PLANO-VISUAL.md) · [Prévia protegida](CONTEXT.md)

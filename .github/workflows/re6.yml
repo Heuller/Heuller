@@ -1,0 +1,42 @@
+name: RE6 integrated release audit
+on:
+  push:
+    branches: ['preview/re6-audit']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated QA tools
+        run: |
+          python -m pip install playwright pillow
+          python -m playwright install --with-deps chromium webkit
+          npm install --prefix "$RUNNER_TEMP/re6-node" --ignore-scripts --no-audit --no-fund axe-core@4.10.3 lighthouse@12.8.2
+      - name: Integrated audit
+        env:
+          RE6_NODE: ${{ runner.temp }}/re6-node
+        run: |
+          mkdir -p re6-evidence
+          python --version > re6-evidence/environment.txt
+          python -m pip freeze >> re6-evidence/environment.txt
+          node --version >> re6-evidence/environment.txt
+          npm ls --prefix "$RE6_NODE" --depth=0 >> re6-evidence/environment.txt
+          python tools/re6.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: re6-audit
+          path: re6-evidence/
+          if-no-files-found: warn

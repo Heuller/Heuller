@@ -1,0 +1,6 @@
+# RE6 — Auditoria de homologação
+
+
+## RE6 — Auditoria integrada (início)
+
+Heuller autorizou prosseguir. RE5 CI 49920501370 completed/success; log 153857525595 confirma FPB, Prisma, três casos e integração. Artefato 17055755797 baixado; geometry.json: mobile 390 claro Prisma 6137 px (−23,1% de 7978), FPB 4703 px (−15,1% de 5540). Inspecionadas folha de contato das sete páginas revisadas e primeiras dobras Prisma/FPB claro; identidade preservada nas regiões observadas. RE6 é auditoria, sem mudanças em site/ nem redeploy. Base cc019bf1f2b49727c7c8c17c40a5141304d80700 e prévia RE5 dpl_8WXu7Dj1dL2sxLtrWYvU4hghZgkt. Produção e política noindex preservadas. Auditoria ampliada: 12 rotas, Chromium nove larguras e WebKit duas, temas claro/escuro, menu por teclado, contato com fixture sintética e entrega interceptada (sem envio), álbum/lupa, sem JS, axe WCAG, Lighthouse (3 mobile/1 desktop para home, FPB, Prisma, mediana). Exportação local sem mídia autorizada, sem dados reais; ausência de verificação HTTP direta ou dispositivo físico. Evidências novas e resultados pendentes. Não declarar conformidade WCAG nem métricas de campo. Após resultados, corrigir defeitos comprovados e solicitar aceite explícito de publicação. Sem troca de domínio/alias.
