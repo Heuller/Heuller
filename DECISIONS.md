@@ -76,3 +76,7 @@ Usuário solicitou acabamento premium dos instrumentos. Proposta editorial unifi
 
 ## FPB P4.2
 Quatro capturas do usuário motivaram correção óptica e de densidade. Não avançar para P5 antes de aceite.
+
+
+## RE1 — 16/12/2026
+Heuller aprovou reorientar estudos para apresentar projetos, contribuição e competências a recrutadores, contratantes e clientes; preservar arte e tornar demonstrações avançadas opcionais. RE1 documentação, sem mudanças em produção. Parâmetros e composições RE2 propostos, não homologados.

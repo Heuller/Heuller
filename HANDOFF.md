@@ -81,3 +81,7 @@ Prévia https://heuller-63tmirepa-heullers-projects.vercel.app/ (dpl_ENQk6q5LGtj
 
 ## Handoff P6.1
 Produção dpl_71czBZtZnC1QLb3kQNrMKUQWedid READY; reversão R23 dpl_834cbMKBwSt9w6GArdknctJHepe3. Ver CONTEXT.md, PRISMA-P6.md e manifesto atualizado. Não publicar novas mudanças ou liberar indexação sem autorização.
+
+
+## RE1 — mudança de direção
+Base FPB P4.2, CI 49769302033 success sem homologação visual/editorial. Contrato e diagnóstico na branch preview/re1-editorial; RE2 será primeira implementação. Preservar implantação P4.2 e produção P6.1, sem novo deploy nesta etapa.

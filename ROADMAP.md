@@ -113,3 +113,7 @@ A consolidada. Lentes, crítica documental, arquivo didático. P5 integração a
 
 ## FPB P4.1
 Refinamento visual e funcional dos instrumentos antes de P5. Comparar prévia mobile, desktop e estado de consulta.
+
+
+## Frente RE — reorientação editorial transversal (vigente)
+RE1 contrato/diagnóstico concluídos; RE2 FPB piloto com três composições; RE3 homologação centrada em compreensão e evidência; RE4 revisão dos quatro casos anteriores; RE5 costura do ecossistema; RE6 QA e aceite explícito. Suspender P5/P6 FPB até RE3. Ver RE1-CONTRATO-EDITORIAL.md e RE1-DIAGNOSTICO-PILOTO.md. Não confundir aprovação estratégica com publicação.

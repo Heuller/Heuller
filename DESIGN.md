@@ -91,3 +91,7 @@ Proposta de acabamento: roseta gravada, registro de fontes ilustrado e índice d
 
 # FPB P4.2
 Zonas de texto separadas em diagramas, numerais indivisíveis, ficha compacta. Teste geométrico obrigatório para rótulos novos e numerais, além de capturas de estados expandidos. Ver FPB-P42.md.
+
+
+# RE1 — contrato editorial transversal
+Identidade, gravuras e coreografias aprovadas preservadas; subordinar complexidade do conteúdo e da interação à clareza da contribuição autoral. Três níveis de leitura, evidência antes de experimento, aprofundamento opcional, sem template visual único. Ver RE1-CONTRATO-EDITORIAL.md.

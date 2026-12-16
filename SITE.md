@@ -8,3 +8,7 @@ Candidata Prisma: quatro estudos e onze gravuras; laboratório didático dentro 
 
 ## Estado publicado — 15/12/2026
 https://heuller.vercel.app/ · nove páginas, quatro estudos, onze gravuras. P6.1 publicada, dpl_71czBZtZnC1QLb3kQNrMKUQWedid.
+
+
+## RE1 — arquitetura proposta
+Estudos profissionais concisos e aprofundamentos opcionais. Primeiro piloto FPB; laboratório ainda não é rota publicada. Revisão transversal e integração somente após aceite da proposta. Produção mantém estado anterior.

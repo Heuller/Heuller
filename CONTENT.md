@@ -44,3 +44,7 @@ Pesquisa histórica e livro autoral em desenvolvimento. Capa e descrição forne
 
 ## FPB P3
 Página editorial autoral em desenvolvimento. Sem divulgação de manuscrito ou acervo privado; mockup não definitivo; texto em primeira pessoa sujeito a aprovação. Gravura Mesa brasileira (Partilha) aprovada por Heuller.
+
+
+## RE1 — contrato transversal
+Adotar seis funções (identificação, desafio, construção, evidência, competências, desdobramentos) e três níveis de leitura. FPB/Prisma: demonstrações complementares, não requisito para compreender contribuição. Provas reais e aplicações potenciais diferenciadas, textos autorais sujeitos a aprovação. Ver RE1-CONTRATO-EDITORIAL.md.
