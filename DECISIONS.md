@@ -60,3 +60,7 @@ Heuller aprovou J e autorizou P3. Padrão A provisório, três aberturas para es
 
 ## FPB P3.1
 B Prancha escolhida; A/B/C do método para avaliação. Sem publicação.
+
+
+## FPB P3.2
+C O que fica em aberto aprovada; A/B/C narrativa autoral em avaliação. Produção preservada.

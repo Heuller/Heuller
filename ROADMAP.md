@@ -101,3 +101,7 @@ J Mesa brasileira escolhida, oito capítulos, três aberturas. P3.1/P3.2 refinam
 
 ## FPB P3.1
 Fixar B Prancha; avaliar três ilustrações do método. P3.2 autoria após aceite.
+
+
+## FPB P3.2
+C fixada, três narrativas de autoria. P4 depois da seleção.

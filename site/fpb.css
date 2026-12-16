@@ -83,3 +83,20 @@
 .case-fpb .fpb-method-replay{min-height:44px;margin-top:.75rem;color:var(--fpb-wine-ink);border-bottom:1px solid currentColor}
 .case-fpb .fpb-method-proof [hidden]{display:none!important}
 @media print{.case-fpb .fpb-method-controls,.case-fpb .fpb-method-replay{display:none!important}}
+
+.case-fpb .fpb-author-controls{border:1px solid var(--fpb-rule);padding:1rem;margin-bottom:2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem}
+.case-fpb .fpb-author-controls p{font:600 13px/1.5 monospace!important;color:var(--fpb-muted);text-transform:uppercase}
+.case-fpb .fpb-author-controls div{display:flex;gap:6px;flex-wrap:wrap}
+.case-fpb .fpb-author-controls button{min-height:44px;padding:.6rem .9rem;border:1px solid var(--fpb-rule);color:var(--fpb-wine-ink);font-size:14px}
+.case-fpb .fpb-author-controls button[aria-pressed=true]{background:#773c38;color:#fff3d1;border-color:#773c38}
+.case-fpb .fpb-author-controls[hidden],.case-fpb .fpb-author-option[hidden]{display:none!important}
+.case-fpb .fpb-author-evidence{border-top:1px solid var(--fpb-rule)}
+.case-fpb .fpb-author-evidence article{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:1rem;padding:1.5rem 0;border-bottom:1px solid var(--fpb-rule)}
+.case-fpb .fpb-author-num{font:500 14px/1.5 monospace;color:var(--fpb-wine-ink)}
+.case-fpb .fpb-author-evidence p{margin-top:.6rem}
+.case-fpb .fpb-author-transfer{margin-top:1.2rem;background:var(--fpb-sheet);padding:1rem;font-size:clamp(15px,1.25vw,19px);line-height:1.45}
+.case-fpb .fpb-author-transfer span{display:block;font:600 11px/1.5 monospace;text-transform:uppercase;color:var(--fpb-wine-ink);margin-bottom:.45rem;letter-spacing:.06em}
+.case-fpb .fpb-author-ai{border-top:1px solid var(--fpb-rule);padding-top:1.4rem}
+.case-fpb .fpb-author-note{font-size:14px!important;color:var(--fpb-muted);margin-top:2rem}
+@media(max-width:420px){.case-fpb .fpb-author-evidence article{grid-template-columns:2rem minmax(0,1fr);gap:.65rem}.case-fpb .fpb-author-controls button{flex:1 1 auto}}
+@media print{.case-fpb .fpb-author-controls{display:none!important}}
