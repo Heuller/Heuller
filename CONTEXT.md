@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**RE3 · C escolhida e consolidada, QA e prévia pendentes** — Branch preview/re3-fpb · P4.2 preservada como baseline experimental · produção Prisma P6.1 preservada. Ver RE1-CONTRATO-EDITORIAL.md e RE1-DIAGNOSTICO-PILOTO.md.
+**RE3 · C escolhida e consolidada, prévia READY, QA pendente** — Branch preview/re3-fpb · P4.2 preservada como baseline experimental · produção Prisma P6.1 preservada. Ver RE1-CONTRATO-EDITORIAL.md e RE1-DIAGNOSTICO-PILOTO.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -581,3 +581,5 @@ Heuller relatou não perceber diferença entre as três propostas no celular; ne
 ## RE3 — Consolidação da C (início)
 
 Heuller informou que gostou bastante da alternativa C da RE2.1; interpretada como escolha da direção visual para consolidar em prévia, não como aceite integral do conteúdo ou autorização de publicação. CI RE2.1 49781019603 completed/success; artefato 16989647118 listado, ainda não inspecionado. A composição C passa a ser fpb.html; retirado apenas o seletor provisório e ajustados numerais 01 evidência, 02 desafio, 03 construção, 04 autoria, 05 desdobramentos. Exportação deixa de incluir B/C alternativas, preservadas no Git e na prévia RE2.1; laboratório permanece. Sem mudança de arte, texto essencial, coreografias, CSS, home (exceto registro técnico) ou produção. Nova branch preview/re3-fpb, base 735f9dddb00cb6de288764659a532955ff2625c6. Validação RE3 em curso; compreensão por leitores externos, capturas e aceite final pendentes. RE4 não iniciado.
+
+- RE3 início: commit d236fa67d95334d3b3952f97621d881cd132a50f, Vercel dpl_5LnujhxAcoVQA9GPjCL8EqcrhrzF READY, target null, sem aliases. [FPB C consolidada](https://heuller-d376bo3va-heullers-projects.vercel.app/fpb.html). 96 arquivos, 94 idênticos por UID, 2 modificados (fpb.html e registro de index.html), 2 alternativas excluídas exclusivamente do pacote candidato, histórico preservado. CI [49782015771](https://github.com/Heuller/Heuller/actions/runs/49782015771) in_progress. Produção dpl_71czBZtZnC1QLb3kQNrMKUQWedid READY com aliases preservados. Não verificados HTTP e capturas; próximo checkpoint verificar CI e leitura profissional, antes de RE4.
