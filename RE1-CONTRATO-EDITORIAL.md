@@ -33,3 +33,7 @@ Teste de compreensão com a página inicial e a leitura executiva, sem laborató
 
 ## Roteiro
 RE1 contrato + diagnóstico e piloto planejado (este commit, sem site/deploy). RE2 FPB piloto: três composições reais, mesmo conteúdo essencial, laboratório isolado e sem entrada obrigatória; preview protegida. RE3 validar clareza/arte/funcionalidade com proprietário, corrigir antes de avançar. RE4 aplicar criticamente aos quatro estudos anteriores, sem redesign indiscriminado; Prisma prioridade de simplificação, manter demais se já cumprem contrato. RE5 costura home, álbum, ciclo, serviços, Sobre, contato, exportação, âncoras e compatibilidade de links; não adicionar link inexistente. RE6 regressão e QA final, aprovação explícita antes de publicar/indexar. Cada mudança relevante em prévia, três opções quando há decisão criativa real, no máximo cinco perguntas se necessário, atualizar CONTEXT e verificar evidência.
+
+
+## Refinamento aprovado em RE4.4
+Gabriela, Carlos e Jackeline são referência de extensão, completude e equilíbrio editorial segundo Heuller. Priorizar essa densidade e evitar seções redundantes nos demais estudos, sem sacrificar evidências, limites, identidade ou movimentos aprovados. Alturas e palavras servem como diagnóstico, não quota rígida.

@@ -58,7 +58,7 @@ with TemporaryDirectory() as d:
                         assert page.locator("main > section:first-child").get_attribute("id")=="abertura"
                         assert page.locator(".prisma-chapter").first.get_attribute("aria-labelledby")=="composicao"
                         assert page.locator(".r42-compare").count()==0
-                        assert page.locator(".prisma-chapter p.prisma-index").all_text_contents()==["01 / Como a informação vira decisão","02 / O desafio","03 / O que construí","04 / Arquitetura e decisões","05 / Autoria e competências","06 / Estado e limites"]
+                        assert page.locator(".prisma-chapter p.prisma-index").all_text_contents()==["01 / Como a informação vira decisão","02 / O que construí","03 / Arquitetura e decisões","04 / Autoria e competências"]
                         for fg in colors["fg"]:
                             assert contrast(rgb(fg),bg)>=4.5,(route,dark,fg,bg)
                         im=Image.open(BytesIO(hero.screenshot())).convert("RGB")

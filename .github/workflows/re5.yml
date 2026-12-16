@@ -1,0 +1,35 @@
+name: RE5 portfolio integration
+on:
+  push:
+    branches: ['preview/re5-integration']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright pillow
+          python -m playwright install --with-deps chromium
+          python tools/fpb_re3.py
+          python tools/prisma_re43.py
+          python tools/cases_re44.py
+          python tools/re5.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: re5-screens
+          path: |
+            re5-evidence/
+            re44-evidence/
+            re43-evidence/
+            re3-evidence/
+          if-no-files-found: warn

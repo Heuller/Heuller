@@ -1,0 +1,6 @@
+# RE5 — integração narrativa
+
+
+## RE5 — Integração e concisão
+
+Heuller aprovou expressamente os três estudos RE4.4 e declarou que são referência ideal de completude, dimensão e equilíbrio; pediu aplicar o mesmo critério aos demais e prosseguir. CI 49918798739 completed/success; log confirma três suítes aprovadas; artefato 17055256667 baixado e folha comparativa mobile 390px inspecionada. Altura da exportação sem mídia: Gabi 4475, Carlos 4615, Jackeline 4538; FPB 5540, Prisma 7978. São medidas da captura laboratorial, não métricas de uso nem altura real com mídia autorizada. Regra: três casos ficam intocados; manter B/C, desenhos, coreografias e laboratórios. FPB: condensar prosa e espaçamento sem mudar ordem. Prisma: juntar desafio à leitura da camisa, limites à autoria, condensar prosa e eliminar repetição estática da gravura no fechamento (a original animada permanece no hero). Todos SVGs inline idênticos; âncoras preservadas. Nova proposta de ritmo para avaliação, sem homologaçao implícita. Home: contribuição autoral e natureza dos projetos mais claras. Sobre e Serviços: conexão com FPB. Álbum: 12ª gravura Partilha com retorno ao estudo e navegação existente. Contato e três estudos não alterados; produção intocada. QA anterior passou; novas capturas e testes de integração e regressão ainda pendentes. Base 4ce78cae0dee2c2b7c486c1cf4bdb728014ec699.

@@ -288,3 +288,12 @@ body.case-prisma[data-proof] main.r42 > section.r42-hero:first-child::before{con
 .case-prisma .r42[data-composition=c] .re4-competences div{grid-template-columns:1fr;gap:.35rem}
 }
 @media(max-width:360px){.case-prisma .r42-compare a{font-size:.73rem}}
+
+/* RE5 — studio, compact narrative; no change to artwork, scan or hero paint. */
+.case-prisma .r42[data-composition=b] .prisma-chapter{padding-block:clamp(2rem,4.5vw,4.5rem)}
+.case-prisma .r42[data-composition=b] .prisma-closing{display:block;padding-block:clamp(1.8rem,4vw,4rem)}
+.case-prisma .r42[data-composition=b] .prisma-closing h2{max-width:22ch;font-size:clamp(2rem,4vw,4rem)}
+.case-prisma .r42[data-composition=b] .re4-flow li{padding-block:.8rem}
+.case-prisma .r42[data-composition=b] .re4-competences{margin-top:1.6rem;gap:1rem}
+.case-prisma .r42[data-composition=b] .re5-limits{border-top:1px solid var(--author-line);margin-top:1.2rem;padding-top:1rem;max-width:65ch}
+.case-prisma .r42[data-composition=b] .re5-limits h3{font-size:clamp(1.2rem,2vw,1.6rem);margin-bottom:.5rem}
