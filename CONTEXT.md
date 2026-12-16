@@ -622,3 +622,5 @@ Heuller escolheu expressamente B (Estúdio de análise) e autorizou prosseguir c
 ## RE4.3 — Auditoria, correção do seletor
 
 CI 49911227714 completed/failure. Log do job 153824684650 confirma FPB RE3.1 passed, seguido de AssertionError na linha 61 de prisma_re43.py: seletor .prisma-chapter .prisma-index inclui span FIG. 03 da legenda da camisa além dos seis p de capítulos (confirmado no HTML). Restringido seletor a p.prisma-index; mantida a asserção integral dos seis títulos. Não é evidência de defeito visual nem de aprovação do Prisma; restantes testes não concluídos. Sem alteração de HTML/CSS/JS ou implantação. Nova CI necessária, inspeção visual/temporal pendente; produção preservada.
+
+- Correção exclusiva de QA no commit fa6b6aaa21f960bf5ad1aa8fea5de3c99c0f777b; nova execução 49911815803 (in_progress/pendente) undefined. Prévia RE4.3 anterior permanece válida como candidata, sem redeploy de arquivos do site. Não avançar até resultado e inspeção.
