@@ -64,3 +64,7 @@ B Prancha escolhida; A/B/C do método para avaliação. Sem publicação.
 
 ## FPB P3.2
 C O que fica em aberto aprovada; A/B/C narrativa autoral em avaliação. Produção preservada.
+
+
+## FPB P4
+A Ofício aprovada; três instrumentos didáticos em avaliação. Sem publicar corpus ou produção.

@@ -105,3 +105,7 @@ Fixar B Prancha; avaliar três ilustrações do método. P3.2 autoria após acei
 
 ## FPB P3.2
 C fixada, três narrativas de autoria. P4 depois da seleção.
+
+
+## FPB P4
+A consolidada. Lentes, crítica documental, arquivo didático. P5 integração após aceite.
