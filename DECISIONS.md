@@ -56,3 +56,7 @@ Heuller pediu mapa formado por gráficos e início P0. Propostas reversíveis: g
 
 ## FPB P3
 Heuller aprovou J e autorizou P3. Padrão A provisório, três aberturas para escolha. Não incluir gravura no álbum antes de P5; produção preservada.
+
+
+## FPB P3.1
+B Prancha escolhida; A/B/C do método para avaliação. Sem publicação.

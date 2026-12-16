@@ -97,3 +97,7 @@ Cartografia viva / Trama (proposta). Novo projeto autoral em desenvolvimento; pr
 
 ## FPB P3 — página editorial em avaliação
 J Mesa brasileira escolhida, oito capítulos, três aberturas. P3.1/P3.2 refinamento após escolha; P4 instrumentos, P5 integração geral, P6 QA/publicação.
+
+
+## FPB P3.1
+Fixar B Prancha; avaliar três ilustrações do método. P3.2 autoria após aceite.
