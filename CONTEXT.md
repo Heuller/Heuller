@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**RE2 · piloto editorial FPB implementado, QA e prévia pendentes** — Branch preview/re2-fpb · P4.2 preservada como baseline experimental · produção Prisma P6.1 preservada. Ver RE1-CONTRATO-EDITORIAL.md e RE1-DIAGNOSTICO-PILOTO.md.
+**RE2 · piloto editorial FPB implementado, prévia READY, QA pendente** — Branch preview/re2-fpb · P4.2 preservada como baseline experimental · produção Prisma P6.1 preservada. Ver RE1-CONTRATO-EDITORIAL.md e RE1-DIAGNOSTICO-PILOTO.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -565,3 +565,5 @@ CI 49662980631 concluída: cinco jobs de percurso aprovados (P0, P3.1, P3.2, P4,
 ## 2026-12-16 · RE2 — Piloto FPB
 
 - Heuller autorizou iniciar R2 (RE2 no roteiro). Recuperados contexto, contrato e diagnóstico RE1, base e2a5495026b107e36984bf53a18649d494b2a0dc. Implementadas três composições estáticas e laboratório separado, mantendo arte e método aprovados e redação condensada em avaliação. Home apenas registro dos ativos. A padrão provisória. QA remoto configurado, sem afirmar execução ou inspeção. Produção não alterada. Ver RE2-FPB.md. Próximo: prévia protegida, CI e escolha A/B/C antes de RE3.
+
+- Implementação [8fc157b6529fafadf606d10fe6f2de44e064f44e](https://github.com/Heuller/Heuller/commit/8fc157b6529fafadf606d10fe6f2de44e064f44e); Vercel dpl_ApFkpEE9G6vW812D3L3UMc8EYFnL READY, target null e sem aliases. [Prévia A](https://heuller-mnr6ht9ra-heullers-projects.vercel.app/fpb.html), [B](https://heuller-mnr6ht9ra-heullers-projects.vercel.app/fpb-dossie.html), [C](https://heuller-mnr6ht9ra-heullers-projects.vercel.app/fpb-ensaio.html), [laboratório](https://heuller-mnr6ht9ra-heullers-projects.vercel.app/fpb-laboratorio.html). 98 arquivos: 0 idênticos por UID, 0 modificados, 98 novos, 94 removidos. CI [49779262769](https://github.com/Heuller/Heuller/actions/runs/49779262769) in_progress na consulta. Estado do host não comprova renderização ou proteção HTTP verificada nesta rodada. Produção dpl_71czBZtZnC1QLb3kQNrMKUQWedid READY com aliases originais confirmados. Sem inspeção de capturas; escolha pendente. Próximo: verificar o CI do commit de implementação, revisar capturas e corrigir achados; RE3 após escolha.
