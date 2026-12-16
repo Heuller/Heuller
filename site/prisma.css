@@ -225,7 +225,7 @@
 .case-prisma .r42-compare div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
 .case-prisma .r42-compare a{display:flex;align-items:center;min-height:44px;font-size:.8rem;line-height:1.25;text-decoration:underline;text-underline-offset:.3em}
 .case-prisma .r42-compare a[aria-current=page]{font-weight:700;text-decoration-thickness:3px}
-.case-prisma .r42-hero{position:relative;isolation:isolate;padding-block:clamp(2rem,5vw,5rem);color:var(--r42-ink);--prisma-muted:var(--r42-muted);--prisma-rule:var(--r42-rule);--ink:var(--r42-ink);--muted:var(--r42-muted);--blue:var(--r42-ink)}
+.case-prisma .r42-hero{position:relative;isolation:isolate;padding-block:clamp(2rem,5vw,5rem);color:var(--r42-ink);--prisma-muted:var(--r42-muted);--prisma-rule:var(--r42-rule);--ink:var(--r42-ink);--title:var(--r42-ink);--muted:var(--r42-muted);--blue:var(--r42-ink)}
 .case-prisma .r42-hero::before{content:none;background:none;box-shadow:none}
 body.case-prisma[data-proof] main.r42 > section.r42-hero:first-child::before{content:none;background:none;box-shadow:none}
 .case-prisma .r42-index{display:flex;justify-content:space-between;align-items:center;gap:.6rem;border-bottom:1px solid var(--r42-rule);padding-bottom:.75rem;font:600 .72rem/1.45 monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--r42-muted)}
