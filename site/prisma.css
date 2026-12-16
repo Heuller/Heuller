@@ -190,3 +190,28 @@
 .case-prisma .prisma-system a:focus-visible,.case-prisma .author-example a:focus-visible {outline-color:#ffcc19}
 .case-prisma .prisma-replay,.case-prisma .spec-replay,.case-prisma .exp-reset {min-height:44px}
 .case-prisma .atlas-lamina>span {font-size:clamp(10px,.75vw,12px)}
+
+/* RE4 — professional study, preserve the original sheet and Espectro. */
+.case-prisma .re4-prisma .prisma-role{max-width:45ch;margin-top:1rem;line-height:1.5}
+.case-prisma .re4-prisma .prisma-chapter{padding-block:clamp(2.75rem,6vw,6.5rem)}
+.case-prisma .re4-prisma .prisma-chapter h2{font-size:clamp(2.35rem,5vw,5rem);max-width:18ch;overflow-wrap:normal}
+.case-prisma .re4-prisma .prisma-opening .case-links{margin-top:1.3rem}
+.case-prisma .re4-flow{list-style:none;padding:0;margin:0;max-width:72ch}
+.case-prisma .re4-flow li{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:1rem;border-top:1px solid #9bc5a9;padding-block:1.2rem}
+.case-prisma .re4-flow li>span{color:#ffcc19;font:600 1rem/1.4 monospace}
+.case-prisma .re4-flow h3{font-size:clamp(1.3rem,2.5vw,2.25rem);line-height:1.15;margin:0 0 .5rem}
+.case-prisma .re4-flow p{margin:0;color:#edf5e5}
+.case-prisma .re4-system .author-link{color:#edf5e5}
+.case-prisma .re4-competences{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin-top:2.5rem}
+.case-prisma .re4-competences div{border-top:1px solid var(--author-line);padding-top:1rem;min-width:0}
+.case-prisma .re4-competences dt{font-weight:650;font-size:clamp(1.05rem,1.8vw,1.4rem)}
+.case-prisma .re4-competences dd{margin:.65rem 0 0;line-height:1.55}
+.case-prisma .re4-lab-opening{padding-block:clamp(2rem,5vw,4rem)}
+.case-prisma .re4-lab-opening h1{font-size:clamp(3rem,7vw,7rem);line-height:1}
+.case-prisma .re4-lab-return{padding-block:3rem}
+@media(max-width:760px){
+.case-prisma .re4-prisma .prisma-chapter h2{font-size:clamp(2.25rem,9vw,4rem)}
+.case-prisma .re4-prisma .prisma-split{gap:1.5rem}
+.case-prisma .re4-competences{grid-template-columns:1fr;gap:1rem}
+.case-prisma .re4-flow li{grid-template-columns:2rem minmax(0,1fr);gap:.8rem}
+}

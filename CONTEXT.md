@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**RE3.1 · correção de contraste implementada, prévia READY, QA pendente** — Branch preview/re3-fpb · P4.2 preservada como baseline experimental · produção Prisma P6.1 preservada. Ver RE1-CONTRATO-EDITORIAL.md e RE1-DIAGNOSTICO-PILOTO.md.
+**RE4.1 · Prisma profissional implementado, QA e prévia pendentes** — Branch preview/re4-prisma · P4.2 preservada como baseline experimental · produção Prisma P6.1 preservada. Ver RE1-CONTRATO-EDITORIAL.md e RE1-DIAGNOSTICO-PILOTO.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -590,3 +590,9 @@ Heuller informou que gostou bastante da alternativa C da RE2.1; interpretada com
 Heuller enviou captura mobile da C consolidada: fundo claro e texto creme quase ilegível. Causa demonstrada na cascata: tintas.css aplica pseudo-elemento ::before com papel e sombra a body[data-proof] main > section:first-child. Retirada do seletor de comparação na RE3 tornou a abertura primeira filha e ativou a camada que cobre sua cor vinho. RE3 CI 49782015771 completed/success, mas não verificava pintura nem contraste. Correção restrita à abertura C canônica em fpb-re2.css: suprimir pseudo-elemento compartilhado, manter fundo vinho próprio, cabeçalho e outros estudos inalterados. Acrescentado teste com CSS computado, contraste >= 4,5:1 de textos da abertura, amostragem de pixels renderizados (Pillow), seis larguras, temas e sem JS. Não alterar arte, redação, movimento ou produção. QA e prévia pendentes.
 
 - RE3.1 código 356cca2ca48d00d549481ca6433ba2c3cd15fa63, Vercel dpl_H6QSuGfX8XsNh3PTaKqDvrjW9NJ6 READY, target null, sem aliases. [Prévia corrigida](https://heuller-3u6woafd2-heullers-projects.vercel.app/fpb.html). Dos 96 arquivos do pacote, 95 idênticos por UID, apenas fpb-re2.css modificado, zero removidos. CI [49782420398](https://github.com/Heuller/Heuller/actions/runs/49782420398) in_progress. Produção dpl_71czBZtZnC1QLb3kQNrMKUQWedid READY com aliases originais. Correção implementada, ainda sem inspeção de captura ou verificação HTTP direta; não declarar regressão resolvida visualmente antes do teste e avaliação. RE4 suspensa até validar contraste.
+
+
+## 2026-12-16 · RE4.1 — Prisma
+
+# RE4.1 — Prisma: estudo profissional
+16/12/2026. Base 77a6d5a67b5c32e8c3f0f4b9bde80c305974e638. Heuller autorizou continuar com atenção às regressões. RE3.1: CI 49782420398 falhou na asserção RGB apesar do valor computado registrado corresponder; não atribuir causa sem prova. CI posterior 49800350646, SHA base, completed/success, log confirma matriz e pixels; artefato 16999103285 baixado e capturas 390 px claro/escuro inspecionadas, vinho e texto legível. Aprovação para seguir não autoriza publicação. RE4.1 é proposta editorial com identidade original preservada, não redesign. Abertura original, Espectro/Giroscópio, prancha botânica e varredura, Inventário e números da base documentada 1.2 preservados. Prosa condensada, papel profissional explícito, demonstrações e referências em prisma-laboratorio.html, links para âncoras antigas, estado experimental e limites explícitos. Não introduzir dado pessoal, diagnóstico, validação, métrica de resultado ou novos serviços. O laboratório mantém os três demonstradores originais. FPB intocado. Gabi/Carlos/Jackeline aguardam avaliação crítica na RE4.2. Testes de cor pintada, contraste, links, navegação, laboratório e regressão FPB configurados; execução pendente.
