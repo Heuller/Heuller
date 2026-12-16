@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**RE2.1 · alternativas mobile-first implementadas, prévia READY, QA pendente** — Branch preview/re2-fpb · P4.2 preservada como baseline experimental · produção Prisma P6.1 preservada. Ver RE1-CONTRATO-EDITORIAL.md e RE1-DIAGNOSTICO-PILOTO.md.
+**RE3 · C escolhida e consolidada, QA e prévia pendentes** — Branch preview/re3-fpb · P4.2 preservada como baseline experimental · produção Prisma P6.1 preservada. Ver RE1-CONTRATO-EDITORIAL.md e RE1-DIAGNOSTICO-PILOTO.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -576,3 +576,8 @@ CI 49662980631 concluída: cinco jobs de percurso aprovados (P0, P3.1, P3.2, P4,
 Heuller relatou não perceber diferença entre as três propostas no celular; nenhuma escolhida. Causa identificada no CSS: breakpoint 760 unificava as colunas e títulos; A/C tinham abertura idêntica. RE2.1: A composição de revista com título serifado monumental, texto de abertura e prancha; B ficha/dossiê de autoria, tipografia sem serifa, papel e tabela de competências, autoria antes do desafio; C abertura vinho de exposição, gravura antecipada e evidência de método como primeira seção. Mesmo núcleo factual, gravura, coreografia, figura C, laboratório, links; nenhum novo ativo ou publicação. Teste RE2 49779262769 falhou após matriz visual por seletor ambíguo de trabalho (botão e duas fichas); seletor corrigido e captura de primeira dobra, verificação de ordem de seção adicionadas. Não equivalem a avaliação visual. RE3 segue bloqueado até escolha.
 
 - RE2.1 código bcdb6f2c65e3549702d0935c995e4dca50e6cf44, Vercel dpl_75fsXvUsfKt5sV27s9rnsYUE6SYa READY, target null, sem aliases. [A](https://heuller-lysyac69i-heullers-projects.vercel.app/fpb.html), [B](https://heuller-lysyac69i-heullers-projects.vercel.app/fpb-dossie.html), [C](https://heuller-lysyac69i-heullers-projects.vercel.app/fpb-ensaio.html). 98 arquivos, 94 idênticos à RE2 por UID, 4 modificados (três páginas e CSS), zero novos/removidos. Produção dpl_71czBZtZnC1QLb3kQNrMKUQWedid READY com aliases preservados. CI [49781019603](https://github.com/Heuller/Heuller/actions/runs/49781019603) in_progress. Sem inspeção visual/HTTP desta rodada; escolha continua pendente.
+
+
+## RE3 — Consolidação da C (início)
+
+Heuller informou que gostou bastante da alternativa C da RE2.1; interpretada como escolha da direção visual para consolidar em prévia, não como aceite integral do conteúdo ou autorização de publicação. CI RE2.1 49781019603 completed/success; artefato 16989647118 listado, ainda não inspecionado. A composição C passa a ser fpb.html; retirado apenas o seletor provisório e ajustados numerais 01 evidência, 02 desafio, 03 construção, 04 autoria, 05 desdobramentos. Exportação deixa de incluir B/C alternativas, preservadas no Git e na prévia RE2.1; laboratório permanece. Sem mudança de arte, texto essencial, coreografias, CSS, home (exceto registro técnico) ou produção. Nova branch preview/re3-fpb, base 735f9dddb00cb6de288764659a532955ff2625c6. Validação RE3 em curso; compreensão por leitores externos, capturas e aceite final pendentes. RE4 não iniciado.
