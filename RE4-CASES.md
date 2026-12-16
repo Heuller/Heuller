@@ -1,0 +1,10 @@
+# RE4.4 — Revisão dos estudos publicados
+Base 582dda470722d64c00f543d2d30da2258e89eee3. Autorização: Heuller pediu avançar após RE4.3. Diagnóstico em HTML: três estudos já cumprem construção, prova, percurso, CTA e linguagem visual próprios; lacuna comum na identificação inicial (pergunta/situação sem explicitar o que Heuller fez) e conexão final entre ações e competências. Intervenção deliberadamente textual; não redesenhar nem modificar os sites externos.
+
+| Caso | Identificação | Decisões e prova mantidas | Competências explicitadas |
+|---|---|---|---|
+| Gabriela | Site profissional de educação gastronômica | Gomo, foto de acervo (não screenshot), galeria e percurso | Direção criativa, organização de conteúdo e interfaces |
+| Carlos | Presença digital para organizadores e empresas | Grão, captura autorizada, percursos serviço/bebida, integração audiovisual | Arquitetura da informação, audiovisual e desenvolvimento web |
+| Jackeline | Site profissional, abordagem, trajetória e atendimento | Eco, captura fornecida, composição de escuta, vídeos e responsividade | Direção de arte, narrativa e desenvolvimento responsivo |
+
+Carlos: ambos os percursos essenciais ficam descritos antes dos controles, sem exigir interação. Nenhum novo fato clínico, credencial, métrica, promessa, imagem ou serviço. Mantidos títulos artísticos, âncoras, SVGs, templates privados e scripts. Antes da edição, o SHA1 do HTML de cada página expandida pelo mesmo algoritmo de portable.py foi conferido e corresponde ao UID do deploy RE4.3: gabi f29ba9b02256e7ff30ef370c78867eb52dd50daa; braghin ed9a0f2439486204b8802b26a541ec04f55ad805; jackeline 6100e310bc5bdd68a6488b0a78f1f79c28f09ce3. A expansão autorizada será preservada no deploy, não no GitHub. Arquivos de mídia permanecem referenciados por UID. QA remoto before/after sem mídia privada (não representa a composição publicada com registros), seis larguras, dois temas, links, sem JS e regressão FPB/Prisma. Inspeção e validação HTTP pendentes. Nenhuma alteração em produção.
