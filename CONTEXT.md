@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**Atualização 2026-12-15 · FPB P0 · conceito em avaliação** — Branch preview/fpb-p0 · [produção Prisma P6.1 preservada](https://heuller.vercel.app/) · Ver FPB-P0.md.
+**FPB P1 · três gravuras em avaliação** — Branch preview/fpb-p1 · [caderno protegido](https://heuller-fvgr7kciy-heullers-projects.vercel.app/fpb-p1/index.html) · produção P6.1 preservada. Ver FPB-P1.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -501,3 +501,9 @@ CI 49662980631 concluída: cinco jobs de percurso aprovados (P0, P3.1, P3.2, P4,
 ## 2026-12-15 · FPB · P0 — Cartografia viva
 
 - Heuller pediu aplicar o protocolo Prisma ao projeto Formação do Paladar Brasileiro e destacou o mapa do Brasil formado pelos gráficos. Autorizou começar P0. Referências diretas: duas imagens fornecidas (capa conceitual verde/amarela, descrição de pesquisa interdisciplinar). Conceito Cartografia viva; gravura de trabalho Trama; 05 na exposição, 12 no álbum; seis lentes não georreferenciadas. A tese visual, títulos, paleta e nomes são propostas, não aprovação implícita. Leitura do método de pesquisa do autor informa rastreabilidade, crítica de fontes e limites sem divulgar conteúdo privado. P1 propõe três matrizes; P2 malha → facetas → silhueta; P3 narrativa e autoria, P4 experiências didáticas, P5 integração, P6 QA/publicação. Ver FPB-P0.md. Sem alteração de arquivos do site, preview ou produção; base Prisma P6.1 main 36061046e1578f8bee2c1683d21b52b2ee4bec66, dpl_71czBZtZnC1QLb3kQNrMKUQWedid READY. Habilidades Ateliê Web e Oficina retornaram erro de leitura; documentos metodológicos e código consultados diretamente. Próxima ação: aceite P0 e início de P1. Não copiar manuscrito ou acervo privado, não alterar indexação.
+
+
+## FPB · P1 — Três matrizes
+
+- Heuller aprovou avançar da P0 e pediu pelo menos três opções a cada rodada de escolha. Diretriz recorrente: oferecer três alternativas realmente distintas nas decisões artísticas, de movimento, composição e conceito; não transformar correções técnicas objetivas em alternativas artificiais. P1: A Trama (malha facetada), B Camadas de arquivo (lâminas), C Circulação (linhas entrelaçadas), três SVG originais editáveis 800×600, contorno Natural Earth 1:110m, geometria editorial não cartométrica e sem dados históricos. Caderno compara as três gravuras, coleção real e abertura, dois temas. P2 deverá propor ao menos três coreografias da matriz escolhida. Sem manuscrito privado ou alteração de produção.
+- Implementação fd61400329b12c09ba00259957a395a28ceeed4c; Vercel dpl_2nn7q8SM9LQYtFr2Ey8ipqv8CZGo READY, target null, sem aliases, [caderno](https://heuller-fvgr7kciy-heullers-projects.vercel.app/fpb-p1/index.html). 59 arquivos: 53 de produção idênticos por UID, seis novos isolados. [CI 49696918535](https://github.com/Heuller/Heuller/actions/runs/49696918535) in_progress/pendente. Skills Ateliê Web direção criativa/engenharia criativa retornaram erro; Vercel consultado, P0 e referência do autor preservadas. Aguardando escolha.
