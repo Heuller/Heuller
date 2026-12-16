@@ -40,3 +40,7 @@ Projeto experimental, atlas documentado 1.2, recorte sintético de 24 referênci
 
 ## FPB — escopo para avaliação
 Pesquisa histórica e livro autoral em desenvolvimento. Capa e descrição fornecidas pelo autor orientam a página. Não copiar manuscrito, dados internos, acervo privado, fac-símiles ou citações extensas; toda divulgação documental exige verificação de origem e autorização. Cartografia simbólica sem alegações geográficas ou quantitativas.
+
+
+## FPB P3
+Página editorial autoral em desenvolvimento. Sem divulgação de manuscrito ou acervo privado; mockup não definitivo; texto em primeira pessoa sujeito a aprovação. Gravura Mesa brasileira (Partilha) aprovada por Heuller.

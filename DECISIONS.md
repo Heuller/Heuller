@@ -52,3 +52,7 @@ Aceite explícito do conjunto candidato e da ressalva de pixels; noindex mantido
 
 ## FPB P0 — autorização de direção conceitual
 Heuller pediu mapa formado por gráficos e início P0. Propostas reversíveis: gravura Trama, quinto estudo e prancha 12, paleta verde mata/mineral. Não aprovar implicitamente desenho, manuscrito ou publicação.
+
+
+## FPB P3
+Heuller aprovou J e autorizou P3. Padrão A provisório, três aberturas para escolha. Não incluir gravura no álbum antes de P5; produção preservada.

@@ -93,3 +93,7 @@ Ciclo concluído com autorização explícita, ressalva residual documentada e 5
 
 ## FPB — P0
 Cartografia viva / Trama (proposta). Novo projeto autoral em desenvolvimento; protocolo FPB-P0.md. P1 somente após aceite conceitual. Produção P6.1 preservada.
+
+
+## FPB P3 — página editorial em avaliação
+J Mesa brasileira escolhida, oito capítulos, três aberturas. P3.1/P3.2 refinamento após escolha; P4 instrumentos, P5 integração geral, P6 QA/publicação.

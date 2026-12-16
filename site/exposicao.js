@@ -13,6 +13,7 @@ const animations = new Map();
 // As gravuras pertencem ao site. A imagem estática permanece até a leitura
 // do próprio SVG terminar, e continua sendo usada em arquivo local.
 async function prepare(cover) {
+  if (cover.dataset.motion === "partilha") return;
   const img = cover.querySelector("img");
   if (!img || location.protocol === "file:" || reduced.matches) return;
   try {
@@ -30,6 +31,7 @@ async function prepare(cover) {
 }
 
 function stop(cover) {
+  if (cover.dataset.motion === "partilha") window.partilhaPlayer?.stop(cover);
   for (const animation of animations.get(cover) || []) animation.cancel();
   animations.delete(cover);
   cover.classList.remove("playing");
@@ -38,6 +40,7 @@ function stop(cover) {
 function play(cover) {
   if (reduced.matches || gallery.classList.contains("list")) return;
   stop(cover);
+  if (cover.dataset.motion === "partilha") { window.partilhaPlayer?.play(cover); return; }
   cover.classList.add("playing");
   const svg = cover.querySelector("svg");
   if (!svg) return;
@@ -138,8 +141,8 @@ covers.forEach((cover, i) => {
     if (
       event.pointerType === "mouse" &&
       visible.has(cover) &&
-      (cover.dataset.motion !== "espectro" || !gallery.classList.contains("stacked") || cover.classList.contains("current")) &&
-      !animations.get(cover)?.some((a) => a.playState === "running")
+      (!["espectro","partilha"].includes(cover.dataset.motion) || !gallery.classList.contains("stacked") || cover.classList.contains("current")) &&
+      !animations.get(cover)?.some((a) => a.playState === "running") && !window.partilhaPlayer?.busy(cover)
     )
       play(cover);
   });
@@ -158,7 +161,7 @@ window.addEventListener("pageswap", event => {
   if (event.viewTransition) {
     const destination = event.activation?.entry?.url;
     if (destination) for (const cover of covers) {
-      if (cover.dataset.motion === "espectro" && new URL(cover.href).pathname === new URL(destination).pathname) stop(cover);
+      if (["espectro","partilha"].includes(cover.dataset.motion) && new URL(cover.href).pathname === new URL(destination).pathname) stop(cover);
     }
     carryPrint(destination);
   }
@@ -275,7 +278,7 @@ window.addEventListener("pageshow", () => {
   if (history.state?.work) history.replaceState({ ...history.state, work: null }, "");
 });
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) covers.filter(c => c.dataset.motion === "espectro").forEach(stop);
+  if (document.hidden) covers.filter(c => ["espectro","partilha"].includes(c.dataset.motion)).forEach(stop);
 });
 covers.forEach(prepare);
 
