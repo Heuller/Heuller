@@ -289,8 +289,8 @@
     "jobs": [
       {
         "name": "journeys (prisma_p32)",
-        "status": "in_progress",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "id": 152966351420
       },
       {
@@ -301,8 +301,8 @@
       },
       {
         "name": "journeys (prisma_p5)",
-        "status": "in_progress",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "id": 152966351648
       },
       {
@@ -313,20 +313,39 @@
       },
       {
         "name": "journeys (prisma_p0_browser)",
-        "status": "in_progress",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "id": 152966351824
       },
       {
         "name": "final",
-        "status": "in_progress",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "failure",
         "id": 152966370758
       }
     ],
     "previousRun": 49662611090,
     "previousConclusion": "failure in general; five journey jobs passed",
-    "evidence": "49662326075/artifacts/16936929418"
+    "evidence": "49662326075/artifacts/16936929418",
+    "finalConclusion": "failure",
+    "findings": {
+      "axeViolations": 0,
+      "layoutCombinations": 108,
+      "gyro": {
+        "pixels": 480000,
+        "naturalEnd": {
+          "different": 171,
+          "maxChannelDelta": 7
+        },
+        "cancelled": {
+          "different": 28,
+          "maxChannelDelta": 1
+        },
+        "exactEquality": "failed",
+        "assessment": "Visually immaterial differences consistent with rasterization; explicit exception approval pending."
+      },
+      "artifact": 16936233633
+    }
   },
   "previousCandidate": {
     "deployment": "dpl_AbDX8evbYhiYZAGJfdmukiM2moPQ",
