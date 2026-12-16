@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**RE4.3 · alternativa B consolidada, prévia READY, QA pendente** — Branch preview/re43-prisma · P4.2 preservada como baseline experimental · produção Prisma P6.1 preservada. Ver RE1-CONTRATO-EDITORIAL.md e RE1-DIAGNOSTICO-PILOTO.md.
+**RE4.3 · alternativa B consolidada, QA aprovado, inspeção mobile realizada** — Branch preview/re43-prisma · P4.2 preservada como baseline experimental · produção Prisma P6.1 preservada. Ver RE1-CONTRATO-EDITORIAL.md e RE1-DIAGNOSTICO-PILOTO.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -624,3 +624,5 @@ Heuller escolheu expressamente B (Estúdio de análise) e autorizou prosseguir c
 CI 49911227714 completed/failure. Log do job 153824684650 confirma FPB RE3.1 passed, seguido de AssertionError na linha 61 de prisma_re43.py: seletor .prisma-chapter .prisma-index inclui span FIG. 03 da legenda da camisa além dos seis p de capítulos (confirmado no HTML). Restringido seletor a p.prisma-index; mantida a asserção integral dos seis títulos. Não é evidência de defeito visual nem de aprovação do Prisma; restantes testes não concluídos. Sem alteração de HTML/CSS/JS ou implantação. Nova CI necessária, inspeção visual/temporal pendente; produção preservada.
 
 - Correção exclusiva de QA no commit fa6b6aaa21f960bf5ad1aa8fea5de3c99c0f777b; nova execução 49911815803 (in_progress/pendente) undefined. Prévia RE4.3 anterior permanece válida como candidata, sem redeploy de arquivos do site. Não avançar até resultado e inspeção.
+
+- RE4.3 validação em 16/12/2026: CI 49911815803 completed/success, SHA fa6b6aaa21f960bf5ad1aa8fea5de3c99c0f777b; log job 153826783830 confirma RE3.1 e RE4.3 passed (matriz responsiva, pintura/contraste, âncoras, laboratório e ambas animações). Artefato 17049439801 baixado; abertas capturas da primeira dobra 390px claro/escuro, primeira transição para a camisa no claro e estados automático/repouso 390px. Fundo verde, legibilidade e prancha preservados nas regiões inspecionadas; sem seletor provisório. Teste confirma acionamento via CTA e repetição/cancelamento; não equivale a inspeção de vídeo ou dispositivo físico. Comparação de alturas mobile com RE4.2 B: redução de 95px, diferenças de pixels existem; não afirmar equivalência pixel a pixel. HTML atual idêntico por SHA ao testado. Vercel preview READY; produção READY com aliases originais. Sem verificação HTTP direta da prévia e sem inspeção exaustiva de toda a página. Sem mudança de site ou release. RE4.3 validada no escopo testado, escolha B registrada. Próximo: revisão editorial dos casos Gabi, Carlos e Jackeline, mantendo identidade e ativos aprovados; não publicar sem autorização.
