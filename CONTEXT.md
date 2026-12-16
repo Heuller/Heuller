@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**RE1 · contrato editorial transversal registrado** — Branch preview/re1-editorial · P4.2 preservada como baseline experimental · produção Prisma P6.1 preservada. Ver RE1-CONTRATO-EDITORIAL.md e RE1-DIAGNOSTICO-PILOTO.md.
+**RE2 · piloto editorial FPB implementado, QA e prévia pendentes** — Branch preview/re2-fpb · P4.2 preservada como baseline experimental · produção Prisma P6.1 preservada. Ver RE1-CONTRATO-EDITORIAL.md e RE1-DIAGNOSTICO-PILOTO.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -561,3 +561,7 @@ CI 49662980631 concluída: cinco jobs de percurso aprovados (P0, P3.1, P3.2, P4,
 ## FPB / RE1 · Reorientação editorial transversal
 
 - Heuller identificou que o problema principal é conceitual: estudos devem apresentar projeto, construção, competências e contribuição sob a perspectiva do recrutador/contratante/cliente, não ensinar integralmente o assunto. Aprovou a proposta RE1–RE6 e autorizou começar. P4.2 CI 49769302033 completed/success, porém sem aceite visual/editorial; suspensas P5/P6 do FPB até reorientação. RE1 leu cinco casos, home, Sobre, Serviços e Contato, documentação vigente; diagnóstico estático (contagem aproximada incluindo estados ocultos: Gabi 308, Carlos 334, Jackeline 282, Prisma 1673, FPB 2102). Três primeiros mais próximos do estudo profissional, Prisma/FPB com desvio didático. Contrato seis funções, três níveis de leitura, matriz ação/evidência/competência/utilidade, critérios de compreensão, proteção e QA. Plano FPB piloto, três composições propostas, laboratório complementar opcional, conservar gravura J/Prancha/figura C/essência Ofício, versões anteriores. Não alterar site nesta etapa, não alegar avaliação de leitores. Skills coordenação, direção e manutenção editorial consultadas. [Contrato](RE1-CONTRATO-EDITORIAL.md), [diagnóstico](RE1-DIAGNOSTICO-PILOTO.md). Branch preview/re1-editorial, base 48f04c95d57cb64470eda0abd9c694338495a993. Produção dpl_71czBZtZnC1QLb3kQNrMKUQWedid e prévia P4.2 dpl_EH9m395SJf9FJdDc8gZvSmxmRK8b READY confirmadas; sem novo deploy. Próximo: RE2, três composições reais do FPB em prévia protegida, avaliação antes de RE3.
+
+## 2026-12-16 · RE2 — Piloto FPB
+
+- Heuller autorizou iniciar R2 (RE2 no roteiro). Recuperados contexto, contrato e diagnóstico RE1, base e2a5495026b107e36984bf53a18649d494b2a0dc. Implementadas três composições estáticas e laboratório separado, mantendo arte e método aprovados e redação condensada em avaliação. Home apenas registro dos ativos. A padrão provisória. QA remoto configurado, sem afirmar execução ou inspeção. Produção não alterada. Ver RE2-FPB.md. Próximo: prévia protegida, CI e escolha A/B/C antes de RE3.

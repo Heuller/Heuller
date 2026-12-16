@@ -1,0 +1,57 @@
+/* RE2 — variantes de estudo profissional, exclusivamente FPB. */
+.re2{--re2-pad:clamp(3rem,7vw,7rem)}
+.re2 .re2-compare{padding-block:1.25rem;border-block:1px solid var(--fpb-rule)}
+.re2-compare .fpb-index{margin-bottom:.6rem}
+.re2-compare div{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem}
+.re2-compare a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.3em;font-size:.9rem}
+.re2-compare a[aria-current=page]{font-weight:700;color:var(--fpb-wine-ink);text-decoration-thickness:3px}
+.re2 .fpb-opening{padding-block:clamp(2rem,5vw,5rem)}
+.re2 .fpb-opening[data-layout=prancha] h1{font-size:clamp(2.8rem,7.6vw,8rem)}
+.re2 .fpb-deck{max-width:65ch}
+.re2-role{max-width:65ch;line-height:1.5;margin-top:1rem}
+.re2 .fpb-meta{margin-top:2rem}
+.re2-section{padding-block:var(--re2-pad);border-top:1px solid var(--fpb-rule)}
+.re2-section h2{font:400 clamp(2.4rem,5.2vw,5.4rem)/.99 Instrument,Georgia,serif;letter-spacing:-.04em;margin:0 0 1.5rem;max-width:19ch}
+.re2-section h3{font:600 clamp(1.05rem,1.9vw,1.6rem)/1.2 inherit;margin:0}
+.re2-section p,.re2-section dd{font-size:clamp(1rem,1.25vw,1.2rem);line-height:1.65;max-width:65ch}
+.re2-section p+p{margin-top:1rem}
+.re2-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,5vw,5rem);align-items:start}
+.re2-pair>*{min-width:0}
+.re2-ledger{list-style:none;margin:2rem 0 0;padding:0}
+.re2-ledger li{display:grid;grid-template-columns:3rem minmax(0,.75fr) minmax(0,1fr);gap:1rem;align-items:baseline;padding:1.25rem 0;border-top:1px solid var(--fpb-rule)}
+.re2-ledger li>span{font:400 1.6rem Instrument,Georgia,serif;color:var(--fpb-wine-ink);white-space:nowrap}
+.re2-ledger p{margin:0}
+.re2-evidence{background:var(--fpb-sheet)}
+.re2 .fpb-method-proof{margin:0;min-width:0}
+.re2 .fpb-method-proof svg{display:block;width:100%;height:auto}
+.re2 .re2-small{font-size:.9rem;line-height:1.55;color:var(--fpb-muted);margin-top:1.5rem}
+.re2-skills{margin:0}
+.re2-skills div{border-top:1px solid var(--fpb-rule);padding:1rem 0}
+.re2-skills dt{font-weight:700;color:var(--fpb-wine-ink)}
+.re2-skills dd{margin:.4rem 0 0}
+.re2-end{background:#773c38;color:#fff3d1;--fpb-wine-ink:#fff3d1;--fpb-muted:#f6e9cd}
+.re2-end a{color:inherit}
+.re2-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.5rem 0;border-block:1px solid var(--fpb-rule);padding-block:1rem}
+.re2-summary span,.re2-summary strong{display:block}
+.re2-summary span{font-size:.85rem;margin-top:.3rem;color:var(--fpb-muted)}
+.re2[data-composition=b] .fpb-opening[data-layout=prancha] .fpb-hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start}
+.re2[data-composition=b] .fpb-opening[data-layout=prancha] h1{font-size:clamp(2.7rem,5.2vw,6.4rem)}
+.re2[data-composition=b] .re2-section{--re2-pad:clamp(2rem,4vw,4.5rem)}
+.re2[data-composition=b] .re2-ledger li{grid-template-columns:2.5rem minmax(0,1fr) minmax(0,2fr)}
+.re2[data-composition=c] .fpb-opening[data-layout=prancha] .fpb-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.re2[data-composition=c] .fpb-opening[data-layout=prancha] h1{font-size:clamp(2.8rem,5.5vw,7rem)}
+.re2[data-composition=c] .re2-evidence .re2-pair{grid-template-columns:1fr}
+.re2[data-composition=c] .re2-evidence .fpb-method-proof{width:min(100%,1000px);justify-self:center}
+.re2[data-composition=c] .re2-ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem 3rem}
+.re2[data-composition=c] .re2-ledger li{display:block}
+.re2[data-composition=c] .re2-ledger h3{margin:.75rem 0}
+.re2-anchor{display:block}
+.re2 a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(max-width:760px){
+.re2 .re2-pair,.re2[data-composition=b] .fpb-opening[data-layout=prancha] .fpb-hero,.re2[data-composition=c] .fpb-opening[data-layout=prancha] .fpb-hero,.re2[data-composition=c] .re2-ledger{grid-template-columns:1fr}
+.re2 .re2-ledger li,.re2[data-composition=b] .re2-ledger li{grid-template-columns:2.25rem minmax(0,1fr);gap:.5rem .9rem}
+.re2 .re2-ledger li p{grid-column:2}
+.re2[data-composition=c] .re2-ledger li p{margin-top:.5rem}
+.re2 .fpb-meta,.re2-summary{grid-template-columns:1fr}
+.re2 .fpb-opening[data-layout=prancha] h1{font-size:clamp(2.65rem,10vw,4.8rem)}
+}
