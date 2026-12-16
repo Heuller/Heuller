@@ -220,3 +220,43 @@
 }
 @media(prefers-reduced-motion:reduce){.case-fpb .fpb-instrument *{transition:none!important;animation:none!important}.case-fpb .fpb-instrument button:active{transform:none}}
 @media print{.case-fpb .fpb-instrument :is(button,input,select),.case-fpb .fpb-archive-controls{display:none!important}.case-fpb .fpb-instrument{box-shadow:none}}
+
+/* P4.2 — optical QA and compact mobile reading. */
+.case-fpb .fpb-step-num{white-space:nowrap;overflow-wrap:normal;word-break:normal;letter-spacing:-.045em;font-variant-numeric:lining-nums tabular-nums;font-size:clamp(1.55rem,3vw,2.5rem);line-height:1}
+.case-fpb .fpb-topic-body .fpb-topic-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.6rem 1rem;background:var(--lab-wash);padding:.9rem 1rem;margin:.8rem 0}
+.case-fpb .fpb-topic-body .fpb-topic-facts>div{min-width:0}
+.case-fpb .fpb-topic-body .fpb-topic-facts dt{font-size:11px;margin:0 0 .2rem}
+.case-fpb .fpb-topic-body .fpb-topic-facts dd{font-size:15px;line-height:1.35;margin:0}
+.case-fpb .fpb-topic-body{padding-bottom:1rem}
+.case-fpb .fpb-topic-detail summary{padding-block:.85rem}
+.case-fpb .fpb-topic-body .fpb-topic-question{font:400 clamp(1.2rem,1.9vw,1.85rem)/1.25 Instrument,Georgia,serif!important}
+.case-fpb .fpb-topic-body button[data-topic-source]{font-size:14px;gap:.45rem}
+.case-fpb .fpb-archive-controls{padding-bottom:.8rem;gap:.65rem}
+.case-fpb .fpb-archive-count{margin:.75rem 0}
+.case-fpb .fpb-lens-panel h4{overflow-wrap:normal;word-break:normal;text-wrap:balance}
+.case-fpb .fpb-lens-reading{padding-top:0}
+.case-fpb .fpb-lab-head h3{text-wrap:balance}
+.case-fpb .fpb-lens-buttons button{border-radius:2px;box-shadow:none}
+.case-fpb .fpb-lens-buttons button[aria-pressed=true]{box-shadow:none}
+.case-fpb .fpb-source-choices button{min-height:84px}
+.case-fpb .fpb-source-step h4{font-weight:650;line-height:1.4}
+.case-fpb .fpb-source-step p{margin:0}
+.case-fpb .fpb-source-writing{margin-top:.8rem}
+@media(max-width:850px){
+.case-fpb .fpb-source-step{grid-template-columns:minmax(2.85rem,max-content) minmax(0,1fr);gap:.65rem;padding:.95rem 0}
+.case-fpb .fpb-source-columns{margin:1.3rem 0}
+.case-fpb .fpb-source-choices button{min-height:76px}
+}
+@media(max-width:480px){
+.case-fpb .fpb-lab-head{margin-bottom:1.35rem}
+.case-fpb .fpb-lab-head h3{font-size:clamp(1.95rem,8.8vw,2.8rem)}
+.case-fpb .fpb-lab-head p:not(.fpb-index){font-size:16px;line-height:1.48}
+.case-fpb .fpb-lens-workbench{gap:1.25rem}
+.case-fpb .fpb-lens-panel h4{font-size:clamp(1.8rem,8vw,2.5rem);margin-bottom:1rem}
+.case-fpb .fpb-source-sample{padding:18px}
+.case-fpb .fpb-step-num{font-size:1.7rem}
+.case-fpb .fpb-topic-body .fpb-topic-facts{padding:.7rem .75rem}
+.case-fpb .fpb-topic-detail summary{padding-block:.85rem}
+.case-fpb .fpb-topic-body .fpb-topic-facts dd{font-size:14px}
+}
+@media(max-width:350px){.case-fpb .fpb-topic-body .fpb-topic-facts{grid-template-columns:1fr}.case-fpb .fpb-source-step{grid-template-columns:2.65rem minmax(0,1fr)}}

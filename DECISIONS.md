@@ -72,3 +72,7 @@ A Ofício aprovada; três instrumentos didáticos em avaliação. Sem publicar c
 
 ## FPB P4.1
 Usuário solicitou acabamento premium dos instrumentos. Proposta editorial unificada em avaliação; corrigir falha funcional anterior. Sem publicar.
+
+
+## FPB P4.2
+Quatro capturas do usuário motivaram correção óptica e de densidade. Não avançar para P5 antes de aceite.

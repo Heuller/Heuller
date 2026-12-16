@@ -87,3 +87,7 @@ O avião no convite da capa reaparece dentro do selo de Contato. A margem perfur
 
 # FPB P4.1 — Caderno de investigação
 Proposta de acabamento: roseta gravada, registro de fontes ilustrado e índice de fichas. Superfície papel #f8efdc, tinta #41292a, vinho #773c38, cobre #c79161; noite #302623 e texto #f8efdc. Tipografia Instrument para perguntas/títulos, DM para ação e leitura, mono apenas códigos. Links de relação sem caixa redundante, seleção legível e foco explícito, sem estética de formulário padrão. Sem alterar gravuras e narrativa aprovadas; ver FPB-P41.md.
+
+
+# FPB P4.2
+Zonas de texto separadas em diagramas, numerais indivisíveis, ficha compacta. Teste geométrico obrigatório para rótulos novos e numerais, além de capturas de estados expandidos. Ver FPB-P42.md.
