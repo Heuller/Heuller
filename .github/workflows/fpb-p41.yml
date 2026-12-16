@@ -1,0 +1,29 @@
+name: FPB P4.1 editorial refinement
+on:
+  push:
+    branches: ['preview/fpb-p41']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          for f in site/fpb*.js site/exposicao.js; do node --check "$f"; done
+          python -m pip install playwright
+          npm install --no-save --ignore-scripts axe-core@4.10.3
+          python -m playwright install --with-deps chromium
+          python tools/fpb_p41.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fpb-p41-screens
+          path: fpb-p41-evidence/
+          if-no-files-found: warn

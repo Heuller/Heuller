@@ -109,3 +109,7 @@ C fixada, três narrativas de autoria. P4 depois da seleção.
 
 ## FPB P4
 A consolidada. Lentes, crítica documental, arquivo didático. P5 integração após aceite.
+
+
+## FPB P4.1
+Refinamento visual e funcional dos instrumentos antes de P5. Comparar prévia mobile, desktop e estado de consulta.

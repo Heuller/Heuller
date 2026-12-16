@@ -83,3 +83,7 @@ O avião no convite da capa reaparece dentro do selo de Contato. A margem perfur
 **Ícones.** Comparamos envelope, seta, repetição e tema. Todos usam grade 24 × 24. A seta usa a diagonal de (4,20) a (20,4) dos estudos. Traço de 1,8 nas ações, 3 no envelope como nas outras vinhetas. O envelope ocupa x de 2 a 22 e y de 5 a 19. Na página, seta de 16 px, repetição de 19 px, tema de 20 px e envelope de 18 a 22 px. Conferimos os limites do desenho incluindo traço com caixas de 16, 20 e 24 px. Ações com área mínima de 44 px de altura, glifos decorativos ocultos das tecnologias assistivas e botão de repetição nomeado pela ação.
 
 **Tempo.** SVG e Web Animations API bastam para dois movimentos. O avião desliza por 1.080 ms. Aos 770 ms o carimbo desce, toca o papel e assenta em 330 ms. Repetir interrompe a passagem anterior. Seis ativações seguidas deixaram duas animações em curso e nenhuma depois do repouso. A preferência por movimento reduzido cancela a sequência, mostra a gravura pronta e oculta o botão. A flor da R16 permanece intacta.
+
+
+# FPB P4.1 — Caderno de investigação
+Proposta de acabamento: roseta gravada, registro de fontes ilustrado e índice de fichas. Superfície papel #f8efdc, tinta #41292a, vinho #773c38, cobre #c79161; noite #302623 e texto #f8efdc. Tipografia Instrument para perguntas/títulos, DM para ação e leitura, mono apenas códigos. Links de relação sem caixa redundante, seleção legível e foco explícito, sem estética de formulário padrão. Sem alterar gravuras e narrativa aprovadas; ver FPB-P41.md.

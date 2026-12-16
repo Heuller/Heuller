@@ -68,3 +68,7 @@ C O que fica em aberto aprovada; A/B/C narrativa autoral em avaliação. Produç
 
 ## FPB P4
 A Ofício aprovada; três instrumentos didáticos em avaliação. Sem publicar corpus ou produção.
+
+
+## FPB P4.1
+Usuário solicitou acabamento premium dos instrumentos. Proposta editorial unificada em avaliação; corrigir falha funcional anterior. Sem publicar.
