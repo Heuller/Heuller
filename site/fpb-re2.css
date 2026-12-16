@@ -55,3 +55,70 @@
 .re2 .fpb-meta,.re2-summary{grid-template-columns:1fr}
 .re2 .fpb-opening[data-layout=prancha] h1{font-size:clamp(2.65rem,10vw,4.8rem)}
 }
+
+/* RE2.1 — independent editorial architecture at 320px and above. */
+.re2 .re21-kicker{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.45rem;font:600 .72rem/1.5 monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--fpb-wine-ink);border-bottom:1px solid var(--fpb-rule);padding-bottom:.85rem;margin:0 0 1.4rem}
+.re21-kicker span{font-weight:400}
+.re2 .re21-editorial .re21-masthead h1{font-size:clamp(3rem,10vw,9rem);line-height:.93;max-width:13ch;margin:.15em 0 .35em}
+.re21-editorial .fpb-subtitle{max-width:30ch;margin-bottom:1.5rem}
+.re21-editorial-intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.5rem 3rem;border-top:1px solid var(--fpb-rule);padding-top:1.25rem;margin-bottom:2.2rem}
+.re21-editorial-intro .fpb-deck,.re21-editorial-intro .re2-role{margin:0}
+.re2 .re21-editorial .fpb-mount{width:min(100%,1000px);margin-inline:auto}
+.re21-plate-actions .case-links{margin-top:.7rem}
+.re2[data-composition=a] .re2-challenge .re2-pair{grid-template-columns:1fr}
+.re2[data-composition=a] .re2-challenge .re2-prose{max-width:66ch;margin-inline:auto}
+.re2 .re21-dossier{background:var(--fpb-sheet);padding-block:clamp(2rem,4vw,4rem)}
+.re21-dossier .re21-dossier-head{padding-bottom:1.5rem;border-bottom:3px solid var(--fpb-wine-ink)}
+.re21-name{font-weight:700;color:var(--fpb-wine-ink);font-size:.9rem;line-height:1.45;margin:0 0 .9rem}
+.re2 .re21-dossier[data-layout=prancha] h1{font-family:inherit;font-weight:700;font-size:clamp(2rem,5vw,5rem);letter-spacing:-.045em;line-height:1.02;margin:.3em 0;max-width:18ch}
+.re21-dossier .re2-role{font-weight:500}
+.re21-dossier-body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:2rem 4rem;padding-top:1.5rem;align-items:start}
+.re21-dossier-body>*{min-width:0}
+.re21-dossier-body .fpb-deck{margin-top:0}
+.re21-dossier .re2-summary{display:block;margin:1.3rem 0;padding:0;border:0}
+.re21-dossier .re2-summary div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:.6rem;border-top:1px solid var(--fpb-rule);padding:.75rem 0;align-items:baseline}
+.re21-dossier .re2-summary span{margin:0;text-align:right}
+.re21-tagline{font-style:italic;font-size:.95rem;color:var(--fpb-muted)}
+.re2[data-composition=b] .re2-author{background:var(--fpb-sheet)}
+.re2[data-composition=b] .re2-section h2{font-family:inherit;font-weight:700;font-size:clamp(1.8rem,3.5vw,3.4rem);line-height:1.08;letter-spacing:-.04em}
+.re2[data-composition=b] .re2-skills div{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:.7rem}
+.re2[data-composition=b] .re2-skills dd{margin:0;font-size:1rem}
+.re2 .re21-visual{background:#41292a;color:#f6e9cd;--fpb-wine-ink:#f3c69a;--fpb-muted:#f6e9cd;--fpb-rule:#967166;padding-block:clamp(1.7rem,4vw,4rem)}
+.re21-visual-title{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:.8rem 2rem;align-items:end}
+.re2 .re21-visual[data-layout=prancha] h1{font-size:clamp(2.7rem,7vw,7.8rem);line-height:.94;margin:0;max-width:14ch;color:inherit;grid-row:span 2}
+.re21-visual-label{font-weight:650;font-size:clamp(1rem,1.5vw,1.25rem);margin:0}
+.re21-visual-title .re2-role{font-size:.95rem;margin:0}
+.re2 .re21-visual .fpb-mount{width:min(100%,1080px);margin:1.5rem auto 0}
+.re21-visual .case-visual{box-shadow:none;border:1px solid #967166}
+.re21-visual-after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;margin-top:2rem;align-items:start}
+.re21-visual-after .fpb-deck,.re21-visual-after .fpb-subtitle{margin:0}
+.re21-visual-after .case-links{margin-top:0}
+.re21-visual .fpb-replay{color:inherit}
+.re2[data-composition=c] .re2-evidence{background:#263f35;color:#f6e9cd;--fpb-wine-ink:#f3c69a;--fpb-muted:#f6e9cd;--fpb-rule:#a4ad96}
+.re2[data-composition=c] .re2-evidence a{color:inherit;text-decoration:underline}
+.re2[data-composition=c] .re2-evidence h2{max-width:18ch}
+.re2[data-composition=c] .re2-ledger li{border-top:1px solid var(--fpb-rule);padding-block:1rem}
+.re2-section h3{font-family:inherit;font-weight:600;font-size:clamp(1.05rem,1.9vw,1.6rem);line-height:1.2}
+@media(max-width:760px){
+.re2 .re2-compare{padding-block:.65rem}
+.re2 .re2-compare div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+.re2-compare a{align-items:center;font-size:.76rem;line-height:1.25;min-height:44px}
+.re21-editorial-intro,.re21-dossier-body,.re21-visual-title,.re21-visual-after{grid-template-columns:1fr}
+.re2 .re21-editorial .re21-masthead h1{font-size:clamp(3rem,11.8vw,5.4rem)}
+.re21-editorial-intro{gap:.85rem}
+.re21-editorial .re2-role{border-left:2px solid var(--fpb-wine-ink);padding-left:.85rem;font-size:.95rem}
+.re2 .re21-dossier[data-layout=prancha] h1{font-size:clamp(2rem,8vw,3.8rem);line-height:1.03}
+.re21-dossier-body{gap:1.5rem}
+.re21-dossier .fpb-mount{width:78%;margin-left:auto}
+.re21-dossier .fpb-meta{display:none}
+.re2[data-composition=b] .re2-section{--re2-pad:2.2rem}
+.re2[data-composition=b] .re2-author .re2-pair{display:flex;flex-direction:column-reverse}
+.re2[data-composition=b] .re2-skills{width:100%}
+.re2 .re21-visual[data-layout=prancha] h1{font-size:clamp(2.7rem,10vw,4.5rem);grid-row:auto}
+.re21-visual-title .re2-role{font-size:.92rem}
+.re2 .re21-visual .fpb-mount{margin-top:1rem}
+.re21-visual-after{margin-top:1.2rem}
+.re21-visual .fpb-meta{margin-top:1.3rem}
+.re2[data-composition=c] .re2-evidence .re2-pair{display:flex;flex-direction:column-reverse}
+.re2[data-composition=c] .re2-evidence .fpb-method-proof{width:100%}
+}

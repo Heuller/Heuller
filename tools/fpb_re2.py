@@ -26,6 +26,11 @@ with TemporaryDirectory() as d:
                     page.evaluate("document.fonts.ready")
                     assert page.locator("main").get_attribute("data-composition")==key
                     assert page.locator(".re2-role").is_visible()
+                    assert page.locator({"a":".re21-editorial","b":".re21-dossier","c":".re21-visual"}[key]).count()==1
+                    if width==390:
+                        assert page.locator(".re2-section").first.get_attribute("aria-labelledby")=={"a":"pergunta","b":"autoria","c":"evidencia"}[key]
+                        assert page.locator(".fpb-mount").bounding_box()["y"] > page.locator(".re2-role").bounding_box()["y"]
+                        page.screenshot(path=str(out/f"{key}-first-fold-{dark}.png"))
                     assert page.locator(".fpb-method-proof svg").count()==1
                     assert page.locator(".re2-compare a").count()==3
                     assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth+1"), (route,width,dark)
@@ -42,7 +47,7 @@ with TemporaryDirectory() as d:
         page.goto(url+"fpb-laboratorio.html")
         for s in ["#lentes-interativas","#fonte-narrativa","#arquivo-temas"]:
             assert page.locator(s).is_visible()
-        page.locator("[data-lens='trabalho']").click()
+        page.locator("#lentes-interativas button[data-lens='trabalho']").click()
         assert page.locator("[data-lens-panel='trabalho']").is_visible()
         page.locator("[data-source-choice]").last.click()
         page.locator("#fpb-query").fill("zzzzzzzz")
