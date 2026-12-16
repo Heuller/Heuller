@@ -1,0 +1,27 @@
+name: FPB P2.3 Brazilian motifs
+on:
+  push:
+    branches: ['preview/fpb-p23']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          node --check experimentos/fpb-p23/motion.js
+          node --check experimentos/fpb-p23/caderno.js
+          python -m pip install playwright pillow
+          python -m playwright install --with-deps chromium
+          python tools/fpb_p23.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fpb-p23-frames
+          path: fpb-p23-evidence/
+          if-no-files-found: warn
