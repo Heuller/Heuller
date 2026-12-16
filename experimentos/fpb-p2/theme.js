@@ -1,0 +1,1 @@
+(()=>{const b=document.querySelector("#theme");function set(d){document.body.classList.toggle("dark",d);b.setAttribute("aria-pressed",String(d));b.textContent=d?"Tema claro":"Tema escuro"}set(matchMedia("(prefers-color-scheme: dark)").matches);b.addEventListener("click",()=>set(!document.body.classList.contains("dark")))})();
