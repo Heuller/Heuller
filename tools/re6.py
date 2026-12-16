@@ -91,7 +91,7 @@ with TemporaryDirectory() as temp:
                     if engine.name=="chromium": audit(page,"contato.html",390,False,"invalid")
                     page.locator("#goal").fill("Projeto fictício de teste de navegação.")
                     page.locator("#brief button[type=submit]").click()
-                    expect(page.locator("#message")).to_contain_text("Projeto fictício")
+                    expect(page.locator("#message")).to_have_value(__import__("re").compile("Projeto fictício"))
                     msg=page.locator("#message").input_value()
                     page.locator("#copy").click()
                     page.wait_for_function("window.copied!==undefined")
