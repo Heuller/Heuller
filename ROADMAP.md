@@ -89,3 +89,7 @@ Auditoria final da candidata protegida; ver PRISMA-P6.md. Publicação e indexa�
 
 ## Prisma P6.1 — publicado
 Ciclo concluído com autorização explícita, ressalva residual documentada e 53 arquivos verificados. Próximos projetos e refinamentos partem desta publicação.
+
+
+## FPB — P0
+Cartografia viva / Trama (proposta). Novo projeto autoral em desenvolvimento; protocolo FPB-P0.md. P1 somente após aceite conceitual. Produção P6.1 preservada.

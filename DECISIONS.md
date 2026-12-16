@@ -48,3 +48,7 @@ P5 aprovada; autorização de homologação, não produção. Giroscópio único
 
 ## Aceite de produção Prisma P6.1
 Aceite explícito do conjunto candidato e da ressalva de pixels; noindex mantido. Não alterar o teste original para converter a falha residual em sucesso.
+
+
+## FPB P0 — autorização de direção conceitual
+Heuller pediu mapa formado por gráficos e início P0. Propostas reversíveis: gravura Trama, quinto estudo e prancha 12, paleta verde mata/mineral. Não aprovar implicitamente desenho, manuscrito ou publicação.

@@ -36,3 +36,7 @@ Fonte curricular: HTML fornecido pelo proprietário, atualizado em maio de 2026.
 
 ## Prisma — escopo autoral
 Projeto experimental, atlas documentado 1.2, recorte sintético de 24 referências, regras didáticas e ilustrações originais. Nenhum dado pessoal, classificação individual ou acesso ao plugin publicado. Serviços de arquitetura da informação e IA aplicada remetem ao estudo como evidência de método, não garantia de resultado. Prancha Espectro autorizada na prévia; produção depende de aceite P6.
+
+
+## FPB — escopo para avaliação
+Pesquisa histórica e livro autoral em desenvolvimento. Capa e descrição fornecidas pelo autor orientam a página. Não copiar manuscrito, dados internos, acervo privado, fac-símiles ou citações extensas; toda divulgação documental exige verificação de origem e autorização. Cartografia simbólica sem alegações geográficas ou quantitativas.
