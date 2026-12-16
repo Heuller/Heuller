@@ -1423,3 +1423,6 @@ a.live .icon,
   ::view-transition-image-pair(prisma) { animation: lift-print .79s ease-in-out both; }
   :root:has(.projects)::view-transition-image-pair(prisma) { animation-direction: reverse; }
 }
+
+/* RE6.1 — the biography can be light even when the document is dark. */
+#sobre a.button[href="sobre.html"] { color: inherit; }

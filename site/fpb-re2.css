@@ -140,3 +140,10 @@ body[data-proof="partilha"] main.re2[data-composition="c"] > .re21-visual:first-
 .re2[data-composition=c] .re2-ledger li{padding-block:.7rem}
 .re2[data-composition=c] .re2-skills div{padding-block:.75rem}
 .re2 .re21-visual figcaption a{color:inherit;text-decoration:underline;text-underline-offset:.25em}
+
+/* RE6.1 — local contrast for the process link on the wine surface. */
+.re2[data-composition=c] .re21-visual .case-links a.button[href="#evidencia"] {
+  color: #f6e9cd;
+  border-bottom-color: #f3c69a;
+}
+.re2[data-composition=c] .re21-visual .case-links a.button[href="#evidencia"] span { color: inherit; }

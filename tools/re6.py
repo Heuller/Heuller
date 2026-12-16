@@ -1,7 +1,7 @@
 """RE6: final candidate audit. Synthetic contact, no private media or external handoff."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from subprocess import run
+from subprocess import run, check_output
 from threading import Thread
 from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -14,7 +14,9 @@ out=root/"re6-evidence"
 out.mkdir(exist_ok=True)
 routes=["index.html","servicos.html","sobre.html","contato.html","gravuras.html","gabi.html","braghin.html","jackeline.html","prisma.html","fpb.html","prisma-laboratorio.html","fpb-laboratorio.html"]
 base_sha="cc019bf1f2b49727c7c8c17c40a5141304d80700"
-run(["git","diff","--exit-code",base_sha,"HEAD","--","site/"],cwd=root,check=True)
+allowed={"site/fpb-re2.css","site/style.css","site/prisma-laboratorio.html","site/fpb-laboratorio.html"}
+changed=set(check_output(["git","diff","--name-only",base_sha,"HEAD","--","site/"],cwd=root,text=True).splitlines())
+assert changed==allowed,(changed,allowed)
 axe=Path(os.environ["RE6_NODE"])/"node_modules/axe-core/axe.min.js"
 lh=Path(os.environ["RE6_NODE"])/"node_modules/.bin/lighthouse"
 rows=[]; findings=[]; failures=[]; performance=[]; incomplete=[]
@@ -30,6 +32,19 @@ def audit(page,route,width,theme,state):
         for item in result[k]:
             target.append({"route":route,"width":width,"theme":theme,"state":state,**item})
     save()
+
+def verify_contrast(page,selector,surface):
+    # Solid, explicitly owned backgrounds; compare computed colors in each theme.
+    colors=page.locator(selector).evaluate("""(el,sel)=>{const bg=document.querySelector(sel);return [getComputedStyle(el).color,getComputedStyle(bg).backgroundColor]}""",surface)
+    import re
+    def luminance(css):
+        a=[int(x)/255 for x in re.findall(r"[0-9]+",css)[:3]]
+        assert len(a)==3,css
+        s=[x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4 for x in a]
+        return .2126*s[0]+.7152*s[1]+.0722*s[2]
+    lo,hi=sorted(map(luminance,colors))
+    assert (hi+.05)/(lo+.05)>=4.5,(selector,surface,colors)
+
 def record_error(stage,exc):
     failures.append({"stage":stage,"error":str(exc)});save()
 with TemporaryDirectory() as temp:
@@ -63,6 +78,14 @@ with TemporaryDirectory() as temp:
                                 assert dims["h1"]==1 and len(dims["ids"])==len(set(dims["ids"])),label
                                 assert not dims["broken"] and not errors and not http,(dims["broken"],errors,http)
                                 assert page.locator('meta[name="robots"]').get_attribute("content")=="noindex,nofollow"
+                                if route=="fpb.html":
+                                    verify_contrast(page,'.re21-visual a[href="#evidencia"]','.re21-visual')
+                                if route=="index.html":
+                                    verify_contrast(page,'#sobre a.button[href="sobre.html"]','#sobre')
+                                if route=="prisma-laboratorio.html":
+                                    expect(page.locator(".pattern-options")).to_have_attribute("role","group")
+                                if route=="fpb-laboratorio.html":
+                                    expect(page.locator(".fpb-book")).to_have_attribute("role","group")
                                 if width in (390,1366) and engine.name=="chromium":
                                     audit(page,route,width,dark,"initial")
                                     if route in ("index.html","contato.html","prisma.html","fpb.html"):
@@ -82,6 +105,9 @@ with TemporaryDirectory() as temp:
                     page.keyboard.press("Escape")
                     expect(page.locator(".toggle")).to_be_focused()
                     expect(page.locator(".toggle")).to_have_attribute("aria-expanded","false")
+                    page.goto(url+"index.html?luz=noite")
+                    expect(page.locator("#sobre")).to_have_class(__import__("re").compile("night-scene"))
+                    verify_contrast(page,'#sobre a.button[href="sobre.html"]','#sobre')
                     page.goto(url+"contato.html?area=arquitetura")
                     expect(page.locator("#area")).to_have_value("arquitetura")
                     page.locator(".draft-link").click()
