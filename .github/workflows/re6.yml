@@ -1,7 +1,8 @@
 name: RE6 integrated release audit
 on:
+  workflow_dispatch:
   push:
-    branches: ['preview/re6-audit']
+    branches: ['preview/re6-full-*']
 permissions:
   contents: read
 jobs:

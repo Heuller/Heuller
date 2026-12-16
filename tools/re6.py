@@ -106,6 +106,8 @@ with TemporaryDirectory() as temp:
                     expect(page.locator(".toggle")).to_be_focused()
                     expect(page.locator(".toggle")).to_have_attribute("aria-expanded","false")
                     page.goto(url+"index.html?luz=noite")
+                    page.locator("#sobre").scroll_into_view_if_needed()
+                    expect(page.locator(".light-study")).to_be_visible(timeout=15000)
                     expect(page.locator("#sobre")).to_have_class(__import__("re").compile("night-scene"))
                     verify_contrast(page,'#sobre a.button[href="sobre.html"]','#sobre')
                     page.goto(url+"contato.html?area=arquitetura")
