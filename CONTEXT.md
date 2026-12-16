@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**RE4.1 · Prisma profissional implementado, QA e prévia pendentes** — Branch preview/re4-prisma · P4.2 preservada como baseline experimental · produção Prisma P6.1 preservada. Ver RE1-CONTRATO-EDITORIAL.md e RE1-DIAGNOSTICO-PILOTO.md.
+**RE4.1 · Prisma profissional implementado, prévia READY, QA pendente** — Branch preview/re4-prisma · P4.2 preservada como baseline experimental · produção Prisma P6.1 preservada. Ver RE1-CONTRATO-EDITORIAL.md e RE1-DIAGNOSTICO-PILOTO.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -596,3 +596,5 @@ Heuller enviou captura mobile da C consolidada: fundo claro e texto creme quase 
 
 # RE4.1 — Prisma: estudo profissional
 16/12/2026. Base 77a6d5a67b5c32e8c3f0f4b9bde80c305974e638. Heuller autorizou continuar com atenção às regressões. RE3.1: CI 49782420398 falhou na asserção RGB apesar do valor computado registrado corresponder; não atribuir causa sem prova. CI posterior 49800350646, SHA base, completed/success, log confirma matriz e pixels; artefato 16999103285 baixado e capturas 390 px claro/escuro inspecionadas, vinho e texto legível. Aprovação para seguir não autoriza publicação. RE4.1 é proposta editorial com identidade original preservada, não redesign. Abertura original, Espectro/Giroscópio, prancha botânica e varredura, Inventário e números da base documentada 1.2 preservados. Prosa condensada, papel profissional explícito, demonstrações e referências em prisma-laboratorio.html, links para âncoras antigas, estado experimental e limites explícitos. Não introduzir dado pessoal, diagnóstico, validação, métrica de resultado ou novos serviços. O laboratório mantém os três demonstradores originais. FPB intocado. Gabi/Carlos/Jackeline aguardam avaliação crítica na RE4.2. Testes de cor pintada, contraste, links, navegação, laboratório e regressão FPB configurados; execução pendente.
+
+- RE4.1 commit c861878a96e6d2de35fafbab6dbca7fd479f70e7; Vercel dpl_6y1DNXJrYmbcuSPfD42dTwa5yBP2 READY, target null, sem aliases. [Prisma](https://heuller-38uoqfjpp-heullers-projects.vercel.app/prisma.html), [laboratório](https://heuller-38uoqfjpp-heullers-projects.vercel.app/prisma-laboratorio.html), [FPB](https://heuller-38uoqfjpp-heullers-projects.vercel.app/fpb.html). 97 arquivos, 93 idênticos por UID à RE3.1, 3 modificados (prisma.html, prisma.css, index.html exclusivamente registro), 1 novo laboratório, zero removidos. Produção dpl_71czBZtZnC1QLb3kQNrMKUQWedid READY e aliases originais. CI [49874922325](https://github.com/Heuller/Heuller/actions/runs/49874922325) in_progress; não afirmar aprovação de contraste, visual ou HTTP da nova revisão antes das evidências. Próxima ação: checar CI e inspecionar capturas da RE4.1; avaliação de Heuller antes de RE4.2.
