@@ -14,7 +14,7 @@ from PIL import Image
 
 def rgb(value):
     import re
-    return tuple(map(int,re.findall(r"\\d+",value)[:3]))
+    return tuple(map(int,re.findall(r"\d+",value)[:3]))
 
 def contrast(a,b):
     def lum(c):
