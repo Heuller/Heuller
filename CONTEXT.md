@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**RE3 · C escolhida e consolidada, prévia READY, QA pendente** — Branch preview/re3-fpb · P4.2 preservada como baseline experimental · produção Prisma P6.1 preservada. Ver RE1-CONTRATO-EDITORIAL.md e RE1-DIAGNOSTICO-PILOTO.md.
+**RE3.1 · correção de contraste implementada, prévia READY, QA pendente** — Branch preview/re3-fpb · P4.2 preservada como baseline experimental · produção Prisma P6.1 preservada. Ver RE1-CONTRATO-EDITORIAL.md e RE1-DIAGNOSTICO-PILOTO.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -583,3 +583,10 @@ Heuller relatou não perceber diferença entre as três propostas no celular; ne
 Heuller informou que gostou bastante da alternativa C da RE2.1; interpretada como escolha da direção visual para consolidar em prévia, não como aceite integral do conteúdo ou autorização de publicação. CI RE2.1 49781019603 completed/success; artefato 16989647118 listado, ainda não inspecionado. A composição C passa a ser fpb.html; retirado apenas o seletor provisório e ajustados numerais 01 evidência, 02 desafio, 03 construção, 04 autoria, 05 desdobramentos. Exportação deixa de incluir B/C alternativas, preservadas no Git e na prévia RE2.1; laboratório permanece. Sem mudança de arte, texto essencial, coreografias, CSS, home (exceto registro técnico) ou produção. Nova branch preview/re3-fpb, base 735f9dddb00cb6de288764659a532955ff2625c6. Validação RE3 em curso; compreensão por leitores externos, capturas e aceite final pendentes. RE4 não iniciado.
 
 - RE3 início: commit d236fa67d95334d3b3952f97621d881cd132a50f, Vercel dpl_5LnujhxAcoVQA9GPjCL8EqcrhrzF READY, target null, sem aliases. [FPB C consolidada](https://heuller-d376bo3va-heullers-projects.vercel.app/fpb.html). 96 arquivos, 94 idênticos por UID, 2 modificados (fpb.html e registro de index.html), 2 alternativas excluídas exclusivamente do pacote candidato, histórico preservado. CI [49782015771](https://github.com/Heuller/Heuller/actions/runs/49782015771) in_progress. Produção dpl_71czBZtZnC1QLb3kQNrMKUQWedid READY com aliases preservados. Não verificados HTTP e capturas; próximo checkpoint verificar CI e leitura profissional, antes de RE4.
+
+
+## RE3.1 — Regressão de contraste da abertura
+
+Heuller enviou captura mobile da C consolidada: fundo claro e texto creme quase ilegível. Causa demonstrada na cascata: tintas.css aplica pseudo-elemento ::before com papel e sombra a body[data-proof] main > section:first-child. Retirada do seletor de comparação na RE3 tornou a abertura primeira filha e ativou a camada que cobre sua cor vinho. RE3 CI 49782015771 completed/success, mas não verificava pintura nem contraste. Correção restrita à abertura C canônica em fpb-re2.css: suprimir pseudo-elemento compartilhado, manter fundo vinho próprio, cabeçalho e outros estudos inalterados. Acrescentado teste com CSS computado, contraste >= 4,5:1 de textos da abertura, amostragem de pixels renderizados (Pillow), seis larguras, temas e sem JS. Não alterar arte, redação, movimento ou produção. QA e prévia pendentes.
+
+- RE3.1 código 356cca2ca48d00d549481ca6433ba2c3cd15fa63, Vercel dpl_H6QSuGfX8XsNh3PTaKqDvrjW9NJ6 READY, target null, sem aliases. [Prévia corrigida](https://heuller-3u6woafd2-heullers-projects.vercel.app/fpb.html). Dos 96 arquivos do pacote, 95 idênticos por UID, apenas fpb-re2.css modificado, zero removidos. CI [49782420398](https://github.com/Heuller/Heuller/actions/runs/49782420398) in_progress. Produção dpl_71czBZtZnC1QLb3kQNrMKUQWedid READY com aliases originais. Correção implementada, ainda sem inspeção de captura ou verificação HTTP direta; não declarar regressão resolvida visualmente antes do teste e avaliação. RE4 suspensa até validar contraste.
