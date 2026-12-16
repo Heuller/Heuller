@@ -4,3 +4,7 @@ Arquitetura planejada: home curada; projetos/estudos de caso; serviços e métod
 
 
 Candidata Prisma: quatro estudos e onze gravuras; laboratório didático dentro do estudo Prisma. Produção permanece R23 até aceite.
+
+
+## Estado publicado — 15/12/2026
+https://heuller.vercel.app/ · nove páginas, quatro estudos, onze gravuras. P6.1 publicada, dpl_71czBZtZnC1QLb3kQNrMKUQWedid.

@@ -77,3 +77,7 @@ Prévia https://heuller-63tmirepa-heullers-projects.vercel.app/ (dpl_ENQk6q5LGtj
 
 ### 2026-12-14 — R12.2 — verificação e entrega
 - Prévia: https://heuller-bn24o75jd-heullers-projects.vercel.app/; dpl_91BJ2Nw8JU9ed8rj6PcfZGh2UagK; staging READY. Home, Sobre, serviços, três casos e about.css HTTP 200. Ausência de links PDF e presença das qualificações verificadas no HTML hospedado. /curriculo-heuller.pdf retorna 404. Novo deploy não contém PDF. CSS anterior preservado, acréscimo restrito à página Sobre; home anterior à seção de perfil idêntica. Validação estática de âncoras; inspeção visual responsiva em navegador e auditoria integral hospedada pendentes. Sem mudança de produção, proteção ou clientes. Não há pergunta impeditiva nesta revisão; aguardar avaliação e autorização R13.
+
+
+## Handoff P6.1
+Produção dpl_71czBZtZnC1QLb3kQNrMKUQWedid READY; reversão R23 dpl_834cbMKBwSt9w6GArdknctJHepe3. Ver CONTEXT.md, PRISMA-P6.md e manifesto atualizado. Não publicar novas mudanças ou liberar indexação sem autorização.

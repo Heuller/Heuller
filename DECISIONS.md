@@ -44,3 +44,7 @@ Heuller aprovou P4 e autorizou P5. Reaproveitar envelope e linguagem do álbum, 
 
 ## Prisma P6
 P5 aprovada; autorização de homologação, não produção. Giroscópio único no percurso final. Cadernos de prova excluídos do pacote candidato. Manter noindex e autorização separada para alterações anteriores R24/R25/ARTE-01.
+
+
+## Aceite de produção Prisma P6.1
+Aceite explícito do conjunto candidato e da ressalva de pixels; noindex mantido. Não alterar o teste original para converter a falha residual em sucesso.

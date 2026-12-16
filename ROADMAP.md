@@ -85,3 +85,7 @@ P1.1 Espectro, P2.1 Giroscópio, P3/P3.1/P3.2 narrativa, camisa e autoria, P4 in
 
 ## Prisma — P6
 Auditoria final da candidata protegida; ver PRISMA-P6.md. Publicação e indexação exigem decisão explícita, sem merge automático.
+
+
+## Prisma P6.1 — publicado
+Ciclo concluído com autorização explícita, ressalva residual documentada e 53 arquivos verificados. Próximos projetos e refinamentos partem desta publicação.
