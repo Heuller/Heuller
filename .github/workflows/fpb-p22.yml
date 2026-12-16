@@ -1,0 +1,27 @@
+name: FPB P2.2 new art
+on:
+  push:
+    branches: ['preview/fpb-p22']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          node --check experimentos/fpb-p22/motion.js
+          node --check experimentos/fpb-p22/caderno.js
+          python -m pip install playwright pillow
+          python -m playwright install --with-deps chromium
+          python tools/fpb_p22.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fpb-p22-frames
+          path: fpb-p22-evidence/
+          if-no-files-found: warn
