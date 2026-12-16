@@ -7,7 +7,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlsplit, unquote
 from io import BytesIO
 from PIL import Image
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 import re
 root=Path(__file__).resolve().parents[1]
 out=root/"re4-evidence"
@@ -99,8 +99,31 @@ with TemporaryDirectory() as d:
         page.locator("#espectro-replay").click(timeout=10000)
         page.wait_for_function("document.querySelector('#espectro-stage svg')?.getAnimations({subtree:true}).length>0")
         page.emulate_media(reduced_motion="reduce")
-        assert not page.locator("#espectro-replay").is_visible()
+        expect(page.locator("#espectro-replay")).to_be_hidden()
+        page.wait_for_function("document.querySelector('#espectro-stage svg').getAnimations({subtree:true}).length===0")
         page.close()
+        # The preserved garment scan is a separate animation; validate it explicitly.
+        for route in ["prisma.html","prisma-laboratorio.html"]:
+            for width in [360,390,1366]:
+                page=b.new_page(viewport={"width":width,"height":844},reduced_motion="no-preference")
+                assert page.goto(url+route).ok
+                page.evaluate("document.fonts.ready")
+                svg=page.locator(".prisma-specimen .specimen-art")
+                replay=page.locator(".prisma-specimen .spec-replay")
+                expect(replay).to_be_visible()
+                svg.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+                page.wait_for_function("""()=>document.querySelector('.spec-sweep').getAnimations().some(a=>a.playState==='running')""",timeout=5000)
+                svg.screenshot(path=str(out/f"shirt-{route}-{width}-auto.png"))
+                page.wait_for_function("""()=>!document.querySelector('.specimen-art').getAnimations({subtree:true}).some(a=>a.playState==='running'||a.pending)""",timeout=6000)
+                svg.screenshot(path=str(out/f"shirt-{route}-{width}-rest.png"))
+                replay.click()
+                page.wait_for_function("""()=>document.querySelector('.spec-sweep').getAnimations().some(a=>a.playState==='running')""",timeout=5000)
+                svg.screenshot(path=str(out/f"shirt-{route}-{width}-replay.png"))
+                page.emulate_media(reduced_motion="reduce")
+                expect(replay).to_be_hidden()
+                page.wait_for_function("""()=>document.querySelector('.specimen-art').getAnimations({subtree:true}).length===0""")
+                expect(svg).to_be_visible()
+                page.close()
         b.close()
     server.shutdown()
-print("RE4: responsive Prisma + FPB, rendered paint, anchors, lab, replay passed")
+print("RE4: responsive Prisma + FPB, rendered paint, anchors, lab, both animations passed")
