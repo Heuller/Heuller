@@ -122,3 +122,12 @@
 .re2[data-composition=c] .re2-evidence .re2-pair{display:flex;flex-direction:column-reverse}
 .re2[data-composition=c] .re2-evidence .fpb-method-proof{width:100%}
 }
+
+/* RE3.1 — the canonical FPB opening owns its full-width paper.
+   The shared tintas.css first-child decoration must not paint over it.
+   Keep the common header and all other proof pages unchanged. */
+body[data-proof="partilha"] main.re2[data-composition="c"] > .re21-visual:first-child::before {
+  content: none;
+  background: none;
+  box-shadow: none;
+}
