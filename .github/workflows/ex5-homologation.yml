@@ -1,0 +1,37 @@
+name: EX5 integrated homologation
+on:
+  push:
+    branches: ['preview/ex4-consolidacao']
+    paths: ['.github/workflows/ex5-homologation.yml','tools/ex5.py','site/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  homologation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated audit tools
+        run: |
+          python -m pip install playwright==1.66.0
+          python -m playwright install --with-deps chromium webkit
+          mkdir -p "$RUNNER_TEMP/ex5-node"
+          npm install --prefix "$RUNNER_TEMP/ex5-node" --no-audit --no-fund axe-core@4.10.3 lighthouse@12.8.2
+          echo "EX5_NODE=$RUNNER_TEMP/ex5-node" >> "$GITHUB_ENV"
+      - name: Run integrated audit
+        run: python tools/ex5.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ex5-evidence
+          path: ex5-evidence/
