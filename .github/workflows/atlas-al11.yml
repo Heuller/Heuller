@@ -1,0 +1,115 @@
+name: AL1.1 experience proof
+on:
+  push:
+    branches: ['preview/atlas-al11']
+    paths: ['.github/workflows/atlas-al11.yml','experiments/atlas-al11/**']
+permissions:
+  contents: read
+jobs:
+  focal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.66.0
+          python -m playwright install --with-deps chromium
+          python - <<'PY'
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          from subprocess import run
+          from shutil import copyfile
+          from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+          from functools import partial
+          from threading import Thread
+          from playwright.sync_api import sync_playwright,expect
+          import json
+          out=Path.cwd()/'al11-evidence';out.mkdir(exist_ok=True)
+          report={'cases':[],'failures':[]}
+          with TemporaryDirectory() as d:
+              root=Path(d)/'site';run(['python','tools/portable.py',str(root)],check=True)
+              for f in Path('experiments/atlas-al11').glob('*.html'):copyfile(f,root/f.name)
+              server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=root))
+              Thread(target=server.serve_forever,daemon=True).start()
+              url=f'http://127.0.0.1:{server.server_port}/'
+              with sync_playwright() as p:
+                  b=p.chromium.launch()
+                  for name in ['d','e']:
+                      for width in [320,390,768,1024,1366]:
+                          tag=f'{name}-{width}'
+                          page=b.new_page(viewport={'width':width,'height':900},reduced_motion='reduce')
+                          errs=[];page.on('pageerror',lambda e:errs.append(str(e)))
+                          try:
+                              assert page.goto(url+f'atlas-{name}.html').ok
+                              page.evaluate('document.fonts.ready')
+                              expect(page.locator('h1')).to_have_count(1)
+                              expect(page.locator('meta[name=robots]')).to_have_attribute('content','noindex,nofollow')
+                              assert page.evaluate('document.documentElement.scrollWidth<=document.documentElement.clientWidth+1')
+                              if width in [390,1366]:page.screenshot(path=str(out/f'{tag}-hero.png'))
+                              if name=='d':
+                                  assert 'bilhete' not in page.locator('main').inner_text()
+                                  page.locator('[data-mark="2"]').click()
+                                  expect(page.locator('#line')).to_contain_text('volte amanhã')
+                                  expect(page.locator('#open')).to_contain_text('Por que amanhã')
+                                  page.locator('[data-mark="0"]').click()
+                                  assert 'bilhete' not in page.locator('main').inner_text()
+                                  expect(page.locator('#open')).to_contain_text('chave')
+                                  page.locator('[data-mark="1"]').click()
+                                  expect(page.locator('#line')).to_contain_text('gaveta')
+                                  assert 'volte amanhã' not in page.locator('main').inner_text()
+                                  area=page.locator('.stage')
+                              else:
+                                  page.locator('[data-choice="2"]').click()
+                                  expect(page.locator('#purpose')).to_have_text('Exploração')
+                                  page.locator('[data-result="2"]').click()
+                                  expect(page.locator('#result')).to_contain_text('contraprova')
+                                  expect(page.locator('#affinity')).to_have_text('Promissora')
+                                  page.locator('[data-choice="1"]').click()
+                                  expect(page.locator('#result')).to_contain_text('não avaliada')
+                                  expect(page.locator('#purpose')).to_have_text('Aprofundamento')
+                                  area=page.locator('.laboratory')
+                              assert page.evaluate('document.documentElement.scrollWidth<=document.documentElement.clientWidth+1')
+                              assert not errs,errs
+                              if width in [390,1366]:
+                                  area.screenshot(path=str(out/f'{tag}-scene.png'))
+                                  page.screenshot(path=str(out/f'{tag}-full.png'),full_page=True)
+                              report['cases'].append(tag)
+                          except Exception as ex:report['failures'].append({'tag':tag,'error':str(ex)})
+                          finally:page.close()
+                      page=b.new_page(viewport={'width':390,'height':844},reduced_motion='no-preference')
+                      try:
+                          page.goto(url+f'atlas-{name}.html')
+                          page.locator('[data-mark="1"]' if name=='d' else '[data-choice="1"]').click()
+                          node=page.locator('#line' if name=='d' else '#scene-title')
+                          page.wait_for_function("(sel)=>document.querySelector(sel).getAnimations().some(a=>a.playState==='running')",arg='#line' if name=='d' else '#scene-title')
+                          page.emulate_media(reduced_motion='reduce')
+                          page.wait_for_function("(sel)=>document.querySelector(sel).getAnimations().length===0",arg='#line' if name=='d' else '#scene-title')
+                          report['cases'].append(name+'-motion')
+                      except Exception as ex:report['failures'].append({'tag':name+'-motion','error':str(ex)})
+                      finally:page.close()
+                      page=b.new_page(viewport={'width':320,'height':844},java_script_enabled=False)
+                      try:
+                          page.goto(url+f'atlas-{name}.html')
+                          expect(page.locator('h1')).to_be_visible()
+                          expect(page.locator('.stage' if name=='d' else '.scene')).to_be_visible()
+                          expect(page.locator('#controls' if name=='d' else '#choices')).to_be_hidden()
+                          assert page.evaluate('document.documentElement.scrollWidth<=document.documentElement.clientWidth+1')
+                          report['cases'].append(name+'-nojs')
+                      except Exception as ex:report['failures'].append({'tag':name+'-nojs','error':str(ex)})
+                      finally:page.close()
+                  b.close()
+              server.shutdown()
+          (out/'report.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          assert not report['failures']
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: al11-evidence
+          path: al11-evidence/
