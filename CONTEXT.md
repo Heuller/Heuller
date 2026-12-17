@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**AL1 · Atlas Literário em prévias (17/12/2026)** — Branch `preview/atlas-al1`, três direções A/B/C, escolha e QA focal pendentes; produção 1.1 intacta com noindex. Ver AL1-ATLAS.md.
+**AL1 · três direções rejeitadas (17/12/2026)** — Redirecionamento metodológico: compreender o projeto primeiro, derivar design de sua matéria e experiência, não de uma matriz estética do portfólio. Produção 1.1 intacta; AL1.1 novo laboratório de direção artística.
 
 ## 1. Como retomar e manter esta memória
 
@@ -784,3 +784,7 @@ Heuller autorizou publicação. Branch release/1.1-ex5, produto 45e997419787c084
 
 ## 2026-12-17 · AL1 — Atlas Literário
 Heuller forneceu referência conceitual verde/amarela de Atlas e solicitou consulta ao plugin. Consultados módulos de curadoria, temática, entrevista, pós-leitura, retomada e fontes operacionais estado-atual, operacao-atual, modelo-dados, protocolo-prospectivo. Tese: Cartografias da experiência de leitura, arquitetura informacional/IA aplicada/pesquisa qualitativa, separar obra/edição/arquivo/experiência, afinidade/confiança/função, áudio, edição PT, comparação prospectiva sem prever nota estatística. Não expor dados privados, acervo, notas, corpus, instruções internas nem inventar métricas. Três direções reais em experiments/atlas-al1/atlas-{a,b,c}.html: A Cartografia (verde, rede anotada), B Arquivo (fichas creme, tipografia serif, composição assimétrica), C Percurso (tipografia ampla, linha sequencial e revisão). Mesma base editorial, demonstração sintética interativa, replay/tema/redução, sem JS conteúdo/arte estática. Nenhuma integração na home/álbum, sem nova dependência. Deploy dpl_4JXxgjN9htkyYw9a7Lh4J378rCET READY target null aliases vazios; https://heuller-h9pnf65p4-heullers-projects.vercel.app/atlas-a.html, /atlas-b.html, /atlas-c.html. 70 arquivos, 67 iguais à produção 1.1 e 3 novos, HTTP autenticado 200 nas três, noindex e data-publishable=false. Produção dpl_2ooR1An5iYf5LQY1VAbzNwDwSsA2 intacta. AL1-ATLAS.md com contrato e prévias. N2 focal run 50144219223 em execução; não afirmar validação visual/browser. Próximo AL2 escolha estética e refinamento/gravura; AL3 integração; AL4 homologação. Release só autorizado separadamente.
+
+
+## 2026-12-17 · AL1 — rejeição e correção de método
+Heuller rejeitou as três direções: repetição excessiva de linguagem visual e precedência equivocada do design sobre a compreensão do projeto. Solicitou execução muito mais caprichada. AL1 original passou QA focal 50144219223 (success), sem aceite estético; não reutilizar fichas, cartografia nodal, diagrama de etapas, composição editorial padronizada ou paleta por inércia. Novo princípio de projeto: cada caso ganha linguagem derivada de sua função/experiência; unidade do portfólio por autoria, navegação e nível de acabamento, não template. AL1.1 deve explorar fenômenos próprios do Atlas (descoberta por mecanismos, hipóteses curatoriais revisáveis, fronteira antisspoiler), com experiências demonstrativas genuínas e sintéticas sem dados privados; preservar produção e versões rejeitadas. Não confundir teste aprovado com aprovação artística.
