@@ -1,0 +1,131 @@
+name: EX3 Fio focal
+on:
+  push:
+    branches: ['preview/ex3-gramatica']
+    paths: ['.github/workflows/ex3-focal.yml','experiments/ex3/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python - <<'PY'
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          from subprocess import run,check_output
+          from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+          from functools import partial
+          from threading import Thread
+          from shutil import copytree,copyfile
+          from playwright.sync_api import sync_playwright,expect
+          import json,re,xml.etree.ElementTree as ET
+          out=Path.cwd()/'ex3-evidence';out.mkdir(exist_ok=True)
+          result={'sha':check_output(['git','rev-parse','HEAD'],text=True).strip(),'cases':[],'exports':[],'failures':[]}
+          with TemporaryDirectory() as d:
+              bdir=Path(d)/'b';run(['python','tools/portable.py',str(bdir)],check=True)
+              copyfile('experiments/ex2/b.html',bdir/'index.html')
+              vdir=Path(d)/'ex3';copytree(bdir,vdir)
+              for name in ['index.html','ex3-grammar.js','ex3-lab.html']:copyfile('experiments/ex3/'+name,vdir/name)
+              server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=d))
+              Thread(target=server.serve_forever,daemon=True).start()
+              url=f'http://127.0.0.1:{server.server_port}/'
+              with sync_playwright() as p:
+                  b=p.chromium.launch()
+                  for w,h in [(320,800),(390,844),(768,900),(1366,900)]:
+                      for dark in ([False,True] if w in [390,1366] else [False]):
+                          tag=f'{w}-{"dark" if dark else "light"}'
+                          page=b.new_page(viewport={'width':w,'height':h},device_scale_factor=1,is_mobile=w<=390,has_touch=w<=390,reduced_motion='reduce',accept_downloads=True)
+                          errs=[];page.on('pageerror',lambda e:errs.append(str(e)))
+                          try:
+                              page.goto(url+'ex3/ex3-lab.html');page.evaluate('document.fonts.ready')
+                              if dark:page.locator('#theme').click()
+                              expect(page.locator('#controls')).to_be_visible()
+                              assert page.evaluate("document.documentElement.scrollWidth===document.documentElement.clientWidth")
+                              before=page.locator('#drawing path').first.get_attribute('d')
+                              page.locator('#next-seed').click()
+                              assert before!=page.locator('#drawing path').first.get_attribute('d')
+                              page.locator('#seed').fill('1701');page.locator('#seed').press('Tab')
+                              expect(page.locator('#drawing path').first).to_have_attribute('d',before)
+                              for family in ['cartografia','foliacao','nervuras']:
+                                  page.locator(f'[data-family="{family}"]').click()
+                                  expect(page.locator(f'[data-family="{family}"]')).to_have_attribute('aria-pressed','true')
+                                  for size in ['960,300','800,800','800,1000','720,1280']:
+                                      page.locator('#format').select_option(size)
+                                      assert page.locator('#drawing').get_attribute('viewBox')=='0 0 '+size.replace(',',' ')
+                                      if w==390 and not dark:
+                                          with page.expect_download() as dl:page.locator('#export').click()
+                                          dest=out/dl.value.suggested_filename;dl.value.save_as(dest)
+                                          svg=ET.parse(dest).getroot()
+                                          assert svg.attrib['viewBox']=='0 0 '+size.replace(',',' ')
+                                          assert len(svg.findall('{http://www.w3.org/2000/svg}path'))>1
+                                          result['exports'].append(dest.name)
+                                  page.locator('#format').select_option('960,300')
+                                  if w in [390,1366]:page.locator('.stage').screenshot(path=str(out/f'lab-{tag}-{family}.png'),animations='disabled')
+                              if w in [390,1366]:page.screenshot(path=str(out/f'lab-{tag}-full.png'),full_page=True,animations='disabled')
+                              page.goto(url+'ex3/index.html');page.evaluate('document.fonts.ready')
+                              if dark:page.locator('.theme').click()
+                              expect(page.locator('.project')).to_have_count(6)
+                              assert page.evaluate("document.documentElement.scrollWidth===document.documentElement.clientWidth")
+                              assert page.locator('.ex2-bridge[data-seed]').count()==6
+                              assert page.locator('#obra5 h3').get_attribute('aria-label')=='Oficina do Paladar Brasileiro'
+                              if w in [390,1366]:
+                                  page.locator('.opening').screenshot(path=str(out/f'ex3-{tag}-hero.png'),animations='disabled')
+                                  page.locator('#obra5').screenshot(path=str(out/f'ex3-{tag}-oficina.png'),animations='disabled')
+                              page.get_by_role('button',name='Índice',exact=True).click()
+                              expect(page.locator('.projects')).to_have_class(re.compile('list'))
+                              page.locator('#obra5 .study').focus();page.keyboard.press('Enter')
+                              expect(page).to_have_url(re.compile('/oficina.html'))
+                              page.go_back();expect(page.locator('.projects')).to_have_class(re.compile('list'))
+                              assert not errs,errs
+                              result['cases'].append(tag)
+                          except Exception as e:
+                              result['failures'].append({'tag':tag,'error':str(e)});page.screenshot(path=str(out/f'{tag}-failure.png'))
+                          finally:page.close()
+                  for w,h in [(390,844),(1366,900)]:
+                      tag=f'{w}-motion';page=b.new_page(viewport={'width':w,'height':h},reduced_motion='no-preference')
+                      try:
+                          page.goto(url+'ex3/ex3-lab.html');page.locator('#replay').click()
+                          page.wait_for_function("()=>document.querySelector('#drawing').getAnimations({subtree:true}).some(a=>a.playState==='running')")
+                          page.wait_for_timeout(220)
+                          page.locator('.stage').screenshot(path=str(out/f'lab-{tag}-active.png'))
+                          page.wait_for_timeout(1700)
+                          page.locator('.stage').screenshot(path=str(out/f'lab-{tag}-rest.png'))
+                          page.emulate_media(reduced_motion='reduce');expect(page.locator('#replay')).to_be_hidden()
+                          page.emulate_media(reduced_motion='no-preference');page.goto(url+'ex3/index.html')
+                          article=page.locator('#obra5');article.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+                          page.wait_for_function("()=>document.querySelector('#obra5 .ex2-bridge').getAnimations({subtree:true}).some(a=>a.playState==='running')")
+                          page.screenshot(path=str(out/f'home-{tag}-active.png'))
+                          page.emulate_media(reduced_motion='reduce')
+                          page.wait_for_function("()=>document.querySelector('#obra5 .ex2-bridge').getAnimations({subtree:true}).length===0")
+                          result['cases'].append(tag)
+                      except Exception as e:result['failures'].append({'tag':tag,'error':str(e)})
+                      finally:page.close()
+                  page=b.new_page(viewport={'width':390,'height':844},java_script_enabled=False)
+                  try:
+                      page.goto(url+'ex3/index.html');expect(page.locator('#obra5 .cover img')).to_be_visible();assert page.locator('.project').count()==6
+                      page.goto(url+'ex3/ex3-lab.html');expect(page.locator('#controls')).to_be_hidden();expect(page.locator('#drawing')).to_be_visible()
+                      result['cases'].append('no-js')
+                  except Exception as e:result['failures'].append({'tag':'no-js','error':str(e)})
+                  finally:page.close()
+                  b.close()
+              server.shutdown()
+          (out/'report.json').write_text(json.dumps(result,indent=2))
+          print(json.dumps(result,indent=2))
+          if result['failures']:raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ex3-evidence
+          path: ex3-evidence/
