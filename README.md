@@ -1,3 +1,7 @@
+# heuller. — candidato EX4
+
+[Prévia consolidada](https://heuller-94llmdhs1-heullers-projects.vercel.app/) · [Contrato EX4](EX4-CONSOLIDACAO.md) · [Contexto](CONTEXT.md). B incorporada em `site/index.html`, com seis projetos e sem Fio da EX3. A versão pública 1.0 continua inalterada, com noindex,nofollow. Candidato ainda não autorizado para produção. EX5 será o checkpoint de homologação.
+
 # heuller. — versão pública 1.0
 
 [Portfólio](https://heuller.vercel.app/) · Release de 16/12/2026, **noindex,nofollow** em todas as páginas por decisão do proprietário. Novos projetos e refinamentos em previews separados. [Contexto operacional](CONTEXT.md) · [Auditoria RE6](RE6-AUDITORIA.md). Implantação Vercel dpl_D5aBfN4ZGjcNZYgm7SygBLp7RxAd READY; verificação HTTP focal configurada. Histórico a seguir.
