@@ -1,0 +1,580 @@
+<!doctype html>
+
+<html lang="pt-BR">
+  <head>
+    <link rel="icon" href="marca.svg" type="image/svg+xml" />
+    <meta charset="utf-8" />
+    <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="noindex,nofollow" name="robots" />
+    <meta
+      content="Portfólio de Heuller Richard. Sites, direção criativa e sistemas editoriais para profissionais e marcas autorais."
+      name="description"
+    />
+    <title>Heuller Richard — Sites e direção criativa</title>
+    <script>
+      try {
+        if (new URLSearchParams(location.search).get("luz") === "noite") {
+          sessionStorage.setItem("light-study", "dark");
+          const address = new URL(location.href);
+          address.searchParams.delete("luz");
+          if (location.protocol !== "file:") history.replaceState(history.state, "", address);
+        }
+        if ((sessionStorage.getItem("light-study") || localStorage.getItem("theme")) === "dark")
+          document.documentElement.classList.add("dark");
+      } catch {}
+    </script>
+    <link href="noite.css" rel="stylesheet" />
+    <link href="style.css" rel="stylesheet" />
+    <script defer src="ui.js"></script>
+    <script defer src="noite.js"></script>
+    <script defer src="correio.js"></script>
+    <script defer src="prisma-motion.js"></script>
+    <style>.cover.fpb-motion-stage{position:relative;isolation:isolate;overflow:hidden}.stack .cover.fpb-motion-stage{position:absolute}.cover.fpb-motion-stage>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.cover.fpb-motion-stage.partilha-playing>img{opacity:0}</style>
+    <script defer src="fpb-motion.js"></script>
+    <script defer src="fpb-player.js"></script>
+    <script defer blocking="render" src="exposicao.js"></script>
+    <link href="tintas.css" rel="stylesheet" />
+  <style>
+/* EX2: escopo somente na home, sem alteração do hero. */
+[data-ex2] .work .section-head { position:relative; }
+[data-ex2] .work .project { min-width:0; }
+[data-ex2] .work .story { min-width:0; }
+[data-ex2] .work .story h3 { overflow-wrap:anywhere; }
+[data-ex2] .work .study { min-height:44px; }
+[data-ex2] .work .cover:focus-visible { outline-offset:5px; }
+[data-ex2] .work .list .project { min-height:0; }
+[data-ex2] .work .list .story h3 { overflow-wrap:anywhere; }
+[data-ex2] .work .list .ex2-mark, [data-ex2] .work .list .ex2-bridge { display:none; }
+@media (prefers-reduced-motion:reduce) {
+ [data-ex2] .ex2-title,[data-ex2] .ex2-bridge,[data-ex2] .ex2-mark { animation:none!important; transition:none!important; }
+}
+
+/* B — Continuidade: o fio conduz, cada gravura continua independente. */
+[data-ex2="b"] .work .section-head { padding-bottom:1.5rem; }
+[data-ex2="b"] #work-title { font-size:clamp(2.5rem,5.2vw,5.8rem); line-height:.96; letter-spacing:-.08em; }
+[data-ex2="b"] .projects:not(.list) .story { padding-left:clamp(1.1rem,2.5vw,2.8rem); border-left:1px solid var(--line); }
+[data-ex2="b"] .projects:not(.list) .story h3 { max-width:13ch; font-size:clamp(2.15rem,5.2vw,5.9rem); }
+[data-ex2="b"] .projects:not(.list) .folio { gap:.7rem; }
+[data-ex2="b"] .projects:not(.list) .folio span { border:1px solid var(--blue); border-radius:50%; width:2.65em; height:2.65em; display:grid; place-items:center; flex:none; }
+[data-ex2="b"] .projects:not(.list) .folio span:after { display:none; }
+[data-ex2="b"] .ex2-bridge { width:100%; height:16px; display:block; margin:1rem 0 .1rem; color:var(--blue); overflow:visible; }
+[data-ex2="b"] .ex2-bridge path { stroke-dasharray:1; stroke-dashoffset:0; }
+[data-ex2="b"] .stack::before { content:""; position:absolute; inset:-1.6rem; border:1px solid var(--line); background:radial-gradient(circle,var(--line) 1px,transparent 1.2px) 0 0/17px 17px; opacity:.65; pointer-events:none; z-index:-1; }
+[data-ex2="b"] .projects:not(.list) .project { position:relative; }
+[data-ex2="b"] .projects:not(.list) .story::before { content:""; position:absolute; left:-4px; top:0; width:7px; height:7px; background:var(--blue); border-radius:50%; }
+[data-ex2="b"] .work .project.ex2-active .story { border-left-color:var(--blue); }
+[data-ex2="b"] #servicos > div:first-child { border-left:1px solid var(--line); padding-left:clamp(1rem,2vw,2rem); }
+[data-ex2="b"] .method-head { border-bottom:1px solid #ffffff60; padding-bottom:1rem; }
+@media (max-width:760px) {
+ [data-ex2="b"] .projects:not(.list) .story h3 { font-size:clamp(2.1rem,8.4vw,4rem); }
+ [data-ex2="b"] .projects:not(.list) .project { padding-block:2.2rem; gap:1.6rem; }
+}
+</style>
+<style>/* EX3 study: extend the B line, do not replace the exhibition. */
+[data-ex3] .projects:not(.list) .ex2-bridge {height:clamp(28px,3.7vw,54px);margin:1rem 0 .15rem}
+[data-ex3] .ex2-bridge .ex3-branch{stroke-dasharray:1;stroke-dashoffset:0}
+[data-ex3] .ex3-word{display:inline-block;white-space:nowrap;transform-origin:left center}
+[data-ex3] .projects:not(.list) .story h3{overflow-wrap:normal}
+[data-ex3] .projects:not(.list) .story h3 .ex3-word{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){[data-ex3] .ex3-word,[data-ex3] .ex2-bridge *{animation:none!important;transition:none!important}}
+</style>
+<script defer src="ex3-grammar.js"></script>
+</head>
+  <body data-proof="floracao" data-ex2="b" data-ex3="nervuras">
+    <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+    <header class="wrap" id="topo">
+      <a aria-label="Heuller, início" class="wordmark" href="#topo">heuller<i>.</i></a>
+      <button aria-controls="menu" aria-expanded="false" class="toggle" hidden="">
+        Menu <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"></path></svg>
+      </button>
+      <nav aria-label="Principal" id="menu">
+        <a aria-current="page" href="#topo">Início</a><a href="#projetos">Projetos</a
+        ><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a> <a href="contato.html">Contato</a>
+      </nav>
+      <button aria-label="Tema escuro" aria-pressed="false" class="theme" hidden="">
+        <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+          <path d="M20.7 14.2A9 9 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z"></path></svg
+        ><svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+          <path
+            d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"
+          ></path>
+        </svg>
+      </button>
+    </header>
+    <main id="conteudo">
+      <section aria-label="Apresentação" class="opening wrap">
+        <div class="message">
+          <p class="byline">
+            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+              <path d="M12 0v24M0 12h24M3.5 3.5l17 17m0-17-17 17"></path>
+            </svg>
+            Heuller Richard
+          </p>
+          <h1>
+            O conheci&shy;mento<br />como
+            <svg aria-hidden="true" viewBox="0 0 220 65">
+              <path
+                pathLength="1"
+                d="M4 51C65 -6 138 -5 109 28C82 58 58 -7 209 29M189 9L211 30L182 42"
+              ></path></svg
+            ><br />matéria-prima<i>.</i>
+          </h1>
+          <p class="offer">Profissional da informação. Sites, direção criativa e sistemas editoriais.</p>
+          <a class="button" href="#projetos"
+            >Ver projetos
+            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+              <path d="M12 3v18m-7-7 7 7 7-7"></path></svg
+          ></a>
+        </div>
+        <figure class="art">
+          <div class="plate">
+            <div aria-hidden="true" class="orbit"><span></span><span></span></div>
+            <svg class="sunproof" viewBox="0 0 500 500" aria-hidden="true" fill="none">
+              <defs>
+                <g id="corona" fill="#e85420">
+                  <path d="M-1.7 -25L0 -45L1.7 -25Z"/>
+                  <path transform="rotate(5)" d="M-.8 -25L0 -35L.8 -25Z"/>
+                  <path transform="rotate(10)" d="M-.8 -25L0 -35L.8 -25Z"/>
+                </g>
+                <g id="quadrant">
+                  <use href="#corona"/><use href="#corona" transform="rotate(15)"/>
+                  <use href="#corona" transform="rotate(30)"/><use href="#corona" transform="rotate(45)"/>
+                  <use href="#corona" transform="rotate(60)"/><use href="#corona" transform="rotate(75)"/>
+                </g>
+              </defs>
+              <path stroke="#d97a31" d="M16 165A250 250 0 0 1 178 11M479 150A250 250 0 0 1 500 247"/>
+              <path stroke="#8c92b1" stroke-dasharray="1 5" d="M36 155A234 234 0 0 1 400 70M447 376A234 234 0 0 1 159 466"/>
+              <g transform="translate(421 68)">
+                <circle r="25" fill="#ffbd25"/><circle r="21" stroke="#ffec93" stroke-width="2"/>
+                <use href="#quadrant"/><use href="#quadrant" transform="rotate(90)"/>
+                <use href="#quadrant" transform="rotate(180)"/><use href="#quadrant" transform="rotate(270)"/>
+              </g>
+              <g fill="#263eac">
+                <circle cx="45" cy="107" r="3"/><circle cx="64" cy="416" r="3"/>
+                <circle cx="484" cy="338" r="3"/>
+              </g>
+            </svg>
+            <svg class="firmament" viewBox="0 0 500 500" fill="none" aria-hidden="true">
+              <defs>
+                <path id="sparkle" d="M0-12Q1-1 9 0Q1 1 0 12Q-1 1-9 0Q-1-1 0-12" fill="#ffe19a"/>
+                <g id="wing" stroke="#231b41" stroke-width="2.5" stroke-linejoin="round">
+                  <!-- Asa posterior, cauda e ocelo. -->
+                  <path fill="#ff6426" d="M8-21C55-36 113-24 153 17Q157 42 137 51Q131 78 103 78Q85 96 68 86C42 106 47 150 81 157Q33 163 29 109Q26 87 17 63L7 22Z"/>
+                  <path fill="#281c4d" d="M11 5L148 10Q151 42 128 48Q126 68 101 68Q80 86 69 73Q36 85 43 125Q29 102 27 74L13 32Z"/>
+                  <path fill="#ffbe36" d="M12 10L140 4Q137 34 111 39Q114 57 83 60Q68 71 57 60Q38 63 32 83Q35 56 12 40Z"/>
+                  <path fill="#ee4526" d="M17 12L113 11Q114 30 83 46Q49 65 17 32Z"/>
+                  <path stroke="#ffe6a0" stroke-width="2" d="M42 76L20 21M61 62L24 16M86 67L29 12M113 51L27 8M137 34L31 4"/>
+                  <circle cx="75" cy="33" r="25" fill="#211c47"/>
+                  <circle cx="75" cy="33" r="17" fill="#495cff" stroke="#ffdf6f" stroke-width="3"/>
+                  <circle cx="75" cy="33" r="9" fill="#18163b"/>
+                  <path stroke="#fff4cb" stroke-width="4" d="M65 30Q71 20 79 23"/>
+                  <!-- Asa anterior com nervuras e faixas de tinta. -->
+                  <path fill="#ffedb7" d="M5-28C43-75 103-116 205-103C192-81 198-47 177-34Q177-8 154-7Q148 15 126 10Q110 25 86 12Q65 23 49 10L12 20Z"/>
+                  <path fill="#34215e" d="M8-21Q82-109 201-101Q183-83 188-63Q170-27 161-31Q165-14 146-15Q134 7 117 0Q97 14 81 4Q66 15 49 4L12 18Z"/>
+                  <path fill="#ff732f" d="M9-21C49-72 120-101 191-100Q161-91 158-63Q139-45 141-36Q126-38 117-12Q99-19 85-6Q66-14 54 0L9 17Z"/>
+                  <path fill="#ffbd32" d="M16-24Q72-88 169-95Q121-74 112-38Q91-42 77-19Q50-20 21-4Z" stroke="none"/>
+                  <path fill="none" stroke="#ad3329" stroke-width="1.8" d="M15-19Q59-55 116-78M15-15Q67-50 132-68M13-11L146-53M14-8L131-37M14-4L112-20M11 1L83-4M10 5L56 2"/>
+                  <path fill="#fff0bb" d="M69-35Q113-58 150-87Q120-53 119-25L109-33L83-12L83-27L54-10Z"/>
+                  <path fill="none" stroke="#ffbe32" stroke-width="3" d="M46-50Q117-101 188-99"/>
+                  <path fill="#4e70ff" stroke="none" d="M187-94L167-65L179-66ZM177-61L148-34L165-37ZM150-28L129-14L144-13ZM118-10L98-2L113-2ZM65 4L78-3L81 2Z"/>
+                  <path fill="none" stroke="#fff3db" stroke-width="4" stroke-linecap="round" d="M181-55L180-54M159-30L157-29M129-8L127-8M94 1H91"/>
+                  <path fill="none" stroke="#ffe19a" stroke-linecap="round" d="M5-43Q19-87 51-99M14-64L11-80M19-71L19-89M24-78L27-96M33-86L37-100M19-68L33-69M26-78L43-79M34-86L51-88"/>
+                </g>
+                <g id="thorax" stroke="#181530" stroke-width="2.5">
+                  <path fill="#281c4d" d="M-12-12Q-20 46 0 81Q20 46 12-12Z"/>
+                  <path fill="none" stroke="#ffbd32" stroke-width="5" d="M-13 15Q0 23 13 15M-12 29Q0 37 12 29M-9 44Q0 52 9 44M-6 58Q0 65 6 58"/>
+                  <circle cy="-42" r="10" fill="#ffe9ad"/>
+                  <path fill="#ff8230" d="M-15-32Q0-45 15-32L10-26L17-23L11-18L15 0L0 15L-15 0L-11-18L-17-23L-10-26Z"/>
+                  <path fill="#fff0a4" d="M0-35L8-24L0 0L-8-24Z"/>
+                </g>
+              </defs>
+              <g stroke="#8798df" stroke-width=".85">
+                <circle cx="250" cy="250" r="238" stroke-dasharray="1 7"/>
+                <path d="M62 91Q137 4 249 0M493 309Q453 449 313 492" stroke="#ffdc83"/>
+                <path d="M15 70L64 31L102 43M396 457L456 421L481 451" opacity=".6"/>
+              </g>
+              <g fill="#bdccfa">
+                <circle cx="64" cy="31" r="2.5"/><circle cx="102" cy="43" r="2"/>
+                <circle cx="19" cy="144" r="2"/><circle cx="138" cy="8" r="1.5"/>
+                <circle cx="343" cy="6" r="2"/><circle cx="472" cy="71" r="2"/>
+                <circle cx="481" cy="451" r="2"/><circle cx="456" cy="421" r="2.5"/>
+                <circle cx="355" cy="487" r="1.7"/><circle cx="112" cy="477" r="2"/>
+                <circle cx="38" cy="401" r="2"/><circle cx="82" cy="489" r="1.7"/>
+              </g>
+              <use href="#sparkle" x="15" y="70"/><use href="#sparkle" x="396" y="457"/>
+              <use href="#sparkle" transform="translate(495 147) scale(.7)"/>
+              <use href="#sparkle" transform="translate(40 468) scale(.55)"/>
+              <path fill="#ffe5a4" d="M81 411A25 25 0 1 0 108 443A25 25 0 0 1 81 411Z"/>
+            </svg>
+            <button class="moth" type="button" aria-haspopup="dialog" aria-label="Descobrir a mariposa" hidden>
+              <svg aria-hidden="true" viewBox="-212 -160 424 330">
+                <g transform="scale(-1 1)"><use class="wing" href="#wing"/></g>
+                <use class="wing" href="#wing"/><use href="#thorax"/>
+              </svg>
+            </button>
+            <div class="instrument">
+              <img
+                alt="Flor de 34 pétalas vermelhas, laranja e azuis com nervuras finas"
+                height="400"
+                src="flor.svg"
+                width="400"
+              />
+            </div>
+          </div>
+          <figcaption>
+            <a class="plate-link" href="gravuras.html#floracao" aria-label="Fig. 01 — Floração, abrir no álbum de gravuras">
+              <span class="ink-sample" aria-hidden="true"></span>
+              Fig. 01 — Floração
+              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg>
+            </a>
+            <button aria-label="Repetir animação da flor" class="replay" hidden="">
+              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                <path d="M3 5v6h6M3.5 11a8.5 8.5 0 1 1 2.1 7"></path>
+              </svg>
+            </button>
+          </figcaption>
+        </figure>
+      </section>
+      <section id="projetos" class="work" aria-labelledby="work-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="work-title">Projetos selecionados</h2>
+            <div class="modes" role="group" aria-label="Visualização dos projetos" hidden>
+              <button aria-pressed="true">Exposição</button>
+              <button aria-pressed="false">Índice</button>
+            </div>
+          </div>
+          <div class="projects">
+            <article class="project" id="obra0" aria-labelledby="gabi-title">
+              <a href="gabi.html" class="cover" data-motion="gomo" data-tilt="left" data-transition="gabi" data-record="true" tabindex="-1" aria-label="Ver projeto Um Gole de Gabi"
+                ><img src="gabi.svg" width="800" height="600" alt="" loading="lazy"
+              /></a>
+              <div class="story">
+                <p class="folio"><span>01</span> Educação gastronômica</p><svg class="ex2-bridge" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" fill="none"><path pathLength="1" d="M0 8H116Q132 8 150 2T184 8H300" stroke="currentColor" vector-effect="non-scaling-stroke"/><circle cx="150" cy="2.5" r="2.5" fill="currentColor"/></svg>
+                <h3 id="gabi-title">Um Gole de Gabi</h3>
+                <p class="story-text">
+                  As fotos dos doces de Gabriela contam só metade da história. Criei um acervo para explorar
+                  as técnicas por trás de cada preparo.
+                </p>
+                <a class="study" href="gabi.html" aria-label="Ver projeto Um Gole de Gabi"
+                  >Ver projeto
+                  <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                    <path d="M4 20 20 4M5 4h15v15" /></svg
+                ></a>
+              </div>
+            </article>
+            <article class="project" id="obra1" aria-labelledby="braghin-title">
+              <a href="braghin.html" class="cover" data-motion="grao" data-tilt="right" data-transition="braghin" data-record="true" tabindex="-1" aria-label="Ver projeto Carlos Braghin"
+                ><img src="braghin.svg" width="800" height="600" alt="" loading="lazy"
+              /></a>
+              <div class="story">
+                <p class="folio"><span>02</span> Bebidas e comunicação</p><svg class="ex2-bridge" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" fill="none"><path pathLength="1" d="M0 8H116Q132 8 150 2T184 8H300" stroke="currentColor" vector-effect="non-scaling-stroke"/><circle cx="150" cy="2.5" r="2.5" fill="currentColor"/></svg>
+                <h3 id="braghin-title">Carlos Braghin</h3>
+                <p class="story-text">
+                  Café, cerveja e cachaça convivem no repertório de Carlos. Organizei o site a partir das
+                  escolhas de quem contrata uma palestra.
+                </p>
+                <a class="study" href="braghin.html" aria-label="Ver projeto Carlos Braghin"
+                  >Ver projeto
+                  <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                    <path d="M4 20 20 4M5 4h15v15" /></svg
+                ></a>
+              </div>
+            </article>
+            <article class="project" id="obra2" aria-labelledby="jackeline-title">
+              <a href="jackeline.html" class="cover" data-motion="eco" data-tilt="left" data-transition="jackeline" data-record="true" tabindex="-1" aria-label="Ver projeto Jackeline Alves"
+                ><img src="jackeline.svg" width="800" height="600" alt="" loading="lazy"
+              /></a>
+              <div class="story">
+                <p class="folio"><span>03</span> Psicologia e psicanálise</p><svg class="ex2-bridge" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" fill="none"><path pathLength="1" d="M0 8H116Q132 8 150 2T184 8H300" stroke="currentColor" vector-effect="non-scaling-stroke"/><circle cx="150" cy="2.5" r="2.5" fill="currentColor"/></svg>
+                <h3 id="jackeline-title">Jackeline Alves</h3>
+                <p class="story-text">
+                  Um retrato, uma pausa, um trecho de texto. No site de Jackeline, usei a alternância entre
+                  imagem e palavra para dar tempo à leitura.
+                </p>
+                <a class="study" href="jackeline.html" aria-label="Ver projeto Jackeline Alves"
+                  >Ver projeto
+                  <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                    <path d="M4 20 20 4M5 4h15v15" /></svg
+                ></a>
+              </div>
+            </article>
+            <article class="project" id="obra3" aria-labelledby="prisma-title">
+              <a href="prisma.html" class="cover" data-motion="espectro" data-tilt="left" data-transition="prisma" data-assets="prisma-motion.js prisma.css prisma-scene.js prisma-lab.js prisma-laboratorio.html" tabindex="-1" aria-label="Ver projeto Prisma"><img src="prisma.svg" width="800" height="600" alt="" loading="lazy"/></a>
+              <div class="story">
+                <p class="folio"><span>04</span> Organização do conhecimento e IA aplicada</p><svg class="ex2-bridge" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" fill="none"><path pathLength="1" d="M0 8H116Q132 8 150 2T184 8H300" stroke="currentColor" vector-effect="non-scaling-stroke"/><circle cx="150" cy="2.5" r="2.5" fill="currentColor"/></svg>
+                <h3 id="prisma-title">Prisma</h3>
+                <p class="story-text">Estruturei um atlas de cores e protocolos de análise para apoiar escolhas de vestuário. Projeto autoral experimental.</p>
+                <a class="study" href="prisma.html" aria-label="Ver projeto Prisma">Ver projeto <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+              </div>
+            </article>
+            <article class="project" id="obra4" aria-labelledby="fpb-title">
+              <a href="fpb.html" class="cover fpb-motion-stage" data-motion="partilha" data-tilt="right" data-transition="fpb" data-assets="fpb.css fpb-motion.js fpb-player.js fpb-scene.js fpb-lab.js fpb-re2.css fpb-laboratorio.html" tabindex="-1" aria-label="Ver Formação do Paladar Brasileiro"><img src="fpb.svg" width="800" height="600" alt="" loading="lazy"/></a>
+              <div class="story"><p class="folio"><span>05</span> Pesquisa histórica e escrita autoral</p><svg class="ex2-bridge" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" fill="none"><path pathLength="1" d="M0 8H116Q132 8 150 2T184 8H300" stroke="currentColor" vector-effect="non-scaling-stroke"/><circle cx="150" cy="2.5" r="2.5" fill="currentColor"/></svg><h3 id="fpb-title">Formação do Paladar Brasileiro</h3><p class="story-text">Pesquiso e escrevo um livro sobre a formação histórica do paladar brasileiro, organizando fontes, contextos e interpretações. Em desenvolvimento.</p><a class="study" href="fpb.html" aria-label="Ver Formação do Paladar Brasileiro">Ver projeto <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div>
+            </article>
+            <article class="project" id="obra5" aria-labelledby="oficina-title">
+              <a href="oficina.html" class="cover" data-motion="mesa-investigacao" data-tilt="left" data-transition="oficina-paladar" data-assets="oficina-mesa.css oficina-movimento.js" tabindex="-1" aria-label="Ver Oficina do Paladar Brasileiro"><img src="oficina-paladar.svg" width="800" height="600" alt="" loading="lazy"/></a>
+              <div class="story"><p class="folio"><span>06</span> Inteligência artificial e investigação histórica</p><svg class="ex2-bridge" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" fill="none"><path pathLength="1" d="M0 8H116Q132 8 150 2T184 8H300" stroke="currentColor" vector-effect="non-scaling-stroke"/><circle cx="150" cy="2.5" r="2.5" fill="currentColor"/></svg><h3 id="oficina-title">Oficina do Paladar Brasileiro</h3><p class="story-text">Desenvolvi um ambiente especializado de apoio à pesquisa: contexto recuperável, evidências documentais e protocolos de revisão humana.</p><a class="study" href="oficina.html" aria-label="Ver Oficina do Paladar Brasileiro">Ver projeto <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="split wrap" id="servicos">
+        <div>
+          <h2>Serviços</h2>
+          <svg
+            hidden
+            class="pages"
+            viewBox="0 0 420 260"
+            fill="none"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M16 224H392M204 235V248" stroke-dasharray="2 5" />
+          </svg>
+          <a class="text-link" href="servicos.html"
+            >Escopos e entregas
+            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg
+          ></a>
+        </div>
+        <div class="rows">
+          <a href="servicos.html#sites"
+            ><span>01</span>Sites e experiências digitais<svg
+              aria-hidden="true"
+              class="icon"
+              viewBox="0 0 24 24"
+            >
+              <path d="M4 20 20 4M5 4h15v15"></path></svg></a
+          ><a href="servicos.html#direcao"
+            ><span>02</span>Direção criativa<svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+              <path d="M4 20 20 4M5 4h15v15"></path></svg></a
+          ><a href="servicos.html#arquitetura"
+            ><span>03</span>Arquitetura da informação<svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+              <path d="M4 20 20 4M5 4h15v15"></path></svg></a
+          ><a href="servicos.html#editorial"
+            ><span>04</span>Sistemas editoriais<svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+              <path d="M4 20 20 4M5 4h15v15"></path></svg></a
+          ><a href="servicos.html#audiovisual"
+            ><span>05</span>Produção visual e audiovisual<svg
+              aria-hidden="true"
+              class="icon"
+              viewBox="0 0 24 24"
+            >
+              <path d="M4 20 20 4M5 4h15v15"></path></svg></a
+          ><a href="servicos.html#ia"
+            ><span>06</span>Inteligência artificial aplicada<svg
+              aria-hidden="true"
+              class="icon"
+              viewBox="0 0 24 24"
+            >
+              <path d="M4 20 20 4M5 4h15v15"></path></svg
+          ></a>
+        </div>
+      </section>
+
+      <section class="process" id="metodo" aria-labelledby="questions">
+        <div class="wrap">
+          <div class="method-head">
+            <h2 id="questions">Meu método</h2>
+            <a href="servicos.html#metodo"
+              >Ver etapas
+              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg
+            ></a>
+          </div>
+          <div class="method-body">
+            <div class="questions">
+              <section class="question">
+                <h3>Investigar</h3>
+                <p>
+                  Entre tudo o que você sabe e faz, o que alguém precisa encontrar
+                  <span class="pencil">primeiro</span>?
+                </p>
+                <p>Começo ouvindo a sua história e as perguntas que seu público costuma fazer.</p>
+              </section>
+              <section class="question">
+                <h3>Organizar</h3>
+                <p>Que caminho leva o leitor até essa <span class="pencil">resposta</span>?</p>
+                <p>Agrupo os conteúdos, dou nome às seções e desenho o percurso de navegação.</p>
+              </section>
+              <section class="question">
+                <h3>Criar</h3>
+                <p>
+                  Se eu cobrisse o seu nome, ainda daria para <span class="pencil">reconhecer</span> o seu
+                  trabalho?
+                </p>
+                <p>Experimento letras, imagens, cores e ritmos até encontrar uma linguagem própria.</p>
+              </section>
+              <section class="question">
+                <h3>Construir</h3>
+                <p>O que muda quando a página cabe na <span class="pencil">palma</span> da mão?</p>
+                <p>Levo a composição para o código e ajusto gestos, leitura e movimento em cada tela.</p>
+              </section>
+              <section class="question">
+                <h3>Verificar</h3>
+                <p>Quem chega pela primeira vez consegue seguir sem <span class="pencil">ajuda</span>?</p>
+                <p>
+                  Percorro o site com mouse, toque e teclado. Corrijo os desvios antes de preparar a entrega.
+                </p>
+              </section>
+            </div>
+            <div class="specimen">
+              <div class="vine" aria-hidden="true">
+                <img width="420" height="330" src="maracuja.svg" alt="" />
+              </div>
+              <button class="advance" hidden>
+                <span></span>
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h20M14 4l8 8-8 8"/></svg>
+              </button>
+              <a data-proof="maracuja" class="plate-link" href="gravuras.html#maracuja" aria-label="Fig. 10 — Maracujá, abrir no álbum de gravuras">
+              <span class="ink-sample" aria-hidden="true"></span>
+              Fig. 10 — Maracujá
+              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg>
+            </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="sobre">
+        <div class="wrap encounter">
+          <h2>Heuller <br />Richard<i>.</i></h2>
+          <figure class="bird">
+            <div class="sky">
+              <img src="voo.svg" width="734" height="636" loading="lazy"
+                alt="Beija-flor de cauda bifurcada visitando flores vermelhas" />
+            </div>
+            <figcaption>
+            <a data-proof="visita" class="plate-link" href="gravuras.html#visita" aria-label="Fig. 09 — Visita, abrir no álbum de gravuras">
+              <span class="ink-sample" aria-hidden="true"></span>
+              Fig. 09 — Visita
+              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg>
+            </a>
+              <button hidden class="light-study">Ver à noite</button>
+              <button hidden class="fly" aria-label="Repetir o voo do beija-flor">
+                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                  <path d="M3 5v6h6M3.5 11a8.5 8.5 0 1 1 2.1 7"/>
+                </svg>
+              </button>
+            </figcaption>
+          </figure>
+          <div class="profile">
+          <p class="bio">
+            Aprendi a organizar acervos. Hoje, também desenho o caminho de quem vai percorrê-los.
+          </p>
+          <p>
+            Sou bibliotecário formado pela UFG. Trabalho com comunicação digital e produção editorial. Na
+            cozinha, estudo panificação e a cultura alimentar brasileira.
+          </p>
+          <a class="button" href="sobre.html"
+            >Trajetória e formação
+            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg
+          ></a>
+          </div>
+        </div>
+      </section>
+      <section class="invitation" id="convite">
+        <div class="wrap">
+          <div>
+            <p class="byline">Contato</p>
+            <h2>
+              <a href="contato.html"
+                >Vamos conversar?
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M4 20 20 4M5 4h15v15" /></svg
+              ></a>
+            </h2>
+          </div>
+          <svg class="flight" viewBox="0 0 380 138" aria-hidden="true" fill="none">
+            <path
+              class="postal-route"
+              d="M4 119C109 135 216 38 139 36C65 33 107 177 275 69"
+              stroke="currentColor"
+              stroke-dasharray="7 6"
+              stroke-width="2.5"
+            />
+            <g class="departure">
+              <g class="plane">
+                <path fill="#ff481a" d="M231 39 377 4 301 103 284 62Z" />
+                <path fill="#ff9c2f" d="M242 40 377 4 283 61Z" />
+                <path fill="#203ec7" d="M280 59 377 4 295 67 277 85Z" />
+                <path fill="#122068" d="M277 85 295 67 302 75Z" />
+              </g>
+            </g>
+          </svg>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <nav aria-label="Rodapé" class="wrap">
+        <a class="wordmark" href="#topo">heuller<i>.</i></a
+        >
+        <a class="album-link" href="gravuras.html#floracao">
+          <svg viewBox="0 0 50 40" aria-hidden="true" class="binding">
+            <path d="M2 9Q13 8 25 14Q37 8 48 9V37Q34 34 25 39Q16 34 2 37Z" fill="currentColor"/>
+            <path d="M25 35L6 31V4L25 10Z" fill="#ff6626" stroke="var(--paper)"/>
+            <path class="leaf" d="M25 35L43 30V3L25 10Z" fill="#ffc33f" stroke="var(--paper)"/>
+            <path stroke="var(--ink)" d="M11 12L20 15M11 17L20 20M11 22L17 24"/>
+          </svg>
+          Álbum de gravuras
+        </a>
+        <a href="https://github.com/Heuller"
+          >GitHub
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg></a
+        ><a href="#topo">Voltar ao topo ↑</a>
+      </nav>
+    </footer>
+    <dialog class="nocturne" aria-labelledby="nocturne-title" aria-describedby="nocturne-text">
+      <div class="nocturne-page">
+        <button type="button" autofocus class="close-proof" aria-label="Fechar gravura">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></svg>
+        </button>
+        <div class="proof-art">
+          <svg viewBox="-260 -242 520 484" aria-hidden="true" fill="none">
+            <circle r="181" stroke="#9aacf0" stroke-dasharray="1 6"/>
+            <circle r="192" stroke="#8f9fde" stroke-width=".85"/>
+            <circle r="151" fill="#ffcb56"/>
+            <circle r="145" fill="#ffe9b7"/>
+            <path d="M-143-133L-106-168L-59-167M117 144L157 154L194 98" stroke="#8fa3dc"/>
+            <circle cx="-106" cy="-168" r="3" fill="#ffe9b7"/><circle cx="157" cy="154" r="2.5" fill="#ffe9b7"/>
+            <use href="#sparkle" x="-143" y="-133"/><use href="#sparkle" x="194" y="98"/>
+            <use href="#sparkle" x="156" y="-164"/><use href="#sparkle" x="-179" y="147"/>
+            <g transform="translate(0 -8)">
+              <g transform="scale(-1 1)"><use class="wing" href="#wing"/></g>
+              <use class="wing" href="#wing"/><use href="#thorax"/>
+            </g>
+          </svg>
+        </div>
+        <div class="nocturne-copy">
+          <p class="byline">Gravura noturna</p>
+          <h2 id="nocturne-title">Mariposa<i>.</i></h2>
+          <p id="nocturne-text">De dia, o beija-flor. À noite, esta visita de asas quietas. Repare nos dois olhos azuis. Quando ela fecha as asas, os dois se escondem.</p>
+          <button class="fold" type="button">Fechar as asas</button>
+          <a href="#sobre">Encontrar o beija-flor <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </dialog>
+    <script src="flor.js"></script>
+  <script>
+/* EX3 — typesetting and line drawing; keep B's original project engine. */
+document.addEventListener("DOMContentLoaded",()=>{
+ const g=window.Ex3Grammar, gallery=document.querySelector(".projects"), reduced=matchMedia("(prefers-reduced-motion: reduce)");
+ if(!g||!gallery)return;
+ const articles=[...gallery.querySelectorAll(".project")],running=new Map();
+ function cancel(el){(running.get(el)||[]).forEach(a=>a.cancel());running.delete(el);el.classList.remove("ex2-active")}
+ function render(){articles.forEach((article,i)=>{const bridge=article.querySelector(".ex2-bridge");if(!bridge)return;const seed=1701+i*37,model=g.make("nervuras",seed,320,54);bridge.setAttribute("viewBox","0 0 320 54");bridge.innerHTML=g.markup(model);bridge.dataset.seed=seed;const title=article.querySelector("h3");if(!title.dataset.ex3Set){const text=title.textContent;title.setAttribute("aria-label",text);title.replaceChildren(...text.trim().split(/\s+/).flatMap((word,j)=>{const el=document.createElement("span");el.className="ex3-word";el.setAttribute("aria-hidden","true");el.textContent=word;return j?[document.createTextNode(" "),el]:[el]}));title.dataset.ex3Set="true"}})}
+ render();
+ if(!("IntersectionObserver"in window)||!Element.prototype.animate)return;
+ function play(el){cancel(el);if(reduced.matches||gallery.classList.contains("list")||document.hidden)return;el.classList.add("ex2-active");const a=[];function run(node,frames,duration,delay){const x=node.animate(frames,{duration,delay,easing:"cubic-bezier(.22,.72,.18,1)",fill:"backwards"});a.push(x);x.onfinish=()=>x.cancel()}
+ el.querySelectorAll(".ex3-word").forEach((word,i)=>run(word,[{transform:"translateX(-13px) skewX(-6deg)",fontWeight:440,opacity:.75},{transform:"translateX(2px) skewX(1deg)",fontWeight:630,opacity:1,offset:.7},{transform:"none",fontWeight:600,opacity:1}],850,i*65));
+ el.querySelectorAll(".ex2-bridge path").forEach((p,i)=>run(p,[{strokeDashoffset:1},{strokeDashoffset:0}],i===0?850:680,i===0?0:210+i*30));
+ el.querySelectorAll(".ex3-node").forEach((p,i)=>run(p,[{opacity:0},{opacity:1}],360,420+i*18));running.set(el,a)}
+ const observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting)play(e.target);else cancel(e.target)}},{threshold:.18});
+ function reset(){articles.forEach(e=>{cancel(e);observer.unobserve(e);observer.observe(e)})}
+ articles.forEach(e=>observer.observe(e));reduced.addEventListener("change",reset);
+ new MutationObserver(reset).observe(gallery,{attributes:true,attributeFilter:["class"]});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)articles.forEach(cancel);else reset()});
+ window.addEventListener("pagehide",()=>articles.forEach(cancel));
+});
+</script>
+</body>
+</html>
