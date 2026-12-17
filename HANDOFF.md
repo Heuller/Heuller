@@ -1,3 +1,10 @@
+# Produção · 1.1 Continuidade espacial · 17/12/2026
+
+Publicado em 17/12/2026 com autorização expressa. [Portfólio](https://heuller.vercel.app/) · [EX5](EX5-HOMOLOGACAO.md) · [Registro do release](RELEASE-1.1.md). Seis projetos, 13 páginas, noindex,nofollow preservados. Implantação dpl_2ooR1An5iYf5LQY1VAbzNwDwSsA2 READY, 67 arquivos. Código de produto 45e997419787c084df87ff573840daa7a4b96f8e. A indexação permanece sujeita a autorização específica.
+
+
+Restauração: produção anterior dpl_D5aBfN4ZGjcNZYgm7SygBLp7RxAd. Verificar domínio após rollback autorizado. [Detalhes técnicos, limites e manifesto](RELEASE-1.1.md).
+
 # Produção · R23 Maracujá · 15/12/2026
 
 [Site](https://heuller.vercel.app/) · [Contato](https://heuller.vercel.app/contato.html) · [Método](https://heuller.vercel.app/index.html#metodo) · [Álbum](https://heuller.vercel.app/gravuras.html#maracuja) · [Manifesto](RELEASE-R23.sha256) · [Próximas etapas](ROADMAP.md)
