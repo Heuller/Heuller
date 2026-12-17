@@ -1,0 +1,563 @@
+<!doctype html>
+
+<html lang="pt-BR">
+  <head>
+    <link rel="icon" href="marca.svg" type="image/svg+xml" />
+    <meta charset="utf-8" />
+    <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="noindex,nofollow" name="robots" />
+    <meta
+      content="Portfólio de Heuller Richard. Sites, direção criativa e sistemas editoriais para profissionais e marcas autorais."
+      name="description"
+    />
+    <title>Heuller Richard — Sites e direção criativa</title>
+    <script>
+      try {
+        if (new URLSearchParams(location.search).get("luz") === "noite") {
+          sessionStorage.setItem("light-study", "dark");
+          const address = new URL(location.href);
+          address.searchParams.delete("luz");
+          if (location.protocol !== "file:") history.replaceState(history.state, "", address);
+        }
+        if ((sessionStorage.getItem("light-study") || localStorage.getItem("theme")) === "dark")
+          document.documentElement.classList.add("dark");
+      } catch {}
+    </script>
+    <link href="noite.css" rel="stylesheet" />
+    <link href="style.css" rel="stylesheet" />
+    <script defer src="ui.js"></script>
+    <script defer src="noite.js"></script>
+    <script defer src="correio.js"></script>
+    <script defer src="prisma-motion.js"></script>
+    <style>.cover.fpb-motion-stage{position:relative;isolation:isolate;overflow:hidden}.stack .cover.fpb-motion-stage{position:absolute}.cover.fpb-motion-stage>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.cover.fpb-motion-stage.partilha-playing>img{opacity:0}</style>
+    <script defer src="fpb-motion.js"></script>
+    <script defer src="fpb-player.js"></script>
+    <script defer blocking="render" src="exposicao.js"></script>
+    <link href="tintas.css" rel="stylesheet" />
+  <style>
+/* EX2.1: home only; original order, links, stack and illustrations. */
+[data-ex21] .work {overflow:clip}
+[data-ex21] .work .section-head {display:grid;gap:0;position:relative;padding-bottom:0;border-bottom:1px solid var(--line)}
+[data-ex21] .work .modes {justify-self:end;align-self:auto;margin:.8rem 0}
+[data-ex21] .work .modes button {min-height:44px}
+[data-ex21] .work .project {min-width:0}
+[data-ex21] .work .story {min-width:0}
+[data-ex21] .work .story h3 {overflow-wrap:break-word}
+[data-ex21] .work .study {min-height:44px}
+[data-ex21] .exp-scene {position:relative;isolation:isolate;min-width:0}
+[data-ex21] .exp-scene button:focus-visible,[data-ex21] .exp-scene a:focus-visible {outline:3px solid #ffb378;outline-offset:4px}
+[data-ex21] .exp-label {font:500 .75rem/1.4 monospace;letter-spacing:.07em;text-transform:uppercase}
+[data-ex21] .exp-control {min-height:44px;min-width:44px;border:1px solid currentColor;padding:.45rem .8rem;display:inline-flex;align-items:center;justify-content:center;gap:.5rem}
+[data-ex21] .exp-control:hover {background:rgba(255,255,255,.10)}
+[data-ex21] .exp-control[hidden] {display:none!important}
+[data-ex21] .work:has(.list) .exp-detail {display:none}
+@media(max-width:760px){[data-ex21] .work .modes{justify-self:start}[data-ex21] .work .section-head{margin:0}}
+@media(prefers-reduced-motion:reduce){[data-ex21] .exp-scene *,[data-ex21] .exp-title *{transition:none!important;animation:none!important}}
+
+[data-ex21="f"] .exp-scene{background:#101a37;color:#eff3fc;padding:clamp(1.1rem,3.1vw,3.5rem);overflow:hidden}
+[data-ex21="f"] .exp-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:1rem}
+[data-ex21="f"] #work-title{font-size:clamp(2.5rem,6vw,6.7rem);line-height:.92;letter-spacing:-.075em;font-weight:580;max-width:12ch;color:inherit;margin:.8rem 0}
+[data-ex21="f"] .exp-matrix{position:relative;min-width:0;margin:1rem 0;border:1px solid #b1c6ff45;background:radial-gradient(circle at 52% 48%,#2649aa40,transparent 65%),#0c1531}
+[data-ex21="f"] .exp-matrix svg{display:block;width:100%;height:auto;aspect-ratio:1000/450}
+[data-ex21="f"] .exp-matrix .exp-axis{stroke:#bdcbff30;stroke-width:.7;fill:none}
+[data-ex21="f"] .exp-matrix .exp-filament{fill:none;stroke:#a4b9ff;stroke-width:1.1;opacity:.68;vector-effect:non-scaling-stroke}
+[data-ex21="f"] .exp-matrix .exp-filament:nth-of-type(4n){stroke:#ffb378;opacity:.92}
+[data-ex21="f"] .exp-caption{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-top:1px solid #b1c6ff45;padding-top:1rem}
+[data-ex21="f"] .exp-current{font-size:clamp(1.05rem,2.3vw,2.2rem);line-height:1.15;font-weight:600;letter-spacing:-.045em}
+[data-ex21="f"] .exp-open{display:inline-block;text-decoration:underline;text-underline-offset:.3em;min-height:44px;padding:.55rem 0}
+[data-ex21="f"] .exp-options{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:#b1c6ff45;border:1px solid #b1c6ff45;margin-top:1rem}
+[data-ex21="f"] .exp-options button{background:#101a37;min-height:56px;padding:.4rem .25rem;text-align:left;display:grid;align-content:center;gap:.2rem;font-size:clamp(.8rem,1.2vw,1rem);letter-spacing:0}
+[data-ex21="f"] .exp-options button span{font:500 .68rem monospace;color:#a4b9ff}
+[data-ex21="f"] .exp-options button[aria-pressed=true]{background:#274cff;color:#fff}
+[data-ex21="f"] .exp-options button[aria-pressed=true] span{color:#fff}
+[data-ex21="f"] .projects:not(.list) .folio{border-bottom:1px solid var(--line);padding-bottom:.7rem}
+[data-ex21="f"] .projects:not(.list) .story h3{font-weight:560;letter-spacing:-.07em}
+[data-ex21="f"] .projects:not(.list) .folio span{font:500 1rem monospace}
+[data-ex21="f"] #servicos>div:first-child{border-top:1px solid var(--blue);padding-top:1rem}
+@media(max-width:760px){[data-ex21="f"] .exp-heading{grid-template-columns:minmax(0,1fr)}[data-ex21="f"] .exp-matrix svg{aspect-ratio:1000/620}[data-ex21="f"] .exp-options{grid-template-columns:repeat(3,minmax(0,1fr))}[data-ex21="f"] .exp-caption{align-items:start;flex-direction:column;gap:.2rem}}
+</style>
+</head>
+  <body data-proof="floracao" data-ex21="f">
+    <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+    <header class="wrap" id="topo">
+      <a aria-label="Heuller, início" class="wordmark" href="#topo">heuller<i>.</i></a>
+      <button aria-controls="menu" aria-expanded="false" class="toggle" hidden="">
+        Menu <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"></path></svg>
+      </button>
+      <nav aria-label="Principal" id="menu">
+        <a aria-current="page" href="#topo">Início</a><a href="#projetos">Projetos</a
+        ><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a> <a href="contato.html">Contato</a>
+      </nav>
+      <button aria-label="Tema escuro" aria-pressed="false" class="theme" hidden="">
+        <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+          <path d="M20.7 14.2A9 9 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z"></path></svg
+        ><svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+          <path
+            d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"
+          ></path>
+        </svg>
+      </button>
+    </header>
+    <main id="conteudo">
+      <section aria-label="Apresentação" class="opening wrap">
+        <div class="message">
+          <p class="byline">
+            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+              <path d="M12 0v24M0 12h24M3.5 3.5l17 17m0-17-17 17"></path>
+            </svg>
+            Heuller Richard
+          </p>
+          <h1>
+            O conheci&shy;mento<br />como
+            <svg aria-hidden="true" viewBox="0 0 220 65">
+              <path
+                pathLength="1"
+                d="M4 51C65 -6 138 -5 109 28C82 58 58 -7 209 29M189 9L211 30L182 42"
+              ></path></svg
+            ><br />matéria-prima<i>.</i>
+          </h1>
+          <p class="offer">Profissional da informação. Sites, direção criativa e sistemas editoriais.</p>
+          <a class="button" href="#projetos"
+            >Ver projetos
+            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+              <path d="M12 3v18m-7-7 7 7 7-7"></path></svg
+          ></a>
+        </div>
+        <figure class="art">
+          <div class="plate">
+            <div aria-hidden="true" class="orbit"><span></span><span></span></div>
+            <svg class="sunproof" viewBox="0 0 500 500" aria-hidden="true" fill="none">
+              <defs>
+                <g id="corona" fill="#e85420">
+                  <path d="M-1.7 -25L0 -45L1.7 -25Z"/>
+                  <path transform="rotate(5)" d="M-.8 -25L0 -35L.8 -25Z"/>
+                  <path transform="rotate(10)" d="M-.8 -25L0 -35L.8 -25Z"/>
+                </g>
+                <g id="quadrant">
+                  <use href="#corona"/><use href="#corona" transform="rotate(15)"/>
+                  <use href="#corona" transform="rotate(30)"/><use href="#corona" transform="rotate(45)"/>
+                  <use href="#corona" transform="rotate(60)"/><use href="#corona" transform="rotate(75)"/>
+                </g>
+              </defs>
+              <path stroke="#d97a31" d="M16 165A250 250 0 0 1 178 11M479 150A250 250 0 0 1 500 247"/>
+              <path stroke="#8c92b1" stroke-dasharray="1 5" d="M36 155A234 234 0 0 1 400 70M447 376A234 234 0 0 1 159 466"/>
+              <g transform="translate(421 68)">
+                <circle r="25" fill="#ffbd25"/><circle r="21" stroke="#ffec93" stroke-width="2"/>
+                <use href="#quadrant"/><use href="#quadrant" transform="rotate(90)"/>
+                <use href="#quadrant" transform="rotate(180)"/><use href="#quadrant" transform="rotate(270)"/>
+              </g>
+              <g fill="#263eac">
+                <circle cx="45" cy="107" r="3"/><circle cx="64" cy="416" r="3"/>
+                <circle cx="484" cy="338" r="3"/>
+              </g>
+            </svg>
+            <svg class="firmament" viewBox="0 0 500 500" fill="none" aria-hidden="true">
+              <defs>
+                <path id="sparkle" d="M0-12Q1-1 9 0Q1 1 0 12Q-1 1-9 0Q-1-1 0-12" fill="#ffe19a"/>
+                <g id="wing" stroke="#231b41" stroke-width="2.5" stroke-linejoin="round">
+                  <!-- Asa posterior, cauda e ocelo. -->
+                  <path fill="#ff6426" d="M8-21C55-36 113-24 153 17Q157 42 137 51Q131 78 103 78Q85 96 68 86C42 106 47 150 81 157Q33 163 29 109Q26 87 17 63L7 22Z"/>
+                  <path fill="#281c4d" d="M11 5L148 10Q151 42 128 48Q126 68 101 68Q80 86 69 73Q36 85 43 125Q29 102 27 74L13 32Z"/>
+                  <path fill="#ffbe36" d="M12 10L140 4Q137 34 111 39Q114 57 83 60Q68 71 57 60Q38 63 32 83Q35 56 12 40Z"/>
+                  <path fill="#ee4526" d="M17 12L113 11Q114 30 83 46Q49 65 17 32Z"/>
+                  <path stroke="#ffe6a0" stroke-width="2" d="M42 76L20 21M61 62L24 16M86 67L29 12M113 51L27 8M137 34L31 4"/>
+                  <circle cx="75" cy="33" r="25" fill="#211c47"/>
+                  <circle cx="75" cy="33" r="17" fill="#495cff" stroke="#ffdf6f" stroke-width="3"/>
+                  <circle cx="75" cy="33" r="9" fill="#18163b"/>
+                  <path stroke="#fff4cb" stroke-width="4" d="M65 30Q71 20 79 23"/>
+                  <!-- Asa anterior com nervuras e faixas de tinta. -->
+                  <path fill="#ffedb7" d="M5-28C43-75 103-116 205-103C192-81 198-47 177-34Q177-8 154-7Q148 15 126 10Q110 25 86 12Q65 23 49 10L12 20Z"/>
+                  <path fill="#34215e" d="M8-21Q82-109 201-101Q183-83 188-63Q170-27 161-31Q165-14 146-15Q134 7 117 0Q97 14 81 4Q66 15 49 4L12 18Z"/>
+                  <path fill="#ff732f" d="M9-21C49-72 120-101 191-100Q161-91 158-63Q139-45 141-36Q126-38 117-12Q99-19 85-6Q66-14 54 0L9 17Z"/>
+                  <path fill="#ffbd32" d="M16-24Q72-88 169-95Q121-74 112-38Q91-42 77-19Q50-20 21-4Z" stroke="none"/>
+                  <path fill="none" stroke="#ad3329" stroke-width="1.8" d="M15-19Q59-55 116-78M15-15Q67-50 132-68M13-11L146-53M14-8L131-37M14-4L112-20M11 1L83-4M10 5L56 2"/>
+                  <path fill="#fff0bb" d="M69-35Q113-58 150-87Q120-53 119-25L109-33L83-12L83-27L54-10Z"/>
+                  <path fill="none" stroke="#ffbe32" stroke-width="3" d="M46-50Q117-101 188-99"/>
+                  <path fill="#4e70ff" stroke="none" d="M187-94L167-65L179-66ZM177-61L148-34L165-37ZM150-28L129-14L144-13ZM118-10L98-2L113-2ZM65 4L78-3L81 2Z"/>
+                  <path fill="none" stroke="#fff3db" stroke-width="4" stroke-linecap="round" d="M181-55L180-54M159-30L157-29M129-8L127-8M94 1H91"/>
+                  <path fill="none" stroke="#ffe19a" stroke-linecap="round" d="M5-43Q19-87 51-99M14-64L11-80M19-71L19-89M24-78L27-96M33-86L37-100M19-68L33-69M26-78L43-79M34-86L51-88"/>
+                </g>
+                <g id="thorax" stroke="#181530" stroke-width="2.5">
+                  <path fill="#281c4d" d="M-12-12Q-20 46 0 81Q20 46 12-12Z"/>
+                  <path fill="none" stroke="#ffbd32" stroke-width="5" d="M-13 15Q0 23 13 15M-12 29Q0 37 12 29M-9 44Q0 52 9 44M-6 58Q0 65 6 58"/>
+                  <circle cy="-42" r="10" fill="#ffe9ad"/>
+                  <path fill="#ff8230" d="M-15-32Q0-45 15-32L10-26L17-23L11-18L15 0L0 15L-15 0L-11-18L-17-23L-10-26Z"/>
+                  <path fill="#fff0a4" d="M0-35L8-24L0 0L-8-24Z"/>
+                </g>
+              </defs>
+              <g stroke="#8798df" stroke-width=".85">
+                <circle cx="250" cy="250" r="238" stroke-dasharray="1 7"/>
+                <path d="M62 91Q137 4 249 0M493 309Q453 449 313 492" stroke="#ffdc83"/>
+                <path d="M15 70L64 31L102 43M396 457L456 421L481 451" opacity=".6"/>
+              </g>
+              <g fill="#bdccfa">
+                <circle cx="64" cy="31" r="2.5"/><circle cx="102" cy="43" r="2"/>
+                <circle cx="19" cy="144" r="2"/><circle cx="138" cy="8" r="1.5"/>
+                <circle cx="343" cy="6" r="2"/><circle cx="472" cy="71" r="2"/>
+                <circle cx="481" cy="451" r="2"/><circle cx="456" cy="421" r="2.5"/>
+                <circle cx="355" cy="487" r="1.7"/><circle cx="112" cy="477" r="2"/>
+                <circle cx="38" cy="401" r="2"/><circle cx="82" cy="489" r="1.7"/>
+              </g>
+              <use href="#sparkle" x="15" y="70"/><use href="#sparkle" x="396" y="457"/>
+              <use href="#sparkle" transform="translate(495 147) scale(.7)"/>
+              <use href="#sparkle" transform="translate(40 468) scale(.55)"/>
+              <path fill="#ffe5a4" d="M81 411A25 25 0 1 0 108 443A25 25 0 0 1 81 411Z"/>
+            </svg>
+            <button class="moth" type="button" aria-haspopup="dialog" aria-label="Descobrir a mariposa" hidden>
+              <svg aria-hidden="true" viewBox="-212 -160 424 330">
+                <g transform="scale(-1 1)"><use class="wing" href="#wing"/></g>
+                <use class="wing" href="#wing"/><use href="#thorax"/>
+              </svg>
+            </button>
+            <div class="instrument">
+              <img
+                alt="Flor de 34 pétalas vermelhas, laranja e azuis com nervuras finas"
+                height="400"
+                src="flor.svg"
+                width="400"
+              />
+            </div>
+          </div>
+          <figcaption>
+            <a class="plate-link" href="gravuras.html#floracao" aria-label="Fig. 01 — Floração, abrir no álbum de gravuras">
+              <span class="ink-sample" aria-hidden="true"></span>
+              Fig. 01 — Floração
+              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg>
+            </a>
+            <button aria-label="Repetir animação da flor" class="replay" hidden="">
+              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                <path d="M3 5v6h6M3.5 11a8.5 8.5 0 1 1 2.1 7"></path>
+              </svg>
+            </button>
+          </figcaption>
+        </figure>
+      </section>
+      <section id="projetos" class="work" aria-labelledby="work-title">
+        <div class="wrap">
+          <div class="section-head"><div class="exp-scene"><div class="exp-heading"><div><span class="exp-label">Acervo de trabalhos · 01—06</span><h2 id="work-title">Projetos selecionados</h2></div><span class="exp-label">Estudo de formas / 06 matrizes</span></div><div class="exp-detail"><div class="exp-matrix" aria-hidden="true"><svg viewBox="0 0 1000 450" preserveAspectRatio="xMidYMid meet"><path class="exp-axis" d="M50 225H950M500 25V425M175 48V402M825 48V402"/><circle class="exp-axis" cx="500" cy="225" r="174"/><rect class="exp-axis" x="50" y="25" width="900" height="400"/><path class="exp-filament" d="M902.2 225.0 L910.5 242.0 L911.0 258.9 L904.0 275.0 L890.5 289.7 L872.2 302.6 L850.6 313.5 L827.3 322.5 L803.5 329.7 L780.0 335.5 L757.0 340.0 L734.4 343.6 L711.6 346.2 L688.0 347.9 L663.0 348.4 L636.5 347.6 L608.6 345.1 L579.8 341.0 L551.0 335.4 L523.1 328.4 L497.3 320.9 L474.1 313.4 L454.0 306.9 L436.7 302.2 L421.6 300.0 L407.4 300.9 L392.9 304.8 L376.7 311.6 L357.8 320.5 L335.6 330.6 L310.4 340.8 L282.9 349.7 L254.6 356.3 L227.4 359.7 L203.6 359.2 L185.0 354.7 L173.1 346.4 L168.8 334.8 L172.1 320.8 L182.1 305.0 L197.3 288.4 L215.5 271.7 L234.4 255.4 L251.9 239.8 L266.2 225.0 L276.1 210.9 L281.5 197.5 L282.5 184.4 L280.3 171.9 L276.3 159.8 L272.1 148.5 L269.1 138.2 L268.5 129.4 L270.9 122.4 L276.4 117.4 L284.7 114.5 L295.1 113.4 L306.8 113.8 L319.2 115.0 L331.7 116.3 L344.4 117.1 L357.6 116.8 L371.8 114.9 L387.9 111.4 L406.8 106.5 L428.7 100.8 L454.0 94.9 L482.1 89.6 L512.1 85.7 L542.6 83.8 L572.1 84.3 L599.0 87.3 L622.0 92.5 L640.4 99.4 L654.2 107.4 L664.0 115.6 L671.1 123.5 L677.2 130.5 L684.2 136.6 L694.1 141.6 L708.2 146.1 L727.0 150.6 L750.7 155.7 L778.0 162.2 L807.5 170.6 L836.9 181.2 L863.9 194.0 L886.2 208.8 L902.2 225.0Z"/><path class="exp-filament" d="M908.1 231.4 L917.6 249.1 L918.3 266.9 L910.3 284.0 L894.4 299.7 L872.0 313.2 L844.9 324.4 L815.3 333.1 L784.7 339.5 L754.6 344.0 L725.8 347.0 L698.7 348.8 L672.9 349.9 L648.2 350.2 L623.8 349.9 L599.1 348.8 L574.1 346.6 L548.6 343.3 L523.1 338.7 L498.3 332.9 L474.8 326.3 L453.5 319.4 L434.6 312.9 L418.1 307.4 L403.6 303.8 L390.2 302.5 L376.7 303.9 L361.7 307.8 L344.4 314.0 L323.9 321.6 L300.3 329.6 L274.0 337.1 L246.5 342.8 L219.6 346.0 L195.3 345.8 L175.8 342.1 L163.0 334.8 L157.9 324.3 L161.0 311.4 L171.7 296.7 L188.6 281.2 L209.8 265.4 L232.7 250.1 L254.7 235.4 L273.8 221.5 L288.3 208.2 L297.1 195.4 L300.4 182.8 L298.9 170.2 L294.0 157.7 L287.3 145.3 L280.9 133.4 L276.3 122.5 L274.7 113.0 L276.9 105.4 L283.1 100.1 L292.8 97.0 L305.4 96.1 L320.0 97.0 L336.0 99.0 L352.9 101.6 L370.6 103.9 L389.1 105.5 L408.9 105.9 L430.7 105.1 L454.7 103.2 L481.2 100.7 L509.8 98.2 L540.0 96.2 L570.5 95.5 L600.0 96.4 L627.1 99.2 L650.3 103.9 L668.8 110.0 L682.4 117.2 L691.4 124.7 L697.1 132.1 L701.0 138.7 L705.2 144.5 L711.5 149.3 L721.8 153.6 L736.9 157.8 L757.3 162.5 L782.3 168.6 L810.4 176.6 L839.5 187.0 L867.1 199.7 L890.7 214.7 L908.1 231.4Z"/><path class="exp-filament" d="M906.1 238.0 L916.0 256.3 L916.9 274.9 L908.4 292.8 L891.0 309.2 L866.0 323.3 L835.3 334.6 L801.0 343.0 L765.3 348.7 L730.0 351.9 L696.5 353.2 L665.6 353.3 L637.4 352.5 L611.6 351.3 L587.6 349.9 L564.6 348.3 L541.9 346.3 L519.3 343.8 L496.7 340.4 L474.4 336.1 L453.0 330.9 L432.8 325.1 L414.6 319.1 L398.4 313.4 L384.0 308.8 L370.9 305.7 L358.2 304.7 L344.6 305.7 L329.3 308.7 L311.3 313.3 L290.3 318.7 L266.7 324.0 L241.5 328.3 L216.1 330.6 L192.6 330.3 L173.1 327.1 L159.6 320.7 L153.5 311.4 L155.5 299.9 L165.5 286.7 L182.5 272.5 L204.6 258.2 L229.4 244.1 L254.4 230.7 L276.9 218.0 L295.0 205.8 L307.3 194.0 L313.3 182.0 L313.5 169.7 L309.0 156.9 L301.5 143.8 L293.3 130.5 L286.2 117.6 L282.0 105.7 L281.9 95.4 L286.4 87.4 L295.6 82.0 L309.0 79.3 L325.6 79.3 L344.6 81.5 L365.1 85.4 L386.5 90.1 L408.6 94.9 L431.5 99.3 L455.4 102.8 L480.6 105.2 L507.5 106.6 L535.9 107.3 L565.5 107.8 L595.4 108.6 L624.6 110.2 L651.5 113.0 L675.1 117.0 L694.3 122.2 L708.6 128.3 L718.2 134.8 L723.7 141.2 L726.7 147.1 L729.0 152.4 L732.5 156.9 L739.1 160.9 L750.2 164.9 L766.4 169.5 L787.5 175.3 L812.3 183.1 L839.1 193.2 L865.4 205.9 L888.6 221.0 L906.1 238.0Z"/><path class="exp-filament" d="M896.7 244.6 L905.8 263.2 L906.4 282.2 L897.5 300.8 L879.5 317.7 L853.2 332.3 L820.5 343.8 L783.4 352.1 L744.5 357.1 L705.8 359.2 L669.1 359.1 L635.6 357.3 L605.6 354.8 L579.2 352.0 L555.6 349.3 L533.9 346.9 L513.4 344.9 L493.2 342.9 L472.9 340.6 L452.5 337.8 L432.3 334.2 L412.7 329.8 L394.4 324.7 L377.7 319.4 L362.8 314.2 L349.4 309.8 L337.0 306.6 L324.8 304.8 L311.6 304.7 L296.7 306.0 L279.4 308.3 L259.8 311.0 L238.3 313.2 L216.2 314.3 L194.9 313.5 L176.6 310.4 L163.1 304.8 L156.0 296.8 L156.4 286.7 L164.6 275.1 L180.0 262.6 L201.1 249.9 L225.9 237.4 L251.7 225.5 L276.0 214.2 L296.6 203.3 L311.7 192.5 L320.5 181.4 L323.0 169.7 L320.1 157.0 L313.5 143.4 L305.2 129.0 L297.4 114.5 L292.1 100.4 L290.9 87.7 L294.8 77.0 L304.0 69.1 L318.3 64.4 L336.7 63.0 L358.3 64.9 L381.8 69.5 L406.3 76.0 L431.2 83.8 L456.2 91.8 L481.3 99.4 L506.8 106.2 L533.1 111.7 L560.4 116.0 L588.4 119.4 L616.9 122.3 L645.0 125.0 L671.7 128.0 L695.6 131.6 L715.9 135.8 L731.7 140.7 L742.8 145.9 L749.6 151.2 L753.2 156.2 L754.9 160.8 L756.6 164.8 L760.2 168.6 L767.2 172.4 L778.6 176.8 L794.7 182.5 L814.6 190.1 L837.1 200.0 L860.0 212.5 L880.7 227.5 L896.7 244.6Z"/><path class="exp-filament" d="M881.2 251.0 L888.1 269.5 L887.4 288.6 L878.0 307.4 L859.7 324.7 L833.2 339.6 L799.9 351.4 L761.9 359.7 L721.7 364.3 L681.4 365.7 L643.1 364.4 L608.3 361.2 L577.6 357.1 L551.0 352.7 L528.1 348.6 L507.8 345.4 L489.0 342.9 L470.8 341.2 L452.3 339.8 L433.2 338.2 L413.6 336.1 L393.8 333.2 L374.7 329.3 L356.7 324.6 L340.4 319.3 L326.1 313.8 L313.5 308.8 L302.2 304.5 L291.1 301.4 L279.6 299.4 L266.7 298.5 L252.1 298.3 L235.8 298.3 L218.3 297.8 L200.9 296.2 L185.1 293.0 L172.7 288.0 L165.2 281.1 L164.0 272.5 L169.8 262.6 L182.3 251.8 L200.8 240.8 L223.4 229.9 L248.1 219.5 L272.4 209.6 L293.9 200.0 L310.9 190.3 L322.2 180.3 L327.3 169.3 L326.9 157.0 L322.4 143.4 L315.6 128.5 L308.9 112.9 L304.2 97.2 L303.4 82.3 L307.7 69.3 L317.8 59.0 L333.3 52.1 L353.5 49.2 L377.3 50.2 L403.3 54.9 L430.2 62.7 L457.1 72.6 L483.4 83.8 L508.9 95.2 L533.8 106.0 L558.5 115.6 L583.5 123.8 L609.0 130.3 L635.2 135.5 L661.5 139.7 L687.2 143.3 L711.3 146.8 L732.7 150.3 L750.6 154.1 L764.2 158.1 L773.4 162.2 L778.9 166.2 L781.5 170.1 L782.7 173.7 L784.3 177.1 L787.7 180.8 L794.2 185.1 L804.5 190.6 L818.3 197.9 L834.8 207.4 L852.3 219.5 L868.5 234.2 L881.2 251.0Z"/><path class="exp-filament" d="M861.2 257.2 L864.4 275.0 L861.4 293.7 L850.8 312.2 L832.3 329.6 L806.1 344.7 L773.5 356.8 L736.1 365.2 L696.2 369.9 L656.2 371.0 L618.0 369.1 L583.2 365.0 L552.7 359.6 L526.8 353.9 L504.8 348.6 L485.9 344.3 L468.8 341.3 L452.2 339.5 L435.1 338.4 L416.8 337.8 L397.3 336.9 L376.8 335.2 L356.2 332.4 L336.3 328.4 L318.0 323.1 L302.0 317.0 L288.5 310.5 L277.4 304.1 L268.2 298.2 L259.9 293.2 L251.7 289.2 L242.8 286.1 L232.6 283.7 L221.2 281.5 L209.0 278.9 L197.2 275.5 L187.1 271.0 L180.1 265.1 L177.7 257.9 L180.8 249.6 L189.9 240.5 L204.4 231.1 L223.3 221.8 L245.0 212.7 L267.4 204.0 L288.4 195.6 L306.1 187.1 L319.1 178.0 L326.8 167.8 L329.5 156.3 L328.0 143.0 L324.2 128.2 L320.0 112.1 L317.4 95.5 L318.5 79.2 L324.5 64.3 L336.1 52.0 L353.4 43.2 L375.6 38.6 L401.4 38.5 L429.5 42.8 L458.3 51.1 L486.5 62.5 L513.3 76.0 L538.4 90.5 L561.8 104.8 L584.1 118.2 L606.0 129.9 L628.1 139.7 L650.9 147.5 L674.4 153.5 L698.5 158.1 L722.1 161.8 L744.5 165.0 L764.5 168.0 L781.1 171.0 L793.7 174.2 L802.2 177.4 L807.0 180.6 L809.1 183.8 L809.8 187.0 L810.5 190.6 L812.5 194.7 L816.8 200.0 L823.8 206.9 L833.0 215.9 L843.5 227.3 L853.5 241.1 L861.2 257.2Z"/><path class="exp-filament" d="M838.3 263.3 L836.5 279.8 L830.0 297.4 L817.6 315.2 L798.7 332.1 L773.1 347.2 L741.8 359.4 L706.2 368.3 L668.1 373.3 L629.7 374.7 L593.0 372.8 L559.5 368.3 L530.3 362.3 L505.6 355.8 L485.1 349.6 L467.8 344.4 L452.2 340.6 L437.1 338.3 L421.1 337.3 L403.4 336.9 L383.6 336.7 L362.2 335.9 L339.7 333.9 L317.4 330.5 L296.6 325.4 L278.2 318.8 L263.1 311.1 L251.7 302.9 L243.6 294.6 L238.2 286.9 L234.5 280.1 L231.4 274.4 L227.9 269.7 L223.3 265.8 L217.5 262.2 L210.9 258.6 L204.4 254.4 L199.0 249.5 L196.2 243.6 L197.1 236.8 L202.4 229.3 L212.3 221.4 L226.5 213.3 L243.8 205.4 L262.9 197.7 L281.8 190.1 L298.9 182.4 L312.9 174.2 L322.8 164.9 L328.6 154.2 L330.9 141.7 L330.9 127.4 L330.4 111.6 L331.3 94.8 L335.4 77.9 L344.1 62.1 L358.1 48.4 L377.6 38.0 L401.8 31.9 L429.6 30.5 L459.5 34.0 L489.7 42.1 L518.8 54.1 L545.6 69.1 L569.8 85.8 L591.2 102.9 L610.5 119.4 L628.6 134.4 L646.5 147.2 L665.1 157.6 L685.1 165.6 L706.5 171.5 L729.0 175.9 L751.7 179.2 L773.4 181.9 L793.0 184.3 L809.4 186.8 L821.7 189.5 L829.8 192.3 L833.9 195.3 L834.9 198.5 L833.9 202.0 L832.2 206.1 L830.9 211.1 L830.8 217.5 L832.2 225.7 L834.6 236.0 L837.2 248.6 L838.3 263.3Z"/><path class="exp-filament" d="M814.2 269.5 L806.2 284.1 L795.4 299.9 L780.4 316.2 L760.6 332.2 L735.8 346.8 L706.2 359.1 L673.0 368.3 L637.7 374.1 L602.1 376.2 L567.9 374.9 L536.7 371.0 L509.5 365.1 L486.6 358.3 L467.8 351.6 L452.1 345.7 L438.2 341.2 L424.4 338.3 L409.5 336.8 L392.3 336.3 L372.4 336.1 L349.9 335.6 L325.7 334.0 L301.0 330.8 L277.4 325.6 L256.3 318.6 L239.1 310.0 L226.6 300.3 L218.9 290.2 L215.5 280.2 L215.7 271.0 L218.0 262.9 L221.0 256.2 L223.6 250.8 L224.8 246.3 L224.4 242.4 L222.5 238.7 L219.9 234.6 L217.7 230.0 L217.0 224.6 L219.0 218.5 L224.3 211.8 L233.3 204.8 L245.5 197.7 L260.1 190.6 L275.8 183.5 L291.3 176.3 L305.4 168.7 L317.0 160.2 L325.7 150.3 L331.9 138.9 L336.3 125.6 L340.4 110.7 L345.6 94.6 L353.6 78.1 L365.6 62.1 L382.6 47.9 L404.5 36.6 L430.9 29.2 L460.6 26.6 L492.0 29.1 L523.3 36.5 L552.9 48.4 L579.6 64.0 L602.6 81.9 L621.8 100.8 L637.9 119.7 L652.0 137.2 L665.3 152.5 L679.2 165.3 L694.8 175.4 L712.7 182.9 L733.0 188.3 L755.1 192.2 L777.9 195.1 L800.0 197.5 L819.8 199.8 L836.2 202.4 L848.0 205.2 L855.1 208.3 L857.4 211.6 L855.9 215.3 L851.4 219.4 L845.3 224.2 L838.6 230.0 L832.1 237.1 L826.2 246.0 L820.4 256.8 L814.2 269.5Z"/><path class="exp-filament" d="M789.9 276.4 L775.4 288.3 L759.5 301.6 L741.4 315.7 L720.4 330.1 L696.0 343.7 L668.3 355.7 L637.8 365.3 L605.8 371.9 L573.6 375.1 L542.6 375.2 L514.3 372.4 L489.5 367.4 L468.8 361.2 L451.8 354.5 L437.7 348.3 L425.3 343.3 L412.9 339.6 L399.1 337.3 L382.6 336.2 L362.9 335.5 L339.8 334.7 L314.3 332.8 L287.6 329.4 L261.4 324.0 L237.7 316.5 L218.1 307.1 L203.9 296.2 L195.7 284.4 L193.5 272.6 L196.5 261.5 L203.2 251.5 L212.2 243.2 L221.5 236.5 L229.8 231.3 L235.9 227.3 L239.4 223.9 L240.6 220.8 L240.0 217.3 L238.9 213.3 L238.4 208.4 L239.7 202.9 L243.6 196.7 L250.5 190.0 L260.2 183.2 L272.1 176.2 L285.3 169.1 L298.6 161.7 L311.3 153.6 L322.6 144.6 L332.6 134.3 L341.6 122.4 L350.5 108.9 L360.4 94.3 L372.7 78.9 L388.5 63.8 L408.6 50.0 L433.1 38.5 L461.5 30.6 L492.8 27.0 L525.4 28.4 L557.6 34.9 L587.5 46.1 L613.9 61.3 L635.8 79.4 L653.1 99.2 L666.3 119.3 L676.4 138.6 L685.2 156.0 L694.2 170.8 L705.0 182.7 L718.8 191.9 L735.9 198.7 L756.3 203.5 L779.0 207.1 L802.5 210.0 L825.1 212.7 L845.0 215.6 L860.6 218.8 L870.9 222.4 L875.4 226.2 L874.2 230.3 L868.1 234.6 L858.2 239.3 L845.8 244.4 L832.1 250.4 L818.0 257.5 L804.0 266.1 L789.9 276.4Z"/><path class="exp-filament" d="M766.3 284.1 L745.2 292.8 L724.2 302.9 L702.7 314.2 L680.1 326.2 L655.9 338.3 L629.9 349.5 L602.3 359.2 L573.7 366.6 L545.0 371.3 L517.5 373.1 L492.2 372.1 L470.0 368.8 L451.3 363.8 L436.0 357.9 L423.4 352.0 L412.3 346.6 L401.2 342.3 L388.5 339.1 L373.1 336.9 L354.0 335.3 L331.1 333.5 L305.1 330.9 L277.2 326.8 L249.2 320.8 L223.3 312.6 L201.4 302.3 L185.3 290.3 L176.0 277.3 L173.9 264.1 L178.5 251.4 L188.4 240.0 L202.0 230.3 L217.1 222.7 L231.8 217.0 L244.2 213.0 L253.4 210.2 L258.9 208.0 L261.0 205.7 L260.5 202.9 L258.7 199.3 L257.0 194.7 L256.7 189.1 L258.8 182.7 L263.8 175.8 L271.7 168.6 L282.2 161.1 L294.5 153.6 L307.7 145.7 L321.3 137.2 L334.7 127.9 L348.0 117.5 L361.6 106.0 L376.3 93.4 L392.9 80.0 L412.5 66.6 L435.5 54.1 L462.2 43.3 L492.2 35.5 L524.7 31.5 L558.1 32.0 L590.8 37.3 L621.0 47.3 L647.1 61.5 L668.3 79.0 L684.1 98.6 L694.9 119.1 L701.9 139.2 L706.6 157.8 L711.0 174.1 L717.0 187.7 L726.1 198.5 L739.4 206.7 L756.9 212.8 L778.1 217.5 L801.7 221.4 L825.7 225.0 L848.1 228.7 L866.8 232.8 L880.1 237.2 L887.0 241.9 L886.8 246.7 L880.1 251.4 L867.6 256.0 L850.7 260.6 L830.9 265.3 L809.6 270.6 L787.9 276.7 L766.3 284.1Z"/><path class="exp-filament" d="M743.6 292.9 L716.5 298.1 L690.6 304.5 L665.8 312.4 L641.6 321.4 L617.4 331.2 L593.0 341.2 L568.0 350.6 L542.6 358.6 L517.4 364.7 L493.2 368.5 L470.7 369.7 L450.7 368.6 L433.7 365.5 L419.7 361.1 L408.1 355.9 L397.9 350.8 L387.9 346.0 L376.4 341.9 L362.3 338.5 L344.5 335.5 L322.7 332.4 L297.3 328.5 L269.4 323.2 L240.8 316.2 L213.6 307.1 L190.0 295.9 L172.1 283.0 L161.4 269.0 L158.6 254.7 L163.5 240.9 L175.1 228.3 L191.7 217.7 L211.1 209.4 L230.8 203.5 L248.9 199.6 L263.4 197.4 L273.5 196.1 L278.9 195.0 L280.0 193.4 L278.2 190.9 L274.8 187.2 L271.5 182.1 L269.9 175.9 L270.9 168.7 L275.4 160.9 L283.3 152.9 L294.4 144.8 L308.0 136.7 L323.3 128.6 L339.8 120.2 L357.1 111.4 L375.1 101.9 L394.1 91.6 L414.7 80.9 L437.4 69.9 L462.8 59.5 L491.2 50.3 L522.2 43.4 L555.1 39.5 L588.7 39.4 L621.4 43.7 L651.6 52.3 L677.6 65.0 L698.4 81.1 L713.4 99.7 L722.9 119.6 L727.6 139.6 L729.3 158.7 L729.9 175.9 L731.5 190.7 L736.0 202.8 L744.9 212.5 L758.6 220.1 L777.0 226.2 L799.0 231.4 L822.8 236.3 L846.2 241.3 L866.7 246.6 L882.3 252.2 L891.1 258.0 L892.3 263.8 L885.6 269.1 L871.6 273.9 L851.6 278.1 L827.1 281.8 L799.9 285.2 L771.7 288.7 L743.6 292.9Z"/><path class="exp-filament" d="M721.4 302.9 L689.4 304.4 L659.5 306.9 L631.8 310.9 L606.2 316.5 L582.2 323.5 L559.1 331.5 L536.5 340.1 L514.1 348.3 L492.0 355.6 L470.6 361.3 L450.4 365.0 L432.1 366.4 L416.1 365.8 L402.6 363.3 L391.3 359.5 L381.5 355.0 L372.0 350.2 L361.6 345.4 L349.0 340.7 L333.1 336.2 L313.3 331.4 L289.8 325.9 L263.4 319.2 L235.6 310.8 L208.5 300.6 L184.3 288.5 L165.3 274.7 L153.1 259.8 L148.9 244.7 L153.1 230.0 L164.8 216.7 L182.7 205.4 L204.4 196.6 L227.7 190.5 L249.9 186.8 L268.9 185.1 L283.3 184.7 L292.2 184.7 L295.9 184.4 L295.1 183.0 L291.5 180.2 L286.8 175.7 L282.8 169.5 L281.2 162.1 L283.1 153.7 L289.1 144.9 L299.2 136.1 L313.2 127.5 L330.2 119.4 L349.4 111.7 L370.1 104.3 L391.9 96.8 L414.7 89.2 L438.5 81.3 L463.7 73.4 L490.7 65.6 L519.8 58.7 L550.8 53.3 L583.2 50.2 L616.2 50.0 L648.3 53.4 L678.1 60.6 L704.0 71.5 L724.8 85.8 L739.8 102.7 L748.8 121.2 L752.7 140.4 L752.6 159.2 L750.6 176.7 L748.8 192.2 L749.2 205.5 L753.5 216.6 L762.8 225.7 L777.2 233.3 L796.1 240.1 L817.8 246.5 L840.3 253.0 L861.0 259.8 L877.4 266.9 L887.4 274.0 L889.6 280.9 L883.3 287.2 L868.7 292.4 L846.8 296.4 L819.2 299.1 L787.8 300.8 L754.6 301.9 L721.4 302.9Z"/><path class="exp-filament" d="M699.1 313.9 L663.8 311.8 L631.0 310.5 L601.3 310.4 L574.9 312.1 L551.1 315.9 L529.4 321.5 L508.9 328.6 L489.1 336.6 L469.6 344.6 L450.5 352.0 L432.0 357.9 L414.6 362.0 L398.8 364.0 L384.9 363.9 L373.0 362.0 L362.7 358.5 L353.2 354.0 L343.5 348.8 L332.3 343.1 L318.7 337.1 L301.8 330.5 L281.4 323.2 L258.0 314.8 L232.8 305.0 L207.4 293.5 L184.0 280.4 L164.8 265.8 L151.6 250.3 L146.0 234.5 L148.6 219.2 L159.1 205.3 L176.4 193.5 L198.7 184.4 L223.4 178.1 L248.1 174.5 L270.3 173.3 L288.1 173.6 L300.5 174.6 L307.0 175.4 L308.3 175.1 L305.8 173.2 L301.2 169.4 L296.5 163.5 L293.7 155.9 L294.4 147.0 L299.5 137.5 L309.4 127.9 L324.0 118.8 L342.5 110.5 L364.2 103.3 L388.0 96.9 L413.0 91.3 L438.8 86.2 L465.0 81.4 L491.8 76.6 L519.4 72.0 L548.1 67.9 L578.0 64.6 L608.8 62.7 L640.1 62.9 L670.7 65.8 L699.5 71.7 L725.0 80.8 L746.0 93.0 L761.6 107.7 L771.4 124.4 L775.7 142.1 L775.5 160.0 L772.4 177.2 L768.4 193.0 L765.6 207.1 L765.8 219.3 L770.4 229.9 L780.0 239.1 L794.4 247.5 L812.3 255.6 L831.8 263.7 L850.7 272.0 L866.3 280.6 L876.3 289.2 L878.8 297.4 L872.8 304.7 L858.1 310.5 L835.4 314.5 L806.1 316.7 L772.2 317.0 L735.9 315.9 L699.1 313.9Z"/><path class="exp-filament" d="M676.2 325.6 L639.1 320.3 L604.9 315.3 L574.3 311.3 L547.7 309.2 L524.6 309.4 L504.3 312.2 L485.8 317.3 L468.3 324.4 L451.0 332.5 L433.6 341.0 L416.0 348.9 L398.8 355.4 L382.3 360.0 L367.1 362.4 L353.7 362.5 L342.0 360.4 L331.6 356.6 L322.0 351.3 L312.0 344.9 L300.8 337.6 L287.3 329.4 L271.0 320.4 L252.0 310.4 L230.9 299.1 L209.1 286.4 L188.1 272.3 L170.0 257.0 L156.8 240.9 L150.0 224.7 L150.7 209.0 L159.0 194.6 L174.4 182.4 L195.2 172.9 L219.4 166.3 L244.6 162.7 L268.4 161.6 L288.6 162.4 L303.7 164.1 L313.2 165.9 L317.3 166.7 L316.9 165.8 L313.9 162.8 L310.1 157.5 L307.8 150.0 L308.6 140.9 L314.0 130.9 L324.5 120.8 L340.2 111.1 L360.5 102.6 L384.5 95.6 L410.9 90.2 L438.6 86.2 L466.7 83.3 L494.6 81.3 L522.1 79.7 L549.3 78.4 L576.5 77.2 L604.1 76.3 L632.1 76.2 L660.5 77.2 L688.6 79.9 L715.6 84.8 L740.3 92.2 L761.5 102.3 L778.1 114.7 L789.4 129.2 L795.4 145.0 L796.5 161.6 L793.9 178.0 L789.3 193.8 L784.5 208.3 L781.4 221.5 L781.6 233.3 L786.0 244.0 L794.8 254.0 L807.4 263.7 L822.3 273.4 L837.4 283.2 L850.3 293.3 L858.6 303.2 L860.4 312.6 L854.2 320.8 L839.6 327.4 L816.8 331.7 L787.1 333.5 L752.3 332.9 L714.6 330.0 L676.2 325.6Z"/><path class="exp-filament" d="M652.0 337.3 L614.8 329.5 L580.5 321.4 L550.2 313.9 L524.2 308.1 L502.3 304.8 L483.7 304.4 L467.2 307.2 L451.7 312.7 L436.2 320.3 L420.0 329.2 L403.0 338.3 L385.2 346.8 L367.3 353.6 L350.1 358.3 L334.1 360.5 L320.1 360.1 L308.0 357.2 L297.7 352.2 L288.4 345.4 L279.3 337.2 L269.4 327.7 L257.9 317.2 L244.3 305.7 L228.8 293.1 L212.0 279.4 L195.1 264.6 L179.7 248.8 L167.6 232.3 L160.4 215.8 L159.3 199.8 L165.0 185.2 L177.3 172.5 L195.2 162.5 L217.2 155.5 L241.1 151.4 L264.7 150.2 L285.9 151.0 L302.9 153.2 L315.0 155.6 L322.0 157.3 L324.7 157.4 L324.3 155.4 L322.9 150.9 L322.5 144.0 L325.0 135.3 L331.8 125.3 L343.9 114.9 L361.3 105.0 L383.7 96.4 L410.0 89.6 L438.8 84.8 L468.7 82.1 L498.5 81.2 L527.3 81.6 L554.7 82.9 L580.6 84.6 L605.4 86.4 L629.6 88.1 L653.7 89.8 L678.1 92.0 L702.6 94.9 L726.8 99.1 L749.9 105.1 L770.9 113.1 L788.5 123.3 L801.9 135.5 L810.5 149.3 L814.2 164.3 L813.6 179.7 L809.9 195.1 L804.6 209.8 L799.3 223.7 L795.7 236.7 L795.1 248.7 L797.9 260.1 L804.2 271.2 L812.9 282.2 L822.5 293.3 L830.9 304.5 L836.0 315.5 L835.7 325.9 L828.6 335.0 L813.8 342.2 L791.4 347.0 L762.2 348.8 L727.9 347.6 L690.4 343.6 L652.0 337.3Z"/><path class="exp-filament" d="M626.2 348.3 L590.3 338.8 L557.3 328.3 L528.3 318.0 L503.8 309.0 L483.5 302.4 L466.8 299.0 L452.4 299.0 L438.9 302.5 L425.0 308.8 L409.7 317.4 L392.8 327.0 L374.1 336.6 L354.4 345.2 L334.5 351.8 L315.4 355.8 L298.2 356.9 L283.6 355.2 L271.7 350.7 L262.4 343.9 L254.9 335.1 L248.4 324.8 L241.8 313.2 L234.2 300.7 L225.2 287.1 L214.8 272.7 L203.4 257.4 L192.2 241.4 L182.6 224.9 L175.9 208.4 L173.7 192.3 L176.8 177.4 L185.5 164.3 L199.6 153.7 L217.9 145.9 L239.0 141.1 L260.8 139.1 L281.6 139.5 L299.5 141.5 L313.6 144.2 L323.5 146.5 L329.5 147.6 L332.7 146.6 L334.7 143.3 L337.4 137.5 L342.8 129.6 L352.1 120.3 L366.6 110.3 L386.4 100.6 L411.0 92.2 L439.6 85.7 L470.5 81.5 L502.3 79.8 L533.4 80.4 L562.6 82.9 L589.3 86.6 L613.3 90.9 L635.0 95.4 L655.1 99.5 L674.4 103.2 L693.8 106.5 L713.6 109.9 L734.1 113.8 L754.7 118.6 L774.7 125.0 L793.0 133.1 L808.5 143.1 L820.1 154.9 L827.2 168.2 L829.9 182.5 L828.5 197.3 L824.1 212.2 L818.0 226.6 L811.7 240.5 L806.5 253.7 L803.5 266.3 L802.9 278.5 L804.5 290.6 L807.3 302.6 L809.7 314.5 L810.1 326.2 L806.6 337.1 L797.6 346.8 L782.2 354.5 L760.2 359.6 L732.1 361.7 L699.1 360.3 L663.1 355.7 L626.2 348.3Z"/><path class="exp-filament" d="M598.9 357.9 L565.5 347.6 L534.7 335.6 L507.8 323.3 L485.4 311.9 L467.3 302.6 L452.6 296.2 L440.2 293.5 L428.6 294.5 L416.2 299.1 L401.9 306.5 L385.0 315.7 L365.4 325.6 L343.7 335.0 L321.0 342.8 L298.5 348.3 L277.8 350.8 L259.9 350.1 L245.7 346.3 L235.5 339.8 L228.9 330.9 L225.2 320.1 L223.1 308.0 L221.5 294.8 L219.4 280.8 L216.1 266.1 L211.4 250.8 L205.6 235.0 L199.7 218.9 L194.9 202.6 L192.4 186.7 L193.4 171.7 L198.7 158.2 L208.5 146.8 L222.4 137.9 L239.5 131.9 L258.4 128.7 L277.5 128.1 L295.3 129.3 L310.7 131.7 L323.0 134.3 L332.4 136.0 L339.6 136.2 L345.7 134.3 L352.5 130.0 L361.5 123.6 L374.2 115.6 L391.6 106.7 L414.1 97.9 L441.2 90.2 L472.0 84.2 L504.9 80.7 L538.2 79.9 L570.3 81.7 L599.6 85.7 L625.3 91.2 L647.1 97.7 L665.4 104.3 L681.0 110.4 L695.0 115.9 L708.7 120.5 L723.1 124.4 L738.9 128.1 L756.0 132.2 L774.2 137.1 L792.4 143.4 L809.4 151.5 L823.9 161.5 L834.9 173.3 L841.4 186.5 L843.4 200.8 L841.1 215.6 L835.5 230.6 L827.6 245.2 L818.9 259.4 L810.5 273.0 L803.2 286.1 L797.4 298.8 L792.6 311.3 L788.2 323.5 L782.7 335.2 L774.8 346.3 L763.0 356.0 L746.5 363.9 L724.7 369.3 L697.9 371.5 L667.0 370.4 L633.4 365.7 L598.9 357.9Z"/><path class="exp-filament" d="M570.7 365.4 L540.4 355.0 L512.5 342.6 L488.3 329.4 L468.3 316.4 L452.3 305.0 L439.8 296.2 L429.4 290.9 L419.6 289.4 L408.6 291.7 L395.3 297.2 L378.6 305.2 L358.4 314.5 L335.1 323.8 L309.9 332.1 L284.2 338.3 L259.8 341.6 L238.5 341.8 L221.5 338.7 L209.7 332.7 L203.1 324.0 L201.2 313.3 L202.9 301.1 L206.7 287.9 L211.3 274.0 L215.2 259.5 L217.6 244.7 L218.2 229.6 L217.1 214.1 L215.2 198.6 L213.6 183.1 L213.4 168.2 L215.9 154.4 L221.6 142.2 L230.9 132.0 L243.5 124.4 L258.6 119.5 L275.2 117.2 L292.1 117.0 L308.0 118.5 L322.4 120.7 L335.0 122.8 L346.2 124.0 L356.7 123.5 L367.9 121.2 L381.1 116.8 L397.5 110.8 L418.2 103.8 L443.4 96.6 L472.9 90.2 L505.7 85.3 L540.2 82.7 L574.8 82.7 L607.5 85.4 L636.7 90.4 L661.4 97.3 L681.1 105.1 L696.1 113.3 L707.3 121.1 L716.0 127.9 L723.9 133.5 L732.4 138.0 L742.7 141.7 L755.6 145.2 L770.9 149.1 L787.9 154.0 L805.6 160.5 L822.4 168.9 L836.8 179.4 L847.3 191.7 L853.1 205.5 L853.8 220.3 L849.7 235.7 L841.5 251.0 L830.4 266.0 L817.6 280.4 L804.2 294.1 L791.3 307.2 L778.9 319.7 L767.1 331.6 L755.2 342.9 L742.2 353.5 L727.0 362.8 L708.8 370.4 L686.9 375.7 L661.4 378.1 L632.8 377.3 L602.1 373.0 L570.7 365.4Z"/><path class="exp-filament" d="M542.6 370.4 L515.6 360.7 L490.9 348.7 L469.4 335.4 L451.7 321.8 L437.8 309.2 L427.2 298.7 L418.5 291.2 L410.2 287.2 L400.7 286.9 L388.5 290.1 L372.5 296.1 L352.2 303.8 L328.0 312.2 L301.0 320.0 L272.7 326.2 L245.3 329.9 L220.7 330.6 L200.8 328.1 L186.8 322.6 L179.4 314.4 L178.3 304.1 L182.5 292.3 L190.8 279.6 L201.1 266.2 L211.7 252.6 L221.2 238.7 L228.3 224.7 L232.8 210.5 L234.8 196.0 L235.2 181.4 L235.0 166.9 L235.5 152.9 L237.9 139.9 L243.0 128.4 L251.3 118.9 L262.5 111.9 L276.2 107.3 L291.5 105.2 L307.6 105.0 L323.6 106.3 L339.0 108.3 L354.0 110.1 L368.8 111.1 L384.4 110.8 L401.8 108.9 L422.0 105.5 L445.8 101.1 L473.5 96.3 L504.9 91.9 L539.2 88.6 L574.9 87.2 L610.2 88.2 L643.3 91.6 L672.4 97.4 L696.2 105.0 L714.2 113.7 L726.4 122.9 L733.7 131.6 L737.6 139.3 L739.9 145.7 L742.6 150.6 L747.3 154.3 L755.1 157.4 L766.6 160.5 L781.4 164.4 L798.6 169.7 L816.5 176.9 L833.3 186.3 L847.3 197.8 L856.8 211.3 L860.8 226.2 L858.9 241.9 L851.3 257.9 L838.9 273.6 L822.9 288.7 L804.6 302.8 L785.3 315.9 L766.0 328.0 L747.1 339.3 L728.6 349.6 L710.3 359.0 L691.3 367.3 L671.0 374.1 L648.9 378.9 L624.5 381.3 L598.2 380.8 L570.5 377.2 L542.6 370.4Z"/><path class="exp-filament" d="M515.6 372.5 L491.9 364.0 L470.1 353.2 L451.1 340.8 L435.4 327.5 L423.1 314.6 L413.8 303.1 L406.3 293.9 L399.2 287.7 L391.0 284.8 L380.0 285.4 L365.0 288.8 L345.4 294.3 L321.3 300.8 L293.7 307.4 L264.1 312.7 L234.5 316.1 L207.4 316.9 L184.9 314.7 L168.6 309.7 L159.7 302.1 L158.4 292.5 L164.0 281.5 L175.1 269.6 L189.9 257.3 L206.2 244.9 L221.8 232.5 L235.3 220.1 L245.5 207.5 L252.0 194.5 L255.2 181.1 L256.1 167.3 L255.9 153.5 L256.1 139.9 L258.1 127.1 L262.6 115.7 L270.4 106.2 L281.3 99.0 L295.0 94.3 L310.8 92.0 L328.0 91.8 L346.0 93.0 L364.4 95.1 L383.3 97.3 L403.0 99.0 L424.2 99.8 L447.7 99.5 L474.1 98.2 L503.7 96.4 L536.3 94.6 L571.3 93.6 L607.4 93.9 L642.9 96.1 L675.9 100.3 L704.8 106.6 L728.0 114.6 L744.7 123.7 L754.9 133.2 L759.4 142.3 L759.5 150.5 L757.1 157.2 L754.5 162.3 L753.7 166.1 L756.3 168.9 L763.3 171.5 L774.7 174.5 L790.0 178.9 L807.5 185.1 L825.5 193.7 L841.7 204.6 L854.2 217.8 L861.1 232.8 L861.6 249.0 L855.3 265.6 L842.7 282.0 L824.7 297.6 L802.7 312.0 L778.4 324.9 L753.1 336.5 L727.9 346.7 L703.5 355.6 L680.1 363.5 L657.5 370.2 L635.1 375.6 L612.4 379.5 L589.1 381.5 L564.9 381.2 L540.2 378.2 L515.6 372.5Z"/><path class="exp-filament" d="M491.0 371.9 L470.2 365.0 L450.9 355.8 L433.8 344.9 L419.4 332.8 L408.0 320.4 L399.1 308.6 L392.0 298.3 L385.5 290.3 L378.1 285.1 L368.3 282.9 L354.8 283.4 L336.6 286.1 L313.8 290.2 L287.0 294.7 L257.5 298.6 L227.3 301.0 L198.9 301.3 L174.5 299.2 L156.3 294.5 L145.7 287.6 L143.4 278.8 L149.1 268.8 L161.6 258.1 L179.1 247.2 L199.4 236.4 L220.0 225.7 L238.8 215.2 L254.3 204.5 L265.4 193.4 L272.1 181.6 L275.1 169.0 L275.5 155.6 L274.9 141.7 L274.8 127.9 L276.9 114.6 L282.0 102.7 L290.7 92.7 L303.1 85.2 L318.8 80.2 L337.1 77.9 L357.3 77.9 L378.8 79.8 L401.2 82.7 L424.5 86.2 L449.0 89.6 L475.1 92.5 L503.3 94.7 L533.9 96.4 L566.7 97.9 L601.4 99.6 L636.8 102.1 L671.6 105.8 L704.0 111.0 L732.3 117.7 L755.0 125.9 L771.1 134.9 L780.3 144.4 L783.1 153.4 L780.8 161.6 L775.1 168.4 L768.3 173.5 L762.7 177.2 L760.3 179.8 L762.4 182.0 L769.6 184.5 L781.6 188.1 L797.2 193.6 L814.7 201.5 L831.6 212.0 L845.6 225.0 L854.7 240.1 L857.2 256.6 L852.4 273.7 L840.2 290.7 L821.3 306.7 L797.1 321.3 L769.1 334.0 L739.3 344.9 L709.1 353.8 L679.9 361.1 L652.2 367.1 L626.3 371.9 L602.1 375.5 L579.1 378.1 L556.7 379.3 L534.6 378.9 L512.6 376.5 L491.0 371.9Z"/><path class="exp-filament" d="M469.9 368.9 L451.5 363.6 L434.1 356.4 L418.1 347.4 L404.2 337.1 L392.5 325.8 L383.1 314.4 L375.5 303.7 L368.7 294.4 L361.6 287.2 L352.7 282.3 L340.7 279.8 L324.7 279.4 L304.2 280.5 L279.7 282.4 L252.0 284.3 L223.0 285.3 L194.9 284.7 L170.0 282.3 L150.6 277.8 L138.5 271.4 L134.7 263.5 L139.4 254.6 L151.8 245.2 L170.3 235.8 L192.7 226.8 L216.5 218.1 L239.4 209.7 L259.2 201.2 L274.6 192.2 L285.0 182.2 L290.8 171.1 L292.8 158.5 L292.7 144.8 L292.2 130.3 L293.1 115.6 L296.8 101.5 L304.3 88.8 L316.0 78.2 L331.9 70.4 L351.4 65.7 L373.7 63.9 L398.0 65.0 L423.5 68.2 L449.9 73.0 L476.9 78.8 L504.8 84.7 L533.7 90.6 L564.1 96.0 L595.9 101.0 L629.0 105.9 L662.6 111.0 L695.6 116.5 L726.5 122.9 L753.8 130.3 L776.1 138.5 L792.0 147.4 L801.2 156.4 L803.6 165.1 L800.4 173.0 L792.9 179.5 L783.5 184.6 L774.3 188.1 L767.5 190.6 L764.9 192.4 L767.4 194.5 L775.1 197.6 L787.3 202.6 L802.4 209.9 L818.1 219.9 L832.1 232.6 L841.9 247.6 L845.7 264.3 L842.1 281.8 L830.6 299.2 L811.6 315.6 L786.3 330.3 L756.3 342.8 L723.6 352.9 L690.0 360.6 L657.2 366.3 L626.4 370.2 L598.3 372.8 L572.8 374.5 L549.7 375.3 L528.4 375.4 L508.2 374.5 L488.8 372.5 L469.9 368.9Z"/><path class="exp-filament" d="M452.7 364.2 L436.3 360.3 L420.2 355.0 L404.6 348.2 L390.2 339.8 L377.3 330.2 L366.2 319.8 L356.9 309.2 L348.8 299.1 L341.1 290.2 L332.6 282.9 L322.2 277.5 L308.7 273.9 L291.5 271.9 L270.5 270.9 L246.4 270.4 L220.4 269.5 L194.4 267.8 L170.6 264.7 L151.3 260.2 L138.3 254.3 L133.1 247.2 L136.2 239.4 L147.2 231.4 L165.1 223.6 L187.7 216.3 L212.8 209.6 L238.0 203.2 L260.8 196.9 L279.6 190.1 L293.6 182.2 L302.4 172.8 L307.0 161.5 L308.6 148.4 L309.0 133.7 L310.2 118.0 L313.9 102.2 L321.4 87.1 L333.4 73.9 L350.1 63.2 L371.1 55.8 L395.5 52.0 L422.3 51.8 L450.5 54.8 L479.3 60.4 L508.2 68.0 L537.0 76.7 L565.7 85.8 L594.8 94.9 L624.3 103.6 L654.4 111.9 L684.8 119.8 L714.8 127.5 L743.2 135.3 L768.9 143.4 L790.3 151.9 L806.4 160.5 L816.1 169.1 L819.5 177.4 L816.9 184.7 L809.5 190.9 L799.1 195.8 L787.8 199.2 L777.8 201.5 L771.1 203.2 L768.8 205.0 L771.6 207.7 L779.1 212.1 L790.2 218.9 L803.0 228.3 L815.0 240.5 L824.0 255.2 L827.7 271.7 L824.6 289.3 L813.7 306.9 L795.2 323.5 L769.8 338.3 L739.1 350.6 L705.0 360.1 L669.7 366.7 L635.0 370.9 L602.5 372.9 L573.1 373.4 L547.2 372.9 L524.5 371.9 L504.5 370.6 L486.4 369.0 L469.3 367.0 L452.7 364.2Z"/><path class="exp-filament" d="M439.7 358.4 L424.9 355.7 L409.5 352.1 L393.7 347.3 L378.0 341.0 L363.0 333.1 L349.2 324.0 L337.1 313.9 L326.6 303.5 L317.4 293.3 L308.6 284.0 L299.3 275.9 L288.3 269.3 L274.9 264.2 L258.6 260.3 L239.5 257.1 L218.2 254.2 L196.2 251.1 L175.3 247.3 L157.5 242.6 L144.7 237.0 L138.5 230.7 L139.8 224.0 L148.7 217.3 L164.6 210.9 L185.8 205.2 L210.4 200.2 L236.0 195.8 L260.3 191.5 L281.5 186.7 L298.3 180.9 L310.3 173.3 L317.8 163.6 L322.1 151.6 L324.7 137.3 L327.5 121.4 L332.5 104.5 L341.2 87.7 L354.5 72.2 L372.7 59.0 L395.5 49.1 L422.2 43.1 L451.4 41.2 L482.0 43.5 L512.8 49.3 L542.9 58.1 L571.8 68.9 L599.4 80.9 L626.2 93.3 L652.3 105.5 L678.2 117.0 L704.1 127.8 L729.7 137.9 L754.5 147.4 L777.6 156.4 L797.7 165.2 L813.7 173.8 L824.5 182.1 L829.6 189.8 L829.0 196.8 L823.3 202.7 L813.7 207.3 L802.1 210.7 L790.4 213.0 L780.5 214.7 L773.9 216.4 L771.6 218.8 L773.7 222.7 L779.5 228.7 L787.6 237.4 L796.0 248.8 L802.4 262.8 L804.6 278.8 L801.0 296.0 L790.3 313.4 L772.3 329.9 L747.4 344.6 L717.1 356.7 L683.2 365.8 L647.6 371.7 L612.6 374.6 L579.8 375.1 L550.4 373.8 L525.0 371.3 L503.4 368.5 L485.0 365.7 L469.0 363.1 L454.2 360.8 L439.7 358.4Z"/><path class="exp-filament" d="M430.3 352.5 L416.8 350.4 L401.9 348.1 L385.5 345.0 L368.0 340.5 L350.2 334.4 L333.0 326.6 L317.2 317.2 L303.3 306.8 L291.5 295.8 L281.6 284.8 L272.7 274.4 L264.1 265.1 L254.6 257.1 L243.5 250.3 L230.3 244.6 L215.2 239.7 L198.9 235.1 L182.6 230.6 L167.9 225.7 L156.6 220.4 L150.2 214.8 L150.1 209.0 L156.6 203.4 L169.6 198.3 L188.1 194.0 L210.6 190.4 L235.0 187.4 L259.3 184.8 L281.5 181.8 L300.4 177.8 L315.1 172.1 L325.8 164.1 L333.2 153.5 L338.9 140.3 L344.5 124.8 L352.0 107.6 L362.9 90.0 L378.3 72.9 L398.7 57.8 L423.8 45.8 L452.8 37.7 L484.4 34.1 L517.1 35.2 L549.5 40.7 L580.3 50.0 L608.8 62.2 L634.7 76.4 L658.4 91.4 L680.2 106.6 L700.9 121.2 L721.2 134.7 L741.3 147.1 L761.3 158.3 L780.8 168.5 L798.8 177.9 L814.3 186.6 L826.1 194.7 L833.4 202.2 L835.7 208.9 L833.0 214.7 L825.9 219.3 L815.6 222.9 L803.7 225.4 L791.9 227.3 L781.9 229.0 L774.8 231.2 L771.2 234.6 L771.0 239.9 L773.2 247.5 L776.4 257.7 L778.7 270.5 L778.0 285.4 L772.7 301.6 L761.5 318.3 L743.8 334.4 L719.9 348.8 L690.7 360.7 L657.9 369.5 L623.5 374.9 L589.5 377.1 L557.7 376.5 L529.4 373.8 L505.4 369.8 L485.5 365.4 L469.1 361.2 L455.3 357.6 L442.8 354.7 L430.3 352.5Z"/><path class="exp-filament" d="M423.4 347.0 L411.3 345.2 L396.7 343.7 L379.6 341.7 L360.2 338.7 L339.4 334.0 L318.3 327.4 L298.2 318.8 L280.3 308.5 L265.2 296.9 L253.2 284.7 L244.0 272.4 L237.0 260.7 L231.0 250.1 L225.2 240.8 L218.4 232.8 L210.4 226.0 L200.9 220.1 L190.7 214.9 L180.7 209.8 L172.3 204.9 L166.9 199.9 L166.0 195.1 L170.3 190.5 L180.1 186.4 L195.2 183.0 L214.4 180.4 L236.3 178.5 L259.2 177.0 L281.3 175.3 L301.3 172.8 L318.2 168.7 L331.8 162.5 L342.7 153.6 L352.0 141.8 L361.2 127.4 L372.0 111.0 L385.9 93.3 L404.1 75.8 L427.1 59.5 L454.7 46.0 L486.0 36.2 L519.9 31.0 L554.4 30.8 L588.1 35.5 L619.3 44.6 L647.1 57.4 L671.0 72.9 L691.2 89.8 L708.3 107.3 L723.2 124.3 L737.1 140.2 L750.9 154.7 L765.1 167.6 L779.9 179.0 L794.8 189.2 L809.0 198.3 L821.5 206.5 L831.0 214.0 L836.5 220.7 L837.6 226.7 L834.0 231.7 L826.5 235.7 L815.9 238.8 L803.8 241.1 L791.4 243.1 L780.3 245.3 L771.3 248.2 L764.8 252.6 L760.5 258.9 L757.5 267.6 L754.4 278.6 L749.7 291.7 L741.6 306.4 L729.1 321.7 L711.3 336.8 L688.3 350.5 L660.7 362.0 L629.9 370.6 L597.6 375.8 L565.6 377.7 L535.9 376.6 L509.6 373.2 L487.5 368.4 L469.8 362.8 L455.8 357.5 L444.3 352.9 L434.1 349.4 L423.4 347.0Z"/><path class="exp-filament" d="M417.8 342.4 L406.9 340.6 L392.9 339.4 L375.2 338.0 L354.1 335.8 L330.5 332.1 L305.7 326.4 L281.3 318.5 L259.0 308.3 L240.0 296.4 L225.3 283.1 L214.9 269.4 L208.7 255.8 L205.6 243.0 L204.5 231.5 L204.1 221.5 L203.3 213.2 L201.4 206.2 L198.1 200.4 L194.0 195.4 L189.8 190.8 L186.7 186.6 L186.0 182.6 L188.7 178.9 L195.7 175.6 L207.1 172.8 L222.5 170.8 L241.1 169.4 L261.6 168.4 L282.6 167.4 L302.8 165.9 L321.2 163.1 L337.5 158.5 L351.8 151.3 L364.8 141.4 L377.9 128.8 L392.5 113.7 L409.8 97.1 L431.1 80.0 L456.8 63.7 L486.9 49.5 L520.4 38.6 L556.2 32.1 L592.3 30.6 L626.9 34.2 L658.4 42.6 L685.4 55.3 L707.2 71.1 L724.0 89.1 L736.4 107.9 L745.5 126.6 L752.8 144.3 L759.7 160.5 L767.4 174.9 L776.7 187.6 L787.5 198.6 L799.5 208.3 L811.7 216.9 L822.8 224.8 L831.5 231.9 L836.5 238.4 L837.2 244.1 L833.4 249.0 L825.4 253.0 L814.1 256.1 L800.7 258.7 L786.6 261.0 L772.9 263.6 L760.4 267.1 L749.5 271.9 L739.9 278.6 L730.8 287.3 L721.1 298.0 L709.5 310.4 L695.0 323.7 L676.7 337.1 L654.4 349.7 L628.6 360.5 L600.1 368.8 L570.4 374.0 L541.2 376.1 L514.1 375.1 L490.3 371.7 L470.7 366.6 L455.4 360.6 L443.7 354.6 L434.6 349.4 L426.5 345.3 L417.8 342.4Z"/><path class="exp-filament" d="M411.6 339.1 L402.1 337.0 L388.8 335.6 L371.1 334.3 L348.9 332.4 L323.2 329.2 L295.3 323.9 L267.1 316.3 L240.7 306.2 L217.7 293.9 L199.8 279.9 L187.6 265.0 L181.2 249.9 L180.0 235.4 L182.7 222.1 L187.9 210.6 L194.0 201.0 L199.6 193.3 L203.8 187.1 L206.3 182.3 L207.3 178.3 L207.5 174.9 L208.2 171.8 L210.3 168.9 L215.1 166.2 L223.2 163.8 L234.9 161.9 L249.9 160.5 L267.5 159.5 L286.7 158.7 L306.5 157.5 L325.9 155.5 L344.4 152.1 L361.8 146.6 L378.5 138.7 L395.5 128.2 L413.9 115.4 L434.7 100.7 L459.0 85.0 L487.2 69.6 L519.3 55.7 L554.6 44.6 L591.8 37.3 L628.9 34.7 L664.2 37.1 L695.7 44.5 L721.9 56.3 L741.9 71.8 L755.7 89.8 L763.8 109.1 L767.5 128.6 L768.5 147.4 L768.7 164.8 L769.7 180.4 L772.9 194.0 L778.9 205.9 L787.8 216.4 L798.6 225.6 L810.3 234.1 L821.3 242.0 L829.9 249.4 L834.8 256.2 L835.0 262.3 L830.3 267.6 L821.0 271.9 L807.8 275.4 L791.8 278.2 L774.5 280.7 L756.9 283.3 L739.9 286.6 L723.8 291.0 L708.5 297.0 L693.5 304.8 L678.0 314.1 L661.0 324.6 L641.8 335.7 L620.1 346.5 L595.9 356.2 L569.9 364.0 L543.1 369.4 L517.0 371.9 L492.7 371.5 L471.7 368.8 L454.5 364.1 L441.4 358.4 L431.9 352.4 L424.8 346.9 L418.6 342.4 L411.6 339.1Z"/><path class="exp-filament" d="M403.4 336.9 L395.2 334.3 L382.9 332.5 L365.7 330.9 L343.4 328.8 L316.6 325.5 L286.8 320.2 L255.8 312.6 L226.0 302.4 L199.6 289.7 L178.6 275.1 L164.1 259.3 L156.8 243.0 L156.4 227.2 L161.8 212.6 L171.4 199.9 L183.3 189.4 L195.7 181.1 L207.1 175.0 L216.3 170.5 L223.1 167.2 L227.6 164.7 L230.6 162.5 L233.3 160.5 L236.9 158.3 L242.5 156.2 L251.0 154.2 L262.7 152.4 L277.5 150.8 L294.7 149.5 L313.8 148.2 L333.8 146.4 L354.0 143.8 L374.2 139.8 L394.4 133.8 L415.1 125.7 L436.9 115.5 L460.9 103.4 L487.7 90.2 L517.8 76.7 L551.3 64.1 L587.5 53.5 L625.2 46.2 L662.7 42.9 L698.0 44.2 L729.3 50.3 L754.8 60.9 L773.4 75.2 L784.9 92.4 L789.6 111.4 L788.9 130.9 L784.5 150.0 L778.6 167.9 L773.3 184.2 L770.3 198.6 L771.0 211.3 L775.7 222.4 L784.2 232.5 L795.2 241.9 L807.3 250.8 L818.4 259.3 L826.8 267.5 L830.9 275.2 L829.7 282.2 L822.9 288.1 L810.8 292.8 L794.2 296.4 L774.4 299.0 L752.8 301.0 L730.7 302.7 L708.8 304.9 L687.8 307.9 L667.7 312.3 L648.2 318.0 L628.6 325.1 L608.4 333.1 L587.0 341.5 L564.4 349.6 L540.9 356.6 L517.0 361.9 L493.8 364.9 L472.4 365.6 L453.8 364.0 L438.7 360.5 L427.4 355.7 L419.4 350.3 L413.8 345.0 L409.0 340.5 L403.4 336.9Z"/><path class="exp-filament" d="M391.9 335.5 L384.8 332.5 L373.7 330.1 L357.6 327.8 L336.1 325.1 L309.6 321.2 L279.3 315.6 L247.1 307.6 L215.3 297.1 L186.4 284.1 L162.8 269.0 L146.1 252.4 L137.4 235.3 L136.8 218.5 L143.5 203.0 L156.1 189.4 L172.4 178.3 L190.4 169.8 L208.0 163.7 L223.6 159.7 L236.1 157.3 L245.3 155.8 L251.5 154.6 L255.8 153.4 L259.4 151.8 L263.7 149.9 L270.0 147.6 L279.1 145.1 L291.5 142.8 L307.1 140.6 L325.4 138.5 L345.9 136.5 L367.7 134.2 L390.4 131.2 L413.7 127.0 L437.6 121.4 L462.4 114.0 L488.9 105.1 L517.5 94.9 L548.7 84.1 L582.5 73.7 L618.4 64.6 L655.6 57.9 L692.4 54.5 L727.1 55.1 L757.6 59.9 L782.3 68.9 L800.0 81.7 L809.9 97.4 L812.5 115.2 L808.7 133.9 L800.3 152.5 L789.5 170.4 L778.7 186.8 L770.0 201.7 L765.3 214.9 L765.4 226.8 L770.4 237.7 L779.4 248.0 L791.1 258.1 L803.3 268.0 L814.0 277.8 L821.1 287.3 L823.0 296.2 L818.8 303.9 L808.3 310.3 L792.0 315.0 L771.0 318.0 L746.7 319.6 L720.6 320.1 L694.2 320.0 L668.4 320.1 L643.9 320.8 L620.9 322.6 L598.9 325.7 L577.7 330.1 L556.8 335.5 L535.7 341.4 L514.4 347.1 L493.2 352.0 L472.7 355.5 L453.8 357.3 L437.2 357.2 L423.5 355.3 L413.2 352.0 L405.9 347.8 L400.8 343.4 L396.7 339.1 L391.9 335.5Z"/><path class="exp-filament" d="M376.4 334.3 L369.9 331.0 L359.9 328.0 L345.4 325.0 L325.7 321.4 L300.8 316.7 L271.7 310.3 L240.1 301.8 L208.1 290.8 L178.3 277.4 L153.1 261.8 L134.7 244.8 L124.5 227.1 L123.0 209.6 L129.9 193.4 L143.8 179.3 L162.9 167.7 L184.8 159.0 L207.3 153.2 L228.1 149.7 L245.9 148.1 L259.7 147.6 L269.6 147.5 L276.3 147.2 L281.0 146.3 L285.3 144.6 L290.6 142.1 L298.2 139.0 L309.1 135.6 L323.7 132.3 L341.7 129.2 L362.8 126.5 L386.2 124.1 L411.2 121.8 L437.2 119.0 L463.8 115.6 L491.1 111.2 L519.3 105.6 L548.8 98.9 L579.9 91.5 L612.8 83.9 L647.2 77.0 L682.5 71.7 L717.3 68.8 L750.3 68.9 L779.5 72.7 L803.2 80.1 L820.1 91.0 L829.3 104.8 L830.9 120.8 L825.5 138.0 L814.8 155.6 L800.8 172.8 L785.9 188.9 L772.6 203.8 L762.9 217.4 L758.2 229.8 L758.9 241.5 L764.8 252.7 L774.5 264.0 L786.2 275.4 L797.6 286.9 L806.3 298.2 L810.4 309.0 L808.4 318.8 L799.6 326.9 L784.2 333.0 L762.9 336.9 L737.1 338.4 L708.6 337.9 L679.0 336.0 L649.7 333.2 L621.9 330.3 L596.1 328.1 L572.5 327.0 L550.7 327.4 L530.2 329.2 L510.7 332.4 L491.6 336.3 L472.9 340.4 L454.8 344.1 L437.8 346.9 L422.5 348.4 L409.4 348.3 L399.0 346.9 L391.3 344.4 L385.7 341.2 L381.2 337.7 L376.4 334.3Z"/><path class="exp-filament" d="M356.9 332.6 L350.2 329.3 L341.1 325.8 L328.4 321.9 L311.1 317.4 L289.2 311.8 L263.0 304.6 L233.8 295.3 L203.6 283.9 L174.7 270.1 L149.5 254.2 L130.4 236.9 L119.0 218.8 L116.3 201.0 L122.3 184.4 L136.3 169.8 L156.3 157.9 L180.4 149.1 L205.9 143.3 L230.6 140.3 L252.6 139.4 L270.7 139.8 L284.4 140.7 L294.0 141.4 L300.8 141.2 L306.1 139.9 L311.7 137.3 L319.1 133.7 L329.7 129.4 L344.0 125.0 L362.4 120.8 L384.4 117.2 L409.5 114.4 L436.7 112.3 L465.2 110.7 L494.2 109.2 L523.3 107.5 L552.5 105.2 L581.9 102.1 L611.8 98.4 L642.5 94.2 L674.0 90.0 L705.9 86.6 L737.4 84.7 L767.4 85.0 L794.3 87.9 L816.6 93.8 L832.8 102.8 L841.9 114.4 L843.6 128.3 L838.2 143.6 L826.9 159.6 L811.6 175.7 L794.4 191.1 L777.9 205.7 L764.2 219.3 L754.9 232.1 L751.2 244.4 L752.9 256.6 L759.3 268.9 L768.7 281.5 L779.0 294.5 L787.7 307.6 L792.6 320.4 L791.9 332.0 L784.5 342.0 L770.1 349.7 L749.3 354.6 L723.2 356.5 L693.5 355.5 L662.2 352.1 L630.8 346.9 L601.0 340.8 L573.6 334.7 L549.1 329.4 L527.3 325.6 L507.8 323.6 L490.0 323.5 L473.1 325.2 L456.7 328.0 L440.6 331.5 L425.0 334.9 L410.3 337.7 L397.0 339.6 L385.5 340.2 L376.1 339.6 L368.7 337.9 L362.6 335.5 L356.9 332.6Z"/><path class="exp-filament" d="M333.9 329.7 L326.1 326.6 L317.3 322.8 L306.2 318.2 L291.9 312.8 L273.8 306.3 L251.9 298.3 L227.1 288.4 L200.6 276.5 L174.6 262.5 L151.2 246.6 L132.7 229.2 L120.9 211.1 L117.2 193.1 L121.9 176.3 L134.7 161.4 L154.2 149.2 L178.6 140.1 L205.4 134.3 L232.3 131.4 L257.2 131.0 L278.6 132.0 L295.7 133.8 L308.6 135.4 L318.1 136.0 L325.4 135.2 L332.5 132.8 L340.9 129.0 L352.2 124.1 L367.3 118.8 L386.7 113.6 L410.3 109.1 L437.3 105.7 L466.7 103.6 L497.5 102.8 L528.5 102.9 L558.9 103.6 L588.5 104.3 L617.0 104.8 L644.8 104.7 L672.1 104.0 L699.3 103.0 L726.4 101.9 L753.2 101.5 L778.8 102.2 L802.4 104.7 L822.4 109.4 L837.6 116.5 L846.9 126.0 L849.5 137.5 L845.4 150.7 L835.4 164.9 L820.6 179.5 L803.1 194.0 L785.1 208.0 L768.6 221.5 L755.7 234.5 L747.6 247.2 L744.8 260.0 L746.8 273.1 L752.4 286.8 L759.8 301.1 L766.8 315.6 L770.9 329.9 L770.3 343.3 L763.6 355.0 L750.1 364.2 L730.1 370.3 L704.5 372.9 L674.9 371.9 L643.1 367.5 L611.1 360.5 L580.6 351.8 L552.9 342.3 L528.4 333.1 L507.4 325.2 L489.3 319.3 L473.4 315.8 L458.7 314.7 L444.5 315.8 L430.3 318.4 L415.7 322.0 L401.0 325.9 L386.6 329.3 L373.2 331.8 L361.1 333.0 L350.6 333.1 L341.7 331.9 L333.9 329.7Z"/><path class="exp-filament" d="M308.5 325.0 L298.6 322.2 L289.3 318.3 L279.4 313.3 L268.0 307.2 L254.3 299.9 L237.8 291.2 L218.7 280.9 L197.9 268.8 L176.7 254.9 L156.9 239.2 L140.6 222.1 L129.6 204.3 L125.4 186.5 L128.8 169.6 L139.8 154.5 L157.6 142.0 L180.7 132.5 L207.1 126.3 L234.5 123.2 L260.9 122.7 L284.6 124.1 L304.5 126.4 L320.4 128.6 L332.8 130.0 L342.9 129.8 L352.4 127.9 L362.8 124.3 L375.8 119.3 L392.6 113.6 L413.8 107.7 L439.3 102.6 L468.5 98.7 L500.2 96.6 L533.1 96.2 L565.9 97.6 L597.4 100.2 L626.8 103.6 L653.9 107.3 L678.7 110.6 L701.8 113.4 L723.6 115.5 L744.8 116.9 L765.4 118.2 L785.5 119.7 L804.5 122.1 L821.3 125.9 L835.0 131.4 L844.3 138.8 L848.3 148.1 L846.5 159.1 L839.0 171.4 L826.6 184.4 L810.6 197.8 L792.9 211.2 L775.3 224.4 L759.9 237.5 L748.0 250.5 L740.5 263.7 L737.6 277.4 L738.4 291.7 L741.5 306.7 L745.1 322.2 L746.9 337.6 L745.1 352.2 L738.2 365.3 L725.1 375.9 L705.9 383.2 L681.2 386.6 L652.5 386.0 L621.5 381.4 L590.1 373.3 L560.2 362.6 L533.1 350.5 L509.7 338.1 L490.1 326.5 L473.9 317.0 L460.3 310.0 L448.0 305.9 L436.0 304.7 L423.4 306.0 L409.6 309.2 L394.6 313.4 L378.7 317.8 L362.5 321.8 L346.9 324.7 L332.4 326.3 L319.6 326.4 L308.5 325.0Z"/><path class="exp-filament" d="M282.2 318.1 L269.3 315.7 L258.6 311.8 L249.3 306.5 L240.5 300.0 L231.1 292.2 L220.5 283.2 L208.2 272.8 L194.2 260.8 L179.5 247.3 L165.0 232.2 L152.6 215.9 L143.7 198.7 L140.0 181.4 L142.4 164.8 L151.5 149.6 L166.9 136.7 L187.7 126.6 L212.3 119.7 L238.8 115.9 L265.2 114.9 L290.0 115.9 L311.9 118.2 L330.4 120.8 L345.8 122.8 L359.0 123.4 L371.3 122.2 L384.5 119.2 L400.1 114.6 L419.2 109.0 L442.7 103.1 L470.4 97.8 L501.9 93.8 L535.9 91.6 L570.8 91.7 L605.1 94.0 L637.4 98.2 L666.4 103.8 L691.7 110.1 L713.3 116.5 L731.6 122.3 L747.5 127.3 L761.8 131.2 L775.4 134.3 L788.8 136.9 L802.1 139.4 L814.7 142.5 L826.0 146.7 L834.9 152.3 L840.2 159.6 L841.1 168.6 L837.1 179.0 L828.3 190.6 L815.4 202.9 L799.7 215.6 L782.7 228.6 L766.1 241.6 L751.4 254.8 L739.8 268.2 L731.8 282.2 L727.2 296.8 L725.0 312.0 L723.9 327.8 L722.2 343.6 L717.9 358.9 L709.7 372.8 L696.4 384.3 L677.8 392.7 L654.3 397.0 L627.0 397.1 L597.6 392.7 L567.8 384.3 L539.4 372.6 L513.9 358.7 L492.3 343.9 L474.7 329.4 L460.7 316.6 L449.6 306.4 L439.8 299.4 L430.0 295.7 L419.1 295.1 L406.1 297.2 L390.6 301.1 L373.0 305.9 L353.9 310.7 L334.2 314.8 L315.1 317.6 L297.6 318.7 L282.2 318.1Z"/><path class="exp-filament" d="M256.9 308.8 L240.2 306.8 L227.2 302.9 L217.6 297.5 L210.6 290.8 L205.3 282.9 L200.5 273.8 L195.2 263.7 L189.0 252.3 L181.7 239.6 L174.0 225.6 L166.8 210.5 L161.5 194.5 L159.4 178.1 L161.7 162.0 L169.1 147.0 L182.0 133.7 L199.8 122.8 L221.7 114.8 L246.1 109.8 L271.5 107.7 L296.3 107.8 L319.3 109.6 L339.9 112.0 L358.1 114.3 L374.4 115.5 L389.9 115.2 L406.2 113.2 L424.7 109.6 L446.5 104.8 L472.4 99.5 L502.5 94.6 L536.1 90.9 L572.1 89.1 L608.9 89.6 L644.5 92.7 L677.3 98.1 L705.8 105.4 L729.3 113.8 L747.6 122.6 L761.1 131.0 L770.9 138.5 L778.2 144.7 L784.2 149.5 L790.3 153.1 L796.9 156.0 L804.5 158.7 L812.4 161.9 L820.0 166.0 L826.1 171.6 L829.6 178.8 L829.4 187.6 L825.0 197.8 L816.3 209.2 L804.0 221.4 L788.9 234.1 L772.6 247.1 L756.3 260.4 L741.4 274.0 L728.8 287.9 L718.6 302.4 L710.8 317.4 L704.3 332.8 L698.0 348.4 L690.2 363.6 L679.8 377.6 L665.7 389.5 L647.4 398.4 L625.0 403.6 L599.5 404.5 L572.0 400.8 L544.4 392.7 L518.2 380.9 L494.9 366.2 L475.4 350.0 L460.1 333.6 L448.6 318.3 L439.9 305.3 L432.6 295.5 L425.1 289.2 L415.8 286.5 L403.7 286.9 L388.0 289.8 L368.9 294.2 L346.9 299.1 L323.3 303.6 L299.5 307.1 L276.9 308.9 L256.9 308.8Z"/><circle cx="500" cy="225" r="4" fill="#ffb378"/></svg></div><div class="exp-caption"><div aria-live="polite"><span class="exp-label exp-number">Matriz 01 / 06</span><div class="exp-current">Um Gole de Gabi</div></div><a class="exp-open" href="#obra0">Encontrar na exposição ↘</a></div><div class="exp-options" hidden><button type="button" data-seed="0" aria-label="Matriz 01 — Um Gole de Gabi" aria-pressed="true"><span>01</span>Gabi</button><button type="button" data-seed="1" aria-label="Matriz 02 — Carlos Braghin" aria-pressed="false"><span>02</span>Braghin</button><button type="button" data-seed="2" aria-label="Matriz 03 — Jackeline Alves" aria-pressed="false"><span>03</span>Jackeline</button><button type="button" data-seed="3" aria-label="Matriz 04 — Prisma" aria-pressed="false"><span>04</span>Prisma</button><button type="button" data-seed="4" aria-label="Matriz 05 — Formação do Paladar Brasileiro" aria-pressed="false"><span>05</span>Livro</button><button type="button" data-seed="5" aria-label="Matriz 06 — Oficina do Paladar Brasileiro" aria-pressed="false"><span>06</span>Oficina</button></div></div></div><div class="modes" role="group" aria-label="Visualização dos projetos" hidden>
+              <button aria-pressed="true">Exposição</button>
+              <button aria-pressed="false">Índice</button>
+            </div></div>
+          <div class="projects">
+            <article class="project" id="obra0" aria-labelledby="gabi-title">
+              <a href="gabi.html" class="cover" data-motion="gomo" data-tilt="left" data-transition="gabi" data-record="true" tabindex="-1" aria-label="Ver projeto Um Gole de Gabi"
+                ><img src="gabi.svg" width="800" height="600" alt="" loading="lazy"
+              /></a>
+              <div class="story">
+                <p class="folio"><span>01</span> Educação gastronômica</p>
+                <h3 id="gabi-title">Um Gole de Gabi</h3>
+                <p class="story-text">
+                  As fotos dos doces de Gabriela contam só metade da história. Criei um acervo para explorar
+                  as técnicas por trás de cada preparo.
+                </p>
+                <a class="study" href="gabi.html" aria-label="Ver projeto Um Gole de Gabi"
+                  >Ver projeto
+                  <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                    <path d="M4 20 20 4M5 4h15v15" /></svg
+                ></a>
+              </div>
+            </article>
+            <article class="project" id="obra1" aria-labelledby="braghin-title">
+              <a href="braghin.html" class="cover" data-motion="grao" data-tilt="right" data-transition="braghin" data-record="true" tabindex="-1" aria-label="Ver projeto Carlos Braghin"
+                ><img src="braghin.svg" width="800" height="600" alt="" loading="lazy"
+              /></a>
+              <div class="story">
+                <p class="folio"><span>02</span> Bebidas e comunicação</p>
+                <h3 id="braghin-title">Carlos Braghin</h3>
+                <p class="story-text">
+                  Café, cerveja e cachaça convivem no repertório de Carlos. Organizei o site a partir das
+                  escolhas de quem contrata uma palestra.
+                </p>
+                <a class="study" href="braghin.html" aria-label="Ver projeto Carlos Braghin"
+                  >Ver projeto
+                  <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                    <path d="M4 20 20 4M5 4h15v15" /></svg
+                ></a>
+              </div>
+            </article>
+            <article class="project" id="obra2" aria-labelledby="jackeline-title">
+              <a href="jackeline.html" class="cover" data-motion="eco" data-tilt="left" data-transition="jackeline" data-record="true" tabindex="-1" aria-label="Ver projeto Jackeline Alves"
+                ><img src="jackeline.svg" width="800" height="600" alt="" loading="lazy"
+              /></a>
+              <div class="story">
+                <p class="folio"><span>03</span> Psicologia e psicanálise</p>
+                <h3 id="jackeline-title">Jackeline Alves</h3>
+                <p class="story-text">
+                  Um retrato, uma pausa, um trecho de texto. No site de Jackeline, usei a alternância entre
+                  imagem e palavra para dar tempo à leitura.
+                </p>
+                <a class="study" href="jackeline.html" aria-label="Ver projeto Jackeline Alves"
+                  >Ver projeto
+                  <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                    <path d="M4 20 20 4M5 4h15v15" /></svg
+                ></a>
+              </div>
+            </article>
+            <article class="project" id="obra3" aria-labelledby="prisma-title">
+              <a href="prisma.html" class="cover" data-motion="espectro" data-tilt="left" data-transition="prisma" data-assets="prisma-motion.js prisma.css prisma-scene.js prisma-lab.js prisma-laboratorio.html" tabindex="-1" aria-label="Ver projeto Prisma"><img src="prisma.svg" width="800" height="600" alt="" loading="lazy"/></a>
+              <div class="story">
+                <p class="folio"><span>04</span> Organização do conhecimento e IA aplicada</p>
+                <h3 id="prisma-title">Prisma</h3>
+                <p class="story-text">Estruturei um atlas de cores e protocolos de análise para apoiar escolhas de vestuário. Projeto autoral experimental.</p>
+                <a class="study" href="prisma.html" aria-label="Ver projeto Prisma">Ver projeto <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+              </div>
+            </article>
+            <article class="project" id="obra4" aria-labelledby="fpb-title">
+              <a href="fpb.html" class="cover fpb-motion-stage" data-motion="partilha" data-tilt="right" data-transition="fpb" data-assets="fpb.css fpb-motion.js fpb-player.js fpb-scene.js fpb-lab.js fpb-re2.css fpb-laboratorio.html" tabindex="-1" aria-label="Ver Formação do Paladar Brasileiro"><img src="fpb.svg" width="800" height="600" alt="" loading="lazy"/></a>
+              <div class="story"><p class="folio"><span>05</span> Pesquisa histórica e escrita autoral</p><h3 id="fpb-title">Formação do Paladar Brasileiro</h3><p class="story-text">Pesquiso e escrevo um livro sobre a formação histórica do paladar brasileiro, organizando fontes, contextos e interpretações. Em desenvolvimento.</p><a class="study" href="fpb.html" aria-label="Ver Formação do Paladar Brasileiro">Ver projeto <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div>
+            </article>
+            <article class="project" id="obra5" aria-labelledby="oficina-title">
+              <a href="oficina.html" class="cover" data-motion="mesa-investigacao" data-tilt="left" data-transition="oficina-paladar" data-assets="oficina-mesa.css oficina-movimento.js" tabindex="-1" aria-label="Ver Oficina do Paladar Brasileiro"><img src="oficina-paladar.svg" width="800" height="600" alt="" loading="lazy"/></a>
+              <div class="story"><p class="folio"><span>06</span> Inteligência artificial e investigação histórica</p><h3 id="oficina-title">Oficina do Paladar Brasileiro</h3><p class="story-text">Desenvolvi um ambiente especializado de apoio à pesquisa: contexto recuperável, evidências documentais e protocolos de revisão humana.</p><a class="study" href="oficina.html" aria-label="Ver Oficina do Paladar Brasileiro">Ver projeto <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="split wrap" id="servicos">
+        <div>
+          <h2>Serviços</h2>
+          <svg
+            hidden
+            class="pages"
+            viewBox="0 0 420 260"
+            fill="none"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M16 224H392M204 235V248" stroke-dasharray="2 5" />
+          </svg>
+          <a class="text-link" href="servicos.html"
+            >Escopos e entregas
+            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg
+          ></a>
+        </div>
+        <div class="rows">
+          <a href="servicos.html#sites"
+            ><span>01</span>Sites e experiências digitais<svg
+              aria-hidden="true"
+              class="icon"
+              viewBox="0 0 24 24"
+            >
+              <path d="M4 20 20 4M5 4h15v15"></path></svg></a
+          ><a href="servicos.html#direcao"
+            ><span>02</span>Direção criativa<svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+              <path d="M4 20 20 4M5 4h15v15"></path></svg></a
+          ><a href="servicos.html#arquitetura"
+            ><span>03</span>Arquitetura da informação<svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+              <path d="M4 20 20 4M5 4h15v15"></path></svg></a
+          ><a href="servicos.html#editorial"
+            ><span>04</span>Sistemas editoriais<svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+              <path d="M4 20 20 4M5 4h15v15"></path></svg></a
+          ><a href="servicos.html#audiovisual"
+            ><span>05</span>Produção visual e audiovisual<svg
+              aria-hidden="true"
+              class="icon"
+              viewBox="0 0 24 24"
+            >
+              <path d="M4 20 20 4M5 4h15v15"></path></svg></a
+          ><a href="servicos.html#ia"
+            ><span>06</span>Inteligência artificial aplicada<svg
+              aria-hidden="true"
+              class="icon"
+              viewBox="0 0 24 24"
+            >
+              <path d="M4 20 20 4M5 4h15v15"></path></svg
+          ></a>
+        </div>
+      </section>
+
+      <section class="process" id="metodo" aria-labelledby="questions">
+        <div class="wrap">
+          <div class="method-head">
+            <h2 id="questions">Meu método</h2>
+            <a href="servicos.html#metodo"
+              >Ver etapas
+              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg
+            ></a>
+          </div>
+          <div class="method-body">
+            <div class="questions">
+              <section class="question">
+                <h3>Investigar</h3>
+                <p>
+                  Entre tudo o que você sabe e faz, o que alguém precisa encontrar
+                  <span class="pencil">primeiro</span>?
+                </p>
+                <p>Começo ouvindo a sua história e as perguntas que seu público costuma fazer.</p>
+              </section>
+              <section class="question">
+                <h3>Organizar</h3>
+                <p>Que caminho leva o leitor até essa <span class="pencil">resposta</span>?</p>
+                <p>Agrupo os conteúdos, dou nome às seções e desenho o percurso de navegação.</p>
+              </section>
+              <section class="question">
+                <h3>Criar</h3>
+                <p>
+                  Se eu cobrisse o seu nome, ainda daria para <span class="pencil">reconhecer</span> o seu
+                  trabalho?
+                </p>
+                <p>Experimento letras, imagens, cores e ritmos até encontrar uma linguagem própria.</p>
+              </section>
+              <section class="question">
+                <h3>Construir</h3>
+                <p>O que muda quando a página cabe na <span class="pencil">palma</span> da mão?</p>
+                <p>Levo a composição para o código e ajusto gestos, leitura e movimento em cada tela.</p>
+              </section>
+              <section class="question">
+                <h3>Verificar</h3>
+                <p>Quem chega pela primeira vez consegue seguir sem <span class="pencil">ajuda</span>?</p>
+                <p>
+                  Percorro o site com mouse, toque e teclado. Corrijo os desvios antes de preparar a entrega.
+                </p>
+              </section>
+            </div>
+            <div class="specimen">
+              <div class="vine" aria-hidden="true">
+                <img width="420" height="330" src="maracuja.svg" alt="" />
+              </div>
+              <button class="advance" hidden>
+                <span></span>
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h20M14 4l8 8-8 8"/></svg>
+              </button>
+              <a data-proof="maracuja" class="plate-link" href="gravuras.html#maracuja" aria-label="Fig. 10 — Maracujá, abrir no álbum de gravuras">
+              <span class="ink-sample" aria-hidden="true"></span>
+              Fig. 10 — Maracujá
+              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg>
+            </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="sobre">
+        <div class="wrap encounter">
+          <h2>Heuller <br />Richard<i>.</i></h2>
+          <figure class="bird">
+            <div class="sky">
+              <img src="voo.svg" width="734" height="636" loading="lazy"
+                alt="Beija-flor de cauda bifurcada visitando flores vermelhas" />
+            </div>
+            <figcaption>
+            <a data-proof="visita" class="plate-link" href="gravuras.html#visita" aria-label="Fig. 09 — Visita, abrir no álbum de gravuras">
+              <span class="ink-sample" aria-hidden="true"></span>
+              Fig. 09 — Visita
+              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg>
+            </a>
+              <button hidden class="light-study">Ver à noite</button>
+              <button hidden class="fly" aria-label="Repetir o voo do beija-flor">
+                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+                  <path d="M3 5v6h6M3.5 11a8.5 8.5 0 1 1 2.1 7"/>
+                </svg>
+              </button>
+            </figcaption>
+          </figure>
+          <div class="profile">
+          <p class="bio">
+            Aprendi a organizar acervos. Hoje, também desenho o caminho de quem vai percorrê-los.
+          </p>
+          <p>
+            Sou bibliotecário formado pela UFG. Trabalho com comunicação digital e produção editorial. Na
+            cozinha, estudo panificação e a cultura alimentar brasileira.
+          </p>
+          <a class="button" href="sobre.html"
+            >Trajetória e formação
+            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg
+          ></a>
+          </div>
+        </div>
+      </section>
+      <section class="invitation" id="convite">
+        <div class="wrap">
+          <div>
+            <p class="byline">Contato</p>
+            <h2>
+              <a href="contato.html"
+                >Vamos conversar?
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M4 20 20 4M5 4h15v15" /></svg
+              ></a>
+            </h2>
+          </div>
+          <svg class="flight" viewBox="0 0 380 138" aria-hidden="true" fill="none">
+            <path
+              class="postal-route"
+              d="M4 119C109 135 216 38 139 36C65 33 107 177 275 69"
+              stroke="currentColor"
+              stroke-dasharray="7 6"
+              stroke-width="2.5"
+            />
+            <g class="departure">
+              <g class="plane">
+                <path fill="#ff481a" d="M231 39 377 4 301 103 284 62Z" />
+                <path fill="#ff9c2f" d="M242 40 377 4 283 61Z" />
+                <path fill="#203ec7" d="M280 59 377 4 295 67 277 85Z" />
+                <path fill="#122068" d="M277 85 295 67 302 75Z" />
+              </g>
+            </g>
+          </svg>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <nav aria-label="Rodapé" class="wrap">
+        <a class="wordmark" href="#topo">heuller<i>.</i></a
+        >
+        <a class="album-link" href="gravuras.html#floracao">
+          <svg viewBox="0 0 50 40" aria-hidden="true" class="binding">
+            <path d="M2 9Q13 8 25 14Q37 8 48 9V37Q34 34 25 39Q16 34 2 37Z" fill="currentColor"/>
+            <path d="M25 35L6 31V4L25 10Z" fill="#ff6626" stroke="var(--paper)"/>
+            <path class="leaf" d="M25 35L43 30V3L25 10Z" fill="#ffc33f" stroke="var(--paper)"/>
+            <path stroke="var(--ink)" d="M11 12L20 15M11 17L20 20M11 22L17 24"/>
+          </svg>
+          Álbum de gravuras
+        </a>
+        <a href="https://github.com/Heuller"
+          >GitHub
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg></a
+        ><a href="#topo">Voltar ao topo ↑</a>
+      </nav>
+    </footer>
+    <dialog class="nocturne" aria-labelledby="nocturne-title" aria-describedby="nocturne-text">
+      <div class="nocturne-page">
+        <button type="button" autofocus class="close-proof" aria-label="Fechar gravura">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></svg>
+        </button>
+        <div class="proof-art">
+          <svg viewBox="-260 -242 520 484" aria-hidden="true" fill="none">
+            <circle r="181" stroke="#9aacf0" stroke-dasharray="1 6"/>
+            <circle r="192" stroke="#8f9fde" stroke-width=".85"/>
+            <circle r="151" fill="#ffcb56"/>
+            <circle r="145" fill="#ffe9b7"/>
+            <path d="M-143-133L-106-168L-59-167M117 144L157 154L194 98" stroke="#8fa3dc"/>
+            <circle cx="-106" cy="-168" r="3" fill="#ffe9b7"/><circle cx="157" cy="154" r="2.5" fill="#ffe9b7"/>
+            <use href="#sparkle" x="-143" y="-133"/><use href="#sparkle" x="194" y="98"/>
+            <use href="#sparkle" x="156" y="-164"/><use href="#sparkle" x="-179" y="147"/>
+            <g transform="translate(0 -8)">
+              <g transform="scale(-1 1)"><use class="wing" href="#wing"/></g>
+              <use class="wing" href="#wing"/><use href="#thorax"/>
+            </g>
+          </svg>
+        </div>
+        <div class="nocturne-copy">
+          <p class="byline">Gravura noturna</p>
+          <h2 id="nocturne-title">Mariposa<i>.</i></h2>
+          <p id="nocturne-text">De dia, o beija-flor. À noite, esta visita de asas quietas. Repare nos dois olhos azuis. Quando ela fecha as asas, os dois se escondem.</p>
+          <button class="fold" type="button">Fechar as asas</button>
+          <a href="#sobre">Encontrar o beija-flor <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </dialog>
+    <script src="flor.js"></script>
+  <script>
+(()=>{const scene=document.querySelector('.exp-scene'),paths=[...scene.querySelectorAll('.exp-filament')],names=["Um Gole de Gabi","Carlos Braghin","Jackeline Alves","Prisma","Formação do Paladar Brasileiro","Oficina do Paladar Brasileiro"],options=scene.querySelector('.exp-options'),buttons=[...options.querySelectorAll('button')],reduce=matchMedia('(prefers-reduced-motion: reduce)');
+function coordinates(seed,k){const a=(k/36)*Math.PI*2;const arr=[];for(let j=0;j<=88;j++){const t=j/88*Math.PI*2;const r=1+.18*Math.sin((3+seed%3)*t+a)+.12*Math.cos((5+seed%2)*t-2*a);arr.push([500+318*r*Math.cos(t+a*.42)+46*Math.cos(2*t+seed*.8+a),225+134*r*Math.sin(t+a*.42)+28*Math.sin(3*t+seed*.7-a)])}return arr}
+function path(points){return points.map((p,j)=>`${j?"L":"M"}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" ")+"Z"}
+let current=paths.map((_,k)=>coordinates(0,k)),index=0,frame=0;
+function finish(){cancelAnimationFrame(frame);frame=0;current=paths.map((_,k)=>coordinates(index,k));paths.forEach((p,k)=>p.setAttribute('d',path(current[k])))}
+function select(n){cancelAnimationFrame(frame);index=n;buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));scene.querySelector('.exp-number').textContent='Matriz '+String(n+1).padStart(2,'0')+' / 06';scene.querySelector('.exp-current').textContent=names[n];scene.querySelector('.exp-open').href='#obra'+n;const start=current.map(p=>p.map(x=>x.slice())),end=paths.map((_,k)=>coordinates(n,k));if(reduce.matches||document.hidden){finish();return}const t0=performance.now();function tick(now){const t=Math.min(1,(now-t0)/1100),e=1-(1-t)**3;current=start.map((p,k)=>p.map((x,j)=>[x[0]+(end[k][j][0]-x[0])*e,x[1]+(end[k][j][1]-x[1])*e]));paths.forEach((p,k)=>p.setAttribute('d',path(current[k])));frame=t<1?requestAnimationFrame(tick):0}frame=requestAnimationFrame(tick)}
+options.hidden=false;buttons.forEach((b,i)=>b.addEventListener('click',()=>select(i)));reduce.addEventListener('change',finish);document.addEventListener('visibilitychange',()=>{if(document.hidden)finish()});window.addEventListener('pagehide',finish);
+if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{if(!e.isIntersecting&&frame)finish()}).observe(scene);
+})();
+</script>
+</body>
+</html>
