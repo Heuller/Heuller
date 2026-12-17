@@ -2,8 +2,14 @@ name: EX5 integrated homologation
 on:
   push:
     branches: ['preview/ex4-consolidacao']
-    paths: ['.github/workflows/ex5-homologation.yml','site/**']
+    paths: ['site/**']
   workflow_dispatch:
+    inputs:
+      scope:
+        description: Audit scope
+        type: choice
+        options: [full, focal]
+        default: full
 permissions:
   contents: read
 jobs:
@@ -28,10 +34,17 @@ jobs:
           mkdir -p "$RUNNER_TEMP/ex5-node"
           npm install --prefix "$RUNNER_TEMP/ex5-node" --no-audit --no-fund axe-core@4.10.3 lighthouse@12.8.2
           echo "EX5_NODE=$RUNNER_TEMP/ex5-node" >> "$GITHUB_ENV"
-      - name: Run focused regression of interrupted journeys
-        run: python tools/ex5.py --focal
+      - name: Run audit (full by default)
+        env:
+          AUDIT_SCOPE: ${{ inputs.scope || 'full' }}
+        run: |
+          if [ "$AUDIT_SCOPE" = focal ]; then
+            python tools/ex5.py --focal
+          else
+            python tools/ex5.py
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ex5-focal-evidence
-          path: ex5-focal-evidence/
+          name: ex5-evidence
+          path: ex5*-evidence/
