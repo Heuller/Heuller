@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**EX3 · Fio rejeitado esteticamente (17/12/2026)** — B permanece a direção selecionada; nenhuma família generativa aprovada. Integração da EX3 suspensa, recomendação de encerrar experimento e consolidar B na EX4, sujeita a autorização. Produção e noindex preservados.
+**EX4 · B consolidada em site/index.html (17/12/2026)** — Branch `preview/ex4-consolidacao`, prévia com manifesto idêntico à B escolhida; EX3 descartada; EX5 homologação pendente. Produção 1.0 e noindex preservados. Ver EX4-CONSOLIDACAO.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -762,3 +762,7 @@ Heuller autorizou avançar para EX3 após escolher B. Gramática derivada da lin
 
 ## 2026-12-17 · EX3 — rejeição estética
 Heuller informou que não gostou de nenhuma proposta da EX3. Cartografia, Foliação e Nervuras e aplicação experimental na home ficam sem aceite, preservadas apenas como estudos em preview/ex3-gramatica. Motivos específicos não explicitados; não inventar. B — Continuidade espacial permanece a direção de referência, sem Fio ou alterações tipográficas EX3. QA EX3 run 50107216701 concluído com failure, causa não investigada nesta rodada por rejeição estética; não alegar validação nem transferir conclusão para B (QA independente 50053713100 success). Recomendação do agente: encerrar EX3 como experimento descartado e avançar EX4 para consolidar B e os projetos aprovados, sem insistir em novas famílias, salvo solicitação expressa. Sem modificação de site/, deploy, publicação ou indexação; decisão de prosseguir EX4 pendente. QA N0 documental.
+
+
+## 2026-12-17 · EX4 — consolidação da B
+Heuller autorizou prosseguir após descarte da EX3. A B escolhida foi transferida literalmente para site/index.html na branch preview/ex4-consolidacao, base 1b932d472310d60430c9d4872dabab08588a29a3, commit de produto c37de892c8c4b9b066df78890a2a56adb7be881c. Blob 1e5e5bc1e3e7b69fa8674f9a9495fa5bf58f3415 idêntico ao experiments/ex2/b.html, releitura confirmou bytes iguais; seis projetos, OP3.1 e noindex,nofollow. Exportador portátil já inclui site/index.html; sem overlay manual. Nenhum redesenho, novas cenas ou Fio; preservar integralmente a B e identidades das páginas internas. A/C inertes no código literal, decisão de evitar refatoração desnecessária. DESIGN.md, README.md e EX4-CONSOLIDACAO.md atualizados; histórico preservado. Prévia https://heuller-94llmdhs1-heullers-projects.vercel.app/ dpl_4ZJZoEZDYU5RMYfkQKL87BFC9zwv READY target null aliases vazios; manifesto 67/67 paths e UIDs idênticos à B dpl_2zr5t482HNiaNMi5XquaPLU5MYyU, zero alterados/ausentes. Produção heuller.vercel.app confirmada dpl_D5aBfN4ZGjcNZYgm7SygBLp7RxAd intacta. QA N1 de equivalência estática e pacote; reaproveitar N2 da B, 50053713100 success (totais comparação inteira: 32 navegações, 12 movimento, 8 no-JS, 108 PNGs). Sem repetir CI pelo mesmo produto, sem afirmar teste novo/HTTP direto protegido/dispositivo físico. Próximo: EX5 auditoria integrada e homologação mediante prosseguimento; publicação e indexação exigem autorizações distintas. Nenhum merge.
