@@ -57,6 +57,16 @@ function play(cover) {
 
 // Cada obra registra a própria coreografia; sem registro, permanece estática.
 const projectMotions = {
+  "mesa-investigacao"(svg, animate) {
+    const ease = "cubic-bezier(.22,.7,.25,1)";
+    svg.querySelectorAll(".op-card-motion").forEach((card, i) => {
+      // O wrapper interno se move, sem sobrescrever a transformação da ficha.
+      animate(card, [{opacity:.2,transform:"translateY(16px)"},{opacity:1,transform:"translateY(0)"}], 620, i*330, ease);
+    });
+    svg.querySelectorAll(".op-draw").forEach((path, i) => {
+      animate(path, [{strokeDasharray:"1 1",strokeDashoffset:1,opacity:.2},{strokeDasharray:"1 1",strokeDashoffset:0,opacity:1}], 800, 400+i*200, ease);
+    });
+  },
   espectro(svg, animate) {
     if (typeof window.espectroGyro === "function") window.espectroGyro(svg, animate);
   },
@@ -134,14 +144,27 @@ const observer = new IntersectionObserver(
   },
   { threshold: 0.24 },
 );
+// A Mesa começa apenas quando a maior parte da prancha já está à vista.
+const mesaObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    const cover = entry.target;
+    if (entry.intersectionRatio >= .65) {
+      visible.add(cover);
+      if (!gallery.classList.contains("stacked") || cover.classList.contains("current")) play(cover);
+    } else {
+      visible.delete(cover);
+      stop(cover);
+    }
+  }
+}, {threshold: .65});
 covers.forEach((cover, i) => {
   cover.style.zIndex = covers.length - i;
-  observer.observe(cover);
+  (cover.dataset.motion === "mesa-investigacao" ? mesaObserver : observer).observe(cover);
   cover.addEventListener("pointerenter", (event) => {
     if (
       event.pointerType === "mouse" &&
       visible.has(cover) &&
-      (!["espectro","partilha"].includes(cover.dataset.motion) || !gallery.classList.contains("stacked") || cover.classList.contains("current")) &&
+      (!["espectro","partilha","mesa-investigacao"].includes(cover.dataset.motion) || !gallery.classList.contains("stacked") || cover.classList.contains("current")) &&
       !animations.get(cover)?.some((a) => a.playState === "running") && !window.partilhaPlayer?.busy(cover)
     )
       play(cover);
@@ -161,7 +184,7 @@ window.addEventListener("pageswap", event => {
   if (event.viewTransition) {
     const destination = event.activation?.entry?.url;
     if (destination) for (const cover of covers) {
-      if (["espectro","partilha"].includes(cover.dataset.motion) && new URL(cover.href).pathname === new URL(destination).pathname) stop(cover);
+      if (["espectro","partilha","mesa-investigacao"].includes(cover.dataset.motion) && new URL(cover.href).pathname === new URL(destination).pathname) stop(cover);
     }
     carryPrint(destination);
   }
@@ -214,6 +237,12 @@ function layout() {
     gallery.prepend(stack);
     align();
   } else stack.remove();
+  // Reavaliar somente a Mesa após troca de modo ou de layout.
+  for (const cover of covers) if (cover.dataset.motion === "mesa-investigacao") {
+    mesaObserver.unobserve(cover);
+    visible.delete(cover);
+    mesaObserver.observe(cover);
+  }
 }
 wide.addEventListener("change", layout);
 reduced.addEventListener("change", () => {
@@ -278,7 +307,7 @@ window.addEventListener("pageshow", () => {
   if (history.state?.work) history.replaceState({ ...history.state, work: null }, "");
 });
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) covers.filter(c => ["espectro","partilha"].includes(c.dataset.motion)).forEach(stop);
+  if (document.hidden) covers.filter(c => ["espectro","partilha","mesa-investigacao"].includes(c.dataset.motion)).forEach(stop);
 });
 covers.forEach(prepare);
 

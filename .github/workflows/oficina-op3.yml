@@ -1,8 +1,5 @@
 name: OP3 Mesa integration
 on:
-  push:
-    branches: ['preview/oficina-paladar']
-    paths: ['site/oficina.html','site/oficina-mesa.css','site/oficina-movimento.js','site/oficina-paladar.svg','site/index.html','site/gravuras.html','site/gravuras.css','site/servicos.html','site/sobre.html','tools/oficina_op3.py','.github/workflows/oficina-op3.yml']
   workflow_dispatch:
 permissions:
   contents: read
