@@ -1,0 +1,143 @@
+name: EX2.1 artistic language focal
+on:
+  push:
+    branches: ['preview/ex21-linguagem']
+    paths: ['.github/workflows/ex21-focal.yml','experiments/ex21/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium webkit
+          python - <<'PY'
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          from subprocess import run,check_output
+          from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+          from functools import partial
+          from threading import Thread
+          from shutil import copyfile,copytree
+          from playwright.sync_api import sync_playwright,expect
+          import json,re
+          out=Path.cwd()/'ex21-evidence';out.mkdir(exist_ok=True)
+          report={'sha':check_output(['git','rev-parse','HEAD'],text=True).strip(),'cases':[],'motion':[],'failures':[]}
+          with TemporaryDirectory() as d:
+              base=Path(d)/'control';run(['python','tools/portable.py',str(base)],check=True)
+              for v in 'def':
+                  target=Path(d)/v;copytree(base,target);copyfile(f'experiments/ex21/{v}.html',target/'index.html')
+              server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=d))
+              Thread(target=server.serve_forever,daemon=True).start()
+              url=f'http://127.0.0.1:{server.server_port}/'
+              with sync_playwright() as p:
+                  for engine in (p.chromium,p.webkit):
+                      b=engine.launch()
+                      for v in ['control','d','e','f']:
+                          for w,h in ([(320,800),(390,844),(768,900),(1366,900)] if engine.name=='chromium' else [(390,844),(1366,900)]):
+                              for dark in ([False,True] if engine.name=='chromium' and w in [390,1366] else [False]):
+                                  tag=f'{engine.name}-{v}-{w}-{"dark" if dark else "light"}'
+                                  page=b.new_page(viewport={'width':w,'height':h},device_scale_factor=1,is_mobile=w<=390,has_touch=w<=390,reduced_motion='reduce',color_scheme='dark' if dark else 'light')
+                                  errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+                                  try:
+                                      assert page.goto(url+v+'/index.html').status==200
+                                      page.evaluate('document.fonts.ready')
+                                      if page.locator('html').evaluate("e=>e.classList.contains('dark')")!=dark:page.locator('.theme').click()
+                                      assert page.locator('.project').count()==6
+                                      assert page.locator('meta[name=robots]').get_attribute('content')=='noindex,nofollow'
+                                      widths=page.evaluate("()=>[document.documentElement.clientWidth,document.documentElement.scrollWidth]")
+                                      assert widths[0]==widths[1],widths
+                                      if v!='control':
+                                          s=page.locator('.exp-scene');s.scroll_into_view_if_needed()
+                                          page.evaluate("""async()=>{for(const i of document.querySelectorAll('.exp-scene img')){i.loading='eager';await i.decode()}}""")
+                                          assert page.locator('#work-title').evaluate("""e=>{const b=e.getBoundingClientRect();return b.width>0&&e.scrollWidth<=e.clientWidth+2}""")
+                                          if v=='e':
+                                              page.get_by_role('button',name='Próxima gravura').click()
+                                              expect(page.locator('.exp-current')).to_have_text('Carlos Braghin')
+                                              expect(page.locator('.exp-open')).to_have_attribute('href','#obra1')
+                                              assert page.locator('.exp-object[data-pos="0"]').count()==1
+                                              page.get_by_role('button',name='Gravura anterior').click()
+                                          if v=='f':
+                                              before=page.locator('.exp-filament').first.get_attribute('d')
+                                              page.locator('[data-seed="5"]').click()
+                                              expect(page.locator('.exp-current')).to_have_text('Oficina do Paladar Brasileiro')
+                                              assert page.locator('.exp-filament').first.get_attribute('d')!=before
+                                              expect(page.locator('.exp-open')).to_have_attribute('href','#obra5')
+                                              page.locator('[data-seed="0"]').click()
+                                      if engine.name=='chromium' and w in [390,1366]:
+                                          page.locator('.opening').screenshot(path=str(out/f'{tag}-hero.png'),animations='disabled')
+                                          loc=page.locator('.section-head');loc.scroll_into_view_if_needed();loc.screenshot(path=str(out/f'{tag}-scene.png'),animations='disabled')
+                                      page.get_by_role('button',name='Índice',exact=True).click()
+                                      expect(page.locator('.projects')).to_have_class(re.compile('list'))
+                                      page.locator('#obra5 .study').focus();page.keyboard.press('Enter')
+                                      expect(page).to_have_url(re.compile('/oficina.html'))
+                                      page.go_back();expect(page.locator('.projects')).to_have_class(re.compile('list'))
+                                      page.locator('#servicos a[href="servicos.html#arquitetura"]').click()
+                                      expect(page).to_have_url(re.compile('/servicos.html#arquitetura'))
+                                      page.go_back();page.locator('#convite a[href="contato.html"]').click()
+                                      expect(page).to_have_url(re.compile('/contato.html'))
+                                      assert not errors,errors
+                                      report['cases'].append({'tag':tag,'widths':widths})
+                                  except Exception as e:
+                                      report['failures'].append({'tag':tag,'error':str(e)})
+                                      page.screenshot(path=str(out/f'{tag}-failure.png'))
+                                  finally:page.close()
+                          if v=='control':continue
+                          for w,h in [(390,844),(1366,900)]:
+                              tag=f'{engine.name}-{v}-{w}-motion'
+                              page=b.new_page(viewport={'width':w,'height':h},device_scale_factor=1,is_mobile=w<=390,has_touch=w<=390,reduced_motion='no-preference')
+                              try:
+                                  page.goto(url+v+'/index.html');page.evaluate('document.fonts.ready')
+                                  scene=page.locator('.exp-scene');scene.scroll_into_view_if_needed()
+                                  if v=='d':
+                                      page.locator('.exp-replay').click()
+                                      page.wait_for_function("""()=>[...document.querySelectorAll('.exp-letter')].some(e=>e.getAnimations().some(a=>a.playState==='running'))""")
+                                      page.wait_for_timeout(220)
+                                  elif v=='e':
+                                      page.locator('.exp-next').click()
+                                      page.wait_for_function("""()=>[...document.querySelectorAll('.exp-object')].some(e=>e.getAnimations().some(a=>a.playState==='running'))""")
+                                      page.wait_for_timeout(200)
+                                  else:
+                                      before=page.locator('.exp-filament').first.get_attribute('d')
+                                      page.locator('[data-seed="4"]').click()
+                                      page.wait_for_function("""b=>document.querySelector('.exp-filament').getAttribute('d')!==b""",arg=before)
+                                      page.wait_for_timeout(180)
+                                  scene.screenshot(path=str(out/f'{tag}-active.png'),animations='allow')
+                                  page.wait_for_timeout(1750)
+                                  scene.screenshot(path=str(out/f'{tag}-rest.png'),animations='allow')
+                                  page.emulate_media(reduced_motion='reduce')
+                                  if v=='d':expect(page.locator('.exp-replay')).to_be_hidden()
+                                  else:assert scene.evaluate("e=>e.getAnimations({subtree:true}).length===0")
+                                  report['motion'].append({'tag':tag})
+                              except Exception as e:
+                                  report['failures'].append({'tag':tag,'error':str(e)})
+                                  page.screenshot(path=str(out/f'{tag}-failure.png'))
+                              finally:page.close()
+                          page=b.new_page(viewport={'width':390,'height':844},java_script_enabled=False)
+                          try:
+                              page.goto(url+v+'/index.html')
+                              expect(page.locator('#work-title')).to_be_visible()
+                              expect(page.locator('#obra5 .cover img')).to_be_visible()
+                              assert page.locator('.project').count()==6
+                          except Exception as e:report['failures'].append({'tag':f'{engine.name}-{v}-nojs','error':str(e)})
+                          finally:page.close()
+                      b.close()
+              server.shutdown()
+          (out/'report.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+          print(json.dumps(report,indent=2))
+          if report['failures']:raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ex21-evidence
+          path: ex21-evidence/
