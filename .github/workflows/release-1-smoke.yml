@@ -1,0 +1,48 @@
+name: Release 1.0 public smoke
+on:
+  push:
+    branches: ['preview/re6-audit']
+    paths: ['.github/workflows/release-1-smoke.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify public routes and noindex
+        run: |
+          python - <<'PY'
+          from urllib.request import urlopen, Request
+          from html.parser import HTMLParser
+          from concurrent.futures import ThreadPoolExecutor
+          import re
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.robots=[]; self.drafts=[]; self.links=[]
+              def handle_starttag(self, tag, attrs):
+                  a=dict(attrs)
+                  if tag=='meta' and a.get('name','').lower()=='robots': self.robots.append(a.get('content','').lower())
+                  if a.get('data-publishable')=='false': self.drafts.append(tag)
+                  if tag=='a': self.links.append(a.get('href',''))
+          def check(path):
+              url='https://heuller.vercel.app/'+path
+              with urlopen(Request(url,headers={'User-Agent':'Portfolio-release-check/1.0'}),timeout=15) as response:
+                  assert response.status==200 and response.geturl().startswith('https://heuller.vercel.app/'),path
+                  html=response.read().decode('utf-8')
+              p=Page(); p.feed(html)
+              assert any('noindex' in r.split(',') and 'nofollow' in r.split(',') for r in p.robots),path
+              assert not p.drafts,path
+              assert 'qa_fixture_not_a_real_contact' not in html and '5511900000000' not in html,path
+              if path=='contato.html':
+                  assert any(re.match(r'https://wa\.me/\d+',u) for u in p.links), 'WhatsApp URL absent'
+                  assert any(re.match(r'https://(?:www\.)?instagram\.com/[^/]+',u) for u in p.links), 'Instagram URL absent'
+              return (path or '/')+' HTTP 200 noindex,nofollow'
+          routes=['','servicos.html','sobre.html','contato.html','gravuras.html','gabi.html','braghin.html','jackeline.html','prisma.html','fpb.html','prisma-laboratorio.html','fpb-laboratorio.html']
+          with ThreadPoolExecutor(max_workers=6) as pool:
+              for result in pool.map(check,routes): print(result)
+          PY

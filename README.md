@@ -1,3 +1,7 @@
+# heuller. — versão pública 1.0
+
+[Portfólio](https://heuller.vercel.app/) · Release de 16/12/2026, **noindex,nofollow** em todas as páginas por decisão do proprietário. Novos projetos e refinamentos em previews separados. [Contexto operacional](CONTEXT.md) · [Auditoria RE6](RE6-AUDITORIA.md). Implantação Vercel dpl_D5aBfN4ZGjcNZYgm7SygBLp7RxAd READY; verificação HTTP focal configurada. Histórico a seguir.
+
 # heuller. — candidato RE6
 
 [Prévia RE5](https://heuller-rjlr0atsr-heullers-projects.vercel.app/) · [Auditoria RE6](RE6-AUDITORIA.md) · [Contexto](CONTEXT.md). RE5 validada no escopo laboratorial. RE6 sem alterações no site; publicação depende de aceite explícito. Histórico abaixo.
