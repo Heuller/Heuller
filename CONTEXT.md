@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**AL1.2 · Atlas — três novas experiências F/G/H (17/12/2026)** — E preferida provisoriamente (usuário disse letra I, interpretada E); novas prévias isoladas, escolha e QA focal pendentes. Produção 1.1 intacta. Ver AL12-ATLAS.md.
+**AL1.2 · Atlas — F/G/H em prévias validadas (17/12/2026)** — E preferida provisoriamente; 21 verificações focais sem falhas, escolha artística pendente. Produção 1.1 intacta. Ver AL12-ATLAS.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -799,3 +799,7 @@ Próximo: verificar reteste focal, escolher direção estética ou reformular co
 
 ## 2026-12-17 · AL1.2 — antologia, estratos e partitura
 Heuller informou preferência pela “letra I”, interpretada como E da rodada anterior, pediu três novas prévias do zero. E preservada https://heuller-ajci919o2-heullers-projects.vercel.app/atlas-e.html; reteste final 50146760784 success. F: Uma pergunta, três mundos, antologia ficcional interativa sobre herança, três paisagens SVG autorais e relação/risco temáticos. G: O livro tem espessura, livro conceitual em quatro planos axonométricos SVG/CSS, seleção obra/edição/arquivo/experiência; não WebGL. H: A história soa diferente, partitura visual de quatro fragmentos, ordem linear e fragmentada, marcadores de voz e orientação potencial de escuta; sem áudio real. Referências funcionais The Boat, Whichbook, The Pudding; não copiar identidade. Todas sintéticas, sem acervo, consulta IA, persistência ou dados privados. HTML/CSS/JS nativos; cada estudo criado do zero com estética própria e fontes existentes. Branch preview/atlas-al12, produto 7a2c5550387d2c21abedf48f55d218924f03954b, experiments/atlas-al12/atlas-{f,g,h}.html. Deploy dpl_CJB69jsWf5KPBag9EcKDjXGwyitn READY target null aliases vazios; https://heuller-q7xjg3lxm-heullers-projects.vercel.app/atlas-f.html, /atlas-g.html, /atlas-h.html; 70 arquivos, 67 UIDs idênticos à produção, 3 novos, zero ausentes; HTTP 200 nas três, noindex,nofollow e data-publishable=false. Produção dpl_2ooR1An5iYf5LQY1VAbzNwDwSsA2 confirmada intacta. QA N2 focal run 50149609086, SHA 0b8aa0958f808cece6d1daee9e8aabf449e886b0, em execução na última consulta; não afirmar inspeção visual ou validação antes de evidência. AL12-ATLAS.md. Escolha artística antes da integração, sem release/indexação.
+
+
+## Evidência focal concluída
+Run 50149609086 completed/success, job 154643420557. Artefato 17161112638, ZIP SHA-256 80660c585bb43d2b3699b5d7e5c0c61325e508bbe9a4073d141988a0d7e2457c conferido. 21 casos aprovados, zero falhas: 15 interações/reflow nas cinco larguras 320/390/768/1024/1366, 3 movimento e redução, 3 sem JS. 18 capturas. Inspecionada prancha com seis capturas reais (F/G/H hero desktop e cena mobile): composição legível, sem clipping evidente nessas regiões; G tem sobreposição/transparência deliberada de planos e descrição independente. Não é auditoria completa nem teste WebKit/aparelho físico. H é partitura visual sem reprodução de áudio. Recomendação criativa F pela linguagem cinematográfica e curadoria temática; escolha do responsável pendente. Produção e E preservadas.
