@@ -1,11 +1,6 @@
 name: OP2 Oficina creative previews
 on:
-  push:
-    branches: ['preview/oficina-paladar']
-    paths:
-      - 'site/oficina-*'
-      - 'tools/oficina_op2.py'
-      - '.github/workflows/oficina-op2.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

@@ -1,0 +1,28 @@
+name: OP3 Mesa integration
+on:
+  push:
+    branches: ['preview/oficina-paladar']
+    paths: ['site/oficina.html','site/oficina-mesa.css','site/oficina-movimento.js','site/oficina-paladar.svg','site/index.html','site/gravuras.html','site/gravuras.css','site/servicos.html','site/sobre.html','tools/oficina_op3.py','.github/workflows/oficina-op3.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium webkit
+          python tools/oficina_op3.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: op3-screens
+          path: op3-evidence/

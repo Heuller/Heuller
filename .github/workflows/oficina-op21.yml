@@ -1,8 +1,6 @@
 name: OP2.1 Oficina additional directions
 on:
-  push:
-    branches: ['preview/oficina-paladar']
-    paths: ['tools/oficina_op21.py','.github/workflows/oficina-op21.yml','site/oficina-op2-extra.*','site/oficina-mesa.html','site/oficina-palimpsesto.html','site/oficina-cartografia.html','site/oficina-entrelinhas.html']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
