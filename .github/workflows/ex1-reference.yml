@@ -1,0 +1,78 @@
+name: EX1 visual reference
+on:
+  push:
+    branches: ['preview/ex1-excelencia']
+    paths: ['.github/workflows/ex1-reference.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python - <<'PY'
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          from subprocess import run, check_output
+          from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+          from functools import partial
+          from threading import Thread
+          from playwright.sync_api import sync_playwright
+          import json, importlib.metadata
+          root=Path.cwd()
+          out=root/'ex1-evidence'
+          out.mkdir(exist_ok=True)
+          with TemporaryDirectory() as d:
+              run(['python','tools/portable.py',d],check=True)
+              server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=d))
+              Thread(target=server.serve_forever,daemon=True).start()
+              url=f'http://127.0.0.1:{server.server_port}/index.html'
+              report={'sha':check_output(['git','rev-parse','HEAD'],text=True).strip(),'export':'portable; no private assets','playwright':importlib.metadata.version('playwright'),'cases':[]}
+              with sync_playwright() as p:
+                  b=p.chromium.launch()
+                  report['browser']=b.version
+                  for w,h in [(390,844),(1366,900)]:
+                      for dark in (False,True):
+                          page=b.new_page(viewport={'width':w,'height':h},device_scale_factor=1,is_mobile=w==390,has_touch=w==390,reduced_motion='reduce',color_scheme='dark' if dark else 'light')
+                          errs=[]
+                          page.on('pageerror',lambda e:errs.append(str(e)))
+                          resp=page.goto(url,wait_until='load')
+                          assert resp.status==200
+                          page.evaluate('document.fonts.ready')
+                          if page.locator('html').evaluate("e=>e.classList.contains('dark')")!=dark:
+                              page.locator('.theme').click()
+                          assert page.locator('html').evaluate("e=>e.classList.contains('dark')")==dark
+                          page.evaluate("""async()=>{for(let el of document.querySelectorAll('img[loading=lazy]'))el.loading='eager';await Promise.all([...document.images].map(i=>Promise.race([i.decode().catch(()=>{}),new Promise(r=>setTimeout(r,1500))])))}""")
+                          tag=f"{w}-{'dark' if dark else 'light'}"
+                          for key,selector in [('hero','.opening'),('projects','#projetos'),('oficina','#obra5'),('services','#servicos'),('method','#metodo'),('about','#sobre'),('contact','#convite')]:
+                              loc=page.locator(selector)
+                              loc.scroll_into_view_if_needed()
+                              page.wait_for_timeout(200)
+                              if key!='projects':
+                                  loc.screenshot(path=str(out/f'{tag}-{key}.png'),animations='disabled')
+                          page.evaluate('window.scrollTo(0,0)')
+                          page.wait_for_timeout(200)
+                          page.screenshot(path=str(out/f'{tag}-full.png'),full_page=True,animations='disabled')
+                          page.screenshot(path=str(out/f'{tag}-fold.png'),animations='disabled')
+                          report['cases'].append({'tag':tag,'viewport':[w,h],'errors':errs,'metrics':page.evaluate("""()=>({clientWidth:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,projects:document.querySelectorAll('.project').length,sections:[...document.querySelectorAll('main>section')].map(e=>({id:e.id||'opening',height:Math.round(e.getBoundingClientRect().height)}))})""")})
+                          page.close()
+                  b.close()
+              server.shutdown()
+          (out/'reference.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+          print(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ex1-reference
+          path: ex1-evidence/
