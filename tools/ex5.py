@@ -10,7 +10,8 @@ from statistics import median
 import os, json, sys, shutil
 
 root=Path(__file__).resolve().parents[1]
-out=root/"ex5-evidence"
+focal="--focal" in sys.argv
+out=root/("ex5-focal-evidence" if focal else "ex5-evidence")
 out.mkdir(exist_ok=True)
 routes=["index.html","servicos.html","sobre.html","contato.html","gravuras.html","gabi.html","braghin.html","jackeline.html","prisma.html","fpb.html","prisma-laboratorio.html","fpb-laboratorio.html","oficina.html"]
 base_sha="c37de892c8c4b9b066df78890a2a56adb7be881c"
@@ -63,7 +64,7 @@ with TemporaryDirectory() as temp:
         with sync_playwright() as pw:
             for engine in [pw.chromium,pw.webkit]:
                 browser=engine.launch()
-                for route in routes:
+                for route in ([] if focal else routes):
                     for width in ([320,390,768,1024,1366] if engine.name=="chromium" else [390,1366]):
                         for dark in [False,True]:
                             page=browser.new_page(viewport={"width":width,"height":900},is_mobile=width<=430,has_touch=width<=430,reduced_motion="reduce")
@@ -109,7 +110,11 @@ with TemporaryDirectory() as temp:
                         for i,route in enumerate(["gabi.html","braghin.html","jackeline.html","prisma.html","fpb.html","oficina.html"]):
                             page.locator(f"#obra{i} .study").focus()
                             page.keyboard.press("Enter")
-                            expect(page).to_have_url(__import__("re").compile("/"+route+"(?:#.*)?$"))
+                            from urllib.parse import urlsplit, parse_qs
+                            expect(page).to_have_url(__import__("re").compile("/"+__import__("re").escape(route)+r"(?:\?via=indice)?(?:#.*)?$"))
+                            actual=urlsplit(page.url)
+                            assert actual.path=="/"+route,actual.path
+                            assert parse_qs(actual.query).get("via",[])==(["indice"] if mode=="Índice" else []),actual.query
                             page.go_back()
                             expect(page.locator(".project")).to_have_count(6)
                             assert page.locator(".projects").evaluate("e=>e.classList.contains('list')")==(mode=="Índice")
@@ -121,7 +126,7 @@ with TemporaryDirectory() as temp:
                     journeys.append({"engine":engine.name,"mode":"index","route":"service-contact"})
                 except Exception as exc:record_error(engine.name+"/projects",exc)
                 finally:page.close()
-                # The original B focal suite already covers motion registry and stack.
+                # Recheck motion alongside journeys.
                 page=browser.new_page(viewport={"width":1366,"height":900},reduced_motion="no-preference")
                 safe(page,url)
                 try:
@@ -176,11 +181,15 @@ with TemporaryDirectory() as temp:
                     page.keyboard.press("Escape")
                     expect(page.locator(".lens")).to_have_count(0)
                     page.locator(".turn button").last.click()
+                    expect(page.locator("#mesa-investigacao")).to_be_visible()
+                    expect(page.locator('.proofs a[href="#mesa-investigacao"]')).to_have_attribute("aria-current","true")
+                    page.locator(".turn button").last.click()
                     expect(page.locator("#floracao")).to_be_visible()
+                    expect(page.locator('.proofs a[href="#floracao"]')).to_have_attribute("aria-current","true")
                     journeys.append({"engine":engine.name,"mode":"keyboard-contact-album","route":"index,contato,gravuras"})
                 except Exception as exc: record_error(engine.name+"/journey",exc)
                 finally: page.close()
-                for route in routes:
+                for route in ([] if focal else routes):
                     page=browser.new_page(viewport={"width":320,"height":844},java_script_enabled=False,reduced_motion="reduce")
                     try:
                         safe(page,url); assert page.goto(url+route).ok
@@ -197,7 +206,7 @@ with TemporaryDirectory() as temp:
             chrome=pw.chromium.executable_path
         save()
         # Lighthouse only against the loopback static export, fresh sessions; no private media.
-        for route in ["index.html","oficina.html"]:
+        for route in ([] if focal else ["index.html","oficina.html"]):
             for mode,count in [("mobile",3),("desktop",1)]:
                 sample=[]
                 for i in range(count):
