@@ -35,8 +35,44 @@
     <script defer src="fpb-player.js"></script>
     <script defer blocking="render" src="exposicao.js"></script>
     <link href="tintas.css" rel="stylesheet" />
-  </head>
-  <body data-proof="floracao">
+  <style>
+/* EX2: escopo somente na home, sem alteração do hero. */
+[data-ex2] .work .section-head { position:relative; }
+[data-ex2] .work .project { min-width:0; }
+[data-ex2] .work .story { min-width:0; }
+[data-ex2] .work .story h3 { overflow-wrap:anywhere; }
+[data-ex2] .work .study { min-height:44px; }
+[data-ex2] .work .cover:focus-visible { outline-offset:5px; }
+[data-ex2] .work .list .project { min-height:0; }
+[data-ex2] .work .list .story h3 { overflow-wrap:anywhere; }
+[data-ex2] .work .list .ex2-mark, [data-ex2] .work .list .ex2-bridge { display:none; }
+@media (prefers-reduced-motion:reduce) {
+ [data-ex2] .ex2-title,[data-ex2] .ex2-bridge,[data-ex2] .ex2-mark { animation:none!important; transition:none!important; }
+}
+
+/* B — Continuidade: o fio conduz, cada gravura continua independente. */
+[data-ex2="b"] .work .section-head { padding-bottom:1.5rem; }
+[data-ex2="b"] #work-title { font-size:clamp(2.5rem,5.2vw,5.8rem); line-height:.96; letter-spacing:-.08em; }
+[data-ex2="b"] .projects:not(.list) .story { padding-left:clamp(1.1rem,2.5vw,2.8rem); border-left:1px solid var(--line); }
+[data-ex2="b"] .projects:not(.list) .story h3 { max-width:13ch; font-size:clamp(2.15rem,5.2vw,5.9rem); }
+[data-ex2="b"] .projects:not(.list) .folio { gap:.7rem; }
+[data-ex2="b"] .projects:not(.list) .folio span { border:1px solid var(--blue); border-radius:50%; width:2.65em; height:2.65em; display:grid; place-items:center; flex:none; }
+[data-ex2="b"] .projects:not(.list) .folio span:after { display:none; }
+[data-ex2="b"] .ex2-bridge { width:100%; height:16px; display:block; margin:1rem 0 .1rem; color:var(--blue); overflow:visible; }
+[data-ex2="b"] .ex2-bridge path { stroke-dasharray:1; stroke-dashoffset:0; }
+[data-ex2="b"] .stack::before { content:""; position:absolute; inset:-1.6rem; border:1px solid var(--line); background:radial-gradient(circle,var(--line) 1px,transparent 1.2px) 0 0/17px 17px; opacity:.65; pointer-events:none; z-index:-1; }
+[data-ex2="b"] .projects:not(.list) .project { position:relative; }
+[data-ex2="b"] .projects:not(.list) .story::before { content:""; position:absolute; left:-4px; top:0; width:7px; height:7px; background:var(--blue); border-radius:50%; }
+[data-ex2="b"] .work .project.ex2-active .story { border-left-color:var(--blue); }
+[data-ex2="b"] #servicos > div:first-child { border-left:1px solid var(--line); padding-left:clamp(1rem,2vw,2rem); }
+[data-ex2="b"] .method-head { border-bottom:1px solid #ffffff60; padding-bottom:1rem; }
+@media (max-width:760px) {
+ [data-ex2="b"] .projects:not(.list) .story h3 { font-size:clamp(2.1rem,8.4vw,4rem); }
+ [data-ex2="b"] .projects:not(.list) .project { padding-block:2.2rem; gap:1.6rem; }
+}
+</style>
+</head>
+  <body data-proof="floracao" data-ex2="b">
     <a class="skip" href="#conteudo">Ir para o conteúdo</a>
     <header class="wrap" id="topo">
       <a aria-label="Heuller, início" class="wordmark" href="#topo">heuller<i>.</i></a>
@@ -206,7 +242,7 @@
                 ><img src="gabi.svg" width="800" height="600" alt="" loading="lazy"
               /></a>
               <div class="story">
-                <p class="folio"><span>01</span> Educação gastronômica</p>
+                <p class="folio"><span>01</span> Educação gastronômica</p><svg class="ex2-bridge" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" fill="none"><path pathLength="1" d="M0 8H116Q132 8 150 2T184 8H300" stroke="currentColor" vector-effect="non-scaling-stroke"/><circle cx="150" cy="2.5" r="2.5" fill="currentColor"/></svg>
                 <h3 id="gabi-title">Um Gole de Gabi</h3>
                 <p class="story-text">
                   As fotos dos doces de Gabriela contam só metade da história. Criei um acervo para explorar
@@ -224,7 +260,7 @@
                 ><img src="braghin.svg" width="800" height="600" alt="" loading="lazy"
               /></a>
               <div class="story">
-                <p class="folio"><span>02</span> Bebidas e comunicação</p>
+                <p class="folio"><span>02</span> Bebidas e comunicação</p><svg class="ex2-bridge" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" fill="none"><path pathLength="1" d="M0 8H116Q132 8 150 2T184 8H300" stroke="currentColor" vector-effect="non-scaling-stroke"/><circle cx="150" cy="2.5" r="2.5" fill="currentColor"/></svg>
                 <h3 id="braghin-title">Carlos Braghin</h3>
                 <p class="story-text">
                   Café, cerveja e cachaça convivem no repertório de Carlos. Organizei o site a partir das
@@ -242,7 +278,7 @@
                 ><img src="jackeline.svg" width="800" height="600" alt="" loading="lazy"
               /></a>
               <div class="story">
-                <p class="folio"><span>03</span> Psicologia e psicanálise</p>
+                <p class="folio"><span>03</span> Psicologia e psicanálise</p><svg class="ex2-bridge" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" fill="none"><path pathLength="1" d="M0 8H116Q132 8 150 2T184 8H300" stroke="currentColor" vector-effect="non-scaling-stroke"/><circle cx="150" cy="2.5" r="2.5" fill="currentColor"/></svg>
                 <h3 id="jackeline-title">Jackeline Alves</h3>
                 <p class="story-text">
                   Um retrato, uma pausa, um trecho de texto. No site de Jackeline, usei a alternância entre
@@ -258,7 +294,7 @@
             <article class="project" id="obra3" aria-labelledby="prisma-title">
               <a href="prisma.html" class="cover" data-motion="espectro" data-tilt="left" data-transition="prisma" data-assets="prisma-motion.js prisma.css prisma-scene.js prisma-lab.js prisma-laboratorio.html" tabindex="-1" aria-label="Ver projeto Prisma"><img src="prisma.svg" width="800" height="600" alt="" loading="lazy"/></a>
               <div class="story">
-                <p class="folio"><span>04</span> Organização do conhecimento e IA aplicada</p>
+                <p class="folio"><span>04</span> Organização do conhecimento e IA aplicada</p><svg class="ex2-bridge" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" fill="none"><path pathLength="1" d="M0 8H116Q132 8 150 2T184 8H300" stroke="currentColor" vector-effect="non-scaling-stroke"/><circle cx="150" cy="2.5" r="2.5" fill="currentColor"/></svg>
                 <h3 id="prisma-title">Prisma</h3>
                 <p class="story-text">Estruturei um atlas de cores e protocolos de análise para apoiar escolhas de vestuário. Projeto autoral experimental.</p>
                 <a class="study" href="prisma.html" aria-label="Ver projeto Prisma">Ver projeto <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
@@ -266,11 +302,11 @@
             </article>
             <article class="project" id="obra4" aria-labelledby="fpb-title">
               <a href="fpb.html" class="cover fpb-motion-stage" data-motion="partilha" data-tilt="right" data-transition="fpb" data-assets="fpb.css fpb-motion.js fpb-player.js fpb-scene.js fpb-lab.js fpb-re2.css fpb-laboratorio.html" tabindex="-1" aria-label="Ver Formação do Paladar Brasileiro"><img src="fpb.svg" width="800" height="600" alt="" loading="lazy"/></a>
-              <div class="story"><p class="folio"><span>05</span> Pesquisa histórica e escrita autoral</p><h3 id="fpb-title">Formação do Paladar Brasileiro</h3><p class="story-text">Pesquiso e escrevo um livro sobre a formação histórica do paladar brasileiro, organizando fontes, contextos e interpretações. Em desenvolvimento.</p><a class="study" href="fpb.html" aria-label="Ver Formação do Paladar Brasileiro">Ver projeto <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div>
+              <div class="story"><p class="folio"><span>05</span> Pesquisa histórica e escrita autoral</p><svg class="ex2-bridge" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" fill="none"><path pathLength="1" d="M0 8H116Q132 8 150 2T184 8H300" stroke="currentColor" vector-effect="non-scaling-stroke"/><circle cx="150" cy="2.5" r="2.5" fill="currentColor"/></svg><h3 id="fpb-title">Formação do Paladar Brasileiro</h3><p class="story-text">Pesquiso e escrevo um livro sobre a formação histórica do paladar brasileiro, organizando fontes, contextos e interpretações. Em desenvolvimento.</p><a class="study" href="fpb.html" aria-label="Ver Formação do Paladar Brasileiro">Ver projeto <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div>
             </article>
             <article class="project" id="obra5" aria-labelledby="oficina-title">
               <a href="oficina.html" class="cover" data-motion="mesa-investigacao" data-tilt="left" data-transition="oficina-paladar" data-assets="oficina-mesa.css oficina-movimento.js" tabindex="-1" aria-label="Ver Oficina do Paladar Brasileiro"><img src="oficina-paladar.svg" width="800" height="600" alt="" loading="lazy"/></a>
-              <div class="story"><p class="folio"><span>06</span> Inteligência artificial e investigação histórica</p><h3 id="oficina-title">Oficina do Paladar Brasileiro</h3><p class="story-text">Desenvolvi um ambiente especializado de apoio à pesquisa: contexto recuperável, evidências documentais e protocolos de revisão humana.</p><a class="study" href="oficina.html" aria-label="Ver Oficina do Paladar Brasileiro">Ver projeto <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div>
+              <div class="story"><p class="folio"><span>06</span> Inteligência artificial e investigação histórica</p><svg class="ex2-bridge" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" fill="none"><path pathLength="1" d="M0 8H116Q132 8 150 2T184 8H300" stroke="currentColor" vector-effect="non-scaling-stroke"/><circle cx="150" cy="2.5" r="2.5" fill="currentColor"/></svg><h3 id="oficina-title">Oficina do Paladar Brasileiro</h3><p class="story-text">Desenvolvi um ambiente especializado de apoio à pesquisa: contexto recuperável, evidências documentais e protocolos de revisão humana.</p><a class="study" href="oficina.html" aria-label="Ver Oficina do Paladar Brasileiro">Ver projeto <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div>
             </article>
           </div>
         </div>
@@ -509,5 +545,31 @@
       </div>
     </dialog>
     <script src="flor.js"></script>
-  </body>
+  <script>
+/* EX2: entradas reversíveis, independentes dos motores das gravuras. */
+document.addEventListener("DOMContentLoaded",()=>{
+ const v=document.body.dataset.ex2, reduce=matchMedia("(prefers-reduced-motion: reduce)");
+ const gallery=document.querySelector(".projects"), live=new Map();
+ if(!gallery || !("IntersectionObserver" in window) || !Element.prototype.animate)return;
+ const stop=e=>{for(const a of live.get(e)||[])a.cancel();live.delete(e);e.classList.remove("ex2-active")};
+ const obs=new IntersectionObserver(entries=>{for(const {target:e,isIntersecting} of entries){
+  if(!isIntersecting||reduce.matches||gallery.classList.contains("list")){stop(e);continue;}
+  stop(e);e.classList.add("ex2-active");
+  const title=e.querySelector("h3"), line=e.querySelector(".ex2-bridge path"), mark=e.querySelector(".ex2-mark");
+  const runs=[];
+  const play=(el,frames,duration)=>{if(!el)return;const a=el.animate(frames,{duration,easing:"cubic-bezier(.22,.72,.18,1)"});runs.push(a);a.onfinish=()=>a.cancel();};
+  if(v==="a")play(title,[{transform:"translateY(12px)",opacity:.8},{transform:"none",opacity:1}],680);
+  if(v==="b"){play(title,[{transform:"translateX(-9px)",opacity:.86},{transform:"none",opacity:1}],720);play(line,[{strokeDashoffset:1},{strokeDashoffset:0}],960);}
+  if(v==="c")play(mark,[{transform:"rotate(-28deg) scale(.75)",opacity:.55},{transform:"none",opacity:1}],860);
+  live.set(e,runs);
+ }},{threshold:.18});
+ const stories=[...gallery.querySelectorAll(".project")];stories.forEach(e=>obs.observe(e));
+ const reset=()=>stories.forEach(e=>{stop(e);obs.unobserve(e);obs.observe(e);});
+ reduce.addEventListener("change",reset);
+ new MutationObserver(reset).observe(gallery,{attributes:true,attributeFilter:["class"]});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)stories.forEach(stop);else reset();});
+ window.addEventListener("pagehide",()=>stories.forEach(stop));
+});
+</script>
+</body>
 </html>
