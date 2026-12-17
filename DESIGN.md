@@ -1,3 +1,15 @@
+# EX4 · Continuidade espacial — direção consolidada (17/12/2026)
+
+Heuller selecionou B entre A–F, rejeitou a gramática Fio da EX3 e autorizou a consolidação sem novos experimentos. O contrato visual da B foi transferido literalmente de `experiments/ex2/b.html` para `site/index.html` na branch `preview/ex4-consolidacao`. Sem alteração de geometria, tipografia, cores, conteúdo, duração, comportamento ou ilustrações em relação à B escolhida.
+
+- Preservar Floração e manifesto; seis projetos, inclusive Oficina do Paladar Brasileiro; pilha em desktop e sequência vertical em mobile; Índice direto; tema claro/escuro e rotas internas.
+- Títulos com escala e entreletra da B; foliação circular; fio azul após cada fólio; eixo na história e nos serviços; regra em Método; malha discreta atrás da pilha. Sem cenas D/E/F ou Fio.
+- Entrada do título 720 ms (9 px horizontal) e desenho do fio 960 ms, interseção 18%; mesmas regras de cancelamento, redução de movimento e fallback da B. As seis coreografias originais não foram substituídas.
+- O CSS e JS experimentais A/C ainda existem como seletores/ramificações inertes na fonte literal B; não são ativados. A decisão de não refatorar nesta rodada preserva a identidade binária e o resultado da validação anterior. Se houver limpeza futura, testar o delta.
+- As páginas internas continuam com as identidades já aprovadas (R15 e posteriores), sem decoração nova. Integração não exige uniformizar os casos; preservar autoria e particularidade de cada gravura.
+
+A EX3 fica encerrada como experimento rejeitado. EX5 é o gate integrado antes de nova publicação, sujeita a autorização específica. Ver [EX4-CONSOLIDACAO.md](EX4-CONSOLIDACAO.md).
+
 # R16 · Desdobramento
 
 Heuller aprovou a aplicação do estudo Desdobramento na capa. A composição, a órbita, a legenda Floração e o manifesto permanecem como na R15. O estudo de origem está descrito no [plano visual](PLANO-VISUAL.md#floração-e-o-movimento-das-pétalas).
