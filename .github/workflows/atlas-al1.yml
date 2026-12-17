@@ -1,0 +1,97 @@
+name: AL1 focal preview QA
+on:
+  push:
+    branches: ['preview/atlas-al1']
+    paths: ['.github/workflows/atlas-al1.yml','experiments/atlas-al1/**']
+permissions:
+  contents: read
+jobs:
+  focal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.66.0
+          python -m playwright install --with-deps chromium
+          python - <<'PY'
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          from subprocess import run
+          from shutil import copyfile
+          from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+          from threading import Thread
+          from functools import partial
+          from playwright.sync_api import sync_playwright, expect
+          import json
+          out=Path.cwd()/'atlas-evidence';out.mkdir(exist_ok=True)
+          rows=[];fail=[]
+          with TemporaryDirectory() as temp:
+              root=Path(temp)/'site'
+              run(['python','tools/portable.py',str(root)],check=True)
+              for path in Path('experiments/atlas-al1').glob('*.html'):
+                  copyfile(path,root/path.name)
+              srv=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=root))
+              Thread(target=srv.serve_forever,daemon=True).start()
+              url=f'http://127.0.0.1:{srv.server_port}/'
+              with sync_playwright() as p:
+                  b=p.chromium.launch()
+                  for v in 'abc':
+                      for w in [320,390,768,1366]:
+                          for dark in ([False,True] if w in [390,1366] else [False]):
+                              tag=f'{v}-{w}-{dark}'
+                              page=b.new_page(viewport={'width':w,'height':900},reduced_motion='reduce')
+                              errs=[];page.on('pageerror',lambda e:errs.append(str(e)))
+                              try:
+                                  assert page.goto(url+f'atlas-{v}.html').ok
+                                  page.evaluate('document.fonts.ready')
+                                  if dark:page.locator('#theme').click()
+                                  assert page.evaluate('document.documentElement.scrollWidth<=document.documentElement.clientWidth+1')
+                                  expect(page.locator('h1')).to_have_count(1)
+                                  expect(page.locator('#replay')).to_be_hidden()
+                                  expect(page.locator('meta[name="robots"]')).to_have_attribute('content','noindex,nofollow')
+                                  page.locator('[data-demo="3"]').click()
+                                  expect(page.locator('#demo-title')).to_have_text('Retorno — Não avaliado')
+                                  assert not errs,errs
+                                  if w in [390,1366]:
+                                      page.screenshot(path=str(out/f'{tag}.png'),full_page=True,animations='disabled')
+                                  rows.append(tag)
+                              except Exception as e:fail.append({'tag':tag,'error':str(e)})
+                              finally:page.close()
+                      page=b.new_page(viewport={'width':390,'height':844},reduced_motion='no-preference')
+                      try:
+                          page.goto(url+f'atlas-{v}.html')
+                          page.locator('#replay').click()
+                          page.wait_for_function("()=>document.querySelector('.art').getAnimations({subtree:true}).some(a=>a.playState==='running')")
+                          page.emulate_media(reduced_motion='reduce')
+                          expect(page.locator('#replay')).to_be_hidden()
+                          rows.append(v+'-motion')
+                      except Exception as e:fail.append({'tag':v+'-motion','error':str(e)})
+                      finally:page.close()
+                      page=b.new_page(viewport={'width':320,'height':844},java_script_enabled=False)
+                      try:
+                          page.goto(url+f'atlas-{v}.html')
+                          expect(page.locator('h1')).to_be_visible()
+                          expect(page.locator('.art svg')).to_be_visible()
+                          expect(page.locator('#replay')).to_be_hidden()
+                          assert page.evaluate('document.documentElement.scrollWidth<=document.documentElement.clientWidth+1')
+                          rows.append(v+'-nojs')
+                      except Exception as e:fail.append({'tag':v+'-nojs','error':str(e)})
+                      finally:page.close()
+                  b.close()
+              srv.shutdown()
+          report={'passed':rows,'failures':fail}
+          (out/'report.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          assert not fail
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: atlas-al1-evidence
+          path: atlas-evidence/
