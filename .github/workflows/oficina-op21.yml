@@ -1,0 +1,27 @@
+name: OP2.1 Oficina additional directions
+on:
+  push:
+    branches: ['preview/oficina-paladar']
+    paths: ['tools/oficina_op21.py','.github/workflows/oficina-op21.yml','site/oficina-op2-extra.*','site/oficina-mesa.html','site/oficina-palimpsesto.html','site/oficina-cartografia.html','site/oficina-entrelinhas.html']
+permissions:
+  contents: read
+jobs:
+  focal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium webkit
+          python tools/oficina_op21.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: op21-screens
+          path: op21-evidence/

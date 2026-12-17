@@ -1,0 +1,48 @@
+/* OP2.1 — C correction and new D/E/F; isolated from A/B. */
+.case-oficina .op-six>div{grid-template-columns:repeat(6,minmax(0,1fr))}
+.case-oficina .op-six a{font-size:.82rem}
+.case-oficina .op-card-motion{transform-box:fill-box;transform-origin:center}
+.case-oficina .op-replay{min-height:44px}
+.case-oficina .op[data-composition=d]{--op-paper:#eee6dc;--op-ink:#392c47;--op-muted:#5d4b61;--op-line:#b9a7b8;--op-accent:#65447c;--op-dark:#392c47;--op-light:#f5ead9}
+.case-oficina .op-palimpsesto{--op-paper:#392c47;--op-ink:#f5ead9;--op-muted:#e5d4e5;--op-line:#9c829f;--op-accent:#e3b671}
+.case-oficina .op-palimpsesto h1{font-family:OPInstrument,Georgia,serif;font-weight:400;font-size:clamp(3.2rem,7.5vw,9rem);letter-spacing:-.045em}
+.case-oficina .op-palimpsesto h1 em{color:#e3b671;font-weight:400}
+.case-oficina .op-d-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:2rem 3rem;align-items:end}
+.case-oficina .op-d-heading{grid-column:1/-1}
+.case-oficina .op-d-grid .op-art{grid-column:1;border:1px solid #9c829f;padding:.5rem}
+.case-oficina .op-d-after{border-top:1px solid var(--op-line);padding-top:1rem}
+.case-oficina .op[data-composition=d] .op-evidence{background:#e3d3e8}
+.case-oficina .op[data-composition=d] .op-ledger>div{padding:1rem 0}
+.case-oficina .op[data-composition=e]{--op-paper:#e2edeb;--op-ink:#113e4a;--op-muted:#375d62;--op-line:#94afb0;--op-accent:#17636e;--op-dark:#113e4a;--op-light:#d8f1e8}
+.case-oficina .op-cartografia{--op-paper:#c8e5dc;--op-ink:#113e4a;--op-muted:#375d62;--op-line:#779f9c;--op-accent:#984229}
+.case-oficina .op-cartografia h1{font-size:clamp(3rem,5.9vw,7rem);font-weight:730;line-height:1.02;letter-spacing:-.06em}
+.case-oficina .op-cartografia h1 i{color:#984229}
+.case-oficina .op-e-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:1.4rem 3rem;align-items:center}
+.case-oficina .op-e-grid .op-art{grid-column:2;grid-row:1/span 2;border:1px solid #779f9c;padding:.45rem}
+.case-oficina .op-e-after{border-top:1px solid var(--op-line);padding-top:.8rem}
+.case-oficina .op[data-composition=e] .op-method .op-flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+.case-oficina .op[data-composition=e] .op-author{background:#f1a283;--op-ink:#302a25;--op-accent:#663325;--op-line:#a55f4b}
+.case-oficina .op[data-composition=f]{--op-paper:#f4ecd9;--op-ink:#2b2823;--op-muted:#585046;--op-line:#afa18a;--op-accent:#983326;--op-dark:#2b2823;--op-light:#f4ecd9}
+.case-oficina .op-entrelinhas{--op-paper:#f4ecd9;--op-ink:#2b2823;--op-muted:#585046;--op-line:#afa18a;--op-accent:#983326}
+.case-oficina .op-entrelinhas h1{font-family:OPInstrument,Georgia,serif;font-weight:400;font-size:clamp(3.6rem,8vw,9rem);letter-spacing:-.05em;line-height:.91}
+.case-oficina .op-entrelinhas h1 em{color:#983326}
+.case-oficina .op-f-mast{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr);gap:2rem;align-items:end;margin-bottom:1.7rem}
+.case-oficina .op-f-mast h1{margin-bottom:0}
+.case-oficina .op-entrelinhas .op-art{max-width:1100px;border-top:3px solid #2b2823;padding-top:.6rem}
+.case-oficina .op-f-after{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:start;margin-top:1.25rem}
+.case-oficina .op-f-after .op-action{margin:0}
+.case-oficina .op[data-composition=f] .op-challenge{background:#983326;--op-ink:#fff1d9;--op-accent:#fff1d9;--op-line:#da9e85}
+.case-oficina .op[data-composition=f] .op-evidence .op-ledger dt{font-family:OPInstrument,Georgia,serif;font-size:1.4rem;text-transform:none;letter-spacing:0;font-weight:400}
+@media(max-width:900px){.case-oficina .op-six>div{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+.case-oficina .op-six{padding:.4rem 0 .7rem}
+.case-oficina .op-six>div{gap:.15rem .55rem}
+.case-oficina .op-six a{font-size:.77rem;min-height:40px}
+.case-oficina .op-d-grid,.case-oficina .op-e-grid,.case-oficina .op-f-mast,.case-oficina .op-f-after{grid-template-columns:minmax(0,1fr);gap:1rem}
+.case-oficina .op-d-grid .op-art,.case-oficina .op-e-grid .op-art{grid-column:1;grid-row:auto;padding:.25rem}
+.case-oficina .op-palimpsesto h1{font-size:clamp(3rem,12.4vw,5.6rem)}
+.case-oficina .op-cartografia h1{font-size:clamp(2.9rem,11vw,5rem)}
+.case-oficina .op-entrelinhas h1{font-size:clamp(3.3rem,13.2vw,6rem)}
+.case-oficina .op-f-mast{margin-bottom:1rem}
+.case-oficina .op[data-composition=e] .op-method .op-flow{grid-template-columns:1fr}
+}
