@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**AL1.2 · Atlas — F escolhida (17/12/2026)** — Identidade cinematográfica aprovada e declarada preferência transversal; AL2 refinamento e integração pendentes. Produção 1.1 intacta. Ver AL12-ATLAS.md.
+**AL2 · Atlas — F refinada e testada (17/12/2026)** — Acabamento cinematográfico, 8 verificações focais sem falhas, aceite pendente; AL3 integração ainda não iniciada. Produção 1.1 intacta. Ver AL2-ATLAS.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -810,3 +810,12 @@ Heuller declarou F — Uma pergunta, três mundos — sua favorita de longe, des
 
 ### Preferência transversal para futuros projetos Ateliê Web
 A linguagem cinematográfica é agora referência criativa prioritária declarada pelo responsável. Interpretar como direção de arte e experiência: construção de atmosfera, cenas com intenção narrativa, enquadramento, profundidade, luz/cor, composição e ritmo, transições significativas, tipografia integrada à história e interação que revela a natureza do projeto. Não reduzir a preferência a uma paleta escura, a efeitos de cinema decorativos ou à reprodução literal da F. Princípio projeto-primeiro permanece: investigar a matéria específica e escolher a forma cinematográfica apropriada; preservar legibilidade, mobile, autonomia do visitante, movimento reduzido e desempenho. Não redesenhar retroativamente projetos já aprovados sem autorização. Esta diretriz está registrada no repositório; não implica edição do plugin nem alteração de memória da conta.
+
+
+## 2026-12-17 · AL2 — refinamento F
+Heuller autorizou próximo passo. Branch preview/atlas-al2, produto 62aa7f3ef0091f6c56ffce41ee52d58729805cb6, experiments/atlas-al2/atlas.html. Mantidas F, três histórias, silhuetas, paleta e composição; detalhes de luz, névoa, arquitetura e reflexos, transições finitas, teclado, índice de cena, chaves curatoriais e antes/durante/depois, navegação Antologia/O método/Portfólio. Sem dados privados, IA real, persistência, dependências novas ou mudança de site/. Prévia https://heuller-p877an2j5-heullers-projects.vercel.app/atlas.html dpl_CRxTmmp8yuENJDiWZVfKPNgoPZfw READY target null aliases vazios; 68 arquivos, 67 iguais à produção, 1 novo, HTTP 200, noindex e não publicável. F controle intacta. 
+
+## Evidência focal concluída
+Run 50157417039 completed/success, job 154670921941, artifact 17164261896, SHA-256 5dcc31a2eaa1abe5f7dfcdf4ca16522b623db9cbba89bd86e6614eb84f915baf conferido. 8 casos sem falha: 5 larguras com as três cenas e teclado, 2 movimento e troca rápida/redução, 1 sem JS. 14 capturas: F/AL2 três cenas em desktop 1366 e mobile 390, mais páginas completas AL2. Inspecionadas 12 capturas das cenas lado a lado: refinamento preserva silhuetas e composição, traz iluminação e detalhes; contraste de sobreposição visualmente mais estável, não medição WCAG. Recorte vertical mobile continua intencional e pode ocultar elementos periféricos; não houve clipping textual evidente nas capturas. Não é auditoria completa, WebKit, aparelho físico nem validação de desempenho. Aceite estético AL2 pendente. Produção e F original intactas.
+
+Próximo: aceite AL2, AL3 integração home/álbum/registro, AL4 homologação; release e indexação separados.
