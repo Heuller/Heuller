@@ -1,0 +1,129 @@
+name: EX2 comparative focal checks
+on:
+  push:
+    branches: ['preview/ex2-experimentos']
+    paths: ['.github/workflows/ex2-comparison.yml','experiments/ex2/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium webkit
+          python - <<'PY'
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          from subprocess import run,check_output
+          from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+          from functools import partial
+          from threading import Thread
+          from playwright.sync_api import sync_playwright,expect
+          from shutil import copytree,copyfile
+          import json,re
+          out=Path.cwd()/'ex2-evidence';out.mkdir(exist_ok=True)
+          result={'sha':check_output(['git','rev-parse','HEAD'],text=True).strip(),'export':'portable; no private assets','scenarios':[],'motion':[],'failures':[]}
+          with TemporaryDirectory() as d:
+              base=Path(d)/'control'
+              run(['python','tools/portable.py',str(base)],check=True)
+              for v in 'abc':
+                  p=Path(d)/v;copytree(base,p)
+                  copyfile(f'experiments/ex2/{v}.html',p/'index.html')
+                  if v!='b':copyfile('experiments/ex2/exposicao.js',p/'exposicao.js')
+              server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=d))
+              Thread(target=server.serve_forever,daemon=True).start()
+              url=f'http://127.0.0.1:{server.server_port}/'
+              with sync_playwright() as p:
+                  for engine in [p.chromium,p.webkit]:
+                      b=engine.launch()
+                      for v in ['control','a','b','c']:
+                          for w,h in [(320,800),(390,844),(768,900),(1366,900)] if engine.name=='chromium' else [(390,844),(1366,900)]:
+                              for dark in ([False,True] if w in [390,1366] and engine.name=='chromium' else [False]):
+                                  tag=f'{engine.name}-{v}-{w}-{"dark" if dark else "light"}'
+                                  page=b.new_page(viewport={'width':w,'height':h},device_scale_factor=1,is_mobile=w<=390,has_touch=w<=390,reduced_motion='reduce',color_scheme='dark' if dark else 'light')
+                                  errs=[];page.on('pageerror',lambda e:errs.append(str(e)))
+                                  try:
+                                      assert page.goto(url+v+'/index.html').status==200
+                                      page.evaluate('document.fonts.ready')
+                                      if page.locator('html').evaluate("e=>e.classList.contains('dark')")!=dark:page.locator('.theme').click()
+                                      assert page.locator('html').evaluate("e=>e.classList.contains('dark')")==dark
+                                      page.evaluate("""async()=>{for(const el of document.querySelectorAll('img[loading=lazy]'))el.loading='eager';await Promise.all([...document.images].map(i=>Promise.race([i.decode().catch(()=>{}),new Promise(r=>setTimeout(r,1000))])))}""")
+                                      assert page.locator('.project').count()==6
+                                      size=page.evaluate("""()=>[document.documentElement.clientWidth,document.documentElement.scrollWidth]""")
+                                      assert size[0]==size[1],size
+                                      if engine.name=='chromium' and w in [390,1366]:
+                                          for name,sel in [('hero','.opening'),('first','#obra0'),('middle','#obra2'),('last','#obra5'),('service','#servicos')]:
+                                              loc=page.locator(sel);loc.scroll_into_view_if_needed();loc.screenshot(path=str(out/f'{tag}-{name}.png'),animations='disabled')
+                                          page.evaluate('scrollTo(0,0)');page.screenshot(path=str(out/f'{tag}-full.png'),full_page=True,animations='disabled')
+                                      page.get_by_role('button',name='Índice',exact=True).click()
+                                      expect(page.locator('.projects')).to_have_class(re.compile('list'))
+                                      page.locator('#obra5 .study').focus()
+                                      page.keyboard.press('Enter')
+                                      expect(page).to_have_url(re.compile('/oficina.html'))
+                                      page.go_back()
+                                      expect(page.locator('.projects')).to_have_class(re.compile('list'))
+                                      page.locator('#servicos a[href="servicos.html#arquitetura"]').click()
+                                      expect(page).to_have_url(re.compile('/servicos.html#arquitetura'))
+                                      page.go_back()
+                                      page.locator('#convite a[href="contato.html"]').click()
+                                      expect(page).to_have_url(re.compile('/contato.html'))
+                                      assert not errs,errs
+                                      result['scenarios'].append({'tag':tag,'widths':size,'status':'pass'})
+                                  except Exception as e:
+                                      result['failures'].append({'tag':tag,'error':str(e)})
+                                      page.screenshot(path=str(out/f'{tag}-failure.png'))
+                                  finally:page.close()
+                          for w,h in [(390,844),(1366,900)]:
+                              if v=='control':continue
+                              tag=f'{engine.name}-{v}-{w}-motion'
+                              page=b.new_page(viewport={'width':w,'height':h},is_mobile=w==390,has_touch=w==390,reduced_motion='no-preference')
+                              try:
+                                  page.goto(url+v+'/index.html');page.evaluate('document.fonts.ready')
+                                  art=page.locator('#obra5')
+                                  art.evaluate("el=>el.scrollIntoView({block:'center',behavior:'instant'})")
+                                  page.wait_for_function("""()=>document.querySelector('#obra5').classList.contains('ex2-active')""",timeout=6000)
+                                  if w==390 or v!='b':art.locator('.cover').scroll_into_view_if_needed()
+                                  cover=page.locator('a.cover[data-motion="mesa-investigacao"]')
+                                  expect(cover.locator('svg .op-card-motion')).to_have_count(4)
+                                  if w==1366 and v=='b':expect(cover).to_have_class(re.compile('current'))
+                                  page.screenshot(path=str(out/f'{tag}-active.png'),animations='allow')
+                                  page.emulate_media(reduced_motion='reduce')
+                                  page.wait_for_function("""()=>!document.querySelector('#obra5').classList.contains('ex2-active')""")
+                                  assert cover.evaluate("e=>e.getAnimations({subtree:true}).length===0")
+                                  page.get_by_role('button',name='Índice',exact=True).click()
+                                  page.emulate_media(reduced_motion='no-preference')
+                                  page.locator('#obra5').scroll_into_view_if_needed()
+                                  assert not art.evaluate("e=>e.classList.contains('ex2-active')")
+                                  result['motion'].append({'tag':tag,'status':'pass'})
+                              except Exception as e:
+                                  result['failures'].append({'tag':tag,'error':str(e)})
+                                  page.screenshot(path=str(out/f'{tag}-failure.png'))
+                              finally:page.close()
+                          page=b.new_page(viewport={'width':390,'height':844},java_script_enabled=False)
+                          try:
+                              page.goto(url+v+'/index.html')
+                              assert page.locator('.project').count()==6
+                              expect(page.locator('#obra5 .cover img')).to_be_visible()
+                              assert page.locator('#convite a[href="contato.html"]').count()==1
+                          except Exception as e:result['failures'].append({'tag':f'{engine.name}-{v}-nojs','error':str(e)})
+                          finally:page.close()
+                      b.close()
+              server.shutdown()
+          (out/'report.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
+          print(json.dumps(result,indent=2))
+          if result['failures']:raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ex2-comparison
+          path: ex2-evidence/
