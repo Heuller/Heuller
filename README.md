@@ -1,3 +1,7 @@
+# heuller. — produção 1.1 · Continuidade espacial
+
+Publicado em 17/12/2026 com autorização expressa. [Portfólio](https://heuller.vercel.app/) · [EX5](EX5-HOMOLOGACAO.md) · [Registro do release](RELEASE-1.1.md). Seis projetos, 13 páginas, noindex,nofollow preservados. Implantação dpl_2ooR1An5iYf5LQY1VAbzNwDwSsA2 READY, 67 arquivos. Código de produto 45e997419787c084df87ff573840daa7a4b96f8e. A indexação permanece sujeita a autorização específica.
+
 # heuller. — candidato EX4
 
 [Prévia consolidada](https://heuller-94llmdhs1-heullers-projects.vercel.app/) · [Contrato EX4](EX4-CONSOLIDACAO.md) · [Contexto](CONTEXT.md). B incorporada em `site/index.html`, com seis projetos e sem Fio da EX3. A versão pública 1.0 continua inalterada, com noindex,nofollow. Candidato ainda não autorizado para produção. EX5 será o checkpoint de homologação.
