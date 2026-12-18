@@ -1,5 +1,7 @@
 # CONTEXT — heuller. / memória operacional viva
 
+AL6 · 18/12/2026 · AL5.6.1 aprovada, homologação técnica concluída com ressalvas. Aguardar autorização expressa de publicação.
+
 AL5.6.1 · 18/12/2026 · Correção lateral em avaliação antes da AL6. Produção suspensa.
 
 AL5.6 · 18/12/2026 · AL5.5 aprovada. Refinamento do seletor em avaliação antes da AL6. Produção suspensa.
@@ -934,3 +936,7 @@ Heuller achou os botões secos. Prévia https://heuller-jtwzjlq5h-heullers-proje
 
 ## AL5.6.1 · 18/12/2026
 Recorte do brilho junto ao II apontado por Heuller. Brilho no numeral, anel ativo completo e 9px de recuo. https://heuller-3pqbitueo-heullers-projects.vercel.app/atlas.html#antologia · preview/atlas-al561 · f23d0caa0290d5c38f02b0017a57a349f77483a2. Apenas atlas.html mudou. Vercel READY sem alias HTTP 200. Actions 50287757068 passou 32 combinações, artefato 17223197405 verificado. Quatro seleções conferidas visualmente a 412px Chromium e 320px WebKit. Sem aparelho físico. Aguardar avaliação.
+
+## AL6 · 18/12/2026
+Sem mudança de produto. https://heuller-3pqbitueo-heullers-projects.vercel.app/atlas.html · preview/atlas-al561 · f23d0caa0290d5c38f02b0017a57a349f77483a2. 17 respostas Vercel HTTP 200 com noindex. Oito arquivos diferentes da produção conferidos por SHA1 com GitHub. Produção dpl_2ooR1An5iYf5LQY1VAbzNwDwSsA2 intacta. Links internos e quatro referências editoriais conferidos.
+Integral Actions 50288333317 artefato 17223255904: 196 cenários, 34 jornadas, zero violações axe detectadas, 54 revisões de contraste inconclusivas (4 Atlas). Duas falhas sem JS por seletor obsoleto. AL6b run 50288544888 sem JS passou mas comparação literal de href falhou. Ajustada para URL resolvida, inclusive origem, consulta e âncora. Run 50288923580 artefato 17222974750 passou 34 jornadas e sem JS nos dois motores. Manifestos portáteis 66/66 idênticos, ambos ZIP verificados. Lighthouse portátil sem mídia privada, mediana 3 mobile e 1 desktop: Atlas 97/100 LCP 2104/523 ms CLS .028/.034, home 91/100 LCP 3304/723 ms. Sem aparelho físico ou leitor de tela. Retirar data-publishable=false somente no release autorizado e verificar novamente. Preservar proteção, noindex e main.
