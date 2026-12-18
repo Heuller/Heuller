@@ -57,6 +57,14 @@ function play(cover) {
 
 // Cada obra registra a própria coreografia; sem registro, permanece estática.
 const projectMotions = {
+  heranca(svg, animate) {
+    const sun=svg.querySelector(".atlas-sun");
+    if(!sun)return;
+    animate(sun,[{translate:"-42px 96px",opacity:.25},{translate:"0 0",opacity:1}],2450);
+    animate(svg.querySelector(".atlas-fog"),[{translate:"0 45px",opacity:0},{translate:"0 0",opacity:1}],2000);
+    animate(svg.querySelector(".atlas-light"),[{opacity:0},{opacity:1},{opacity:.82}],980,830);
+    animate(svg.querySelector(".atlas-ghost"),[{opacity:0,translate:"-7px 0"},{opacity:.9},{opacity:.62,translate:"0 0"}],1350,1210);
+  },
   "mesa-investigacao"(svg, animate) {
     const ease = "cubic-bezier(.22,.7,.25,1)";
     svg.querySelectorAll(".op-card-motion").forEach((card, i) => {
@@ -164,7 +172,7 @@ covers.forEach((cover, i) => {
     if (
       event.pointerType === "mouse" &&
       visible.has(cover) &&
-      (!["espectro","partilha","mesa-investigacao"].includes(cover.dataset.motion) || !gallery.classList.contains("stacked") || cover.classList.contains("current")) &&
+      (!["espectro","partilha","mesa-investigacao","heranca"].includes(cover.dataset.motion) || !gallery.classList.contains("stacked") || cover.classList.contains("current")) &&
       !animations.get(cover)?.some((a) => a.playState === "running") && !window.partilhaPlayer?.busy(cover)
     )
       play(cover);
@@ -184,7 +192,7 @@ window.addEventListener("pageswap", event => {
   if (event.viewTransition) {
     const destination = event.activation?.entry?.url;
     if (destination) for (const cover of covers) {
-      if (["espectro","partilha","mesa-investigacao"].includes(cover.dataset.motion) && new URL(cover.href).pathname === new URL(destination).pathname) stop(cover);
+      if (["espectro","partilha","mesa-investigacao","heranca"].includes(cover.dataset.motion) && new URL(cover.href).pathname === new URL(destination).pathname) stop(cover);
     }
     carryPrint(destination);
   }
@@ -307,7 +315,7 @@ window.addEventListener("pageshow", () => {
   if (history.state?.work) history.replaceState({ ...history.state, work: null }, "");
 });
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) covers.filter(c => ["espectro","partilha","mesa-investigacao"].includes(c.dataset.motion)).forEach(stop);
+  if (document.hidden) covers.filter(c => ["espectro","partilha","mesa-investigacao","heranca"].includes(c.dataset.motion)).forEach(stop);
 });
 covers.forEach(prepare);
 
