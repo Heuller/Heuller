@@ -1,0 +1,31 @@
+name: Atlas AL6
+on:
+  push:
+    branches: [qa/atlas-al6]
+    paths: ['.github/workflows/al6.yml','tools/al6.py']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          export EX5_NODE="$RUNNER_TEMP/al6"
+          npm install --prefix "$EX5_NODE" --ignore-scripts --no-audit --no-fund axe-core@4.10.3 lighthouse@12.8.2
+          python -m pip install playwright==1.66.0
+          python -m playwright install --with-deps chromium webkit
+          sed 's/550d3493166e794c00461a211551bc6101568ec7/f23d0caa0290d5c38f02b0017a57a349f77483a2/' tools/al4.py > tools/al6.py
+          python tools/al6.py --full
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: al6
+          path: ex5-evidence/
