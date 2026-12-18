@@ -1,4 +1,4 @@
-name: HD1
+name: HD2
 on:
   push:
     branches: [preview/humanidades-hd1]
@@ -42,6 +42,10 @@ jobs:
              t.wait_for_timeout(1800)
              snap('settled')
              t.screenshot(path=f'shots/{w}-page.jpg',full_page=True)
+             for expected in [3,1]:
+              t.locator('#ensaio button').press('Enter')
+              assert t.locator('#ensaio li.hit').count()==expected
+              snap('recipes'+str(expected))
              for i in [1,2,0]:
               t.locator('#controls button').nth(i).press('Enter')
               assert t.locator('#ficha article').nth(i).is_visible()
