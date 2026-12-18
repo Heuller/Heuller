@@ -1,0 +1,30 @@
+name: Atlas AL4
+on:
+  push:
+    branches: [preview/atlas-al4]
+    paths: ['.github/workflows/al4.yml','tools/al4.py']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          export EX5_NODE="$RUNNER_TEMP/al4"
+          npm install --prefix "$EX5_NODE" --ignore-scripts --no-audit --no-fund axe-core@4.10.3 lighthouse@12.8.2
+          python -m pip install playwright==1.66.0
+          python -m playwright install --with-deps chromium webkit
+          python tools/al4.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: al4
+          path: ex5-evidence/
