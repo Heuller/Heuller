@@ -1,0 +1,82 @@
+name: HD1
+on:
+  push:
+    branches: [preview/humanidades-hd1]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          pip install playwright
+          npm install --ignore-scripts --no-save --prefix "$RUNNER_TEMP" axe-core@4.10.3
+          mkdir shots
+          python -m http.server 8123 --directory site >/dev/null 2>&1 &
+          python -u - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import traceback,os,json
+          with sync_playwright() as p:
+           b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
+           errors=[]
+           for w in [390,1366,320,412,768]:
+            t=b.new_page(viewport={'width':w,'height':870},reduced_motion='reduce' if w==320 else 'no-preference')
+            t.on('pageerror',lambda e:errors.append(str(e)))
+            t.set_default_timeout(4000)
+            def go(path):t.goto('http://localhost:8123/'+path)
+            def snap(name):
+             t.wait_for_timeout(400)
+             t.screenshot(path=f'shots/{w}-{name}.jpg')
+             assert t.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),name
+            try:
+             go('index.html#obra8')
+             snap('home')
+             assert t.locator('.project').count()==9
+             t.click('#obra8 .study')
+             t.wait_for_url('**/humanidades.html')
+             snap('hero')
+             t.screenshot(path=f'shots/{w}-page.jpg',full_page=True)
+             for i in [1,2,0]:
+              t.locator('#controls button').nth(i).press('Enter')
+              assert t.locator('#ficha article').nth(i).is_visible()
+              assert t.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+             if w in [390,1366]:
+              t.add_script_tag(path=os.environ['RUNNER_TEMP']+'/node_modules/axe-core/axe.min.js')
+              for m in ['light','dark']:
+               t.wait_for_timeout(400)
+               print('AXE',w,m,t.evaluate("""async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(x=>[x.id,x.nodes.map(n=>n.target)])"""))
+               t.locator('.theme').press('Enter')
+             t.click('#back')
+             t.wait_for_url('**/index.html#obra8')
+             t.get_by_role('button',name='Índice',exact=True).click()
+             t.click('#obra8 .study')
+             t.wait_for_url('**/humanidades.html?via=indice')
+             t.click('#back')
+             t.wait_for_url('**/index.html?modo=indice#obra8')
+             go('gravuras.html#remissivo')
+             snap('album')
+             assert t.locator('.print').count()==16
+             t.click('#remissivo .button')
+             t.wait_for_url('**/humanidades.html#ficha')
+             go('atelie.html?via=indice')
+             t.click('#next')
+             t.wait_for_url('**/humanidades.html?via=indice')
+             t.click('#next')
+             t.wait_for_url('**/gabi.html?via=indice')
+             print('ok',w)
+            except Exception as e:traceback.print_exc();errors.append(str(e))
+            t.close()
+           t=b.new_page(java_script_enabled=False)
+           go('humanidades.html')
+           assert t.locator('#ficha article:visible').count()==3
+           assert not errors,errors
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hd1
+          path: shots
