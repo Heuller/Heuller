@@ -1,0 +1,126 @@
+name: AL2.2 focal editorial and art review
+on:
+  push:
+    branches: ['preview/atlas-al22']
+    paths: ['.github/workflows/atlas-al22.yml','experiments/atlas-al22/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.66.0
+          python -m playwright install --with-deps chromium
+          python - <<'PY'
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          from subprocess import run
+          from shutil import copyfile
+          from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+          from functools import partial
+          from threading import Thread
+          from playwright.sync_api import sync_playwright,expect
+          import json
+          out=Path.cwd()/'al22-evidence';out.mkdir(exist_ok=True)
+          report={'cases':[],'failures':[]}
+          with TemporaryDirectory() as d:
+              root=Path(d)/'site';run(['python','tools/portable.py',str(root)],check=True)
+              copyfile('experiments/atlas-al12/atlas-f.html',root/'atlas-f.html')
+              copyfile('experiments/atlas-al22/atlas.html',root/'atlas.html')
+              server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=root))
+              Thread(target=server.serve_forever,daemon=True).start()
+              url=f'http://127.0.0.1:{server.server_port}/'
+              with sync_playwright() as p:
+                  browser=p.chromium.launch()
+                  for width in [320,360,390,412,768,1024,1366,1440]:
+                      page=browser.new_page(viewport={'width':width,'height':900},reduced_motion='reduce')
+                      errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+                      try:
+                          page.goto(url+'atlas.html')
+                          page.evaluate('document.fonts.ready')
+                          assert page.evaluate('document.documentElement.scrollWidth<=document.documentElement.clientWidth+1')
+                          expect(page.locator('h1')).to_have_count(1)
+                          expect(page.locator('h1')).to_have_text('Atlas Literário.')
+                          expect(page.locator('.project-hero .hero-details')).to_contain_text('Minha contribuição:')
+                          expect(page.locator('.entity-model > div')).to_have_count(4)
+                          expect(page.locator('.skill-list > div')).to_have_count(4)
+                          assert page.locator('#projeto').bounding_box()['y'] < page.locator('#antologia').bounding_box()['y'] < page.locator('#metodo').bounding_box()['y'] < page.locator('#autoria').bounding_box()['y']
+                          assert page.locator('.indexline').evaluate('(el)=>parseFloat(getComputedStyle(el).paddingTop)')>=16
+                          expect(page.locator('meta[name=robots]')).to_have_attribute('content','noindex,nofollow')
+                          for i,title in enumerate(['A casa dos espíritos','Torto arado','O tenebroso brilho do sol','Incidente em Antares']):
+                              page.locator(f'[data-story="{i}"]').click()
+                              expect(page.locator('#title')).to_have_text(title)
+                              expect(page.locator('#film')).to_have_attribute('data-scene',str(i))
+                              expect(page.locator(f'.land{i}')).to_have_css('opacity','1')
+                              expect(page.locator('[aria-pressed=true]')).to_have_count(1)
+                              assert page.locator('#author').inner_text().strip()
+                              assert page.locator('#source').get_attribute('href').startswith('https://')
+                              expect(page.locator('#scene-index')).to_contain_text(f'0{i+1} / 04')
+                              assert page.evaluate('document.documentElement.scrollWidth<=document.documentElement.clientWidth+1')
+                              if width in [390,1366]:page.locator('.film').screenshot(path=str(out/f'AL22-{width}-scene{i}.png'))
+                          page.locator('[data-story="2"]').focus()
+                          page.keyboard.press('Home')
+                          expect(page.locator('#lens')).to_have_text('A casa como arquivo da memória.')
+                          page.keyboard.press('ArrowRight')
+                          expect(page.locator('#title')).to_have_text('Torto arado')
+                          page.keyboard.press('ArrowLeft')
+                          expect(page.locator('#title')).to_have_text('A casa dos espíritos')
+                          page.keyboard.press('ArrowLeft')
+                          expect(page.locator('#title')).to_have_text('Incidente em Antares')
+                          page.keyboard.press('Home')
+                          if width in [390,1366]:
+                              page.screenshot(path=str(out/f'AL22-{width}-full.png'),full_page=True)
+                              page.locator('#projeto').screenshot(path=str(out/f'AL22-{width}-project.png'))
+                              page.locator('#metodo').screenshot(path=str(out/f'AL22-{width}-method.png'))
+                              page.locator('#autoria').screenshot(path=str(out/f'AL22-{width}-authorship.png'))
+
+                          assert not errors,errors
+                          report['cases'].append(f'{width}-reflow-and-choices')
+                      except Exception as e:report['failures'].append({'case':str(width),'error':str(e)})
+                      finally:page.close()
+                  for width in [390,1366]:
+                      page=browser.new_page(viewport={'width':width,'height':900},reduced_motion='no-preference')
+                      try:
+                          page.goto(url+'atlas.html')
+                          page.locator('[data-story="1"]').click()
+                          page.wait_for_function("()=>document.querySelector('.film').getAnimations({subtree:true}).some(a=>a.playState==='running')")
+                          page.locator('[data-story="2"]').click()
+                          expect(page.locator('#title')).to_contain_text('tenebroso')
+                          page.emulate_media(reduced_motion='reduce')
+                          page.wait_for_function("()=>document.querySelector('.film').getAnimations({subtree:true}).length===0")
+                          expect(page.locator('.land2')).to_have_css('opacity','1')
+                          report['cases'].append(f'{width}-motion')
+                      except Exception as e:report['failures'].append({'case':f'{width}-motion','error':str(e)})
+                      finally:page.close()
+                  page=browser.new_page(viewport={'width':320,'height':844},java_script_enabled=False)
+                  try:
+                      page.goto(url+'atlas.html')
+                      expect(page.locator('#title')).to_have_text('A casa dos espíritos')
+                      expect(page.locator('#chapters')).to_be_hidden()
+                      expect(page.locator('#lens')).to_be_visible()
+                      expect(page.locator('noscript li')).to_have_count(4)
+                      expect(page.locator('#metodo')).to_be_visible()
+                      assert page.evaluate('document.documentElement.scrollWidth<=document.documentElement.clientWidth+1')
+                      report['cases'].append('no-js')
+                  except Exception as e:report['failures'].append({'case':'no-js','error':str(e)})
+                  finally:page.close()
+                  browser.close()
+              server.shutdown()
+          (out/'report.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          assert not report['failures']
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: al22-evidence
+          path: al22-evidence/
