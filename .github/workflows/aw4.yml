@@ -44,6 +44,13 @@ jobs:
              t.click('#obra7 .study')
              t.wait_for_url('**/atelie.html')
              snap('entry')
+             for i in [0,1,2,3]:
+              button=t.locator('.switch button').nth(i)
+              button.click()
+              assert button.get_attribute('aria-pressed')=='true'
+              assert t.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+             t.wait_for_timeout(600)
+             t.screenshot(path=f'shots/{w}-page.jpg',full_page=True)
              t.click('#back')
              t.wait_for_url('**/index.html#obra7')
              t.get_by_role('button',name='Índice',exact=True).click()
