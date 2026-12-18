@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**AL2.1 · Atlas — quatro obras reais (17/12/2026)** — A Casa dos Espíritos, Torto Arado, O tenebroso brilho do sol e Incidente em Antares. Prévia isolada pronta; arte inspecionada, QA focal remoto em execução e aceite pendente; AL3 não iniciada. Produção intacta. Ver AL21-ATLAS.md.
+**AL2.1 · Atlas — quatro obras reais (17/12/2026)** — A Casa dos Espíritos, Torto Arado, O tenebroso brilho do sol e Incidente em Antares. Prévia isolada pronta; arte inspecionada, QA focal remoto concluído (9/9 casos) e aceite pendente; AL3 não iniciada. Produção intacta. Ver AL21-ATLAS.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -828,3 +828,7 @@ Próximo: aceite AL2, AL3 integração home/álbum/registro, AL4 homologação; 
 - Branch preview/atlas-al21, produto f1e6f2b7dc9515535ab9c3d781db6a037e54f474, experiments/atlas-al21/atlas.html. Preview protegida https://heuller-37xphmvmh-heullers-projects.vercel.app/atlas.html dpl_5hFLmzcCnfmkUEkFjaUiNn6mmzad READY, target null, aliases vazios, HTTP autenticado 200, noindex; 68 arquivos, apenas atlas.html diverge da AL2, nenhum removido. Produção dpl_2ooR1An5iYf5LQY1VAbzNwDwSsA2 intacta. AL2 anterior preservada; primeira prévia intermediária AL2.1 não é candidata.
 - Arte local exportada com Inkscape e quatro gravuras finais inspecionadas. Browser local não iniciou (binário Chromium ausente); QA remoto focal 50211007909, job 154855244243, workflow na revisão 35ed32d95a3cb1cc7f44c903d8cc91fef431fca1. Não confundir render isolado da arte com screenshot browser ou declarar aceite antes de confirmação.
 - Gate: validar a AL2.1, obter aceite de conteúdo e arte (inclusive a escolha de quatro versus três); depois AL3 integração home e álbum, AL4 QA. Preservar produção e proteção; release separado.
+
+
+### Evidência focal concluída — AL2.1
+QA focal concluído: run 50211007909, job 154855244243 completed/success, artefato 17189130513, SHA-256 8a8043f0286b2d752118e5da07b111e50cf12ca67220d145fe26aac3564ed5ca verificado. 9 casos pass: seis larguras 320/390/768/1024/1366/1440 (4 capítulos, teclado, índice, fontes e links), 390/1366 movimento e troca rápida, fallback sem JS. 10 capturas: quatro cenas em 390 e 1366 e páginas completas nesses viewports; inspecionadas as duas folhas de comparação e páginas completas, títulos legíveis e arte principal preservada; recortes laterais intencionais no mobile. Não é auditoria integral WCAG, WebKit, dispositivo real ou desempenho. Aceite artístico e escolha da antologia pendentes; não iniciar AL3 sem retorno.
