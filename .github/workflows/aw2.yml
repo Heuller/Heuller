@@ -1,0 +1,42 @@
+name: AW2
+on:
+  push:
+    branches: [qa/atelie-aw2]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 16f0d94f297c7faaf51b6ef29e332888fd7cb772
+          path: first
+          persist-credentials: false
+      - run: |
+          pip install playwright
+          mkdir shots
+          python -m http.server 8123 >/dev/null 2>&1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import os
+          with sync_playwright() as p:
+           b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
+           t=b.new_page(viewport={'width':412,'height':880},device_scale_factor=2,reduced_motion='reduce')
+           for i,path in enumerate(['first/site','site']):
+            t.goto('http://localhost:8123/'+path+'/atlas.html')
+            t.evaluate('document.fonts.ready')
+            t.locator('[data-story="1"]').click()
+            t.locator('#chapters').screenshot(path='shots/'+str(i)+'.png')
+           if os.path.exists('site/aw2.html'):
+            exec(open('review.py').read())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aw2
+          path: shots
