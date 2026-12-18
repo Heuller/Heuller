@@ -1,5 +1,7 @@
 # CONTEXT — heuller. / memória operacional viva
 
+AL5.3 · 18/12/2026 · Direção de arte e refinamento editorial em prévia. Aguardar avaliação visual. Produção suspensa.
+
 AL5.2 · 18/12/2026 · Continuidade visual implementada em prévia. Aguardar avaliação de Heuller. Produção suspensa.
 
 AL5.1 · 18/12/2026 · Cabeçalho integrado em prévia. Produção suspensa. Aguardar avaliação visual antes da AL5.2.
@@ -907,3 +909,7 @@ Vercel READY, HTTP 200 autenticado. GitHub Actions 50282305066 passou 10 testes 
 
 ## AL5.2 · 18/12/2026
 Heuller aprovou avançar da AL5.1 e pediu continuidade cromática ao longo da página. https://heuller-kvix0td9u-heullers-projects.vercel.app/atlas.html · preview/atlas-al52 · 334eed1770748f0b61eddcb718685249b238f659. Somente site/atlas.html no produto. Fundo do portfólio na abertura, passagem gradual entre jade, papel e azul, título DM + Instrument, livro orbital e vinheta antes do método. Quatro cenas preservadas. Vercel READY sem alias, HTTP autenticado 200. Actions 50283288246 passou 10 casos Chromium incluindo 320/390/768/1366 claro e escuro, sem JS e movimento. Revisão visual por capturas. Sem aparelho físico, WebKit ou auditoria integral. Sem publicação.
+
+
+## AL5.3 · 18/12/2026
+Heuller autorizou seguir da AL5.2. https://heuller-6wdwnwap3-heullers-projects.vercel.app/atlas.html · preview/atlas-al53 · 82ad0aedaf1d224e942d413178b1bfdc99435752. Apenas site/atlas.html no produto. Livro e constelação, paisagem, diagrama de entidades, percurso antes/durante/depois, quatro símbolos das competências, vinheta final. Texto do método em primeira pessoa. Preservadas as quatro cenas. Vercel READY sem alias, HTTP autenticado 200. Actions 50284032649 passou 10 casos Chromium (320/390/768/1366 claro e escuro, sem JS e movimento). Conferência visual por capturas. Não verificado em aparelho físico ou WebKit nem avaliado o ritmo de cada animação em tempo real. Próxima proposta AL5.4. Sem publicação.
