@@ -1,0 +1,170 @@
+name: AL5.3 portfolio integration
+on:
+  push:
+    branches: ['preview/atlas-al53']
+    paths: ['.github/workflows/atlas-al53.yml','site/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.66.0
+          python -m playwright install --with-deps chromium
+          python - <<'PY'
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          from subprocess import run
+          from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+          from functools import partial
+          from threading import Thread
+          from playwright.sync_api import sync_playwright,expect
+          from urllib.parse import urlparse,parse_qs
+          import json,hashlib,re,sys
+          out=Path.cwd()/'al3-evidence';out.mkdir(exist_ok=True)
+          report={'cases':[],'failures':[]}
+          def check(p):
+              assert p.evaluate('document.documentElement.scrollWidth<=document.documentElement.clientWidth+1'),p.url
+          def urls(p,path,fragment=None,query=None):
+              u=urlparse(p.url);assert u.path.endswith('/'+path),(path,u)
+              if fragment is not None:assert u.fragment==fragment,(fragment,u)
+              if query is not None:assert parse_qs(u.query)==query,(query,u)
+          def load(p,path):
+              res=p.goto(base+path);assert res.status==200,(path,res.status)
+              p.evaluate('document.fonts.ready');check(p)
+              expect(p.locator('meta[name=robots]')).to_have_attribute('content','noindex,nofollow')
+          def verify_page(p):
+              expect(p.locator('h1')).to_have_text('Atlas Literário.')
+              for i in range(4):
+                  p.locator(f'[data-story="{i}"]').click()
+                  expect(p.locator('#film')).to_have_attribute('data-scene',str(i))
+                  expect(p.locator(f'.land{i}')).to_have_css('opacity','1')
+                  check(p)
+          def capture(p,name):
+              p.screenshot(path=str(out/(name+'.png')))
+          with TemporaryDirectory() as d:
+              root=Path(d)/'site';run(['python','tools/portable.py',str(root)],check=True)
+              sys.path.insert(0,str(Path.cwd()/'tools'));from project_registry import projects
+              pr=projects(Path.cwd()/'site')
+              assert len(pr)==7 and pr[-1]['route']=='atlas.html' and pr[-1]['cover']=='atlas.svg',pr
+              original=Path('experiments/atlas-al22/atlas.html').read_text();updated=(root/'atlas.html').read_text()
+              for i in range(4):
+                  pat=rf'<svg class="landscape land{i}"[\s\S]*?</svg>'
+                  assert re.search(pat,original).group()==re.search(pat,updated).group()
+              assert 'data-publishable="false"' in updated
+              assert not (root/'atlas-f.html').exists()
+              report['manifest']={str(f.relative_to(root)):hashlib.sha256(f.read_bytes()).hexdigest() for f in root.rglob('*') if f.is_file()}
+              server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=root))
+              Thread(target=server.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{server.server_port}/'
+              with sync_playwright() as pw:
+                  for engine,widths in [('chromium',[320,390,768,1366])]:
+                      browser=getattr(pw,engine).launch()
+                      for width in widths:
+                          for theme in ['light','dark']:
+                              case=f'{engine}-{width}-{theme}';p=browser.new_page(viewport={'width':width,'height':900},reduced_motion='reduce')
+                              errs=[];p.on('pageerror',lambda e:errs.append(str(e)))
+                              broken=[];p.on('response',lambda r:broken.append(r.url) if r.url.startswith(base) and r.status>=400 else None)
+                              try:
+                                  load(p,'index.html#projetos');p.evaluate('(t)=>localStorage.setItem("theme",t)',theme);p.reload();p.evaluate('document.fonts.ready')
+                                  expect(p.locator('article.project')).to_have_count(7)
+                                  expect(p.locator('#obra6 h3')).to_have_text('Atlas Literário')
+                                  expect(p.locator('#obra6 .cover img')).to_have_attribute('src','atlas.svg')
+                                  p.locator('#obra6').scroll_into_view_if_needed()
+                                  p.locator('#obra6 .cover img').evaluate('(el)=>el.decode()')
+                                  if width in [390,1366] and engine=='chromium':capture(p,case+'-exposicao')
+                                  check(p);p.locator('#obra6 .study').click();urls(p,'atlas.html',query={})
+                                  expect(p.locator('.theme')).to_have_attribute('aria-pressed',str(theme=='dark').lower())
+                                  expect(p.locator('.wordmark')).to_have_attribute('href','index.html#topo')
+                                  p.screenshot(path=str(out/(case+'-header.png')))
+                                  if width<=390:
+                                      p.locator('.toggle').click()
+                                      expect(p.locator('#menu')).to_be_visible()
+                                      p.keyboard.press('Escape')
+                                      expect(p.locator('.toggle')).to_be_focused()
+                                  p.locator('.theme').click()
+                                  p.reload()
+                                  expect(p.locator('.theme')).to_have_attribute('aria-pressed',str(theme!='dark').lower())
+                                  p.locator('.theme').click()
+                                  for target in ['metodo','autoria','antologia']:
+                                      p.locator('.atlas-index a[href="#'+target+'"]').click()
+                                      urls(p,'atlas.html',target)
+                                  verify_page(p)
+                                  p.screenshot(path=str(out/(case+'-full.png')),full_page=True)
+                                  p.locator('#portfolio-return').click();urls(p,'index.html','obra6')
+                                  p.locator('.modes button').nth(1).click()
+                                  p.locator('#obra6').scroll_into_view_if_needed()
+                                  expect(p.locator('#obra6 .study')).to_have_attribute('href','atlas.html?via=indice')
+                                  if width in [390,1366] and engine=='chromium':capture(p,case+'-indice')
+                                  p.locator('#obra6 .study').click();urls(p,'atlas.html',query={'via':['indice']})
+                                  assert p.locator('#portfolio-return').evaluate('(a)=>a.href')==base+'index.html?modo=indice#obra6'
+                                  p.locator('#portfolio-return').click();urls(p,'index.html','obra6',{'modo':['indice']})
+                                  expect(p.locator('.modes button').nth(1)).to_have_attribute('aria-pressed','true')
+                                  load(p,'gravuras.html#heranca');expect(p.locator('.print')).to_have_count(14)
+                                  expect(p.locator('.proofs a')).to_have_count(14);expect(p.locator('#heranca')).to_be_visible()
+                                  expect(p.locator('.proofs [aria-current=true]')).to_have_attribute('href','#heranca')
+                                  p.locator('#heranca img').evaluate('(el)=>el.decode()')
+                                  if width in [390,1366] and engine=='chromium':capture(p,case+'-album')
+                                  p.get_by_role('button',name='Lupa',exact=True).click();expect(p.locator('.lens')).to_be_visible()
+                                  p.keyboard.press('ArrowRight');p.keyboard.press('Escape');expect(p.locator('.lens')).to_have_count(0)
+                                  p.get_by_role('button',name='Próxima gravura').click();urls(p,'gravuras.html','floracao')
+                                  p.get_by_role('button',name='Gravura anterior').click();urls(p,'gravuras.html','heranca')
+                                  p.get_by_role('button',name='Gravura anterior').click();urls(p,'gravuras.html','mesa-investigacao')
+                                  p.get_by_role('button',name='Próxima gravura').click()
+                                  p.locator('#heranca .button').click();urls(p,'atlas.html','antologia')
+                                  p.locator('a[href="gravuras.html#heranca"]').click();urls(p,'gravuras.html','heranca')
+                                  for fragment,target in [('arquitetura','metodo'),('ia','autoria')]:
+                                      load(p,'servicos.html#'+fragment);expect(p.locator('#'+fragment)).to_have_attribute('open','')
+                                      p.locator(f'#{fragment} a[href="atlas.html#{target}"]').click();urls(p,'atlas.html',target);check(p)
+                                  load(p,'sobre.html');p.locator('a.qual-link[href="atlas.html#autoria"]').click();urls(p,'atlas.html','autoria');check(p)
+                                  assert not errs,errs
+                                  assert not broken,broken
+                                  report['cases'].append(case)
+                              except Exception as e:
+                                  report['failures'].append({'case':case,'error':str(e)});capture(p,case+'-failure')
+                              finally:p.close()
+                      p=browser.new_page(viewport={'width':390,'height':844},java_script_enabled=False)
+                      try:
+                          load(p,'index.html#obra6');expect(p.locator('article.project')).to_have_count(7)
+                          p.locator('#obra6 .study').click();verify= p.locator('h1');expect(verify).to_have_text('Atlas Literário.')
+                          expect(p.locator('#chapters')).to_be_hidden();expect(p.locator('noscript li')).to_have_count(4)
+                          p.locator('a[href="gravuras.html#heranca"]').click();expect(p.locator('#heranca')).to_be_visible()
+                          check(p);report['cases'].append(engine+'-no-js')
+                      except Exception as e:report['failures'].append({'case':engine+'-no-js','error':str(e)})
+                      finally:p.close()
+                      browser.close()
+                  browser=pw.chromium.launch();p=browser.new_page(viewport={'width':1366,'height':900},reduced_motion='no-preference')
+                  try:
+                      load(p,'index.html#obra6')
+                      expect(p.locator('.projects')).to_have_class(re.compile('stacked'))
+                      p.locator('#obra6 .study').focus();p.locator('#obra6').scroll_into_view_if_needed()
+                      p.wait_for_function("()=>document.querySelector('.stack .cover[data-transition=atlas]').classList.contains('current')")
+                      p.wait_for_function("()=>document.querySelector('.atlas-sun')?.getAnimations().length>0")
+                      p.wait_for_timeout(2900)
+                      capture(p,'chromium-1366-stack-atlas')
+                      p.locator('#obra6 .study').click();urls(p,'atlas.html');expect(p.locator('h1')).to_have_text('Atlas Literário.')
+                      p.wait_for_function("()=>document.querySelector('.atlas-art .leaf').getAnimations().length>0")
+                      p.locator('[data-story="3"]').click();expect(p.locator('#film')).to_have_attribute('data-scene','3')
+                      p.emulate_media(reduced_motion='reduce');p.wait_for_function("()=>document.querySelector('.film').getAnimations({subtree:true}).length===0")
+                      report['cases'].append('chromium-stack-and-motion')
+                  except Exception as e:report['failures'].append({'case':'chromium-stack-and-motion','error':str(e)});capture(p,'stack-failure')
+                  finally:p.close();browser.close()
+              server.shutdown()
+          (out/'report.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps({k:v for k,v in report.items() if k!='manifest'},indent=2))
+          assert not report['failures']
+          
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: al3-evidence
+          path: al3-evidence/
