@@ -1,5 +1,7 @@
 # CONTEXT — heuller. / memória operacional viva
 
+AL5.2 · 18/12/2026 · Continuidade visual implementada em prévia. Aguardar avaliação de Heuller. Produção suspensa.
+
 AL5.1 · 18/12/2026 · Cabeçalho integrado em prévia. Produção suspensa. Aguardar avaliação visual antes da AL5.2.
 
 AL5.0 · 18/12/2026 · Publicação suspensa. Auditoria comparativa solicitada após dois prints mobile. Próxima proposta AL5.1 aguarda decisão.
@@ -901,3 +903,7 @@ Reutilizar cabeçalho e comportamento de uma página interna. Isolar CSS local d
 ## AL5.1 · 18/12/2026
 Prévia https://heuller-httqjlrbv-heullers-projects.vercel.app/atlas.html em preview/atlas-al51, produto 795ee462407e977ae5353fafaa3e9d66ce8b7cda. Somente site/atlas.html. Cabeçalho, menu, tema persistente e margens do portfólio. Antologia, Método e Autoria junto da apresentação. Rodapé com retorno, álbum e próximo projeto. Mantidos o verde e as quatro cenas.
 Vercel READY, HTTP 200 autenticado. GitHub Actions 50282305066 passou 10 testes incluindo Chromium 320/390/768/1366 claro e escuro, menu móvel, tema, navegação, cenas, movimento e modo sem JS. Sem validação em aparelho físico, WebKit ou auditoria integral de acessibilidade e desempenho. Capturas mostram transição marcada entre cabeçalho claro e abertura verde. Estudar continuidade cromática na AL5.2 após retorno visual. Sem publicação.
+
+
+## AL5.2 · 18/12/2026
+Heuller aprovou avançar da AL5.1 e pediu continuidade cromática ao longo da página. https://heuller-kvix0td9u-heullers-projects.vercel.app/atlas.html · preview/atlas-al52 · 334eed1770748f0b61eddcb718685249b238f659. Somente site/atlas.html no produto. Fundo do portfólio na abertura, passagem gradual entre jade, papel e azul, título DM + Instrument, livro orbital e vinheta antes do método. Quatro cenas preservadas. Vercel READY sem alias, HTTP autenticado 200. Actions 50283288246 passou 10 casos Chromium incluindo 320/390/768/1366 claro e escuro, sem JS e movimento. Revisão visual por capturas. Sem aparelho físico, WebKit ou auditoria integral. Sem publicação.
