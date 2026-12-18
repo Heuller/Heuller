@@ -1,5 +1,7 @@
 # CONTEXT — heuller. / memória operacional viva
 
+AL5.0 · 18/12/2026 · Publicação suspensa. Auditoria comparativa solicitada após dois prints mobile. Próxima proposta AL5.1 aguarda decisão.
+
 AL4 · 18/12/2026 · Heuller aprovou AL3.1. Homologação técnica concluída com ressalvas. Prévia https://heuller-isdq0bdls-heullers-projects.vercel.app/atlas.html. Sem alterações de produto desde 550d3493166e794c00461a211551bc6101568ec7. Aguarda autorização de publicação. Preservar noindex.
 
 AL3.1 · 18/12/2026 · Heuller pediu movimento na capa e acabamento interno. preview/atlas-al31 produto 550d3493166e794c00461a211551bc6101568ec7. Home, atlas.svg, exposicao.js e atlas.html. Sol, névoa, luz e presença, livro animado, quatro símbolos, verde petróleo e papel, tipografia. Quatro cenas preservadas. https://heuller-isdq0bdls-heullers-projects.vercel.app/#obra6 dpl_DQJ9NCRabGyNmyzdtoLnUnvC4isS READY, 4 alterações em 69, HTTP 200. Chromium 50214384086 sucesso 6 casos, inspeção 390/1366. Sem WebKit novo ou aparelho físico. Aceite visual pendente antes de AL4. Produção intacta.
@@ -875,3 +877,20 @@ Reteste AL3 concluído completed/success, 15/15 casos: 12 jornadas em temas clar
 
 ## AL4 · 18/12/2026 · Heuller aprovou AL3.1. Homologação técnica concluída com ressalvas. Prévia https://heuller-isdq0bdls-heullers-projects.vercel.app/atlas.html. Sem alterações de produto desde 550d3493166e794c00461a211551bc6101568ec7. Aguarda autorização de publicação. Preservar noindex.
 Branch preview/atlas-al4, tools/al4.py e .github/workflows/al4.yml. Execução integral 50214903745, artefato 17190753688 conferido. 196 cenários em Chromium e WebKit, 34 jornadas, zero violações axe, 54 registros inconclusivos de contraste. Conferência visual parcial da antologia móvel, sem certificação WCAG. Duas falhas sem JS por seletor #menu inexistente no Atlas. Reteste focal 50215647024 ff93ce3e5bcbd9919228b466c3458571acd0dfdc passou com verificação dos quatro links e referências sem JS nas jornadas aplicáveis. Matriz e Lighthouse preservados da integral. Atlas 99/100 LCP 1653/402 ms, home 91/100 LCP 3302/723 ms. Laboratório portátil, sem mídia privada ou envio. HTTP autenticado 200 e noindex nas 14 rotas. Produção inalterada. Remover data-publishable=false do Atlas somente ao preparar release autorizado.
+
+
+## AL5.0 · 18/12/2026 · Publicação suspensa. Auditoria comparativa solicitada após dois prints mobile. Próxima proposta AL5.1 aguarda decisão.
+
+Base AL3.1 550d3493166e794c00461a211551bc6101568ec7, homologada tecnicamente em AL4. O aceite artístico anterior permanece para as gravuras. A continuidade visual foi questionada. Sem edição de site ou implantação.
+
+### Comparação
+Leitura de site/index.html e dos sete estudos, style.css, ui.js e DESIGN.md. Capturas AL4 Chromium 390 claro/escuro de início, Prisma, FPB, Oficina e Atlas, além dos prints do responsável. Gabi, Braghin e Jackeline comparados pelo código, sem nova captura. Não foram medidos estilos computados nesta rodada.
+
+- Gabi, Braghin e Jackeline usam header.wrap#topo, navegação global, alternância de tema e rodapé com retorno, álbum e próximo estudo. Prisma preserva essa estrutura com uma superfície verde própria.
+- FPB combina o cabeçalho compartilhado com tipografia serifada, itálico e vinho. Oficina combina o mesmo cabeçalho com fundo ocre e índice local dentro do conteúdo. Os rodapés variam. Não há motivo para padronizar toda a arte.
+- P1 Atlas substitui o menu global por quatro links locais/de retorno. Marca leva a Projetos e não ao topo. Não carrega ui.js nem style.css. Não há controle de tema. Os dois estados da primeira dobra se mantêm iguais. O teste AL4 de navegação local não avalia essa paridade.
+- P2 Marca .brand 1.5rem contra .wordmark clamp(34px,3.15vw,54px). .wrap local a 91% contra margem global variável. Links pequenos sublinhados disputam espaço. Preservar índice local após identificação do estudo e separar ações globais e locais.
+- P3 Manter verde, cobre, Instrument Serif, livro, quatro cenas, símbolos e movimento. Usar FPB como referência de transição e Oficina para navegação local.
+
+### Aceite proposto para AL5.1
+Reutilizar cabeçalho e comportamento de uma página interna. Isolar CSS local do Atlas antes de incluir estilos comuns, especialmente body, .wrap, .nav e variáveis de cor. Conferir 320/390/768/1366, dois temas, abertura/fechamento e foco do menu, Escape, persistência, marca para início, retorno ao índice e à exposição, links internos, sem JS e movimento reduzido. Comparar capturas lado a lado e garantir que as cenas não mudaram. Não publicar.
