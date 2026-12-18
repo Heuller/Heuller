@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-**AL2 · Atlas — F refinada e testada (17/12/2026)** — Acabamento cinematográfico, 8 verificações focais sem falhas, aceite pendente; AL3 integração ainda não iniciada. Produção 1.1 intacta. Ver AL2-ATLAS.md.
+**AL2.1 · Atlas — quatro obras reais (17/12/2026)** — A Casa dos Espíritos, Torto Arado, O tenebroso brilho do sol e Incidente em Antares. Prévia isolada pronta; arte inspecionada, QA focal remoto em execução e aceite pendente; AL3 não iniciada. Produção intacta. Ver AL21-ATLAS.md.
 
 ## 1. Como retomar e manter esta memória
 
@@ -819,3 +819,12 @@ Heuller autorizou próximo passo. Branch preview/atlas-al2, produto 62aa7f3ef009
 Run 50157417039 completed/success, job 154670921941, artifact 17164261896, SHA-256 5dcc31a2eaa1abe5f7dfcdf4ca16522b623db9cbba89bd86e6614eb84f915baf conferido. 8 casos sem falha: 5 larguras com as três cenas e teclado, 2 movimento e troca rápida/redução, 1 sem JS. 14 capturas: F/AL2 três cenas em desktop 1366 e mobile 390, mais páginas completas AL2. Inspecionadas 12 capturas das cenas lado a lado: refinamento preserva silhuetas e composição, traz iluminação e detalhes; contraste de sobreposição visualmente mais estável, não medição WCAG. Recorte vertical mobile continua intencional e pode ocultar elementos periféricos; não houve clipping textual evidente nas capturas. Não é auditoria completa, WebKit, aparelho físico nem validação de desempenho. Aceite estético AL2 pendente. Produção e F original intactas.
 
 Próximo: aceite AL2, AL3 integração home/álbum/registro, AL4 homologação; release e indexação separados.
+
+
+## 2026-12-17 · AL2.1 — quatro mundos literários reais
+- Gravuras vetoriais originais da direção F/AL2: casa ampliada e presença discreta na janela; estação substituída por lavoura com sulcos e duas mulheres; povoado submerso reinterpretado como lama, ruínas, vigia e orbe; Antares novo coreto de praça com sete silhuetas em paleta envelhecida. Interpretações atmosféricas, não ilustrações oficiais nem reprodução literal de cenas/edições. Sem novas imagens externas.
+- Conteúdo factual em paráfrases das sinopses editoriais; autor, chave de leitura, relação curatorial, sugestão de leitura e link da editora a cada capítulo. Interpretações não atribuídas ao leitor como depoimento, não atribuir a uma execução real do plugin. Quatro seletores, índice 01–04 e teclado cíclico/Home/End, fallback sem JS com quatro referências. Mobile: 2×2 capítulos, área pictórica superior e gradiente para texto sem ocultar protagonistas pelos títulos. Transições finitas anteriores mantidas, sem autoplay.
+- Fontes factuais: https://www.record.com.br/products/a-casa-dos-espiritos ; https://todavialivros.com.br/livros/torto-arado ; https://www.companhiadasletras.com.br/9788535946741-o-tenebroso-brilho-do-sol/p ; https://www.companhiadasletras.com.br/9788535905960-incidente-em-antares-4426/p ; coreto corroborado por https://bds.unb.br/handle/123456789/459 .
+- Branch preview/atlas-al21, produto f1e6f2b7dc9515535ab9c3d781db6a037e54f474, experiments/atlas-al21/atlas.html. Preview protegida https://heuller-37xphmvmh-heullers-projects.vercel.app/atlas.html dpl_5hFLmzcCnfmkUEkFjaUiNn6mmzad READY, target null, aliases vazios, HTTP autenticado 200, noindex; 68 arquivos, apenas atlas.html diverge da AL2, nenhum removido. Produção dpl_2ooR1An5iYf5LQY1VAbzNwDwSsA2 intacta. AL2 anterior preservada; primeira prévia intermediária AL2.1 não é candidata.
+- Arte local exportada com Inkscape e quatro gravuras finais inspecionadas. Browser local não iniciou (binário Chromium ausente); QA remoto focal 50211007909, job 154855244243, workflow na revisão 35ed32d95a3cb1cc7f44c903d8cc91fef431fca1. Não confundir render isolado da arte com screenshot browser ou declarar aceite antes de confirmação.
+- Gate: validar a AL2.1, obter aceite de conteúdo e arte (inclusive a escolha de quatro versus três); depois AL3 integração home e álbum, AL4 QA. Preservar produção e proteção; release separado.
