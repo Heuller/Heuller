@@ -1,5 +1,7 @@
 # CONTEXT — heuller. / memória operacional viva
 
+AL4 · 18/12/2026 · Heuller aprovou AL3.1. Homologação técnica concluída com ressalvas. Prévia https://heuller-isdq0bdls-heullers-projects.vercel.app/atlas.html. Sem alterações de produto desde 550d3493166e794c00461a211551bc6101568ec7. Aguarda autorização de publicação. Preservar noindex.
+
 AL3.1 · 18/12/2026 · Heuller pediu movimento na capa e acabamento interno. preview/atlas-al31 produto 550d3493166e794c00461a211551bc6101568ec7. Home, atlas.svg, exposicao.js e atlas.html. Sol, névoa, luz e presença, livro animado, quatro símbolos, verde petróleo e papel, tipografia. Quatro cenas preservadas. https://heuller-isdq0bdls-heullers-projects.vercel.app/#obra6 dpl_DQJ9NCRabGyNmyzdtoLnUnvC4isS READY, 4 alterações em 69, HTTP 200. Chromium 50214384086 sucesso 6 casos, inspeção 390/1366. Sem WebKit novo ou aparelho físico. Aceite visual pendente antes de AL4. Produção intacta.
 
 **AL3 · Atlas — integração ao portfólio (17/12/2026)** — AL2.2 expressamente aprovada; sétimo projeto na Exposição/Índice, 14ª prancha Herança e vínculos em Serviços/Sobre. Prévia protegida pronta e HTTP validado; QA focal Chromium/WebKit 15/15 concluído, inspeção visual desktop/mobile feita. AL4 homologação e release separados. Produção intacta. Ver AL3-ATLAS.md.
@@ -869,3 +871,7 @@ Reteste AL3 concluído completed/success, 15/15 casos: 12 jornadas em temas clar
 
 
 ## AL3.1 · 18/12/2026 · Heuller pediu movimento na capa e acabamento interno. preview/atlas-al31 produto 550d3493166e794c00461a211551bc6101568ec7. Home, atlas.svg, exposicao.js e atlas.html. Sol, névoa, luz e presença, livro animado, quatro símbolos, verde petróleo e papel, tipografia. Quatro cenas preservadas. https://heuller-isdq0bdls-heullers-projects.vercel.app/#obra6 dpl_DQJ9NCRabGyNmyzdtoLnUnvC4isS READY, 4 alterações em 69, HTTP 200. Chromium 50214384086 sucesso 6 casos, inspeção 390/1366. Sem WebKit novo ou aparelho físico. Aceite visual pendente antes de AL4. Produção intacta.
+
+
+## AL4 · 18/12/2026 · Heuller aprovou AL3.1. Homologação técnica concluída com ressalvas. Prévia https://heuller-isdq0bdls-heullers-projects.vercel.app/atlas.html. Sem alterações de produto desde 550d3493166e794c00461a211551bc6101568ec7. Aguarda autorização de publicação. Preservar noindex.
+Branch preview/atlas-al4, tools/al4.py e .github/workflows/al4.yml. Execução integral 50214903745, artefato 17190753688 conferido. 196 cenários em Chromium e WebKit, 34 jornadas, zero violações axe, 54 registros inconclusivos de contraste. Conferência visual parcial da antologia móvel, sem certificação WCAG. Duas falhas sem JS por seletor #menu inexistente no Atlas. Reteste focal 50215647024 ff93ce3e5bcbd9919228b466c3458571acd0dfdc passou com verificação dos quatro links e referências sem JS nas jornadas aplicáveis. Matriz e Lighthouse preservados da integral. Atlas 99/100 LCP 1653/402 ms, home 91/100 LCP 3302/723 ms. Laboratório portátil, sem mídia privada ou envio. HTTP autenticado 200 e noindex nas 14 rotas. Produção inalterada. Remover data-publishable=false do Atlas somente ao preparar release autorizado.
