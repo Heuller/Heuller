@@ -1,5 +1,7 @@
 # CONTEXT — heuller. / memória operacional viva
 
+AW5.1 · 18/12/2026 · Prévia https://heuller-2rr2lgt6s-heullers-projects.vercel.app/atelie.html em avaliação. Abertura e demonstrações preservadas. Heuller quer sua formação de bibliotecário ligada à experiência do usuário, composição frase a frase, escuta e personalidade de cada cliente. IA escreve código sob direção humana. Exemplos de Gabi, Carlos e Jackeline. Rodapé com gravura, margens corrigidas e retorno. preview/atelie-aw4 19bd618e6b05ffdb3854870777c5fa658960f703 · CI 50358557059 aprovado. Produção permanece AL6.
+
 AW5 · 18/12/2026 · Abertura AW4 aprovada e preservada. Página interna em avaliação https://heuller-43sk8mz11-heullers-projects.vercel.app/atelie.html · Produção permanece AL6.
 
 AW4 · 18/12/2026 · Prévia em avaliação. https://heuller-60o35liuc-heullers-projects.vercel.app/index.html#obra7 · Produção permanece AL6.
