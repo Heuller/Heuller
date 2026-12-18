@@ -1,4 +1,4 @@
-name: AW4
+name: AW6
 on:
   push:
     branches: [preview/atelie-aw4]
@@ -14,11 +14,12 @@ jobs:
           persist-credentials: false
       - run: |
           pip install playwright
+          npm install --ignore-scripts --no-save --prefix "$RUNNER_TEMP" axe-core@4.10.3
           mkdir shots
           python -m http.server 8123 --directory site >/dev/null 2>&1 &
           python -u - <<'PY'
           from playwright.sync_api import sync_playwright
-          import traceback
+          import traceback,os,json
           with sync_playwright() as p:
            b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
            errors=[]
@@ -36,6 +37,7 @@ jobs:
              t.wait_for_timeout(800)
              snap('home')
              assert t.locator('.project').count()==8
+             if w==320:assert t.locator('#awplay').inner_text()!='Pausar'
              if w==320:t.click('#awplay')
              t.wait_for_selector('[data-sample] svg')
              a=t.locator('[data-sample] svg').inner_html()
@@ -44,6 +46,24 @@ jobs:
              t.click('#obra7 .study')
              t.wait_for_url('**/atelie.html')
              snap('entry')
+             if w in [390,1366,320]:
+              t.add_script_tag(path=os.environ['RUNNER_TEMP']+'/node_modules/axe-core/axe.min.js')
+              for mode in ['light','dark']:
+               t.wait_for_timeout(400)
+               out=t.evaluate("""async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})).violations.map(x=>[x.id,x.nodes.map(n=>[n.target,n.failureSummary])])""")
+               print('AXE',w,mode,out)
+               if mode=='dark':t.screenshot(path=f'shots/{w}-dark.jpg',full_page=True)
+               t.locator('.theme').press('Enter')
+               assert t.locator('.theme').get_attribute('aria-pressed')==str(mode=='light').lower()
+              for i in [0,1,2,3]:
+               btn=t.locator('.switch button').nth(i)
+               btn.press('Space')
+               assert btn.get_attribute('aria-pressed')=='true'
+              for link in t.locator('a[href]').evaluate_all('a=>a.map(x=>x.getAttribute("href"))'):
+               if link.startswith('#'):assert t.locator(link).count()==1,link
+               else:assert os.path.isfile('site/'+link.split('#')[0].split('?')[0]),link
+              print('METRICS',w,t.evaluate("""()=>({bytes:performance.getEntriesByType('resource').reduce((a,r)=>a+r.transferSize,0)+performance.getEntriesByType('navigation')[0].transferSize,paint:performance.getEntriesByName('first-contentful-paint')[0]?.startTime})"""))
+              assert t.evaluate("Array.from(document.images).every(i=>i.naturalWidth>0)")
              for i in [0,1,2,3]:
               button=t.locator('.switch button').nth(i)
               button.click()
@@ -81,6 +101,9 @@ jobs:
            t=b.new_page(java_script_enabled=False)
            go('index.html#obra7')
            assert t.locator('[data-sample] img').evaluate('e=>e.naturalWidth>0')
+           go('atelie.html')
+           assert t.locator('.switch:visible').count()==0
+           assert t.locator('#plugin').is_visible()
            assert not errors,errors
           PY
       - uses: actions/upload-artifact@v4
