@@ -1,5 +1,7 @@
 # CONTEXT — heuller. / memória operacional viva
 
+AL5.5 · 18/12/2026 · AL5.4 aprovada. Auditoria focal concluída. Próxima AL6 homologação. Produção suspensa.
+
 AL5.4 · 18/12/2026 · Interações em prévia. AL5.3 aprovada. Produção suspensa.
 
 AL5.3 · 18/12/2026 · Direção de arte e refinamento editorial em prévia. Aguardar avaliação visual. Produção suspensa.
@@ -919,3 +921,6 @@ Heuller autorizou seguir da AL5.2. https://heuller-6wdwnwap3-heullers-projects.v
 
 ## AL5.4 · 18/12/2026
 Heuller aprovou a AL5.3. Prévia https://heuller-gh0az289r-heullers-projects.vercel.app/atlas.html · preview/atlas-al54 · e5b68e6ea67779bb08a16d11e4cf497ce3b6c09f. Vercel READY, HTTP autenticado 200. Comparação com AL5.3 confirmou que apenas atlas.html mudou entre os 69 arquivos. Gesto horizontal no quadro, indicador de posição na moldura, entrada escalonada do título e da sinopse, movimento reduzido preservado. Sem reprodução automática. Actions 50285238468 (qa/atlas-al54) passou no Chrome em 320/390/768/1366 nos dois temas, com troca por toque emulado e rolagem vertical em 390. Sem inspeção visual desta etapa, WebKit ou aparelho físico. Aguardar avaliação da AL5.4 antes da AL5.5 (auditoria visual, responsividade e acessibilidade). Sem publicação.
+
+## AL5.5 · 18/12/2026
+Heuller aprovou AL5.4. Mesmo candidato e5b68e6ea67779bb08a16d11e4cf497ce3b6c09f, https://heuller-gh0az289r-heullers-projects.vercel.app/atlas.html. Sem alteração de produto. SHA1 do HTML, dois CSS, ui.js e quatro fontes conferidos com Vercel. qa/atlas-al55 run 50286377299 passou. Artefato 17221492946 digest conferido. 28 combinações Chromium/WebKit 320/360/390/430/768/1024/1366 claro e escuro com movimento reduzido, quatro seleções, seta circular, retorno via índice, sem overflow horizontal detectado. Dois testes básicos sem JS. Axe em 20 estados (320/390/1366, menu e III em 390), zero violações detectadas, contraste inconclusivo nos 20. Inspeção visual amostral 390/1366 e III móvel, sem bloqueador aparente. Pendente medição completa sobre fundos variáveis, aparelho físico e leitor de tela. AL6 homologação antes de qualquer promoção autorizada. Produção suspensa.
