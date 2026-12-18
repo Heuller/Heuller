@@ -10,8 +10,8 @@ from statistics import median
 import os, json, sys, shutil
 
 root=Path(__file__).resolve().parents[1]
-focal="--focal" in sys.argv
-out=root/("ex5-focal-evidence" if focal else "ex5-evidence")
+focal="--full" not in sys.argv
+out=root/"ex5-evidence"
 out.mkdir(exist_ok=True)
 routes=["index.html","servicos.html","sobre.html","contato.html","gravuras.html","gabi.html","braghin.html","jackeline.html","prisma.html","fpb.html","prisma-laboratorio.html","fpb-laboratorio.html","oficina.html","atlas.html"]
 base_sha="550d3493166e794c00461a211551bc6101568ec7"
@@ -192,12 +192,18 @@ with TemporaryDirectory() as temp:
                     journeys.append({"engine":engine.name,"mode":"keyboard-contact-album","route":"index,contato,gravuras"})
                 except Exception as exc: record_error(engine.name+"/journey",exc)
                 finally: page.close()
-                for route in ([] if focal else routes):
+                for route in routes:
                     page=browser.new_page(viewport={"width":320,"height":844},java_script_enabled=False,reduced_motion="reduce")
                     try:
                         safe(page,url); assert page.goto(url+route).ok
                         expect(page.locator("h1")).to_be_visible()
-                        expect(page.locator("#menu")).to_be_visible()
+                        if route=="atlas.html":
+                            nav=page.get_by_role("navigation",name="Navegação do estudo")
+                            expect(nav).to_be_visible()
+                            for href in ["#projeto","#antologia","#metodo","index.html#projetos"]:
+                                expect(nav.locator(f'a[href="{href}"]')).to_be_visible()
+                            expect(page.locator('noscript li')).to_have_count(4)
+                        else: expect(page.locator("#menu")).to_be_visible()
                         assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1")
                         if route=="contato.html":
                             expect(page.locator("#whatsapp")).to_be_visible()
