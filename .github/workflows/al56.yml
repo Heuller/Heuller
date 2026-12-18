@@ -1,0 +1,93 @@
+name: Atlas AL56
+on:
+  push:
+    branches: [qa/atlas-al56]
+    paths: ['.github/workflows/al56.yml','tools/al56.py']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          export EX5_NODE="$RUNNER_TEMP/al56"
+          npm install --prefix "$EX5_NODE" --ignore-scripts --no-audit --no-fund axe-core@4.10.3
+          python -m pip install playwright==1.66.0
+          python -m playwright install --with-deps chromium webkit
+          python -m http.server 8123 --directory site >/dev/null 2>&1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from pathlib import Path
+          import json,os
+          out=Path('ex5-evidence')
+          out.mkdir(exist_ok=True)
+          axe=os.environ['EX5_NODE']+'/node_modules/axe-core/axe.min.js'
+          results=[]
+          with sync_playwright() as p:
+           for engine in [p.chromium,p.webkit]:
+            browser=engine.launch()
+            for w in [390,1366,320,360,430,768,1024]:
+             for dark in [False,True]:
+              key=f'{engine.name}-{w}-{int(dark)}'
+              t=browser.new_page(viewport={'width':w,'height':850},is_mobile=w<500,has_touch=w<500,reduced_motion='reduce')
+              t.set_default_timeout(3000)
+              errors=[]
+              t.on('pageerror',lambda e:errors.append(str(e)))
+              row=dict(key=key,errors=errors)
+              results.append(row)
+              try:
+               t.goto('http://localhost:8123/atlas.html?via=indice')
+               if dark:t.locator('.theme').click()
+               t.evaluate('document.fonts.ready')
+               def audit(label):
+                row[label]=t.evaluate("""async()=>{let r=await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});return Object.fromEntries(['violations','incomplete'].map(k=>[k,r[k].map(x=>[x.id,x.nodes.map(n=>n.target)])]))}""")
+               t.add_script_tag(path=axe)
+               if w in [320,390,1366]:audit('base')
+               if w in [390,1366]:
+                for y in range(0,t.evaluate('document.body.scrollHeight'),600):
+                 t.evaluate('y=>scrollTo(0,y)',y);t.wait_for_timeout(35)
+                t.evaluate('scrollTo(0,0)')
+                t.screenshot(path=str(out/(key+'.jpg')),full_page=True,quality=82)
+               if t.locator('.toggle').is_visible():
+                t.locator('.toggle').click()
+                if w==390:audit('menu')
+                t.keyboard.press('Escape')
+                if t.locator('.toggle').get_attribute('aria-expanded')=='true':errors.append('Escape');t.locator('.toggle').click()
+               for i in [0,1,2,3]:
+                btn=t.locator('[data-story]').nth(i)
+                btn.click()
+                assert btn.get_attribute('aria-pressed')=='true'
+                assert t.locator('#title').inner_text().lower()==btn.locator('span').inner_text().lower(), 'title'
+                if t.evaluate('document.documentElement.scrollWidth>innerWidth+1'):errors.append('overflow'+str(i))
+                if i==2 and not dark:
+                 t.locator('#chapters').screenshot(path=str(out/(key+'-menu.png')))
+                if w==390 and i==2:
+                 t.locator('#film').screenshot(path=str(out/(key+'-III.jpg')))
+                 audit('third')
+               t.locator('[data-story]').last.focus()
+               t.keyboard.press('ArrowRight')
+               assert t.locator('#film').get_attribute('data-scene')=='0'
+               assert 'modo=indice' in t.locator('#portfolio-return').get_attribute('href')
+              except Exception as e:errors.append(str(e)[:300])
+              print(key,errors,flush=True)
+              (out/'report.json').write_text(json.dumps(results))
+              t.close()
+            t=browser.new_page(viewport={'width':320,'height':800},java_script_enabled=False)
+            t.goto('http://localhost:8123/atlas.html')
+            assert t.locator('#title').is_visible() and t.locator('#chapters').is_hidden()
+            browser.close()
+          assert not any(r['errors'] or any(v.get('violations') for v in r.values() if isinstance(v,dict)) for r in results)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: al56
+          path: ex5-evidence/
