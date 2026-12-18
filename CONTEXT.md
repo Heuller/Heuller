@@ -1,5 +1,7 @@
 # CONTEXT — heuller. / memória operacional viva
 
+AL5.1 · 18/12/2026 · Cabeçalho integrado em prévia. Produção suspensa. Aguardar avaliação visual antes da AL5.2.
+
 AL5.0 · 18/12/2026 · Publicação suspensa. Auditoria comparativa solicitada após dois prints mobile. Próxima proposta AL5.1 aguarda decisão.
 
 AL4 · 18/12/2026 · Heuller aprovou AL3.1. Homologação técnica concluída com ressalvas. Prévia https://heuller-isdq0bdls-heullers-projects.vercel.app/atlas.html. Sem alterações de produto desde 550d3493166e794c00461a211551bc6101568ec7. Aguarda autorização de publicação. Preservar noindex.
@@ -894,3 +896,8 @@ Leitura de site/index.html e dos sete estudos, style.css, ui.js e DESIGN.md. Cap
 
 ### Aceite proposto para AL5.1
 Reutilizar cabeçalho e comportamento de uma página interna. Isolar CSS local do Atlas antes de incluir estilos comuns, especialmente body, .wrap, .nav e variáveis de cor. Conferir 320/390/768/1366, dois temas, abertura/fechamento e foco do menu, Escape, persistência, marca para início, retorno ao índice e à exposição, links internos, sem JS e movimento reduzido. Comparar capturas lado a lado e garantir que as cenas não mudaram. Não publicar.
+
+
+## AL5.1 · 18/12/2026
+Prévia https://heuller-httqjlrbv-heullers-projects.vercel.app/atlas.html em preview/atlas-al51, produto 795ee462407e977ae5353fafaa3e9d66ce8b7cda. Somente site/atlas.html. Cabeçalho, menu, tema persistente e margens do portfólio. Antologia, Método e Autoria junto da apresentação. Rodapé com retorno, álbum e próximo projeto. Mantidos o verde e as quatro cenas.
+Vercel READY, HTTP 200 autenticado. GitHub Actions 50282305066 passou 10 testes incluindo Chromium 320/390/768/1366 claro e escuro, menu móvel, tema, navegação, cenas, movimento e modo sem JS. Sem validação em aparelho físico, WebKit ou auditoria integral de acessibilidade e desempenho. Capturas mostram transição marcada entre cabeçalho claro e abertura verde. Estudar continuidade cromática na AL5.2 após retorno visual. Sem publicação.
