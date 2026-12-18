@@ -1,5 +1,7 @@
 # CONTEXT — heuller. / memória operacional viva
 
+HD2.1 · Prévia https://heuller-hz1pilfs7-heullers-projects.vercel.app/humanidades.html#caderno · 353730dd969ec42ea5eaefca1a27d7f66fd8349f. Explicação da indexação pelo índice do caderno e botão com nomes explícitos. CI 50371684154 aprovado. Aguardar avaliação. Produção AW7 intacta.
+
 HD2 · 18/12/2026 · https://heuller-cah7v0dsm-heullers-projects.vercel.app/humanidades.html em avaliação. preview/humanidades-hd1 3bea2c99d6d8faff3f01b1ea577946e60907ce3a. Citação em fichário, busca ilustrativa por mandioca e nomes regionais, sete lombadas para resultados reais. Chrome CI 50369586266 aprovado em cinco larguras, axe em duas e dois temas. Produção AW7 permanece. Aguardar avaliação visual.
 
 HD1 · 18/12/2026 · Em avaliação https://heuller-e9frercfs-heullers-projects.vercel.app/humanidades.html · preview/humanidades-hd1 02d1ba63ccac857ac670ab53cdb6d2051fced72d. Produção permanece AW7. Nono e último projeto, TCC UFG 2018. Leitura das seções 2.3, 3.1, 4.1. Referência expressa a IA, aprendizado de máquina, indexação e taxonomia na discussão do Coursera. Sete respostas entre dez profissionais convidados em Goiânia, sem generalizar. Preservar privacidade do original. Gravura 16 Índice remissivo, vínculos via índice e exposição. CI Chrome 50367800786 passou em cinco larguras, axe em duas larguras e dois temas. Aguardar opinião sobre narrativa e arte antes de publicar.
