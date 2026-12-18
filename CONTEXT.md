@@ -1,5 +1,7 @@
 # CONTEXT — heuller. / memória operacional viva
 
+AW5 · 18/12/2026 · Abertura AW4 aprovada e preservada. Página interna em avaliação https://heuller-43sk8mz11-heullers-projects.vercel.app/atelie.html · Produção permanece AL6.
+
 AW4 · 18/12/2026 · Prévia em avaliação. https://heuller-60o35liuc-heullers-projects.vercel.app/index.html#obra7 · Produção permanece AL6.
 
 AL6 · 18/12/2026 · PUBLICADO com autorização de Heuller. https://heuller.vercel.app/atlas.html · release/atlas-al6 · f5fea2beb6e697ced618db819071576f84e23d2d.
@@ -952,3 +954,8 @@ Heuller autorizou publicar. Retirado somente data-publishable=false do Atlas. Gi
 ## AW4 · 18/12/2026
 
 Heuller aprovou a prancheta E refinada em AW3.2. A autoria e a direção são dele, com IA orientada para implementação. A2 na abertura interna. Branch preview/atelie-aw4 em 3c73a4d0f20be5cb7d782df6b0a84ed1be37a1d2. Prévia https://heuller-60o35liuc-heullers-projects.vercel.app/index.html#obra7, /atelie.html e /gravuras.html#prancheta. Oitavo projeto, gravura 15, Índice e retorno, Sobre e Serviços, Atlas → Ateliê → Gabi. Corrigida a transição de entrada. Chrome em CI 50356204624 passou em 320, 390, 412, 768 e 1366 px, com movimento reduzido em 320 e verificação adicional da gravura sem JS. Vercel READY, arquivos conferidos. Aguardar avaliação visual. AW5 aprofundará a página interna. Sem publicação.
+
+
+## AW5 · 18/12/2026
+
+preview/atelie-aw4 · dbc13c7c5e76996d993fc3451b38c002481a4bb5. Comparação ilustrativa do halo no Atlas, Exposição e Índice, autoria e processo em cinco etapas. Chrome CI 50357126275 aprovado nas cinco larguras, controles e navegação. Vercel READY. Aguardar avaliação de Heuller. Sem publicação.
