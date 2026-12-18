@@ -89,7 +89,7 @@ jobs:
                                   expect(p.locator('#obra6 .study')).to_have_attribute('href','atlas.html?via=indice')
                                   if width in [390,1366] and engine=='chromium':capture(p,case+'-indice')
                                   p.locator('#obra6 .study').click();urls(p,'atlas.html',query={'via':['indice']})
-                                  expect(p.locator('#portfolio-return')).to_have_attribute('href','index.html?modo=indice#obra6')
+                                  return_url=urlparse(p.locator('#portfolio-return').get_attribute('href'));assert return_url.path.endswith('/index.html') and parse_qs(return_url.query)=={'modo':['indice']} and return_url.fragment=='obra6',return_url
                                   p.locator('#portfolio-return').click();urls(p,'index.html','obra6',{'modo':['indice']})
                                   expect(p.locator('.modes button').nth(1)).to_have_attribute('aria-pressed','true')
                                   load(p,'gravuras.html#heranca');expect(p.locator('.print')).to_have_count(14)
