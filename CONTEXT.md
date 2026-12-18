@@ -1,5 +1,7 @@
 # CONTEXT — heuller. / memória operacional viva
 
+AL5.6.1 · 18/12/2026 · Correção lateral em avaliação antes da AL6. Produção suspensa.
+
 AL5.6 · 18/12/2026 · AL5.5 aprovada. Refinamento do seletor em avaliação antes da AL6. Produção suspensa.
 
 AL5.5 · 18/12/2026 · AL5.4 aprovada. Auditoria focal concluída. Próxima AL6 homologação. Produção suspensa.
@@ -929,3 +931,6 @@ Heuller aprovou AL5.4. Mesmo candidato e5b68e6ea67779bb08a16d11e4cf497ce3b6c09f,
 
 ## AL5.6 · 18/12/2026
 Heuller achou os botões secos. Prévia https://heuller-jtwzjlq5h-heullers-projects.vercel.app/atlas.html#antologia · preview/atlas-al56 · 16f0d94f297c7faaf51b6ef29e332888fd7cb772. Apenas CSS em site/atlas.html. Numerais em órbitas, estrela, filetes e seleção pontual dourada. Vercel READY sem alias HTTP 200. Actions 50287155881 sucesso 28 combinações Chromium/WebKit, 20 verificações axe sem violações detectadas, contraste ainda inconclusivo. Artefato 17222557944 verificado. Inspeção estática amostral 320/390/1024. Sem aparelho físico ou validação do ritmo real. Aguardar avaliação antes da AL6.
+
+## AL5.6.1 · 18/12/2026
+Recorte do brilho junto ao II apontado por Heuller. Brilho no numeral, anel ativo completo e 9px de recuo. https://heuller-3pqbitueo-heullers-projects.vercel.app/atlas.html#antologia · preview/atlas-al561 · f23d0caa0290d5c38f02b0017a57a349f77483a2. Apenas atlas.html mudou. Vercel READY sem alias HTTP 200. Actions 50287757068 passou 32 combinações, artefato 17223197405 verificado. Quatro seleções conferidas visualmente a 412px Chromium e 320px WebKit. Sem aparelho físico. Aguardar avaliação.
