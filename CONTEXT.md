@@ -1,5 +1,7 @@
 # CONTEXT — heuller. / memória operacional viva
 
+HD1 · 18/12/2026 · Em avaliação https://heuller-e9frercfs-heullers-projects.vercel.app/humanidades.html · preview/humanidades-hd1 02d1ba63ccac857ac670ab53cdb6d2051fced72d. Produção permanece AW7. Nono e último projeto, TCC UFG 2018. Leitura das seções 2.3, 3.1, 4.1. Referência expressa a IA, aprendizado de máquina, indexação e taxonomia na discussão do Coursera. Sete respostas entre dez profissionais convidados em Goiânia, sem generalizar. Preservar privacidade do original. Gravura 16 Índice remissivo, vínculos via índice e exposição. CI Chrome 50367800786 passou em cinco larguras, axe em duas larguras e dois temas. Aguardar opinião sobre narrativa e arte antes de publicar.
+
 AW7 · 18/12/2026 · PUBLICADO com autorização de Heuller. https://heuller.vercel.app/atelie.html · release/atelie-aw7 · f014ca25bdadf5e23c2ef3470cf0c0ae2d6fe751 · dpl_6yxDYxKQ93iKgLHkG765rbrZWVSa.
 
 AW6 · 18/12/2026 · Prévia https://heuller-fx5fl8xqt-heullers-projects.vercel.app/atelie.html · Homologação técnica no Chrome CI 50364967316 em preview/atelie-aw4 f014ca25bdadf5e23c2ef3470cf0c0ae2d6fe751. Ajustes de títulos, grupos, foco, carregamento. 320/390/412/768/1366, teclado e axe em 320/390/1366 nos dois temas sem violações detectadas. Primeira pintura de conteúdo 64–160 ms em servidor local com cache de navegação, sem medição de campo ou Safari. Produção AL6 inalterada. AW7 aguarda autorização expressa.
