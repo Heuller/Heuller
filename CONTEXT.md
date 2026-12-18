@@ -1,5 +1,7 @@
 # CONTEXT — heuller. / memória operacional viva
 
+AW7 · 18/12/2026 · PUBLICADO com autorização de Heuller. https://heuller.vercel.app/atelie.html · release/atelie-aw7 · f014ca25bdadf5e23c2ef3470cf0c0ae2d6fe751 · dpl_6yxDYxKQ93iKgLHkG765rbrZWVSa.
+
 AW6 · 18/12/2026 · Prévia https://heuller-fx5fl8xqt-heullers-projects.vercel.app/atelie.html · Homologação técnica no Chrome CI 50364967316 em preview/atelie-aw4 f014ca25bdadf5e23c2ef3470cf0c0ae2d6fe751. Ajustes de títulos, grupos, foco, carregamento. 320/390/412/768/1366, teclado e axe em 320/390/1366 nos dois temas sem violações detectadas. Primeira pintura de conteúdo 64–160 ms em servidor local com cache de navegação, sem medição de campo ou Safari. Produção AL6 inalterada. AW7 aguarda autorização expressa.
 
 AW5.2 · 18/12/2026 · https://heuller-86p3ssqhr-heullers-projects.vercel.app/atelie.html#autoria · Prévia em avaliação. Personalidade traduzida em paletas ilustrativas, gravuras e navegação. Carlos técnico e sistemático. CI 50364294353 aprovado. preview/atelie-aw4 aff70e5cd3284acd8ffa3960c92a885df4c689ce. Próxima etapa sugerida AW6 homologação. Produção permanece AL6.
@@ -965,3 +967,19 @@ Heuller aprovou a prancheta E refinada em AW3.2. A autoria e a direção são de
 ## AW5 · 18/12/2026
 
 preview/atelie-aw4 · dbc13c7c5e76996d993fc3451b38c002481a4bb5. Comparação ilustrativa do halo no Atlas, Exposição e Índice, autoria e processo em cinco etapas. Chrome CI 50357126275 aprovado nas cinco larguras, controles e navegação. Vercel READY. Aguardar avaliação de Heuller. Sem publicação.
+
+
+## AW7 · 18/12/2026
+
+Produção criada da prévia dpl_DLYZTVoGH2MmBjbH17XpJmw3kGNU. 73/73 arquivos iguais. CI 50364967316. Vercel no domínio principal 15 respostas HTTP 200, 10 arquivos alterados idênticos ao GitHub. Proteções e noindex preservados. Retorno possível à AL6 dpl_ZMpD8pxzrMFs6uK5mB454gDeno38. SHA-256 dos arquivos alterados
+
+src/atelie-motion.js 90fde75296280526dce37bc7e1e7df7313ab13c7e26a9b4ad681f3155bcd36f0
+src/atelie.html 903712895d691853c771f7c5a6e5e264e4683366fd9f689b9b1fb69cd23f11c5
+src/atelie.svg 58f166308f0605cf2882a467bd5552367b02bd166e27c3ffd7c0e963bea51f11
+src/atlas.html 53e84c2f0db2304a4a4dbf13f48b5d865663eae511a6837afafd0568c2256639
+src/gravuras.css 5be7ecd80b3595b2d0c07e82568319773285d56b7eebf70c5f4dfa9bc951dd05
+src/gravuras.html 2c68c19aa14c4a98da4e573867100ef0add47fe9cbc7c32ee85e3ce83f1f6025
+src/index.html 8ad21b7d6d66f0aac2792f251bccbd1237661da12ee6b481188b9e48db4a1bc8
+src/oficina-geometrica.svg 30e0555d5b574e0bcfde95b9021d3479be5e82a43597711007bf267b43afa981
+src/servicos.html 323004d8335b103ee49864a22766d273e7d6ee889abf2dc5ea087f4dedb68a65
+src/sobre.html 259410fe4943133b95442fb135f567ba16ef3239c4026f6c5e96f0fdda8b1c0b
