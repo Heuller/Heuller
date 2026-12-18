@@ -71,7 +71,7 @@
  [data-ex2="b"] .projects:not(.list) .project { padding-block:2.2rem; gap:1.6rem; }
 }
 </style>
-</head>
+<style>#awplay{position:relative;z-index:2;display:block;min-height:44px;margin-top:10px;color:var(--blue);font-weight:600}.list #awplay{display:none}[data-sample]:after{content:"";position:absolute;inset:0;background:url(grain32.png);opacity:.048;pointer-events:none}</style></head>
   <body data-proof="floracao" data-ex2="b">
     <a class="skip" href="#conteudo">Ir para o conteúdo</a>
     <header class="wrap" id="topo">
@@ -311,6 +311,9 @@
             <article class="project" id="obra6" aria-labelledby="atlas-title">
               <a href="atlas.html" class="cover" data-motion="heranca" data-tilt="right" data-transition="atlas" tabindex="-1" aria-label="Ver projeto Atlas Literário"><img src="atlas.svg" width="800" height="600" alt="" loading="lazy"/></a>
               <div class="story"><p class="folio"><span>07</span> Literatura, curadoria e IA aplicada</p><svg class="ex2-bridge" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" fill="none"><path pathLength="1" d="M0 8H116Q132 8 150 2T184 8H300" stroke="currentColor" vector-effect="non-scaling-stroke"/><circle cx="150" cy="2.5" r="2.5" fill="currentColor"/></svg><h3 id="atlas-title">Atlas Literário</h3><p class="story-text">Desenvolvi um ambiente de curadoria literária que organiza obras, edições e experiências de leitura para apoiar a descoberta e a reflexão.</p><a class="study" href="atlas.html" aria-label="Ver projeto Atlas Literário">Ver projeto <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div>
+            </article><article class="project" id="obra7" aria-labelledby="atelie-title">
+              <a href="aw32.html" class="cover" data-sample="new" data-tilt="left" tabindex="-1" aria-label="Ver projeto Ateliê Web"></a>
+              <div class="story"><p class="folio"><span>08</span> Direção criativa e arquitetura da informação</p><svg class="ex2-bridge" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" fill="none"><path pathLength="1" d="M0 8H116Q132 8 150 2T184 8H300" stroke="currentColor" vector-effect="non-scaling-stroke"/><circle cx="150" cy="2.5" r="2.5" fill="currentColor"/></svg><h3 id="atelie-title">Ateliê Web</h3><p class="story-text">Como penso a navegação, defino a linguagem visual e oriento a implementação de um site com uma ferramenta que desenvolvi para esse trabalho.</p><a class="study" href="aw32.html" aria-label="Ver projeto Ateliê Web">Comparar versões <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a><button id="awplay">Reproduzir</button></div>
             </article>
           </div>
         </div>
@@ -575,5 +578,5 @@ document.addEventListener("DOMContentLoaded",()=>{
  window.addEventListener("pagehide",()=>stories.forEach(stop));
 });
 </script>
-</body>
+<script defer src="aw32.js"></script></body>
 </html>
