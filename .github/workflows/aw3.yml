@@ -1,0 +1,61 @@
+name: AW3
+on:
+  push:
+    branches: [qa/atelie-aw3]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          pip install playwright
+          mkdir shots
+          python -m http.server 8123 --directory site >/dev/null 2>&1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+           b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
+           for w in [390,1366,320,412]:
+            t=b.new_page(viewport={'width':w,'height':860},reduced_motion='reduce' if w==320 else 'no-preference')
+            errors=[]
+            t.on('pageerror',lambda e:errors.append(str(e)))
+            t.set_default_timeout(4000)
+            t.goto('http://localhost:8123/aw3.html')
+            t.evaluate('document.fonts.ready')
+            if w==320: assert t.evaluate('t===0 && !running')
+            else:
+             t.wait_for_function('t>400')
+             t.click('#play')
+            assert not t.evaluate('running')
+            t.screenshot(path=f'shots/{w}.png',full_page=True)
+            for i in range(1,5):
+             t.locator('nav button').nth(i).click()
+             assert t.locator('figure:visible svg').count()==1
+             t.click('#reset')
+             t.wait_for_function('t>300')
+             t.click('#play')
+             a=t.locator('figure:visible svg').inner_html()
+             t.evaluate("let bar=document.querySelector('#track');bar.value=2480;bar.dispatchEvent(new Event('input'))")
+             assert a!=t.locator('figure:visible svg').inner_html()
+             assert t.evaluate('document.documentElement.scrollWidth<=innerWidth')
+             if w==390:t.screenshot(path=f'shots/k{i}.png',full_page=True)
+            t.click('#tone')
+            t.locator('nav button').first.click()
+            assert t.locator('figure:visible svg').count()==4
+            t.check('#loop')
+            t.evaluate("document.querySelector('#track').value=5800;document.querySelector('#track').dispatchEvent(new Event('input'))")
+            t.click('#play')
+            t.wait_for_function('running && t<1800')
+            assert not errors,errors
+            t.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aw3
+          path: shots
