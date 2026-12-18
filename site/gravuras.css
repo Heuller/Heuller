@@ -82,7 +82,7 @@ main { overflow-wrap: anywhere; }
     position: absolute;
     max-width: none;
   }
-  .print:is(#gomo,#grao,#eco,#espectro,#partilha,#mesa-investigacao,#heranca) .lens img { max-width: none; }
+  .print:is(#gomo,#grao,#eco,#espectro,#partilha,#mesa-investigacao,#heranca,#prancheta) .lens img { max-width: none; }
 }
 .turn button {
   width: 48px;
@@ -110,7 +110,7 @@ main { overflow-wrap: anywhere; }
   touch-action: pan-y pinch-zoom;
 }
 .impression img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
-.print:is(#gomo,#grao,#eco,#espectro,#partilha,#mesa-investigacao,#heranca) img {
+.print:is(#gomo,#grao,#eco,#espectro,#partilha,#mesa-investigacao,#heranca,#prancheta) img {
   max-width: 92%;
   transform: rotate(-2deg);
   filter: drop-shadow(0 6px 7px #18161320);
@@ -208,3 +208,5 @@ main { overflow-wrap: anywhere; }
 .print#partilha { --ink-1:#773c38;--ink-2:#c89461;--ink-3:#335c41;--ink-4:#e3cf9c; }
 
 .print#mesa-investigacao { --ink-1:#272b2c;--ink-2:#e3a249;--ink-3:#f0dfb8;--ink-4:#c06645; }
+
+.print#prancheta{--ink-1:#00513e;--ink-2:#203fc2;--ink-3:#ffca12;--ink-4:#ed502e}
