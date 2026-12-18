@@ -1,5 +1,7 @@
 # CONTEXT — heuller. / memória operacional viva
 
+AL6 · 18/12/2026 · PUBLICADO com autorização de Heuller. https://heuller.vercel.app/atlas.html · release/atlas-al6 · f5fea2beb6e697ced618db819071576f84e23d2d.
+
 AL6 · 18/12/2026 · AL5.6.1 aprovada, homologação técnica concluída com ressalvas. Aguardar autorização expressa de publicação.
 
 AL5.6.1 · 18/12/2026 · Correção lateral em avaliação antes da AL6. Produção suspensa.
@@ -940,3 +942,6 @@ Recorte do brilho junto ao II apontado por Heuller. Brilho no numeral, anel ativ
 ## AL6 · 18/12/2026
 Sem mudança de produto. https://heuller-3pqbitueo-heullers-projects.vercel.app/atlas.html · preview/atlas-al561 · f23d0caa0290d5c38f02b0017a57a349f77483a2. 17 respostas Vercel HTTP 200 com noindex. Oito arquivos diferentes da produção conferidos por SHA1 com GitHub. Produção dpl_2ooR1An5iYf5LQY1VAbzNwDwSsA2 intacta. Links internos e quatro referências editoriais conferidos.
 Integral Actions 50288333317 artefato 17223255904: 196 cenários, 34 jornadas, zero violações axe detectadas, 54 revisões de contraste inconclusivas (4 Atlas). Duas falhas sem JS por seletor obsoleto. AL6b run 50288544888 sem JS passou mas comparação literal de href falhou. Ajustada para URL resolvida, inclusive origem, consulta e âncora. Run 50288923580 artefato 17222974750 passou 34 jornadas e sem JS nos dois motores. Manifestos portáteis 66/66 idênticos, ambos ZIP verificados. Lighthouse portátil sem mídia privada, mediana 3 mobile e 1 desktop: Atlas 97/100 LCP 2104/523 ms CLS .028/.034, home 91/100 LCP 3304/723 ms. Sem aparelho físico ou leitor de tela. Retirar data-publishable=false somente no release autorizado e verificar novamente. Preservar proteção, noindex e main.
+
+## AL6 · Publicação autorizada e verificada · 18/12/2026
+Heuller autorizou publicar. Retirado somente data-publishable=false do Atlas. GitHub release/atlas-al6 f5fea2beb6e697ced618db819071576f84e23d2d. Prévia final dpl_GmV9rjGAUCQfwKNUZPgz2L9KfUbJ. Vercel exigiu implantação de produção a partir do ID da prévia. Produção dpl_ZMpD8pxzrMFs6uK5mB454gDeno38 READY, heuller.vercel.app e heuller-heullers-projects.vercel.app, 69/69 caminhos e UIDs idênticos à prévia final. Conferidos HTTP autenticado 200 e conteúdo em /, Atlas direto e via índice, index modo índice, gravura SVG, exposicao.js, gravuras, serviços e sobre. Noindex e proteções preservados. Main intacta. Reversão disponível para dpl_2ooR1An5iYf5LQY1VAbzNwDwSsA2. Sem alterações visuais desde AL5.6.1.
