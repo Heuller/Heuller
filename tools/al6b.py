@@ -117,9 +117,10 @@ with TemporaryDirectory() as temp:
                             assert parse_qs(actual.query).get("via",[])==(["indice"] if mode=="Índice" else []),actual.query
                             if route=="atlas.html":
                                 expected="index.html"+("?modo=indice" if mode=="Índice" else "")+"#obra6"
-                                assert page.locator("#portfolio-return").get_attribute("href")==expected
+                                target=page.locator("#portfolio-return").evaluate("a=>a.href")
+                                assert target==url+expected,(target,url+expected)
                                 page.locator("#portfolio-return").click()
-                                page.wait_for_url("**/"+expected)
+                                page.wait_for_url(target)
                             else: page.go_back()
                             expect(page.locator(".project")).to_have_count(7)
                             assert page.locator(".projects").evaluate("e=>e.classList.contains('list')")==(mode=="Índice")
