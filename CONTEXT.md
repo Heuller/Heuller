@@ -1,5 +1,7 @@
 # CONTEXT — heuller. / memória operacional viva
 
+AW4 · 18/12/2026 · Prévia em avaliação. https://heuller-60o35liuc-heullers-projects.vercel.app/index.html#obra7 · Produção permanece AL6.
+
 AL6 · 18/12/2026 · PUBLICADO com autorização de Heuller. https://heuller.vercel.app/atlas.html · release/atlas-al6 · f5fea2beb6e697ced618db819071576f84e23d2d.
 
 AL6 · 18/12/2026 · AL5.6.1 aprovada, homologação técnica concluída com ressalvas. Aguardar autorização expressa de publicação.
@@ -945,3 +947,8 @@ Integral Actions 50288333317 artefato 17223255904: 196 cenários, 34 jornadas, z
 
 ## AL6 · Publicação autorizada e verificada · 18/12/2026
 Heuller autorizou publicar. Retirado somente data-publishable=false do Atlas. GitHub release/atlas-al6 f5fea2beb6e697ced618db819071576f84e23d2d. Prévia final dpl_GmV9rjGAUCQfwKNUZPgz2L9KfUbJ. Vercel exigiu implantação de produção a partir do ID da prévia. Produção dpl_ZMpD8pxzrMFs6uK5mB454gDeno38 READY, heuller.vercel.app e heuller-heullers-projects.vercel.app, 69/69 caminhos e UIDs idênticos à prévia final. Conferidos HTTP autenticado 200 e conteúdo em /, Atlas direto e via índice, index modo índice, gravura SVG, exposicao.js, gravuras, serviços e sobre. Noindex e proteções preservados. Main intacta. Reversão disponível para dpl_2ooR1An5iYf5LQY1VAbzNwDwSsA2. Sem alterações visuais desde AL5.6.1.
+
+
+## AW4 · 18/12/2026
+
+Heuller aprovou a prancheta E refinada em AW3.2. A autoria e a direção são dele, com IA orientada para implementação. A2 na abertura interna. Branch preview/atelie-aw4 em 3c73a4d0f20be5cb7d782df6b0a84ed1be37a1d2. Prévia https://heuller-60o35liuc-heullers-projects.vercel.app/index.html#obra7, /atelie.html e /gravuras.html#prancheta. Oitavo projeto, gravura 15, Índice e retorno, Sobre e Serviços, Atlas → Ateliê → Gabi. Corrigida a transição de entrada. Chrome em CI 50356204624 passou em 320, 390, 412, 768 e 1366 px, com movimento reduzido em 320 e verificação adicional da gravura sem JS. Vercel READY, arquivos conferidos. Aguardar avaliação visual. AW5 aprofundará a página interna. Sem publicação.
