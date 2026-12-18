@@ -1,5 +1,7 @@
 # CONTEXT — heuller. / memória operacional viva
 
+AL3.1 · 18/12/2026 · Heuller pediu movimento na capa e acabamento interno. preview/atlas-al31 produto 550d3493166e794c00461a211551bc6101568ec7. Home, atlas.svg, exposicao.js e atlas.html. Sol, névoa, luz e presença, livro animado, quatro símbolos, verde petróleo e papel, tipografia. Quatro cenas preservadas. https://heuller-isdq0bdls-heullers-projects.vercel.app/#obra6 dpl_DQJ9NCRabGyNmyzdtoLnUnvC4isS READY, 4 alterações em 69, HTTP 200. Chromium 50214384086 sucesso 6 casos, inspeção 390/1366. Sem WebKit novo ou aparelho físico. Aceite visual pendente antes de AL4. Produção intacta.
+
 **AL3 · Atlas — integração ao portfólio (17/12/2026)** — AL2.2 expressamente aprovada; sétimo projeto na Exposição/Índice, 14ª prancha Herança e vínculos em Serviços/Sobre. Prévia protegida pronta e HTTP validado; QA focal Chromium/WebKit 15/15 concluído, inspeção visual desktop/mobile feita. AL4 homologação e release separados. Produção intacta. Ver AL3-ATLAS.md.
 
 ## 1. Como retomar e manter esta memória
@@ -864,3 +866,6 @@ QA focal concluído: run 50211007909, job 154855244243 completed/success, artefa
 
 ### AL3 — resultado final
 Reteste AL3 concluído completed/success, 15/15 casos: 12 jornadas em temas claro/escuro (Chromium 320/390/768/1366 e WebKit 390/1366), 2 sem JS e 1 pilha/movimento. Zero falhas, erros JS ou recursos locais HTTP >=400 nos percursos testados. Artefato final 17190041821 SHA-256 313b20d8e0e3e510f19a53844ae7584eac339f4be9f9d750b47530c44a38137b conferido; manifestos dos 66 arquivos portáteis idênticos entre as duas execuções (o candidato hospedado inclui 3 WebP autorizados preservados). Inspeção visual de Exposição, Índice e álbum em 390/1366, dois temas, e pilha em 1366; sem clipping impróprio observado, composição da capa coerente. Não é auditoria WCAG integral, avaliação de desempenho, teste físico ou homologação final AL4. Próximo: aceite AL3 e AL4, produção/indexação separadas.
+
+
+## AL3.1 · 18/12/2026 · Heuller pediu movimento na capa e acabamento interno. preview/atlas-al31 produto 550d3493166e794c00461a211551bc6101568ec7. Home, atlas.svg, exposicao.js e atlas.html. Sol, névoa, luz e presença, livro animado, quatro símbolos, verde petróleo e papel, tipografia. Quatro cenas preservadas. https://heuller-isdq0bdls-heullers-projects.vercel.app/#obra6 dpl_DQJ9NCRabGyNmyzdtoLnUnvC4isS READY, 4 alterações em 69, HTTP 200. Chromium 50214384086 sucesso 6 casos, inspeção 390/1366. Sem WebKit novo ou aparelho físico. Aceite visual pendente antes de AL4. Produção intacta.
