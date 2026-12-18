@@ -223,6 +223,26 @@ main .cycle-steps div:last-child dt:before{background:#fa8836}
  .film #premise.reveal{animation-delay:85ms}
  @keyframes atlasRead{from{opacity:.35;transform:translateY(9px)}}
 }
+/* AL5.6 — índice da antologia */
+main #chapters{background:linear-gradient(#101d1e,#102728);border:0;padding:6px 2% 14px;column-gap:1.5%}
+#chapters button{border:0;display:flex;align-items:center;padding:13px 6px;gap:11px;min-height:78px;background:transparent;color:#eee9de;line-height:1.28}
+#chapters button:after{left:6px;right:6px;bottom:1px;height:1px;transform:none;background:linear-gradient(to right,#d9c29e55,transparent)}
+#chapters b{font:400 1.45rem Instrument,serif;position:relative;display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;color:#e6cb9f}
+#chapters b:before{content:"";position:absolute;inset:-1px;border:1px solid #d9c29e52;border-radius:50%;mask:linear-gradient(135deg,#000 33%,transparent 58%,#000)}
+#chapters b:after{content:"";position:absolute;right:1px;top:1px;width:8px;height:8px;background:#ffda98;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);transform:scale(0)}
+#chapters button[aria-pressed=true]{background:radial-gradient(ellipse at 12% 50%,#ffc97c16,transparent 70%);color:#ffdda6}
+#chapters [aria-pressed=true] b{background:#f6d49d;color:#102324}
+#chapters [aria-pressed=true] b:before{inset:-5px;border-color:#f6d49d;transform:rotate(65deg)}
+#chapters [aria-pressed=true] b:after{transform:translate(5px,-5px) scale(1.3)}
+#chapters [aria-pressed=true]:after{background:linear-gradient(90deg,#f6d49d,transparent)}
+#chapters button:focus-visible{outline:2px solid #ffdda6;outline-offset:-2px}
+#chapters button:active b{transform:scale(.92)}
+@media(hover:hover){#chapters button:hover{color:#ffdda6}#chapters button:hover b:before{border-color:#ffdda6}}
+@media(prefers-reduced-motion:no-preference){
+ #chapters b,#chapters b:before,#chapters b:after{transition:transform .42s ease,inset .36s ease,color .25s,background-color .25s,border-color .3s}
+}
+@media(max-width:980px){#chapters{grid-template-columns:repeat(2,minmax(0,1fr))}#chapters button{min-height:72px;gap:10px;padding:12px 5px}#chapters b{width:29px;height:29px;font-size:1.2rem}#chapters span{font-size:.85rem;text-wrap:pretty}}
+@media(max-width:360px){#chapters span{font-size:.8rem}#chapters button{gap:8px}#chapters b{width:25px;height:25px;font-size:1.08rem}}
 </style></head><body><a class="skip" href="#conteudo">Ir para o conteúdo</a><header class="wrap" id="topo">
       <a aria-label="Heuller, início" class="wordmark" href="index.html#topo">heuller<i>.</i></a>
       <button aria-controls="menu" aria-expanded="false" class="toggle" hidden="">
