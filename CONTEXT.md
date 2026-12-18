@@ -1,5 +1,7 @@
 # CONTEXT — heuller. / memória operacional viva
 
+AL5.4 · 18/12/2026 · Interações em prévia. AL5.3 aprovada. Produção suspensa.
+
 AL5.3 · 18/12/2026 · Direção de arte e refinamento editorial em prévia. Aguardar avaliação visual. Produção suspensa.
 
 AL5.2 · 18/12/2026 · Continuidade visual implementada em prévia. Aguardar avaliação de Heuller. Produção suspensa.
@@ -913,3 +915,7 @@ Heuller aprovou avançar da AL5.1 e pediu continuidade cromática ao longo da p�
 
 ## AL5.3 · 18/12/2026
 Heuller autorizou seguir da AL5.2. https://heuller-6wdwnwap3-heullers-projects.vercel.app/atlas.html · preview/atlas-al53 · 82ad0aedaf1d224e942d413178b1bfdc99435752. Apenas site/atlas.html no produto. Livro e constelação, paisagem, diagrama de entidades, percurso antes/durante/depois, quatro símbolos das competências, vinheta final. Texto do método em primeira pessoa. Preservadas as quatro cenas. Vercel READY sem alias, HTTP autenticado 200. Actions 50284032649 passou 10 casos Chromium (320/390/768/1366 claro e escuro, sem JS e movimento). Conferência visual por capturas. Não verificado em aparelho físico ou WebKit nem avaliado o ritmo de cada animação em tempo real. Próxima proposta AL5.4. Sem publicação.
+
+
+## AL5.4 · 18/12/2026
+Heuller aprovou a AL5.3. Prévia https://heuller-gh0az289r-heullers-projects.vercel.app/atlas.html · preview/atlas-al54 · e5b68e6ea67779bb08a16d11e4cf497ce3b6c09f. Vercel READY, HTTP autenticado 200. Comparação com AL5.3 confirmou que apenas atlas.html mudou entre os 69 arquivos. Gesto horizontal no quadro, indicador de posição na moldura, entrada escalonada do título e da sinopse, movimento reduzido preservado. Sem reprodução automática. Actions 50285238468 (qa/atlas-al54) passou no Chrome em 320/390/768/1366 nos dois temas, com troca por toque emulado e rolagem vertical em 390. Sem inspeção visual desta etapa, WebKit ou aparelho físico. Aguardar avaliação da AL5.4 antes da AL5.5 (auditoria visual, responsividade e acessibilidade). Sem publicação.
