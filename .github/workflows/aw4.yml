@@ -1,0 +1,83 @@
+name: AW4
+on:
+  push:
+    branches: [preview/atelie-aw4]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          pip install playwright
+          mkdir shots
+          python -m http.server 8123 --directory site >/dev/null 2>&1 &
+          python -u - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import traceback
+          with sync_playwright() as p:
+           b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
+           errors=[]
+           for w in [390,1366,320,412,768]:
+            t=b.new_page(viewport={'width':w,'height':870},reduced_motion='reduce' if w==320 else 'no-preference')
+            t.on('pageerror',lambda e:errors.append(str(e)))
+            t.set_default_timeout(4000)
+            def go(path):t.goto('http://localhost:8123/'+path)
+            def snap(name):
+             t.wait_for_timeout(400)
+             t.screenshot(path=f'shots/{w}-{name}.jpg')
+             assert t.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),name
+            try:
+             go('index.html#obra7')
+             t.wait_for_timeout(800)
+             snap('home')
+             assert t.locator('.project').count()==8
+             if w==320:t.click('#awplay')
+             t.wait_for_selector('[data-sample] svg')
+             a=t.locator('[data-sample] svg').inner_html()
+             t.wait_for_timeout(550)
+             assert a!=t.locator('[data-sample] svg').inner_html(),'motion'
+             t.click('#obra7 .study')
+             t.wait_for_url('**/atelie.html')
+             snap('entry')
+             t.click('#back')
+             t.wait_for_url('**/index.html#obra7')
+             t.get_by_role('button',name='Índice',exact=True).click()
+             snap('list')
+             t.click('#obra7 .study')
+             t.wait_for_url('**/atelie.html?via=indice')
+             t.click('#back')
+             t.wait_for_url('**/index.html?modo=indice#obra7')
+             assert t.locator('.projects.list').count()==1
+             go('gravuras.html#prancheta')
+             snap('album')
+             assert t.locator('.print').count()==15
+             t.click('#prancheta .button')
+             t.wait_for_url('**/atelie.html#detalhe')
+             go('atlas.html?via=indice')
+             t.click('#next-aw')
+             t.wait_for_url('**/atelie.html?via=indice')
+             t.click('#next')
+             t.wait_for_url('**/gabi.html?via=indice')
+             for name in ['sobre','servicos']:
+              go(name+'.html')
+              for href in t.locator('a[href^="atelie.html"]').evaluate_all('a=>a.map(e=>e.getAttribute("href"))'):
+               go(href)
+               assert t.locator('#'+href.split('#')[1]).is_visible()
+             print('ok',w)
+            except Exception as e:traceback.print_exc();errors.append(str(e))
+            t.close()
+           t=b.new_page(java_script_enabled=False)
+           go('index.html#obra7')
+           assert t.locator('[data-sample] img').evaluate('e=>e.naturalWidth>0')
+           assert not errors,errors
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aw4
+          path: shots
