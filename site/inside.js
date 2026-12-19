@@ -1,7 +1,13 @@
 window.addEventListener("pagereveal", event => {
   const origin = window.navigation?.activation?.from?.url;
   if (event.viewTransition && origin && /\/(index\.html)?$/.test(new URL(origin).pathname)) {
-    document.documentElement.classList.add("from-gallery");
+    const root = document.documentElement;
+    root.classList.add("from-gallery");
+    // Isolar a gravura de saída só durante a entrada pela exposição.
+    // Na volta, a página recupera o nome da sua ilustração.
+    root.classList.add("lifting-print");
+    const restore = () => root.classList.remove("lifting-print");
+    event.viewTransition.finished.then(restore, restore);
   }
 });
 
