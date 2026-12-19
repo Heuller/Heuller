@@ -1426,3 +1426,29 @@ a.live .icon,
 
 /* RE6.1 — the biography can be light even when the document is dark. */
 #sobre a.button[href="sobre.html"] { color: inherit; }
+
+
+/* Aplicações profissionais. Conserva o papel e a tinta de cada estudo. */
+main p.work-example {
+  max-width: 55ch;
+  padding-inline-start: clamp(.85rem, 1.4vw, 1.45rem);
+  border-inline-start: 2px solid currentColor;
+  line-height: 1.55;
+  text-wrap: pretty;
+  scroll-margin-top: 6rem;
+  margin-block-end: 1.2em;
+}
+.commission p.work-example { font-size: clamp(1rem,1.26vw,1.32rem); }
+.case-oficina .op-c-after .op-action + .op-action { margin-inline-start: 1.5rem; }
+footer .project-forward, footer.foot a.project-forward { display: block; min-width: 0; max-width: 100%; text-wrap: balance; }
+footer .project-forward span {
+  display: block;
+  font-size: .8em;
+  font-weight: 500;
+  letter-spacing: .02em;
+  margin-bottom: .28rem;
+}
+@media (max-width: 680px) {
+  .case-oficina .op-c-after .op-action + .op-action { display: flex; width: fit-content; margin: .45rem 0 0; }
+  .case-footer .project-forward, footer.foot a.project-forward { flex-basis: 100%; }
+}
