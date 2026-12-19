@@ -21,7 +21,8 @@
     <script defer="" src="ui.js"></script>
     <script defer blocking="render" src="inside.js"></script>
     <link href="tintas.css" rel="stylesheet" />
-  </head>
+    <link rel="stylesheet" href="percurso.css">
+</head>
   <body data-proof="eco" class="case-jackeline">
     <a class="skip" href="#conteudo">Ir para o conteúdo</a>
     <header class="wrap" id="topo">
@@ -309,20 +310,18 @@
           <img class="pocket" width="360" height="230" src="envelope.svg" alt="" />
         </div>
       </section>
-      <a class="wrap next-work" href="prisma.html"
-        ><img width="200" height="150" src="prisma.svg" alt="" />
-        <div>
-          <span class="case-index">Próximo projeto</span
-          ><strong
-            >Prisma
-            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg
-          ></strong></div
-      ></a>
-    </main>
-    <footer class="case-footer">
+      </main>
+    <footer class="av-footer voyage">
       <nav aria-label="Outros projetos" class="wrap">
-        <a href="index.html#obra2">← Projetos</a>
-        <a class="album-link" href="gravuras.html#eco">
+        <a class="av-next av-to-prisma" href="prisma.html">
+          <span class="av-proof"><img src="prisma.svg" alt="" width="800" height="600" loading="lazy" /></span>
+          <span><small>Próximo projeto <span>· 04 / 09</span></small>
+            <strong>Prisma</strong></span>
+          <svg class="av-arrow" viewBox="0 0 28 24" aria-hidden="true"><path d="M2 12h23m-8-8 8 8-8 8"/></svg>
+        </a>
+        <div class="av-tools">
+          <a href="index.html#obra2">← Voltar aos projetos</a>
+          <a class="album-link" href="gravuras.html#eco">
           <svg viewBox="0 0 50 40" aria-hidden="true" class="binding">
             <path d="M2 9Q13 8 25 14Q37 8 48 9V37Q34 34 25 39Q16 34 2 37Z" fill="currentColor"/>
             <path d="M25 35L6 31V4L25 10Z" fill="#ff6626" stroke="var(--paper)"/>
@@ -331,7 +330,7 @@
           </svg>
           Álbum de gravuras
         </a>
-        <a href="prisma.html">Prisma →</a>
+        </div>
       </nav>
     </footer>
   </body>
