@@ -116,3 +116,12 @@ A referência para o acabamento continua sendo o Atlas Literário. A demonstraç
 - As classes de cor do projeto e do destino são independentes. O convite conserva a cor da página. A gravura, o número e o título do próximo projeto usam o mesmo link e já anunciam a próxima paleta.
 - O foco de teclado tem contorno próprio. A opção escolhida conserva o ponto e o traço quando o foco muda. A animação é dispensável para compreender o estado.
 - O conjunto de serviços, convite e travessia está aplicado ao Prisma. Os outros padrões estão em demonstração. Reavaliar cada contexto antes de replicar. A montagem da prévia inclui a folha de revisão somente para homologação.
+
+## AV1.3 · Início e páginas de apoio · 19/12/2026
+
+Em [prévia](https://heuller-q9uuo9j8u-heullers-projects.vercel.app/index.html#projetos). Apenas Início, Serviços, Sobre e Contato carregam nucleo.css. O ponto do seletor de Exposição e Índice acompanha o traço. O foco de teclado tem contorno independente. Manter pelo menos 44 px em cada direção nos comandos do método, inclusive em “Criar”.
+
+- A gravura acompanha a linha clicável em Serviços e em Conhecimento em prática. Ao passar o ponteiro ou receber foco, ela se endireita e o título ganha sublinhado. Com redução de movimento, o sublinhado basta. As miniaturas são decorativas e usam as ilustrações do portfólio.
+- Reservar o avião de papel para iniciar a conversa. A revisão da mensagem permanece dentro da carta. A diagonal identifica a saída, a seta horizontal liga páginas e a vertical marca o deslocamento na página.
+- A faixa de quatro tintas marca a passagem entre o conteúdo e o rodapé. No celular, o Álbum ocupa uma linha inteira. O nome do serviço de origem pode quebrar sem deslocar a seta para outra linha. O retorno do Contato mantém o parâmetro de origem, mesmo depois de editar o assunto.
+- Em AV1.4, manter a faixa de passagem ilustrada do Prisma como referência para os estudos. O fecho de utilidades destas quatro páginas serve a outro contexto.
