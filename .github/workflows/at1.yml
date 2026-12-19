@@ -150,7 +150,10 @@ jobs:
               for i in [0,1,2,3]:key('main button',i)
              elif n=='gravuras':
               assert t.locator('.print').count()==16
-              key('#loupe');t.keyboard.press('Escape')
+              key('.loupe')
+              assert t.locator('.loupe').get_attribute('aria-pressed')=='true'
+              t.keyboard.press('Escape')
+              assert t.locator('.loupe').get_attribute('aria-pressed')=='false'
              elif n in ['gabi','braghin','jackeline']:
               if n=='braghin':t.locator('input[value=bebida]').check(force=True)
               key('.record button')
