@@ -66,7 +66,8 @@
 @media(prefers-reduced-motion:no-preference){.voices img{transition:transform .35s}.voices article a:is(:hover,:focus-visible) img{transform:rotate(0) scale(1.06)}}
 @media(max-width:1000px){.voices{grid-template-columns:1fr;gap:26px}.voices article{display:grid;grid-template-columns:36% 1fr;gap:4%;align-items:center}.voices article p{padding:0}}
 @media(max-width:760px){#autoria>div:first-child,.voices article{display:block}.voices article p{padding-top:18px}.voices img{max-width:108px}.voices article a{font-size:clamp(16px,4.7vw,22px)}}
-#autoria a:focus-visible{outline-color:#ffdf76}.switch button{min-width:48px}#autoria .voices a{min-height:48px}@media(prefers-reduced-motion:reduce){.colophon b{transition:none}}</style></head><body><a class="skip" href="#conteudo">Ir para o conteúdo</a><header class="wrap" id="topo">
+#autoria a:focus-visible{outline-color:#ffdf76}.switch button{min-width:48px}#autoria .voices a{min-height:48px}@media(prefers-reduced-motion:reduce){.colophon b{transition:none}}</style>  <link rel="stylesheet" href="percurso.css">
+</head><body><a class="skip" href="#conteudo">Ir para o conteúdo</a><header class="wrap" id="topo">
       <a aria-label="Heuller, início" class="wordmark" href="index.html#topo">heuller<i>.</i></a>
       <button aria-controls="menu" aria-expanded="false" class="toggle" hidden="">
         Menu <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"></path></svg>
@@ -97,5 +98,26 @@
 <section class="block" id="plugin"><div><span class="note">04 / PROCESSO DE CRIAÇÃO</span><h2>Por dentro do Ateliê.</h2><p>Para passar do desenho ao código, criei o Ateliê Web, um plugin do ChatGPT. Descrevo como a página deve funcionar, a IA escreve o código e eu testo cada versão.</p><p class="work-example" id="aplicacao">Se a sua equipe precisa corrigir a data de uma turma em cinco páginas, eu criaria um único lugar para fazer essa alteração. Orientaria a IA a escrever o código e testaria o que acontece quando uma turma muda de horário, lota ou é cancelada.</p><a href="contato.html?area=sites">Conversar sobre um projeto ↗</a></div>
 <ol class="aw-process"><li><strong>Escutar e pesquisar</strong>Converso com você e reúno exemplos, textos e imagens que ajudam a entender seu trabalho.</li><li><strong>Organizar o conteúdo</strong>Decido o que apresentar primeiro e desenho os caminhos até as informações mais procuradas.</li><li><strong>Dar forma à ideia</strong>Experimento letras, cores e movimento. Comparo as propostas com você antes de desenvolver a escolhida.</li><li><strong>Do desenho ao código</strong>Confiro se os menus abrem, se os links levam ao lugar certo e se a leitura funciona no celular.</li><li><strong>Testar e publicar</strong>Conferimos a prévia juntos. Ajusto os detalhes, testo a navegação e publico com sua aprovação.</li></ol></section>
 <script>document.querySelectorAll('.lab').forEach((f,i)=>{const s=f.querySelector('.switch'),c=f.querySelector('figcaption'),original=c.textContent;s.hidden=false;s.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{f.firstElementChild.classList.toggle(i?'compact':'cut',!j);c.textContent=j?original:c.dataset.alt;for(const k of s.children)k.setAttribute('aria-pressed',String(k===b))})})</script></main>
-<footer class="wrap colophon"><a id="next" href="humanidades.html"><img src="humanidades.svg" alt=""><span><small>PRÓXIMO PROJETO · 09 / 09</small>Humanidades Digitais</span><b aria-hidden="true">→</b></a><div><a id="back" href="index.html#obra7">← Voltar ao portfólio</a><a href="gravuras.html#prancheta">Álbum de gravuras ↗</a></div></footer>
+<footer class="av-footer voyage">
+      <nav aria-label="Outros projetos" class="wrap">
+        <a class="av-next av-to-humanidades" id="next" href="humanidades.html">
+          <span class="av-proof"><img src="humanidades.svg" alt="" width="800" height="600" loading="lazy" /></span>
+          <span><small>Próximo projeto <span>· 09 / 09</span></small>
+            <strong>Humanidades Digitais</strong></span>
+          <svg class="av-arrow" viewBox="0 0 28 24" aria-hidden="true"><path d="M2 12h23m-8-8 8 8-8 8"/></svg>
+        </a>
+        <div class="av-tools">
+          <a id="back" href="index.html#obra7">← Voltar aos projetos</a>
+          <a class="album-link" href="gravuras.html#prancheta">
+          <svg viewBox="0 0 50 40" aria-hidden="true" class="binding">
+            <path d="M2 9Q13 8 25 14Q37 8 48 9V37Q34 34 25 39Q16 34 2 37Z" fill="currentColor"/>
+            <path d="M25 35L6 31V4L25 10Z" fill="#ff6626" stroke="var(--paper)"/>
+            <path class="leaf" d="M25 35L43 30V3L25 10Z" fill="#ffc33f" stroke="var(--paper)"/>
+            <path stroke="var(--ink)" d="M11 12L20 15M11 17L20 20M11 22L17 24"/>
+          </svg>
+          Álbum de gravuras
+        </a>
+        </div>
+      </nav>
+    </footer>
 </body></html>
