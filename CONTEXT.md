@@ -1,5 +1,7 @@
 # CONTEXT — heuller. / memória operacional viva
 
+HD2.3 · https://heuller-emhlbaox2-heullers-projects.vercel.app/humanidades.html · dfcc555b6fe4cdfd04744e78e492c64829f65511. Tesauro local, indexação, busca em 3 etapas e esboço de ontologia. Coursera já tinha grafo em 2018. Hoje é proposta de mediação, sem alegar superioridade técnica. CI 50429440860 aprovado. Aguardar avaliação. Produção AW7 intacta.
+
 HD2.2 · Prévia https://heuller-nnlqwq71m-heullers-projects.vercel.app/humanidades.html#ficha · ef42895187f1844cb32f3234497f645005225c44. Contexto e Hoje revisados. Busca em títulos com expansão da consulta, indexação por ingrediente e remissiva separadas. CI 50428515353 aprovado. Aguardar avaliação. Produção AW7 intacta.
 
 HD2.1 · Prévia https://heuller-hz1pilfs7-heullers-projects.vercel.app/humanidades.html#caderno · 353730dd969ec42ea5eaefca1a27d7f66fd8349f. Explicação da indexação pelo índice do caderno e botão com nomes explícitos. CI 50371684154 aprovado. Aguardar avaliação. Produção AW7 intacta.
