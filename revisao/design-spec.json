@@ -1,0 +1,54 @@
+{
+  "fase": "AV1.2",
+  "estado": "prévia para avaliação visual",
+  "codigo": "ee46e9ccb038920ef7d9280250d24b8523085051",
+  "base": "7ff5a0f82e046114da04082cf1592955cc5f9950",
+  "previa": "https://heuller-qmhedzwv9-heullers-projects.vercel.app/av12.html",
+  "arquivo": "revisao/av12.html",
+  "aplicacao": "site/style.css",
+  "tipografia": {
+    "interface": "DM Sans",
+    "editorial": "Instrument Serif 400 normal e itálica",
+    "indice": "ui-monospace"
+  },
+  "cores": {
+    "papel": [
+      "#eff3fc",
+      "#121728"
+    ],
+    "texto": [
+      "#111628",
+      "#f1f5ff"
+    ],
+    "foco": [
+      "#274cff",
+      "#94adff"
+    ],
+    "prisma": [
+      "#064c38",
+      "#a9e4c4"
+    ],
+    "livro": [
+      "#773c38",
+      "#ffc5a8"
+    ],
+    "atlas": [
+      "#102728",
+      "#f6d49d"
+    ]
+  },
+  "interacao": {
+    "toqueMinimoInternoPx": 44,
+    "foco": "3 px e afastamento de 4 px",
+    "selecao": "ponto, filete e aria-pressed",
+    "pressaoMs": 160,
+    "passagemMs": 360,
+    "estatico": "Retirar movimento decorativo. Preservar sinal de estado."
+  },
+  "testes": "https://github.com/Heuller/Heuller/actions/runs/50528174115",
+  "pendencias": [
+    "avaliação visual do autor",
+    "dispositivos físicos",
+    "leitor de tela"
+  ]
+}
