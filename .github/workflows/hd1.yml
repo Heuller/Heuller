@@ -46,9 +46,15 @@ jobs:
               t.locator('#ensaio button').press('Enter')
               assert t.locator('#ensaio li.hit').count()==expected
               snap('recipes'+str(expected))
+             t.locator('.indice summary').press('Enter')
+             assert t.locator('.indice dl').is_visible()
+             t.locator('.indice dl').scroll_into_view_if_needed()
+             snap('indice')
              for i in [1,2,0]:
               t.locator('#controls button').nth(i).press('Enter')
               assert t.locator('#ficha article').nth(i).is_visible()
+              t.locator('#ficha').evaluate("e=>e.scrollIntoView({block:'start',behavior:'instant'})")
+              snap('read'+str(i))
               assert t.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
              if w in [390,1366]:
               t.add_script_tag(path=os.environ['RUNNER_TEMP']+'/node_modules/axe-core/axe.min.js')
