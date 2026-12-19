@@ -297,3 +297,10 @@ body.case-prisma[data-proof] main.r42 > section.r42-hero:first-child::before{con
 .case-prisma .r42[data-composition=b] .re4-competences{margin-top:1.6rem;gap:1rem}
 .case-prisma .r42[data-composition=b] .re5-limits{border-top:1px solid var(--author-line);margin-top:1.2rem;padding-top:1rem;max-width:65ch}
 .case-prisma .r42[data-composition=b] .re5-limits h3{font-size:clamp(1.2rem,2vw,1.6rem);margin-bottom:.5rem}
+
+/* A palavra inteira precisa caber também com o tamanho de texto ampliado. */
+@media (max-width: 760px) {
+  .case-prisma .r42-studio h1 { font-size: min(27vw, clamp(4.2rem, 17vw, 7rem)); }
+  .case-prisma .r42-studio .r42-index { flex-wrap: wrap; row-gap: .5rem; }
+  .case-prisma .prisma-metrics { flex-wrap: wrap; }
+}
