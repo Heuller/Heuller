@@ -1,5 +1,7 @@
 # CONTEXT — heuller. / memória operacional viva
 
+AV1.2 · 19/12/2026. Prévia visual aguardando avaliação. Ver registro ao final. A produção foi preservada.
+
 AT1 · revisão de 19/12/2026. Nove projetos em prévia, percurso completo e aplicações profissionais. Ver registro mais recente ao final. Sem publicação. Os marcos AL anteriores são históricos.
 
 AL5.2 · 18/12/2026 · Continuidade visual implementada em prévia. Aguardar avaliação de Heuller. Produção suspensa.
@@ -923,3 +925,12 @@ A revisão de texto AT1 está na branch preview/at1-voz-editorial. A base anteri
 - Verificação em https://github.com/Heuller/Heuller/actions/runs/50490919617. Chrome, movimento reduzido, cinco larguras nas 16 páginas. Ciclo pelos nove projetos nos dois modos, entradas e saídas dos laboratórios, nove áreas de contato, validação de formulários sem envio, controles e conteúdo básico sem scripts. Conferência estática de 342 links internos para 114 destinos. Sem homologação em aparelhos físicos ou leitores de tela.
 
 Pendência de decisão do responsável sobre a prévia. Não houve mescla ou publicação.
+
+## AV1.2 · Retomada de 19/12/2026
+
+A etapa atual é a AV1.2, na branch preview/av12-fundamentos. O piloto AV1.1 do Prisma foi a base. O próximo passo do plano é AV1.3, com início, Serviços, Sobre e Contato. Preservar o conteúdo da AT1, as artes próprias, os destinos e os modos da coleção.
+
+- Código do candidato ee46e9ccb038920ef7d9280250d24b8523085051. [Folha de componentes](https://heuller-qmhedzwv9-heullers-projects.vercel.app/av12.html), [livro](https://heuller-qmhedzwv9-heullers-projects.vercel.app/fpb.html), [laboratório](https://heuller-qmhedzwv9-heullers-projects.vercel.app/fpb-laboratorio.html) e [Prisma](https://heuller-qmhedzwv9-heullers-projects.vercel.app/prisma.html#convite). Vercel dpl_DshNFSh8JZhDRAY87HrNw7DnGxvZ em prévia. Os 77 arquivos conferem com o manifesto. A produção e a principal permanecem intactas.
+- A folha de revisão fica fora do diretório de produção. Para reconstruir a prévia, manter a montagem dos canais e das imagens da AT1 e copiar revisao/av12.html para a raiz apenas do artefato de avaliação. Ver DESIGN.md e revisao/design-spec.json.
+- O Chrome confirmou Liberation Serif antes e Instrument Serif após a correção no livro e no laboratório. O encerramento do Prisma usa estilos compartilhados. Os seis controles conservaram as medidas em 390 e 1366 px. Resolvidos o excesso de 1 px na autoria, a divisão de palavras nos títulos e o tamanho dos alvos do rodapé do laboratório do Prisma.
+- [Testes finais](https://github.com/Heuller/Heuller/actions/runs/50528174115) na branch qa/av12-c. 160 verificações de largura, sem excedentes. Oito verificações automatizadas de acessibilidade em quatro páginas, sem violações no recorte. Repetir a avaliação visual e em dispositivos físicos antes de publicar. Sem homologação com leitor de tela, mescla ou publicação.
