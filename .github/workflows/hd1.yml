@@ -1,4 +1,4 @@
-name: HD2
+name: HD2.5
 on:
   push:
     branches: [preview/humanidades-hd1]
@@ -16,6 +16,10 @@ jobs:
           pip install playwright
           npm install --ignore-scripts --no-save --prefix "$RUNNER_TEMP" axe-core@4.10.3
           mkdir shots
+          if [ ! -f site/torta-frutas.webp ]; then
+            curl --retry 2 --max-time 15 -fsS https://heuller.vercel.app/torta-frutas.webp -o site/torta-frutas.webp
+            echo "dd16ef8a451b1a4d2476bbb2046e4b9bb7b30da4  site/torta-frutas.webp" | sha1sum -c -
+          fi
           python -m http.server 8123 --directory site >/dev/null 2>&1 &
           python -u - <<'PY'
           from playwright.sync_api import sync_playwright
@@ -42,12 +46,19 @@ jobs:
              t.wait_for_timeout(1800)
              snap('settled')
              t.screenshot(path=f'shots/{w}-page.jpg',full_page=True)
-             for i in [0,1,2]:
-              t.locator('.choices button').nth(i).press('Enter')
-              assert t.locator('.answers article').nth(i).is_visible()
-              assert t.locator('.answers article:visible').count()==1
-              t.locator('.desk').evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
-              snap('case'+str(i))
+             assert 'segunda via' not in t.locator('main').inner_text().lower()
+             assert 'O que um bibliotecário pode fazer' in t.locator('.opening h2').inner_text()
+             assert t.locator('#ficha blockquote').inner_text().startswith('“O resultado nos testes')
+             t.locator('#pergunta summary').press('Enter')
+             assert 'sites, wikis' in t.locator('#pergunta p').inner_text()
+             t.locator('#campo').evaluate("e=>e.scrollIntoView({block:'start',behavior:'instant'})")
+             snap('campo')
+             t.locator('#pergunta summary').press('Enter')
+             t.locator('#controls button').nth(2).press('Enter')
+             t.locator('#ficha a').click()
+             t.wait_for_url('**/humanidades.html#torta')
+             t.locator('#torta img').evaluate('e=>e.decode()')
+             snap('torta')
              t.locator('#extra>summary').press('Enter')
              for expected in [3,4,1]:
               t.locator('#ensaio button').press('Enter')
@@ -95,7 +106,7 @@ jobs:
            t=b.new_page(java_script_enabled=False)
            go('humanidades.html')
            assert t.locator('#ficha article:visible').count()==3
-           assert t.locator('.answers article:visible').count()==3
+           assert t.locator('#torta').is_visible()
            assert not errors,errors
           PY
       - uses: actions/upload-artifact@v4
