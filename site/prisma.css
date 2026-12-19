@@ -304,3 +304,18 @@ body.case-prisma[data-proof] main.r42 > section.r42-hero:first-child::before{con
   .case-prisma .r42-studio .r42-index { flex-wrap: wrap; row-gap: .5rem; }
   .case-prisma .prisma-metrics { flex-wrap: wrap; }
 }
+
+/* O título mais longo conserva "biblioteca" inteira em telas estreitas. */
+@media (max-width: 760px) {
+  .case-prisma .re4-prisma .prisma-chapter #autoria {
+    font-size: min(20vw, clamp(2.25rem, 9vw, 4rem));
+  }
+}
+/* O laboratório mantém sua navegação original até a etapa dos rodapés. */
+.case-prisma .case-footer:not(.av-footer) nav > a {
+  min-height: var(--av-tap);
+}
+.case-prisma .case-footer:not(.av-footer) nav > a:first-child {
+  display: inline-flex;
+  align-items: center;
+}
