@@ -12,7 +12,9 @@ if (requested && [...area.options].some((opt) => opt.value === requested)) {
   const back = document.querySelector('footer a[href="servicos.html"]');
   if (back && requested !== "outro") {
     back.hash = requested;
-    back.textContent = "← " + area.selectedOptions[0].textContent;
+    const label = back.querySelector("span");
+    if (label) label.textContent = area.selectedOptions[0].textContent;
+    else back.textContent = "← " + area.selectedOptions[0].textContent;
   }
   document.querySelector(".correspondence .lead").textContent =
     "Você escolheu “" +
