@@ -71,7 +71,16 @@
  [data-ex2="b"] .projects:not(.list) .project { padding-block:2.2rem; gap:1.6rem; }
 }
 </style>
-<style>#awplay{position:relative;z-index:2;display:block;min-height:44px;margin-top:10px;color:var(--blue);font-weight:600}#awplay[hidden],.list #awplay{display:none}[data-sample]:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(31deg,#0001 0 1px,transparent 1px 3px);opacity:.048;pointer-events:none}</style></head>
+<style>#awplay{position:relative;z-index:2;display:block;min-height:44px;margin-top:10px;color:var(--blue);font-weight:600}#awplay[hidden],.list #awplay{display:none}[data-sample]:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(31deg,#0001 0 1px,transparent 1px 3px);opacity:.048;pointer-events:none}</style><style>@font-face{font-family:Ins;src:url(fonts/instrument/italic.woff2);font-style:italic;font-display:swap}
+.hd-film{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#hdplay{position:relative;z-index:2;min-height:44px;font:600 14px/1.2 DM,sans-serif;color:var(--blue);display:inline-flex;align-items:center;gap:8px}
+#hdplay:before{content:"";display:block;width:10px;height:12px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+#hdplay[data-action="Pausar"]:before{clip-path:polygon(0 0,32% 0,32% 100%,68% 100%,68% 0,100% 0,100% 100%,0 100%)}
+#hdplay[data-action="Rever"]:before{content:"↺";background:none;clip-path:none;font:20px/1 DM;height:auto;width:auto}
+#hdplay:hover{text-decoration:underline;text-underline-offset:4px}
+.list #hdplay{display:none}
+#obra8 #hdplay{display:flex;margin-top:6px}
+.list #obra8 #hdplay{display:none}</style><script defer src="hd-motion.js"></script></head>
   <body data-proof="floracao" data-ex2="b">
     <a class="skip" href="#conteudo">Ir para o conteúdo</a>
     <header class="wrap" id="topo">
@@ -315,8 +324,8 @@
               <a href="atelie.html" class="cover" data-sample="new" data-tilt="left" tabindex="-1" aria-label="Ver projeto Ateliê Web"><img src="atelie.svg" width="800" height="600" alt="" loading="lazy"></a>
               <div class="story"><p class="folio"><span>08</span> Direção criativa e arquitetura da informação</p><svg class="ex2-bridge" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" fill="none"><path pathLength="1" d="M0 8H116Q132 8 150 2T184 8H300" stroke="currentColor" vector-effect="non-scaling-stroke"/><circle cx="150" cy="2.5" r="2.5" fill="currentColor"/></svg><h3 id="atelie-title">Ateliê Web</h3><p class="story-text">Como penso a navegação, defino a linguagem visual e oriento a implementação de um site com uma ferramenta que desenvolvi para esse trabalho.</p><a class="study" href="atelie.html" aria-label="Ver projeto Ateliê Web">Ver projeto <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a><button hidden id="awplay">Reproduzir</button></div>
             </article><article class="project" id="obra8" aria-labelledby="humanidades-title">
-              <a href="humanidades.html" class="cover" data-tilt="left" tabindex="-1" aria-label="Ver projeto Humanidades Digitais"><img src="humanidades.svg" width="800" height="600" alt="" loading="lazy"></a>
-              <div class="story"><p class="folio"><span>09</span> Pesquisa · UFG, 2018</p><svg class="ex2-bridge" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" fill="none"><path pathLength="1" d="M0 8H116Q132 8 150 2T184 8H300" stroke="currentColor" vector-effect="non-scaling-stroke"/><circle cx="150" cy="2.5" r="2.5" fill="currentColor"/></svg><h3 id="humanidades-title">Humanidades Digitais</h3><p class="story-text">Quatro anos antes do lançamento do ChatGPT, escrevi sobre inteligência artificial no meu TCC de Biblioteconomia. O que essa pesquisa tem a ver com os sites que crio hoje?</p><a class="study" href="humanidades.html" aria-label="Ver projeto Humanidades Digitais">Ver projeto <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div>
+              <a href="humanidades.html" class="cover" data-tilt="left" tabindex="-1" aria-label="Ver projeto Humanidades Digitais"><img data-remissivo src="humanidades.svg" width="800" height="600" alt="" loading="lazy"></a>
+              <div class="story"><p class="folio"><span>09</span> Pesquisa · UFG, 2018</p><svg class="ex2-bridge" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" fill="none"><path pathLength="1" d="M0 8H116Q132 8 150 2T184 8H300" stroke="currentColor" vector-effect="non-scaling-stroke"/><circle cx="150" cy="2.5" r="2.5" fill="currentColor"/></svg><h3 id="humanidades-title">Humanidades Digitais</h3><p class="story-text">Quatro anos antes do lançamento do ChatGPT, escrevi sobre inteligência artificial no meu TCC de Biblioteconomia. O que essa pesquisa tem a ver com os sites que crio hoje?</p><a class="study" href="humanidades.html" aria-label="Ver projeto Humanidades Digitais">Ver projeto <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a><button id="hdplay" hidden>Reproduzir</button></div>
             </article>
           </div>
         </div>

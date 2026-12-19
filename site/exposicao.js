@@ -15,7 +15,7 @@ const animations = new Map();
 async function prepare(cover) {
   if (cover.dataset.motion === "partilha") return;
   const img = cover.querySelector("img");
-  if (!img || location.protocol === "file:" || reduced.matches) return;
+  if (!img || img.hasAttribute("data-remissivo") || location.protocol === "file:" || reduced.matches) return;
   try {
     const response = await fetch(img.src, { mode: "same-origin", redirect: "error" });
     if (!response.ok || !response.headers.get("content-type")?.startsWith("image/svg+xml")) return;

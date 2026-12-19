@@ -1,4 +1,4 @@
-name: HD2.5
+name: HD3
 on:
   push:
     branches: [preview/humanidades-hd1]
@@ -39,12 +39,40 @@ jobs:
             try:
              go('index.html#obra8')
              snap('home')
+             t.locator('#hdplay').wait_for()
+             assert t.locator('[data-remissivo]').count()==1
+             if w==390:
+              assert t.locator('.hd-film').is_visible()
+              t.wait_for_timeout(800)
+              snap('homeTurn')
              assert t.locator('.project').count()==9
              t.click('#obra8 .study')
              t.wait_for_url('**/humanidades.html')
              snap('hero')
              t.wait_for_timeout(1800)
              snap('settled')
+             ctrl=t.locator('#hdplay')
+             ctrl.wait_for()
+             if w==320:
+              assert ctrl.inner_text()=='Reproduzir' and not t.locator('.hd-film').is_visible()
+              ctrl.press('Enter')
+              assert ctrl.inner_text()=='Pausar'
+             if w==390:
+              ctrl.press('Enter')
+              assert ctrl.inner_text()=='Continuar'
+              path=t.locator('.hd-film .orbit')
+              state=path.get_attribute('transform')
+              t.wait_for_timeout(320)
+              assert path.get_attribute('transform')==state
+              ctrl.press('Enter')
+              for i in range(9):
+               t.wait_for_timeout(650)
+               snap('motion'+str(i))
+              t.wait_for_function("document.querySelector('#hdplay').textContent==='Rever'",timeout=9500)
+              snap('complete')
+              ctrl.press('Enter')
+              assert ctrl.inner_text()=='Pausar'
+             t.locator('#torta img').evaluate("e=>{e.loading='eager';return e.decode()}")
              t.screenshot(path=f'shots/{w}-page.jpg',full_page=True)
              assert 'segunda via' not in t.locator('main').inner_text().lower()
              assert 'O que um bibliotecário pode fazer' in t.locator('.opening h2').inner_text()
@@ -79,6 +107,7 @@ jobs:
               t.add_script_tag(path=os.environ['RUNNER_TEMP']+'/node_modules/axe-core/axe.min.js')
               for m in ['light','dark']:
                t.wait_for_timeout(400)
+               if m=='dark':t.screenshot(path=f'shots/{w}-dark.jpg',full_page=True)
                print('AXE',w,m,t.evaluate("""async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(x=>[x.id,x.nodes.map(n=>n.target)])"""))
                t.locator('.theme').press('Enter')
              t.click('#back')

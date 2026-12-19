@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Em 2018, Heuller Richard investigou a atuação do bibliotecário em mídias digitais. Uma releitura do TCC da UFG à luz dos sites e projetos de IA que desenvolve hoje."><title>Humanidades Digitais · heuller.</title><link rel="icon" href="marca.svg"><link rel="stylesheet" href="style.css"><script>try{if(localStorage.theme==='dark')document.documentElement.classList.add('dark')}catch{}</script><script defer src="ui.js"></script><style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } ::view-transition-old(humanidades){animation:retirar .16s ease-out both} @keyframes retirar{to{opacity:0;scale:.94}} .opening img{animation:chegar .52s ease-out both} @keyframes chegar{from{opacity:0;translate:0 12px}} }
-@font-face{font-family:Ins;src:url(fonts/instrument/italic.woff2);font-style:italic}body{--pine:#00513e;--tint:#dcebe4;background:linear-gradient(var(--paper),var(--tint) 40%,var(--paper) 86%)}.dark body{--pine:#94e5bf;--tint:#102e30}h1{font-size:clamp(60px,11vw,172px);line-height:1;letter-spacing:-.08em;margin:.18em 0 .4em}em{font:italic 1.07em/1 Ins;letter-spacing:-.05em;color:var(--pine)}h1 span{color:var(--blue)}h2{font:italic clamp(39px,4.5vw,74px)/1 Ins;letter-spacing:-.035em;color:var(--pine)}.opening,.block{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}.opening img{width:100%;transform:rotate(2deg);box-shadow:0 18px 34px -22px #071a22aa}main{padding:5vw 0}.opening h2{font-family:DM,sans-serif;font-weight:635;font-style:normal;color:inherit;font-size:clamp(27px,3.2vw,53px);letter-spacing:-.05em;line-height:1.04;max-width:21ch}main p{font-size:clamp(17px,1.38vw,23px);max-width:54ch;line-height:1.52;margin:1em 0}.block{border-top:1px solid var(--line);padding:4vw 0;scroll-margin:6vh}.route,.end{display:flex;gap:1.5rem;flex-wrap:wrap;margin:2rem 0 6vw}main a,.end a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;border-bottom:1px solid var(--blue)}.end{justify-content:space-between}.tag{font:12px monospace;letter-spacing:.05em;color:var(--pine)}@media(max-width:760px){.opening,.block{grid-template-columns:1fr;gap:12px}.opening img{width:96%;margin:12px auto}.block{padding:38px 0}.route,.end{gap:6px 18px;margin:20px 0 36px}.tag{font-size:11px}.end{flex-direction:column;align-items:start}}
+@font-face{font-family:Ins;src:url(fonts/instrument/italic.woff2);font-style:italic;font-display:swap}body{--pine:#00513e;--tint:#dcebe4;background:linear-gradient(var(--paper),var(--tint) 40%,var(--paper) 86%)}.dark body{--pine:#94e5bf;--tint:#102e30}h1{font-size:clamp(60px,11vw,172px);line-height:1;letter-spacing:-.08em;margin:.18em 0 .4em}em{font:italic 1.07em/1 Ins;letter-spacing:-.05em;color:var(--pine)}h1 span{color:var(--blue)}h2{font:italic clamp(39px,4.5vw,74px)/1 Ins;letter-spacing:-.035em;color:var(--pine)}.opening,.block{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}.opening img{width:100%;transform:rotate(2deg);box-shadow:0 18px 34px -22px #071a22aa}main{padding:5vw 0}.opening h2{font-family:DM,sans-serif;font-weight:635;font-style:normal;color:inherit;font-size:clamp(27px,3.2vw,53px);letter-spacing:-.05em;line-height:1.04;max-width:21ch}main p{font-size:clamp(17px,1.38vw,23px);max-width:54ch;line-height:1.52;margin:1em 0}.block{border-top:1px solid var(--line);padding:4vw 0;scroll-margin:6vh}.route,.end{display:flex;gap:1.5rem;flex-wrap:wrap;margin:2rem 0 6vw}main a,.end a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;border-bottom:1px solid var(--blue)}.end{justify-content:space-between}.tag{font:12px monospace;letter-spacing:.05em;color:var(--pine)}@media(max-width:760px){.opening,.block{grid-template-columns:1fr;gap:12px}.opening img{width:96%;margin:12px auto}.block{padding:38px 0}.route,.end{gap:6px 18px;margin:20px 0 36px}.tag{font-size:11px}.end{flex-direction:column;align-items:start}}
 
 .colophon{margin-inline:auto;padding-bottom:clamp(28px,5vw,72px)}
 .colophon #next{display:flex;align-items:center;gap:3vw;padding:clamp(24px,4vw,60px) 0;color:var(--pine);font:italic clamp(28px,5vw,78px)/1.04 Ins;letter-spacing:-.045em}
@@ -108,7 +108,97 @@ h1{margin-bottom:.52em}.opening h2{text-wrap:balance}.opening figure{min-width:0
 #torta img{display:block;width:100%;height:auto}
 #torta figcaption{color:#422b52;font-size:11px;display:block;padding-top:12px}
 @media(max-width:760px){.route{margin-bottom:24px}#convite,#torta{grid-template-columns:1fr;gap:22px}#torta figure{max-width:270px}#torta figcaption{font-size:10px}#ficha blockquote{font-size:clamp(22px,5.9vw,28px)}#torta .note{margin-top:10px}}
-</style></head><body><a class="skip" href="#conteudo">Ir para o conteúdo</a><header class="wrap" id="topo">
+.hd-film{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#hdplay{position:relative;z-index:2;min-height:44px;font:600 14px/1.2 DM,sans-serif;color:var(--blue);display:inline-flex;align-items:center;gap:8px}
+#hdplay:before{content:"";display:block;width:10px;height:12px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+#hdplay[data-action="Pausar"]:before{clip-path:polygon(0 0,32% 0,32% 100%,68% 100%,68% 0,100% 0,100% 100%,0 100%)}
+#hdplay[data-action="Rever"]:before{content:"↺";background:none;clip-path:none;font:20px/1 DM;height:auto;width:auto}
+#hdplay:hover{text-decoration:underline;text-underline-offset:4px}
+.list #hdplay{display:none}
+/* HD3 · Margens, tipos e ilustração */
+@font-face{font-family:Ins;src:url(fonts/instrument/instrument.woff2);font-style:normal;font-display:swap}
+body{--line:#35265438;--tint:#f9eddf;background:linear-gradient(var(--paper),#f7efe8 21%,var(--tint) 47%,var(--paper) 94%)}
+.dark body{--line:#f8dce336;--tint:#282037;background:linear-gradient(var(--paper),var(--tint) 40%,var(--paper))}
+main{padding-block:clamp(22px,3.6vw,62px) clamp(40px,6vw,96px)}
+.tag,.note{font:500 clamp(11px,.91vw,14px)/1.55 monospace;letter-spacing:.07em;color:var(--pine);text-wrap:balance}
+.tag:before{content:'';display:inline-block;border-radius:50%;width:.76em;height:.76em;background:#f96a43;margin-right:.8em}
+h1{font-size:min(9.5vw,166px);margin:.14em 0 .43em;line-height:.99}
+h1 em{font-weight:400;letter-spacing:-.042em}
+h2,#caderno h3{font-style:normal;letter-spacing:-.028em;line-height:1.02}
+h2 em{font-size:1em;color:inherit;letter-spacing:-.028em}
+.opening h2{font-size:clamp(27px,3vw,50px);letter-spacing:-.045em;line-height:1.09}
+main p{line-height:1.57;text-wrap:pretty}
+main i{font-style:italic;color:inherit;font-synthesis:style}
+.opening strong{background:linear-gradient(transparent 65%,#ffb74385 65% 92%,transparent 92%)}
+.hd-print{position:relative;aspect-ratio:4/3;transform:rotate(-2deg);box-shadow:0 22px 34px -22px #27133491;background:#352654}
+.hd-print img{animation:none;transform:none;width:100%;height:auto;margin:0;box-shadow:none}
+.opening figcaption{display:flex;align-items:center;gap:10px;min-height:44px;margin:12px 0 0;letter-spacing:.03em;font-size:clamp(10px,1vw,13px)}
+.opening figcaption span{margin-right:auto}
+.opening #hdplay{color:var(--pine);letter-spacing:0;font-size:14px}
+.route{margin:1.1em 0 0;font-size:clamp(14px,1.25vw,19px);gap:6px clamp(12px,2vw,35px)}
+main a{line-height:1.35;border-bottom-color:var(--pine);padding-block:6px;text-wrap:pretty}
+main a:hover{color:var(--blue);border-bottom-color:currentColor}
+#ficha{margin:clamp(36px,4vw,70px) 0 clamp(40px,5vw,84px)}
+#ficha .note{color:#fff0d2;max-width:none}
+#ficha h2{font-size:clamp(36px,4.8vw,80px)}
+#ficha h2 em{white-space:nowrap}
+#ficha article{padding:clamp(20px,3.2vw,55px) clamp(20px,4vw,64px)}
+#ficha blockquote{font:400 clamp(26px,2.52vw,43px)/1.2 Ins,Georgia,serif;letter-spacing:.002em;max-width:49ch;margin:.88em 0}
+#ficha blockquote mark{font-style:italic}
+#ficha small,#campo figcaption,#torta figcaption,#pergunta small{font:500 clamp(13px,1.08vw,17px)/1.46 DM,sans-serif;letter-spacing:0;text-wrap:pretty}
+#ficha small{padding-top:1em;border-top:1px solid #bd777d85}
+#campo{border-top:none;padding-top:0;align-items:start}
+#campo h2{max-width:14ch}#campo figure{margin:clamp(28px,3vw,58px) 0 0;width:89%}
+.count i:after{bottom:11%;height:18%;border:0;box-shadow:0 -5px #ffffff33}
+.count i:first-child{background:linear-gradient(90deg,#ef6846,#bb341c);box-shadow:inset .32em 0 #fff2}
+.count i:first-child:before{height:22%;background:radial-gradient(circle,#ffdc89 0 23%,transparent 25%)}
+#campo figcaption{max-width:43ch;color:var(--muted)}
+#campo p:first-child,#hoje .remissao{margin-top:0}
+#hoje .remissao{font-size:clamp(28px,2.9vw,49px);margin-bottom:.65em;max-width:24ch;text-wrap:balance}
+#hoje{position:relative;padding-block:clamp(40px,5vw,78px)}
+#hoje h2{max-width:16ch}
+#convite{border-top:3px double var(--line);padding-block:clamp(34px,4.6vw,76px)}
+#convite a{color:var(--pine)}
+#convite h2{font:625 clamp(26px,3vw,50px)/1.08 DM,sans-serif;letter-spacing:-.048em}
+main>details,#extra{margin:0;padding:8px 0;border-block:1px solid var(--line)}
+main>details:not(#extra){border-top:0;margin-bottom:clamp(32px,4vw,68px)}
+main>details[open]{padding-bottom:2em}
+summary{display:flex;align-items:center;justify-content:space-between;gap:1.1em;list-style:none;text-wrap:pretty;line-height:1.3}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font:400 1.42em/1 DM,sans-serif;color:var(--pine);flex-shrink:0}
+details[open]>summary:after{content:'−'}
+main>details>summary,#extra>summary{font-size:clamp(17px,1.6vw,26px);letter-spacing:-.027em;color:var(--pine);min-height:54px}
+#torta{border-top:none;padding-top:0}
+#torta figure{position:relative}
+#torta figure:before{content:'';position:absolute;top:-2%;left:35%;width:30%;height:7%;transform:rotate(5deg);background:#e9cd98b5;box-shadow:0 1px 3px #281c4212}
+#torta h2{font-size:clamp(39px,4.8vw,81px)}
+.colophon{border-top:1px solid var(--line)}
+@media(max-width:900px){
+ .opening{gap:4vw}.route{gap:4px 14px}
+ #campo figure{width:100%}
+}
+@media(max-width:760px){
+ h1{font-size:14vw;margin:.2em 0 .54em}
+ .opening{gap:24px}.opening p{font-size:clamp(16px,4.25vw,19px);line-height:1.53;margin-bottom:0}
+ .opening h2{max-width:24ch;font-size:clamp(25px,6.65vw,36px)}
+ .opening figure{width:96%;margin:0 auto;max-width:500px}
+ .opening figcaption{margin:8px 0 0}
+ .route{margin-top:12px;justify-content:space-between;max-width:380px}
+ #ficha{margin:22px 0 42px -2.6vw;width:calc(100% + 5.2vw);padding:26px 4vw 38px}
+ #ficha h2{max-width:16ch;font-size:clamp(34px,8.85vw,48px)}
+ #ficha blockquote{font-size:clamp(23px,6vw,30px);line-height:1.21}
+ #ficha article{padding:clamp(16px,4.7vw,28px)}
+ #ficha article:before{font-size:10px;letter-spacing:.035em}
+ #campo figure{width:90%;margin:22px auto 14px}
+ #campo .count{margin-top:0}
+ #campo h2,#hoje h2,#caderno h2{max-width:19ch}
+ #hoje{gap:22px}
+ #hoje .remissao{font-size:clamp(26px,6.6vw,34px);border-left:2px solid #ec7047;padding-left:15px}
+ #torta{gap:28px}#torta figure{max-width:305px}
+ #convite{gap:14px}.note{margin-bottom:12px}
+}
+@media(max-width:360px){.opening figcaption{font-size:9px;gap:5px}.opening #hdplay{font-size:13px}.route{font-size:13px}.tag,.note{font-size:10px}#ficha button{font-size:13px}}
+</style><script defer src="hd-motion.js"></script></head><body><a class="skip" href="#conteudo">Ir para o conteúdo</a><header class="wrap" id="topo">
       <a aria-label="Heuller, início" class="wordmark" href="index.html#topo">heuller<i>.</i></a>
       <button aria-controls="menu" aria-expanded="false" class="toggle" hidden="">
         Menu <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"></path></svg>
@@ -129,20 +219,20 @@ h1{margin-bottom:.52em}.opening h2{text-wrap:balance}.opening figure{min-width:0
     </header>
 <main class="wrap" id="conteudo"><div class="tag">09 / BIBLIOTECONOMIA · UFG · 2018</div>
 <h1>Humanidades <em>Digitais</em><span>.</span></h1>
-<div class="opening"><div><h2>O que um bibliotecário pode fazer com a tecnologia?</h2><p>Em 2018, levei essa pergunta para o meu trabalho de conclusão de curso. Anos depois, voltei a uma passagem sobre inteligência artificial e aprendizado de máquina. Ali, no fim de uma frase, estava uma palavra que ainda orienta meu trabalho. <strong>Indexação.</strong></p></div><figure><img fetchpriority="high" src="humanidades.svg" width="800" height="600" alt="Três fichas de assuntos ligadas por fios às páginas de um livro aberto."><figcaption><span>Fig. 16</span> Índice remissivo</figcaption></figure></div>
-<nav class="route" aria-label="Neste projeto"><a href="#ficha">O trecho ↓</a><a href="#campo">A pesquisa ↓</a><a href="#hoje">Hoje ↓</a></nav><section id="ficha"><span class="note">01 / UFG · 2018 · SEÇÃO 2.3</span><h2>Quatro anos antes do ChatGPT.</h2>
+<div class="opening"><div><h2>O que um bibliotecário pode fazer com a tecnologia?</h2><p>Em 2018, levei essa pergunta para o meu trabalho de conclusão de curso. Anos depois, voltei a uma passagem sobre inteligência artificial e aprendizado de máquina. Ali, no fim de uma frase, estava uma palavra que ainda orienta meu trabalho. <strong>Indexação.</strong></p></div><figure><div class="hd-print"><img data-remissivo fetchpriority="high" src="humanidades.svg" width="800" height="600" alt="Três fichas de assuntos ligadas por fios às páginas de um livro aberto."></div><figcaption><span>Fig. 16 · Índice remissivo</span><button id="hdplay" hidden>Reproduzir</button></figcaption></figure></div>
+<nav class="route" aria-label="Neste projeto"><a href="#ficha">O trecho ↓</a><a href="#campo">A pesquisa ↓</a><a href="#hoje">Hoje ↓</a></nav><section id="ficha"><span class="note">01 / UFG · 2018 · SEÇÃO 2.3</span><h2>Quatro anos <em>antes do ChatGPT.</em></h2>
 <div id="controls" role="group" aria-label="Leituras do trecho" hidden><button>Original</button><button>Contexto</button><button>Hoje</button></div>
 <div aria-live="polite"><article><blockquote>“O resultado nos testes acaba influenciando e modificando individualmente o conteúdo que será apresentado a seguir, como se o conteúdo se adaptasse ao aluno, e não o contrário.<br><br>Esse tipo de ensino se faz possível a partir da junção de inteligência artificial, aprendizado de máquina, e consequentemente um bom trabalho de <mark>indexação e taxonomia</mark> feito por profissionais da informação.”</blockquote><small>Heuller Richard Gonçalves Sobrinho · Humanidades digitais na prática, 2018. Destaque acrescentado nesta página.</small></article>
 <article><p>Eu estava lendo sobre o Coursera. O que me interessava era a possibilidade de mudar a próxima aula de acordo com a dificuldade de quem estuda. Para fazer essa escolha, o que seria preciso saber sobre cada aula?</p><p>Foi aí que reconheci um trabalho familiar. Na biblioteca, leio uma obra e identifico os assuntos pelos quais alguém poderá encontrá-la. No curso, eu via uma pergunta parecida. Como descobrir em qual aula está a explicação de que o aluno precisa?</p><small>Releitura atual · O exemplo do Coursera na seção 2.3</small></article>
 <article><p>Anos depois, essa pergunta voltou diante de uma foto de torta. Quem olhasse para ela saberia que a Gabriela faz doces. Como mostrar que ela também ensina a fazê-los?</p><p>No site Um Gole de Gabi, organizei as imagens para que cada preparo desse acesso às técnicas ensinadas. A foto continua sendo de uma torta. Agora ela também ajuda alguém a descobrir o que pode aprender com a Gabriela.</p><a href="#torta">Ver a fotografia ↓</a><small>Releitura atual · Decisão de arquitetura da informação</small></article></div></section>
-<section class="block" id="campo"><div><span class="note">02 / GOIÂNIA · NOVEMBRO DE 2018</span><h2>Quem ajuda a criar um site?</h2>
+<section class="block" id="campo"><div><span class="note">02 / GOIÂNIA · NOVEMBRO DE 2018</span><h2>Quem ajuda a <em>criar um site?</em></h2>
 <figure><div class="count" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><figcaption>1 de 7 bibliotecas relatou oferecer apoio à criação de blogs, sites e wikis. Gráfico 8 do TCC.</figcaption></figure></div>
 <div><p>Na Universidade Federal de Goiás, investiguei como o bibliotecário escolar poderia atuar como especialista em mídias digitais. Nas Humanidades Digitais, encontrei projetos em que pesquisadores usavam a tecnologia para estudar cartas, mapas e romances. Quis saber o que já se fazia nas bibliotecas escolares de Goiânia.</p><p>Enviei um questionário aos responsáveis pelas bibliotecas de dez escolas particulares de ensino médio de Goiânia. Sete responderam.</p><p>Perguntei se ajudavam a comunidade escolar a criar blogs, sites e wikis. Uma biblioteca disse que sim. Ela contou que trabalhava com professores na criação de blogs.</p>
 <details id="pergunta"><summary>Ver a pergunta de 2018</summary><p>“A biblioteca oferece suporte e treinamento à comunidade escolar acerca da criação de blogs, sites, wikis e outros recursos da web voltados ao compartilhamento de conteúdos?”</p><small>Apêndice A · Pergunta 2.4</small></details>
 <p>Hoje, criar sites faz parte do meu trabalho. No Ateliê Web, oriento a IA na escrita do código. Eu decido o que destacar, como ligar as informações e o que precisa mudar depois que experimento a página no celular.</p><a href="atelie.html#detalhe">Ver uma revisão no Ateliê Web ↗</a></div></section>
-<section class="block" id="hoje"><div><span class="note">03 / OITO ANOS DEPOIS</span><h2>Uma pergunta pode aproximar quatro livros.</h2></div>
+<section class="block" id="hoje"><div><span class="note">03 / OITO ANOS DEPOIS</span><h2>Uma pergunta pode aproximar <em>quatro livros.</em></h2></div>
 <div><p class="remissao">O que fazemos com aquilo que herdamos?</p><p>No Atlas Literário, escolhi essa pergunta para reunir quatro romances. Em <i>Torto arado</i>, segui o fio da terra. Em <i>A casa dos espíritos</i>, o da memória.</p><p>Ao orientar a IA na curadoria, preciso decidir quais relações vale a pena investigar. Para quem lê, deixo à vista o motivo de cada escolha.</p><a href="atlas.html#antologia">Explorar as quatro obras no Atlas ↗</a></div></section>
-<section id="convite"><h2>O que as pessoas procuram no seu acervo?</h2><div><p>Se a sua equipe tem aulas, documentos ou publicações que as pessoas têm dificuldade de encontrar, posso organizar esse material e desenhar os caminhos de acesso.</p><a href="contato.html">Conversar sobre um projeto ↗</a></div></section><details id="extra"><summary>Laboratório de indexação · O caderno de receitas</summary><section id="caderno" class="block"><div class="hdintro"><div><span class="note">ESTUDO COMPLEMENTAR · GASTRONOMIA</span><h2>Quantas receitas cabem numa palavra?</h2></div><p>Imagine que você herdou um caderno de receitas. Quer encontrar tudo o que sua avó fazia com macaxeira. Em algumas páginas ela escreveu “aipim”. Em outras, nem mencionou o ingrediente no título. Como preparar um índice que funcione para você?</p></div>
+<section id="convite"><h2>O que as pessoas procuram no seu acervo?</h2><div><p>Se a sua equipe tem aulas, documentos ou publicações que as pessoas têm dificuldade de encontrar, posso organizar esse material e desenhar os caminhos de acesso.</p><a href="contato.html">Conversar sobre um projeto ↗</a></div></section><details id="extra"><summary>Laboratório de indexação · O caderno de receitas</summary><section id="caderno" class="block"><div class="hdintro"><div><span class="note">ESTUDO COMPLEMENTAR · GASTRONOMIA</span><h2>Quantas receitas cabem <em>numa palavra?</em></h2></div><p>Imagine que você herdou um caderno de receitas. Quer encontrar tudo o que sua avó fazia com macaxeira. Em algumas páginas ela escreveu “aipim”. Em outras, nem mencionou o ingrediente no título. Como preparar um índice que funcione para você?</p></div>
 <div class="passo"><div><span class="note">01 / ORGANIZAR OS NOMES</span><h3>Um ingrediente, vários nomes.</h3><p>Comparo os nomes que a família usa com os que encontro nas receitas. Para este acervo, escolho <strong>mandioca de mesa</strong> como termo preferido. Guardo “aipim” e “macaxeira” como outras formas de chegar ao mesmo conceito.</p><p>Um <strong>tesauro</strong> registra essas escolhas e também mostra quais conceitos são mais amplos, mais específicos ou apenas relacionados. Posso adaptar um vocabulário existente e revê-lo à medida que conheço a coleção.</p></div>
 <figure class="mapa"><figcaption>FICHA DE TESAURO · EXEMPLO LOCAL</figcaption>
 <div>Termo mais amplo <b>Mandioca</b></div><span aria-hidden="true">↓</span>
@@ -182,5 +272,5 @@ ampliar.onclick=()=>{
  ensaio.querySelector('output').textContent=n+' de 4. '+['Só um título contém “mandioca”.','Falta o Bolo da avó. Seu título não revela o ingrediente.','O índice levou à página 12 mesmo sem o ingrediente no título.'][etapa];
  ampliar.textContent=['Buscar também por “aipim” e “macaxeira”','Procurar “macaxeira” no índice por assunto','Recomeçar pelos títulos'][etapa]
 };
-const bar=document.querySelector('#controls'),buttons=[...bar.children],cards=document.querySelectorAll('#ficha article');function show(n){buttons.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===n));cards[i].hidden=i!==n})}buttons.forEach((b,i)=>b.onclick=()=>show(i));show(0);bar.hidden=false</script><section id="torta"><figure><img src="torta-frutas.webp" loading="lazy" width="900" height="1125" alt="Torta com morangos, cerejas e mirtilos sobre um prato rosa."><figcaption>Acervo de Gabriela Salomão · Torta de frutas</figcaption></figure><div><span class="note">09 → 01 / DE VOLTA AO INÍCIO</span><h2>O que uma torta ensina?</h2><p>Na vitrine, eu olho para a torta pronta. Com a Gabriela, começo a reparar no ponto do creme e na disposição das frutas.</p><p>Foi assim que uma pergunta que levei para a faculdade voltou no primeiro site deste portfólio. Ao abrir uma fotografia, o que alguém poderia aprender?</p></div></section></main><footer class="wrap colophon"><a id="next" href="gabi.html"><img src="gabi.svg" alt=""><span><small>PRIMEIRO PROJETO · 01 / 09</small>Um Gole de Gabi</span><b aria-hidden="true">→</b></a><div><a id="back" href="index.html#obra8">← Voltar ao portfólio</a><a href="gravuras.html#remissivo">Álbum de gravuras ↗</a></div></footer>
+const bar=document.querySelector('#controls'),buttons=[...bar.children],cards=document.querySelectorAll('#ficha article');function show(n){buttons.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===n));cards[i].hidden=i!==n})}buttons.forEach((b,i)=>b.onclick=()=>show(i));show(0);bar.hidden=false</script><section id="torta"><figure><img src="torta-frutas.webp" loading="lazy" width="900" height="1125" alt="Torta com morangos, cerejas e mirtilos sobre um prato rosa."><figcaption>Acervo de Gabriela Salomão · Torta de frutas</figcaption></figure><div><span class="note">09 → 01 / DE VOLTA AO INÍCIO</span><h2>O que uma <em>torta</em> ensina?</h2><p>Na vitrine, eu olho para a torta pronta. Com a Gabriela, começo a reparar no ponto do creme e na disposição das frutas.</p><p>Foi assim que uma pergunta que levei para a faculdade voltou no primeiro site deste portfólio. Ao abrir uma fotografia, o que alguém poderia aprender?</p></div></section></main><footer class="wrap colophon"><a id="next" href="gabi.html"><img src="gabi.svg" alt=""><span><small>PRIMEIRO PROJETO · 01 / 09</small>Um Gole de Gabi</span><b aria-hidden="true">→</b></a><div><a id="back" href="index.html#obra8">← Voltar ao portfólio</a><a href="gravuras.html#remissivo">Álbum de gravuras ↗</a></div></footer>
 <script>if(new URLSearchParams(location.search).get('via')==='indice'){const b=document.getElementById('back');b.search='?modo=indice';b.textContent='← Voltar ao índice';document.getElementById('next').search='?via=indice'}</script></body></html>
