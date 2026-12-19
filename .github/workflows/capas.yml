@@ -1,0 +1,87 @@
+name: Capas
+on:
+  push:
+    branches: [preview/transicao-capas]
+    paths: ['.github/workflows/capas.yml']
+permissions:
+  contents: read
+jobs:
+  motion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          pip install playwright
+          mkdir shots
+          python -u - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import hashlib,json,traceback,pathlib,urllib.request,concurrent.futures
+          host="https://heuller.vercel.app/"
+          out=pathlib.Path("shots")
+          manifest={"atelie-motion.js":"168ed06a28504512bfd51ce01a8425a074929a2e","atelie.html":"9bd274f84343e574b5b8f10b7598bbf80bb1ad93","atelie.svg":"facd4d35041f70a05ec7e1c9eebd7362bcbc1683","atlas.html":"315e2ca9612115bd791b38c084b022efacabca9f","atlas.svg":"35d492753be09f8119a00018bcb02dcedd92e50b","braghin-interface.webp":"7e3a7feba617c41a87ff8bc99b2366111d87e8a4","braghin.html":"35b4825a7de44dc7af1c643cc14d7e058830543c","braghin.svg":"c3b447eee93fd9696318186a860e8c8884068394","camadas.svg":"22d8e4e10c69e05feade141a03b9763edc8507a6","contato.css":"89c3006613bd890605edea52123491f7c93f31bd","contato.html":"17df4825247c65acb647e0b19aa93c85f4d7c196","contato.js":"eec97f85d0b42f546d74d84ac5c243cc15a25132","correio.js":"542db40c368b01f20b7b55bc6ae50a3957bd4b87","correio.svg":"878a4d679bb402028dd4d40a62ea01de21f3fac5","corte.svg":"1d2715087f18fa8515c87572a8a20cab173b9af4","envelope.svg":"196848b436c77d2d0dcbf747076cfc676d755859","estudos.css":"b4210ecbdf56cfdd6518f4ef2fd5ca13556b499b","exposicao.js":"d1eb19206fe6b90beae1bb44db569f922e86ce3e","flor.js":"26e6f0da2c0f14043bcfc201c95ed985cf37f10d","flor.svg":"37a1ee728758faad6379d3e321353fd7b6022c00","fonts/OFL":"74a6033fd182ed48ea6214d198d78a1031ef7166","fonts/anton/OFL":"1dc43590a4940e2df9f51280324048c4780648e4","fonts/anton/anton.woff2":"b9beea08045a9cbadc819734ff402abe8c081bfb","fonts/dm-sans.woff2":"c57593e0adc4cf99dd9e67cb782242220a061a9d","fonts/instrument/OFL":"da916812f71161b08a751133c74ac356a374585b","fonts/instrument/instrument.woff2":"37ddf465bbcc252776a37dcf28179a3ca590363b","fonts/instrument/italic.woff2":"24e6c99ca08b1e5acc92cf106c586f491ed15151","fpb-lab.js":"6516600d50ee976df48e01f7cd4ad780e2b17b8a","fpb-laboratorio.html":"6c5a88f8c41b5dd6a887842f7fdeb899d9dd6f82","fpb-motion.js":"0c5555a6c6f0e3fe5eb8268d72105f8657819ff4","fpb-player.js":"5937eb7ffdc5b303e801be05fd8a1a2e0c10db8c","fpb-re2.css":"f73bdf95cd4da47f84403768805f1e0c429f4ea6","fpb-scene.js":"2b8e14f2b0ef012a96b6bc352f2b3194206d1219","fpb.css":"27a6bfede5e22b46db95f5ed2f5fe119ab9ece52","fpb.html":"0801bb51c06834c0985fc1ec8ab2b64072016c53","fpb.svg":"fd8247a7c3dd048015db887f2aedf70ad9001d12","gabi.html":"0e6bcf218ea9851cf0f41c659b466f4990195b4f","gabi.svg":"48d1357f15be36740378a502a92c11e457431e1c","gravuras.css":"404e273bf803810dbffd8426760e27892e7997f7","gravuras.html":"48d1acfcfe8b02d3800d60440e4ba43c9d40c517","gravuras.js":"1c1a96b87d2c67164f608140aa299c11b37f31ea","hd-motion.js":"fa251420d2f043f62f616e974dfb20eac68031bb","humanidades.html":"723c337a920171b6698de05f6bd1670f0fea3724","humanidades.svg":"a6f9968423ab168b23a90917d6726b3fa98fb149","index.html":"40582ad1807814c69b89f1298d049d06dd624fce","inside.css":"b729bec60f9f36c1f5e3ad0c1129c38f53d5e4c7","inside.js":"deb3957dd7e2b16288d797d1f0137e597db01f07","intervalo.svg":"c54bb95846efa42848ba2ea70bb330a44c2ad0b6","jackeline-desktop.webp":"76efa04ad093389b492c9a2bf38de5ba3bde6468","jackeline.html":"52a61396d06a852e6ce117af91cb3526135294b1","jackeline.svg":"f8d3713ff5186f24dcd3427ca98c50b986cdbdf8","maracuja.svg":"f61507ff25b7d46ba5851c6e78e51f730c10fe41","marca.svg":"f3f36e2cf4e28f320dd14ee12997bef895c074e4","noite.css":"1652a43598eb29938597cc98693d909e946fbe47","noite.js":"044c09e96cf5f8e00aeb43db80dd19d3bfbf8997","oficina-geometrica.svg":"0150a111812319d6c6031678d3231027db87ee89","oficina-mesa.css":"1ed7cc5b96485d394c616d0235b3cd86ad74175b","oficina-movimento.js":"1a6add2a31365226451ea41c33e32480c2a88379","oficina-paladar.svg":"ad6bef80a943267b8b6279fcb76574d4d219f040","oficina.css":"ed6fa9da77b7458eabd934ef7f60ccc0da065091","oficina.html":"156ac0508efe2685c2b45b85dfab55d3ba038016","pratica.css":"c5cf35774dbc9814c7018094c22c117153654651","prisma-lab.js":"a60923e6639d8138191d48f1a19743a732bf7bd2","prisma-laboratorio.html":"c27fea871a5bb4e97dab549d03c8bc34e781e83f","prisma-motion.js":"10783210578bade1bb294923256cda87d3f5b767","prisma-scene.js":"d52779a604f6ee3234f5ff3fd2bf8b3eb7791c18","prisma.css":"7efdbc3f41ad5add3d3af634867d622e2679f0e1","prisma.html":"84b08233d0be793dc7add6d92ab2ece6a0075493","prisma.svg":"987dcda7eb2db8f261c0a1506d8df6a8b413a5d1","servicos.html":"11b629ca28e38a5bfa7ef4fe72e9cfd68ea1b160","sobre.html":"cbe989f7aebfc9e4cfe3cfff04d8a5579c3382f9","style.css":"be59f1c951ae7e22462f522785c8fdef0a5383f8","tintas.css":"b999083e2d9a3dc64efdd2e0ca01e8bde2207b31","torta-frutas.webp":"dd16ef8a451b1a4d2476bbb2046e4b9bb7b30da4","ui.js":"db38e371a61bbd00e419df5776732264a6fa92b9","voo.svg":"aac11743f901781aba60f9cb5b0b7281b856682a"}
+          def check(pair):
+           name,sha=pair
+           try:
+            data=urllib.request.urlopen(host+name,timeout=14).read()
+            return [name,hashlib.sha1(data).hexdigest()==sha,hashlib.sha256(data).hexdigest()]
+           except Exception as e:return [name,False,str(e)]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+           result=list(pool.map(check,manifest.items()))
+           (out/'http.json').write_text(json.dumps(result,indent=1))
+           print('LIVE',len(result),[n for n,s,h in result if not s])
+          script="""window.addEventListener('pagereveal', async e=>{
+            const vt=e.viewTransition;
+            if(!vt){window.checkVT=[];return}
+            try{
+             await vt.ready;
+             let items=document.getAnimations().filter(x=>x.effect?.pseudoElement?.startsWith('::view-transition'));
+             window.checkVT=items.map(x=>{
+              x.pause(); x.currentTime=235;
+              return [x.effect.pseudoElement,x.animationName,x.effect.getTiming().duration];
+             });
+            }catch(err){window.checkVT=[['error',String(err)]]}
+          });"""
+          def sample(w,idx,origin,mode='normal'):
+           t=b.new_page(viewport={'width':w,'height':844},has_touch=w<800,reduced_motion='reduce' if mode=='reduce' else 'no-preference')
+           t.set_default_timeout(10000)
+           key=f'{w}-{idx}-{mode}'
+           try:
+            t.add_init_script(script)
+            t.goto(origin+'index.html#obra'+str(idx),wait_until='domcontentloaded')
+            t.wait_for_function("document.querySelectorAll('.project').length===9")
+            link=t.locator('#obra'+str(idx)+' .study')
+            url=link.get_attribute('href')
+            cover=t.locator('.cover[href="'+url+'"]')
+            cover.scroll_into_view_if_needed()
+            t.wait_for_timeout(980 if w>800 else 530)
+            if mode=='keyboard':link.press('Enter')
+            else:
+             r=cover.bounding_box()
+             x,y=r['x']+r['width']/2,r['y']+r['height']/2
+             if w<800:t.touchscreen.tap(x,y)
+             else:t.mouse.click(x,y)
+            t.wait_for_url('**/'+url,wait_until='domcontentloaded')
+            t.wait_for_function("window.checkVT!==undefined")
+            a=t.evaluate('window.checkVT')
+            (out/(key+'.json')).write_text(json.dumps(a))
+            print('CHECK',key,url,a)
+            t.screenshot(path=str(out/(key+'.jpg')))
+            return a
+           except Exception as e:
+            traceback.print_exc()
+            print('FAIL',key,str(e)[:140])
+            t.screenshot(path=str(out/(key+'-err.jpg')))
+           finally:t.close()
+          with sync_playwright() as p:
+           b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
+           for i in [7,0,1,4,5,6,8]:sample(390,i,host)
+           b.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capas
+          path: shots
