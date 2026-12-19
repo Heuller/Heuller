@@ -1,0 +1,252 @@
+/* AV1.3 • núcleo do portfólio. Tintas das gravuras vêm de tintas.css. */
+.core { --core-measure: 32rem; }
+.core-icon {
+  width: 1.36em;
+  height: 1.36em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.core :is(header a,header button,.jumps a,.method-head a,.text-link,.qual-link,.steps button,.core-utility) {
+  min-height: var(--av-tap);
+  align-items: center;
+}
+.core header .wordmark { display: inline-flex; }
+.core header .wordmark i { font-style: normal; }
+.core header .toggle { min-width: 44px; }
+.core header nav a { display: inline-flex; }
+.core .jumps { gap: .35rem 1.25rem; }
+.core .jumps a { display: inline-flex; gap: .38em; }
+.core :is(.jumps a,.draft-link) i { font-style: normal; }
+.core header .theme { flex: 0 0 44px; }
+.core :is(.core-trail,.modes,.actions,.scope,.core-shelf,.jumps,.controls,.return,.channels,.steps) :is(a,button):focus-visible,
+.core summary:focus-visible { outline: var(--av-ring); outline-offset: 4px; }
+.core main :is(.core-shelf,.actions,.av-switch,.controls,.return,.channels,.core-cta),
+.colophon-core { overflow-wrap: anywhere; }
+.core :is(.rows a,.method-head a,.text-link,.button,.qual-link,.study,.actions a) .icon { stroke-linecap: round; stroke-linejoin: round; }
+.core :is(.rows a,.method-head a,.text-link,.button,.qual-link,.study,.actions a):is(:hover,:focus-visible) .icon { transform: translateX(10%); }
+.core .opening .button:is(:hover,:focus-visible) .icon { transform: translateY(10%); }
+
+/* O mesmo estado de seleção da folha AV1.2, conservando o mecanismo da coleção. */
+.core .modes.av-switch {
+  --av-accent: var(--blue);
+  gap: .2rem 1.45rem;
+  border-bottom: 0;
+}
+.core .modes.av-switch button[aria-pressed=true]::after { content: none; }
+.core .modes.av-switch button { min-height: 48px; }
+.core .projects:not(.list) .study {
+  justify-content: space-between;
+  min-height: 48px;
+  gap: 1.45em;
+  border-bottom-width: 2px;
+}
+.core .projects.list .study .icon { color: var(--blue); }
+.core .steps button { display:inline-flex; }
+.core .invitation .icon { color: var(--blue); }
+.core .invitation a:focus-visible::after { outline: 3px solid var(--blue); outline-offset: -5px; }
+.core .invitation a:focus-visible { outline: none; }
+.core .invitation a:is(:hover,:focus-visible) { color: var(--blue); }
+.core .invitation a:is(:hover,:focus-visible) .icon { transform: translateX(.08em); }
+
+/* Dobra e exemplos — uma linha inteira por destino. */
+.core summary {
+  min-height: var(--av-tap);
+  overflow-wrap: anywhere;
+}
+.core summary::after {
+  box-sizing: border-box;
+  width: 1.38em;
+  height: 1.38em;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background-size: 47% 1.7px,1.7px 47%;
+}
+.core details[open] > summary::after {
+  background-size: 47% 1.7px,1.7px 0;
+  background-color: var(--blue);
+  color: var(--paper);
+  border-color: var(--blue);
+}
+.core .group summary > span { min-width: 0; }
+.core .group summary .sample { color:var(--muted); }
+.core .core-shelf {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 0;
+  margin: 1.55rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.core .core-shelf a {
+  display: grid;
+  grid-template-columns: clamp(3.2rem,5.5vw,4.9rem) minmax(0,1fr) 1.4rem;
+  align-items: center;
+  width: 100%;
+  max-width: none;
+  gap: clamp(.72rem,1.45vw,1.35rem);
+  min-height: 60px;
+  margin: 0;
+  padding: 1rem .15rem;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  font: 545 clamp(1rem,1.24vw,1.35rem)/1.32 var(--av-body);
+  letter-spacing: -.018em;
+  text-decoration: none;
+}
+.core .core-shelf img {
+  display:block;
+  width:100%;
+  height:auto;
+  transform: rotate(-4deg);
+  box-shadow: 0 3px 6px #07144220;
+}
+.core .core-shelf a:nth-child(even) img { transform: rotate(3deg); }
+.core .core-shelf .core-icon { color:var(--blue); width:100%; }
+.core .core-shelf a:is(:hover,:focus-visible) { color:var(--blue); text-decoration: none; }
+.core .core-shelf a:is(:hover,:focus-visible) span {
+  text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px;
+}
+.core .core-shelf a:is(:hover,:focus-visible) img { transform:rotate(0) translateY(-2px); }
+.core .inline-work { color:var(--blue); font-weight:600; text-decoration:underline; text-underline-offset:.18em; }
+.core .closing .actions {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 0;
+  max-width: var(--core-measure);
+  margin: 1.55rem 0 0;
+}
+.core .closing .actions .link {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:.85em;
+  min-height:52px;
+  margin:0;
+  padding:.82em 0;
+  font-size:clamp(1rem,1.25vw,1.28rem);
+  font-weight:560;
+  line-height:1.3;
+  border-bottom:1px solid var(--line);
+  color:var(--ink);
+}
+.core .closing .actions .link:first-child {border-top:1px solid var(--line)}
+.core .closing .actions .link .icon {color:var(--blue)}
+.core-servicos .closing .actions {gap:.45rem}
+.core .closing a.core-cta,
+.core .scope a.core-cta,
+.core .letter .controls button.button {
+  margin: 1.4rem 0 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  max-width:var(--core-measure);
+  gap:min(12px,.7rem);
+  padding:.94em min(5%,1.25rem);
+  border:0;
+  color:var(--paper);
+  background:var(--ink);
+  min-height:54px;
+  font:620 clamp(1rem,1.29vw,1.3rem)/1.3 var(--av-body);
+  letter-spacing:-.016em;
+  text-wrap:balance;
+  text-align:left;
+}
+.core .core-cta svg { width:min(1.8em,34px); flex:none; overflow:visible; }
+.core .scope a.core-cta {max-width:none}
+.core .closing .actions a.core-cta, .core .letter .controls button.button {margin:0}
+.core :is(.scope,.closing) a.core-cta:is(:hover,:focus-visible),
+.core .letter .controls button.button:is(:hover,:focus-visible) {background:var(--blue);color:var(--paper)}
+.core .letter .controls button.button svg { color:inherit; }
+.core .letter .controls {gap:.5rem 1rem}
+.core .letter .controls #open-chat { background:var(--blue); color:var(--paper); }
+.core .letter .controls #open-chat:is(:hover,:focus-visible) { background: var(--ink); }
+.core .letter .controls #copy { gap:.55em; }
+.core .letter .controls #copy .core-icon {width:1.1em}
+.core .letter #feedback:not(:empty),
+.core .channels #number-status:not(:empty) { padding:.55em .9em; border-inline-start:2px solid var(--blue); line-height:1.4; }
+.core .channels .direct { gap:.4rem 1rem; }
+.core .channels #whatsapp { flex-basis:100%;min-width:0; color:var(--paper); }
+.core .channels #whatsapp:is(:hover,:focus-visible) { background:var(--ink) }
+.core .channels #copy-number::before {
+  content:"";display:block; width:12px;height:15px;
+  border:1.6px solid currentColor;
+  border-radius:2px;
+  box-shadow:-3px -3px var(--paper),-4px -4px currentColor;
+  margin-left:5px;
+}
+.core .channels #instagram {
+  justify-content:space-between;
+  gap:.2rem .9rem;
+  margin-top:.55rem;
+  padding:.86rem 0;
+  border-block:1px solid var(--line);
+}
+.core .channels strong { display:inline-flex; align-items:center;gap:.2rem; }
+.core .channels .icon {stroke-width:2}
+.core .draft-link {margin-top:1.1rem}
+.core .letter .return { gap:.1rem 1.4em; margin-top:1em; padding-top:.75em; }
+.core .letter :is(input,textarea,select):focus-visible {outline-offset:3px}
+
+/* Fecho das quatro páginas. A ordem de leitura acompanha a ordem de foco. */
+.colophon-core { border:0; }
+.core .colophon-core nav {
+  position:relative;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  column-gap:2rem;
+  row-gap:.75rem;
+  justify-content:space-between;
+  border-top:1px solid var(--line);
+  padding:clamp(1.1rem,3.8vw,2.65rem) 0 max(env(safe-area-inset-bottom),2rem);
+  font:560 clamp(.95rem,1.2vw,1.3rem)/1.3 var(--av-body);
+}
+.core .colophon-core nav::before {
+  content:"";position:absolute;left:0;top:-2px;
+  width:clamp(58px,8vw,114px);height:3px;
+  background:linear-gradient(90deg,var(--ink-1) 25%,var(--ink-2) 25% 50%,var(--ink-3) 50% 75%,var(--ink-4) 75%);
+}
+.core-trail {display:flex;align-items:center;gap:.5rem clamp(1rem,3.1vw,3.3rem);flex-wrap:wrap}
+.core .core-utility,.core .colophon-core .album-link {
+  display:inline-flex;align-items:center;gap:.52em;
+  color:var(--ink);text-align:left;
+  min-height:var(--av-tap);
+  min-width:0;
+  max-width:100%;
+  margin:0;padding:0;
+  border:0;order:0;
+}
+.core-trail .wordmark { margin:0; font-size:clamp(1.8rem,3.1vw,3.6rem) }
+.core .core-utility .core-icon {color:var(--blue);width:1.18em}
+.core .colophon-core .binding {width:2.15em}
+.core .colophon-core a:is(:hover,:focus-visible) { color:var(--blue);text-decoration:underline;text-underline-offset:.24em }
+@media(max-width:760px){
+  .core .colophon-core nav {display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem}
+  .core-trail {justify-content:space-between;gap:.15rem 1.2rem; padding-bottom:.5rem; border-bottom:1px solid var(--line)}
+  .core-trail .wordmark {width:100%;margin-bottom:.4rem}
+  .core .colophon-core .album-link { justify-self:start;margin-top:.3rem; }
+  .core header:has(.toggle:not([hidden])) {padding-block: .45rem; row-gap:0}
+  .core .core-shelf a {grid-template-columns:min(14vw,3.9rem) minmax(0,1fr) 1.3rem; gap:min(.85rem,3.4vw)}
+  .core .core-cta span {min-width:0;}
+  .core .scope a.core-cta {padding-inline:1rem}
+  .core .letter .controls .button {max-width:100%}
+  .core .letter select {width:100%;max-width:100%}
+}
+@media(prefers-reduced-motion:no-preference){
+  .core .core-shelf img,.core .core-cta svg,.core .core-icon,.core .jumps i,
+  .core .draft-link i {transition: transform var(--av-turn)}
+  .core .core-cta:is(:hover,:focus-visible) svg { transform:translate(6%,-8%) rotate(-7deg) }
+  .core :is(.jumps a,.draft-link):is(:hover,:focus-visible) i {transform:translateY(12%)}
+  .core .core-shelf a:is(:hover,:focus-visible) .core-icon {transform:translateX(9%)}
+  .core .core-cta,.core .letter .controls button.button {transition:background-color var(--av-press) ease}
+  .core summary::after {transition:background-size .22s ease,background-color var(--av-press) ease}
+}
+@media (prefers-reduced-motion:reduce) {
+  .core .core-shelf a:is(:hover,:focus-visible) img, .core :is(.rows a,.method-head a,.text-link,.button,.qual-link,.study,.actions a,.invitation a):is(:hover,:focus-visible) .icon {transform:none}
+}
+
