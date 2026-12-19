@@ -1,0 +1,191 @@
+name: AV1.2 • Fundamentos
+on:
+  push:
+    branches: [qa/av12-b]
+    paths: ['.github/workflows/av12.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 7ff5a0f82e046114da04082cf1592955cc5f9950
+          path: baseline
+          persist-credentials: false
+      - run: |
+          pip install playwright==1.52.0
+          npm install --ignore-scripts --no-save --prefix "$RUNNER_TEMP" axe-core@4.10.3
+          mkdir shots
+          python -u - <<'PY'
+          import hashlib,pathlib,urllib.request,re,json,os,threading,http.server,functools,traceback
+          from playwright.sync_api import sync_playwright
+          import shutil
+          from textwrap import dedent
+          root=pathlib.Path('site')
+          out=pathlib.Path('shots')
+          shutil.copyfile('revisao/av12.html','site/av12.html')
+          files={"atelie-motion.js": "168ed06a28504512bfd51ce01a8425a074929a2e", "atelie.html": "f94e3785ff9ca432bad3f48df314577b7e04d195", "atelie.svg": "facd4d35041f70a05ec7e1c9eebd7362bcbc1683", "atlas.html": "1679d169904d843982234dd21d3e1ed36728b452", "atlas.svg": "35d492753be09f8119a00018bcb02dcedd92e50b", "braghin-interface.webp": "7e3a7feba617c41a87ff8bc99b2366111d87e8a4", "braghin.html": "a3b11a17fc1c88cb687072391ddca473b042726a", "braghin.svg": "c3b447eee93fd9696318186a860e8c8884068394", "camadas.svg": "22d8e4e10c69e05feade141a03b9763edc8507a6", "contato.css": "89c3006613bd890605edea52123491f7c93f31bd", "contato.html": "3ad7fae8b04203ceb295c2c07b8122e12935e96e", "contato.js": "f462deec34db0955bc7e2d1cad6521919b6100ea", "correio.js": "542db40c368b01f20b7b55bc6ae50a3957bd4b87", "correio.svg": "878a4d679bb402028dd4d40a62ea01de21f3fac5", "corte.svg": "1d2715087f18fa8515c87572a8a20cab173b9af4", "envelope.svg": "196848b436c77d2d0dcbf747076cfc676d755859", "estudos.css": "b4210ecbdf56cfdd6518f4ef2fd5ca13556b499b", "exposicao.js": "f6de29d1e2e69c46a9bf8f5d5264348dff4cf7b7", "flor.js": "26e6f0da2c0f14043bcfc201c95ed985cf37f10d", "flor.svg": "37a1ee728758faad6379d3e321353fd7b6022c00", "fonts/OFL": "74a6033fd182ed48ea6214d198d78a1031ef7166", "fonts/anton/OFL": "1dc43590a4940e2df9f51280324048c4780648e4", "fonts/anton/anton.woff2": "b9beea08045a9cbadc819734ff402abe8c081bfb", "fonts/dm-sans.woff2": "c57593e0adc4cf99dd9e67cb782242220a061a9d", "fonts/instrument/OFL": "da916812f71161b08a751133c74ac356a374585b", "fonts/instrument/instrument.woff2": "37ddf465bbcc252776a37dcf28179a3ca590363b", "fonts/instrument/italic.woff2": "24e6c99ca08b1e5acc92cf106c586f491ed15151", "fpb-lab.js": "6516600d50ee976df48e01f7cd4ad780e2b17b8a", "fpb-laboratorio.html": "2b6556a6be0b013cfd768154459bdaf28bd8ba95", "fpb-motion.js": "0c5555a6c6f0e3fe5eb8268d72105f8657819ff4", "fpb-player.js": "5937eb7ffdc5b303e801be05fd8a1a2e0c10db8c", "fpb-re2.css": "f73bdf95cd4da47f84403768805f1e0c429f4ea6", "fpb-scene.js": "2b8e14f2b0ef012a96b6bc352f2b3194206d1219", "fpb.css": "a6567254fd398b04b87269153c40d800ef8936b3", "fpb.html": "13f6fa742d1889b18de1eff9a4c3f4abf0e86dec", "fpb.svg": "fd8247a7c3dd048015db887f2aedf70ad9001d12", "gabi.html": "15f0b1dfde9559ef927083bdd32639e254f1beaa", "gabi.svg": "48d1357f15be36740378a502a92c11e457431e1c", "gravuras.css": "404e273bf803810dbffd8426760e27892e7997f7", "gravuras.html": "a4dc2eaf4a7c3b3834f92deccff28606a74aacf2", "gravuras.js": "1c1a96b87d2c67164f608140aa299c11b37f31ea", "hd-motion.js": "fa251420d2f043f62f616e974dfb20eac68031bb", "humanidades.html": "ff9076b93aa70da9fe46b087ae2232cfd778f41c", "humanidades.svg": "a6f9968423ab168b23a90917d6726b3fa98fb149", "index.html": "cda3fd3dbbdb27e4b23af74848debe3250b5ce80", "inside.css": "c92aca2c151d9da7b0a4cfdef8bf63d5a486221c", "inside.js": "cb6c4b89cca630103639f2de01860db7aab76286", "intervalo.svg": "c54bb95846efa42848ba2ea70bb330a44c2ad0b6", "jackeline-desktop.webp": "76efa04ad093389b492c9a2bf38de5ba3bde6468", "jackeline.html": "ba8c4fd3e90d3f83d6f137c7a04de217816fe19b", "jackeline.svg": "f8d3713ff5186f24dcd3427ca98c50b986cdbdf8", "maracuja.svg": "f61507ff25b7d46ba5851c6e78e51f730c10fe41", "marca.svg": "f3f36e2cf4e28f320dd14ee12997bef895c074e4", "noite.css": "1652a43598eb29938597cc98693d909e946fbe47", "noite.js": "044c09e96cf5f8e00aeb43db80dd19d3bfbf8997", "oficina-geometrica.svg": "0150a111812319d6c6031678d3231027db87ee89", "oficina-mesa.css": "1ed7cc5b96485d394c616d0235b3cd86ad74175b", "oficina-movimento.js": "1a6add2a31365226451ea41c33e32480c2a88379", "oficina-paladar.svg": "ad6bef80a943267b8b6279fcb76574d4d219f040", "oficina.css": "ed6fa9da77b7458eabd934ef7f60ccc0da065091", "oficina.html": "78956b25ae3ca2f7717e81a3f3a6dc86f05cc362", "pratica.css": "c5cf35774dbc9814c7018094c22c117153654651", "prisma-lab.js": "ad6f73db474eafe95fd81e65c0f018dd030a9a39", "prisma-laboratorio.html": "c962a71d7e490d8ae83341a2f94e7b3ef497521d", "prisma-motion.js": "10783210578bade1bb294923256cda87d3f5b767", "prisma-scene.js": "d52779a604f6ee3234f5ff3fd2bf8b3eb7791c18", "prisma.css": "6b4ba1e67fbf8685cf9fe89271c5edd66c291655", "prisma.html": "039a69343ee6e721092b8ac544b59316c7ffa0d3", "prisma.svg": "987dcda7eb2db8f261c0a1506d8df6a8b413a5d1", "servicos.html": "5028e0e80b89a31159f8906b6673795862191c1e", "sobre.html": "a61700246e698fde297b416fa2af7665b6d07401", "style.css": "e0cefdd6ff9f67a03253df730d97158dc20b3ad3", "tintas.css": "b999083e2d9a3dc64efdd2e0ca01e8bde2207b31", "torta-frutas.webp": "dd16ef8a451b1a4d2476bbb2046e4b9bb7b30da4", "ui.js": "ade94d89718f7059212877c652c0752aba519bf4", "voo.svg": "aac11743f901781aba60f9cb5b0b7281b856682a", "av12.html": "c0e9242c3293f1ebfa5ade84b5ce82f3bd5a9f5c"}
+          def pull(n):return urllib.request.urlopen('https://heuller.vercel.app/'+n,timeout=22).read()
+          def check(n):
+           f=root/n
+           if n in ['gabi.html','braghin.html','jackeline.html']:
+            f.write_text(re.sub(r'<template id="registro"\s*>|</template>','',f.read_text(),count=2))
+           if n=='contato.html':
+            live=pull(n).decode()
+            channels=live[live.index('<div class="channels">'):].split('          <a href="#roteiro"')[0].rstrip()
+            f.write_text(f.read_text().replace('<!-- canais -->',channels))
+           if not f.exists():
+            f.parent.mkdir(exist_ok=True,parents=True)
+            f.write_bytes(pull(n))
+           if hashlib.sha1(f.read_bytes()).hexdigest()!=files[n]:print('HASH',n);return False
+           return True
+          verified=[check(n) for n in files]
+          print('MANIFEST',sum(verified),len(files))
+          class Quiet(http.server.SimpleHTTPRequestHandler):
+           def log_message(self,*a):pass
+          srv=http.server.ThreadingHTTPServer(('127.0.0.1',8124),functools.partial(Quiet,directory='site'))
+          threading.Thread(target=srv.serve_forever,daemon=True).start()
+          url='http://127.0.0.1:8124/'
+
+          errors=[];results=[];flows=[];fontreport={};scans=[];cmp={}
+          def go(n):
+           t.goto(url+n+'.html',wait_until='load')
+           t.evaluate('document.fonts.ready')
+          def snap(key,full=False):
+           t.screenshot(path=str(out/(key+'.jpg')),type='jpeg',quality=87,full_page=full,timeout=11000)
+          def geom():
+           return t.evaluate("""()=>{let cs=[...document.querySelectorAll('.av-invite a,.av-footer a,.case-prisma #convite a,.case-prisma footer a,.av-switch button,.av-details summary,.av-jump,.av-replay')].filter(e=>e.offsetWidth);
+           return {w:innerWidth,overflow:document.documentElement.scrollWidth-innerWidth,
+           broken:cs.filter(el=>{const r=el.getBoundingClientRect();return r.x<0||r.right>innerWidth+1||r.height<43.9||el.scrollWidth>el.clientWidth+2}).map(el=>el.textContent.trim().slice(0,35)),
+           actions:cs.map(el=>[el.className,Math.round(el.offsetWidth),Math.round(el.offsetHeight)])}}""")
+          def record(n,w,dark,z=False):
+           g=geom()
+           if z and w==320:
+            g['extent']=t.evaluate("""()=>Array.from(document.querySelectorAll('body *')).filter(e=>e instanceof HTMLElement && e.offsetWidth && (e.getBoundingClientRect().right>innerWidth+.3||e.scrollWidth>e.clientWidth+2)).map(e=>[e.tagName,e.className,Math.round(e.getBoundingClientRect().right),e.clientWidth,e.scrollWidth]).slice(0,20)""")
+            g['split']=t.evaluate("""()=>{let a=[],tw=document.createTreeWalker(document.querySelector('h1'),NodeFilter.SHOW_TEXT),node;while(node=tw.nextNode()){for(const match of node.nodeValue.matchAll(/[a-zA-ZÀ-ÿ]+/g)){const r=document.createRange();r.setStart(node,match.index);r.setEnd(node,match.index+match[0].length);if(new Set(Array.from(r.getClientRects(),q=>q.y)).size>1)a.push(match[0])}}return a}""")
+            if g['split']:errors.append([n,'título',g['split']])
+           results.append([n,w,dark,z,g])
+           if g['overflow']>1 or g['broken']:errors.append([n,w,dark,z,g['overflow'],g['broken']])
+          def fonts(sel):
+           cd=t.context.new_cdp_session(t)
+           cd.send("DOM.enable");cd.send("CSS.enable")
+           rootId=cd.send("DOM.getDocument")["root"]["nodeId"]
+           node=cd.send("DOM.querySelector",dict(nodeId=rootId,selector=sel))["nodeId"]
+           r=cd.send("CSS.getPlatformFontsForNode",dict(nodeId=node))["fonts"]
+           cd.detach()
+           return [[f["familyName"],f["isCustomFont"],f.get('postScriptName','')]for f in r]
+          def test(label,fn):
+           try:fn();flows.append(label)
+           except Exception as e:errors.append([label,str(e)[:250]]);traceback.print_exc()
+          def interactions():
+           go('av12')
+           for i in (1,2,0):
+            tab=t.locator('.av-switch button').nth(i)
+            tab.press('Enter')
+            assert tab.get_attribute('aria-pressed')=='true' and t.locator('.av-switch [aria-pressed=true]').count()==1
+            assert t.locator('#art').get_attribute('src')==['prisma.svg','fpb.svg','atlas.svg'][i]
+            t.evaluate("document.querySelector('#art').decode()")
+            t.wait_for_timeout(620)
+            if i!=0:snap('perfil'+str(i),True)
+           t.locator('.av-replay').click();assert t.locator('.prints').evaluate("el=>el.getAnimations({subtree:true}).length>0")
+           t.emulate_media(reduced_motion='reduce');t.locator('.av-replay').wait_for(state='hidden')
+           t.locator('summary').press('Enter');assert t.locator('details[open]').count()==1
+           t.locator('.av-jump').first.press('Enter');t.wait_for_url(url+'av12.html#aplicar')
+          def fpb():
+           go('fpb-laboratorio')
+           for i in range(6):t.locator('[data-lens]').nth(i).press('Enter')
+           for i in range(4):t.locator('[data-source-choice]').nth(i).press('Enter')
+           t.fill('#fpb-query','zzzz');assert t.locator('#fpb-empty').is_visible()
+           t.locator('#fpb-archive-reset').press('Enter')
+           assert t.locator('.fpb-topic:visible').count()==12
+           for s in t.locator('.fpb-topic summary').all():s.press('Enter')
+           record('laboratorio-aberto',390,False)
+           assert t.evaluate('document.fonts.check("400 26px Instrument")')
+          def pr():
+           sel='#convite a,footer a'
+           for via in ('','?via=indice'):
+            t.goto(url+'prisma.html'+via)
+            group=t.locator(sel)
+            assert group.count()==6
+            group.first.focus()
+            for i in range(6):
+             if i:t.keyboard.press('Tab')
+             assert group.nth(i).evaluate('el=>el===document.activeElement')
+            back='?modo=indice' if via else ''
+            for i,suffix in enumerate(['servicos.html#arquitetura','servicos.html#ia','contato.html?area=arquitetura','fpb.html'+via,'index.html'+back+'#obra3','gravuras.html'+via+'#espectro']):
+             t.goto(url+'prisma.html'+via)
+             group.nth(i).tap();t.wait_for_url(url+suffix)
+             if i==2:assert t.input_value('#area')=='arquitetura'
+             if i==4:assert t.locator('.projects.list').count()==int(bool(via))
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(executable_path='/usr/bin/google-chrome')
+           print('Browser',b.version)
+           def tab(w,motion='reduce'):
+            q=b.new_page(viewport={'width':w,'height':844},reduced_motion=motion,has_touch=w<761)
+            q.set_default_timeout(5500);q.on('pageerror',lambda e:errors.append(str(e)[:140]))
+            return q
+           # Carregar os arquivos anteriores na mesma versão do navegador.
+           for f in ['style.css','fpb.css','prisma.html','prisma.css']:
+            shutil.copyfile(root/f,out/(f+'.save'))
+            shutil.copyfile(pathlib.Path('baseline/site')/f,root/f)
+           for w in (390,1366):
+            t=tab(w)
+            for n in ['fpb','fpb-laboratorio','prisma']:
+             go(n);fontreport['antes-'+n+str(w)]=fonts('h1')
+             snap('antes-'+n+str(w))
+             if n=='prisma':cmp[str(w)]=geom()['actions']
+            t.close()
+           for f in ['style.css','fpb.css','prisma.html','prisma.css']:
+            (out/(f+'.save')).replace(root/f)
+           for w in (390,320,360,412,768,1024,1366):
+            t=tab(w)
+            for n in [p[:-5] for p in files if p.endswith('.html')]:
+             try:
+              go(n)
+              record(n,w,False)
+              if n in ('fpb','fpb-laboratorio','prisma','av12'):
+               if w in (390,1366):
+                fontreport['agora-'+n+str(w)]=fonts('h1')
+                if n=='fpb':fontreport['italico'+str(w)]=fonts('h1 em')
+                if n=='prisma':cmp['novo'+str(w)]=geom()['actions']
+               if w in (320,390,768,1366):snap(n+str(w),n in ('av12','prisma','fpb'))
+               if w==390:t.add_script_tag(path=os.environ['RUNNER_TEMP']+'/node_modules/axe-core/axe.min.js')
+               for dark in [False,True]:
+                if dark:
+                 t.locator('.theme').press('Enter')
+                 record(n,w,True)
+                 if w==390:snap(n+'-escuro',True)
+                if w==390:
+                 v=t.evaluate("""async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(x=>[x.id,x.nodes.slice(0,5).map(n=>n.target)])""")
+                 scans.append([n,dark,v])
+               t.locator('.theme').press('Enter')
+               if w in (320,390,768):
+                t.add_style_tag(content='html{font-size:200%!important}')
+                record(n,w,False,True)
+                if w==320:snap(n+'-zoom',True)
+             except Exception as e:traceback.print_exc();errors.append([n,w,str(e)[:100]])
+            t.close()
+           t=tab(390,'no-preference');test('troca, repetição, foco e pausa',interactions);t.close()
+           t=tab(390);test('rotas nos dois modos',pr);test('laboratório interativo',fpb);t.close()
+           b.close()
+          report=dict(verified=sum(verified),results=results,errors=errors,scans=scans,flows=flows,fonts=fontreport,compare=cmp)
+          (out/'qa.json').write_text(json.dumps(report,ensure_ascii=False))
+          print('RESULT',len(results),len(errors),str(errors)[:450],scans,flows)
+          print('FONTS',str(fontreport)[:650])
+          for w in ['390','1366']:
+           assert [a[1:] for a in cmp[w]]==[a[1:] for a in cmp['novo'+w]] and len(cmp[w])==6
+          assert len(scans)==8 and all(verified) and not errors and not any(item[2] for item in scans)
+          assert all(any('Instrument' in f[0] and f[1] for f in val) for k,val in fontreport.items() if k.startswith(('agora-fpb','italico')))
+
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: av12
+          path: shots
