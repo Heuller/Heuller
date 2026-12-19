@@ -1,0 +1,198 @@
+<!doctype html>
+
+<html lang="pt-BR">
+  <head>
+    <link rel="icon" href="marca.svg" type="image/svg+xml" />
+    <meta charset="utf-8" />
+    <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="noindex,nofollow" name="robots" />
+    
+    <title>Caderno de formas · AV1.2</title>
+    <script>
+      try {
+        if ((sessionStorage.getItem("light-study") || localStorage.getItem("theme")) === "dark")
+          document.documentElement.classList.add("dark");
+      } catch {}
+    </script>
+    <link href="style.css" rel="stylesheet" />
+    <script defer="" src="ui.js"></script>
+  <style>
+main{overflow-wrap:anywhere}
+.pad{padding-block:clamp(2rem,5.5vw,5.6rem)}
+.kicker{color:var(--av-accent);font:500 .84rem/1.45 var(--av-index);letter-spacing:.06em;text-transform:uppercase}
+.sheet{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:7vw;align-items:center}
+.sheet h1,.sheet h2{font:640 clamp(3.1rem,6.8vw,7.6rem)/.98 DM,sans-serif;margin-block:.24em .3em;letter-spacing:-.065em}
+.sheet h1 em,.sheet h2 em{font:italic 400 1.16em/1 var(--av-serif);color:var(--av-accent);letter-spacing:-.025em}
+.lead{max-width:39ch;color:var(--muted);margin-bottom:1.2rem}
+.swatches{display:flex;gap:4px;margin:1.2rem 0}
+.swatches span{height:7px;width:38px}
+.swatches span:nth-child(1){background:var(--ink)}
+.swatches span:nth-child(2){background:var(--av-accent)}
+.swatches span:nth-child(3){background:var(--av-backing)}
+.swatches span:nth-child(4){background:var(--blue)}
+.prints{position:relative;width:90%;margin:1.8rem auto 1.4rem;isolation:isolate}
+.prints::before,.prints::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--av-accent);transform:rotate(-7deg)}
+.prints::after{background:var(--av-backing);transform:rotate(5deg)}
+.prints img{display:block;position:relative;width:100%;height:auto;box-shadow:0 6px 24px #13203e2b}
+.demo-caption{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-top:2.6rem}
+.demo-caption a{display:inline-flex;align-items:center;gap:.5em;min-height:44px;font-weight:620;border-bottom:1px solid}
+#aplicar{border-block:1px solid var(--line);scroll-margin-top:.5rem}
+.sheet h2{font-size:clamp(2rem,4.3vw,5.4rem)}
+.av-actions{margin:0}
+.sample{color:var(--av-accent);font:400 clamp(2.75rem,5.4vw,5.9rem)/1.04 var(--av-serif);letter-spacing:-.021em;text-wrap:balance}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-block:1.5rem 2rem;align-items:center}
+.av-details p{max-width:62ch;padding-bottom:1.5rem}
+.av-footer{padding-top:1.3rem}
+@media(max-width:810px){
+ .sheet,.types{grid-template-columns:minmax(0,1fr);gap:1.6rem}
+ .sheet h1{font-size:clamp(2.65rem,12vw,5.2rem)}
+ .prints{width:min(88%,370px);margin-block:.85rem 0}
+ .demo-caption{margin-top:1.35rem}
+ .av-switch{gap:.35rem 1.25rem}
+ .sheet .lead{margin-bottom:.8rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ .prints.turn img{animation:pull .55s cubic-bezier(.2,.65,.25,1)}
+ .prints.turn::after{animation:slip .5s ease-out}
+ @keyframes pull{0%{transform:translateY(10px) rotate(4deg);opacity:.4}100%{transform:none;opacity:1}}
+ @keyframes slip{from{transform:rotate(-1deg)}to{transform:rotate(5deg)}}
+}
+</style></head>
+  <body class="av-prisma">
+    <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+    <header class="wrap" id="topo">
+      <a aria-label="Heuller, início" class="wordmark" href="index.html#topo">heuller<i>.</i></a>
+      <button aria-controls="menu" aria-expanded="false" class="toggle" hidden="">
+        Menu <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"></path></svg>
+      </button>
+      <nav aria-label="Principal" id="menu">
+        <a href="index.html#topo">Início</a><a aria-current="page" href="index.html#projetos">Projetos</a
+        ><a href="servicos.html">Serviços</a><a href="sobre.html">Sobre</a> <a href="contato.html">Contato</a>
+      </nav>
+      <button aria-label="Tema escuro" aria-pressed="false" class="theme" hidden="">
+        <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+          <path d="M20.7 14.2A9 9 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z"></path></svg
+        ><svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+          <path
+            d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"
+          ></path>
+        </svg>
+      </button>
+    </header>
+    <main id="conteudo" class="wrap">
+<section class="pad sheet">
+<div>
+<p class="kicker">AV1.2 / Estudo de interface</p>
+<h1>Uma coleção, <br><em>três tintas.</em></h1>
+<p class="lead">Escolha uma gravura. Veja como a cor do projeto acompanha os títulos, os ícones e o convite para conversar.</p>
+<div class="av-switch" role="group" aria-label="Escolha uma gravura">
+<button type="button" aria-pressed="true">Prisma</button>
+<button type="button" aria-pressed="false">Livro</button>
+<button type="button" aria-pressed="false">Atlas</button>
+</div>
+<a class="av-jump" href="#aplicar">Ver os controles <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+</div>
+<figure>
+<div class="prints"><img id="art" width="800" height="600" src="prisma.svg" alt="Círculo cromático do Prisma"></div>
+<figcaption class="demo-caption"><a id="project" href="prisma.html#convite" aria-live="polite">Abrir o Prisma →</a>
+<button class="av-replay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8.5 8.5 0 1 1 1 8M4 3v6h6"/></svg>Repetir</button></figcaption>
+</figure>
+</section>
+<section class="pad sheet av-invite" id="aplicar">
+<div>
+<p class="kicker">01 / Escolha e ação</p>
+<h2>O que acontece <em>ao tocar?</em></h2>
+<p class="lead">As setas abrem as páginas de serviços. O avião de papel leva ao formulário de contato.</p>
+<div class="swatches" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+</div><div class="av-actions">
+            <h3>Serviços relacionados</h3>
+            <a class="av-row" href="servicos.html#arquitetura">
+              <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                <path d="M14 8v6M5 20v-6h18v6"/><circle cx="14" cy="5" r="3.5" fill="#ffcc19"/>
+                <path d="M2 20h6v6H2zM20 20h6v6h-6z"/>
+              </svg>
+              <span>Organização e arquitetura da informação</span><svg class="av-arrow" viewBox="0 0 28 24" aria-hidden="true"><path d="M2 12h23m-8-8 8 8-8 8"/></svg>
+            </a>
+            <a class="av-row" href="servicos.html#ia">
+              <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5">
+                <ellipse cx="14" cy="14" rx="13" ry="6" transform="rotate(-42 14 14)"/>
+                <ellipse cx="14" cy="14" rx="13" ry="6" transform="rotate(42 14 14)"/>
+                <circle cx="14" cy="14" r="3.5" fill="#ffcc19"/>
+              </svg>
+              <span>Inteligência artificial aplicada</span><svg class="av-arrow" viewBox="0 0 28 24" aria-hidden="true"><path d="M2 12h23m-8-8 8 8-8 8"/></svg>
+            </a>
+            <a class="button av-contact" href="contato.html?area=arquitetura">
+              <span>Conversar sobre meu projeto</span>
+              <svg viewBox="0 0 50 46" aria-hidden="true">
+                <path d="M2 16 47 5 24 43 19 24Z" fill="#ff622e"/>
+                <path d="M19 24 47 5 22 27 16 35Z" fill="#274cff"/>
+                <path d="M3 16 47 5 19 23Z" fill="#ffcc19"/>
+                <path d="M3 16 47 5 24 43 19 24Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"/>
+              </svg>
+            </a>
+          </div>
+</section>
+<section class="pad">
+<p class="kicker">02 / Tipografia</p>
+<div class="types">
+<h2 class="sample">Formação do <em>paladar</em> brasileiro.</h2>
+<div>
+<p class="lead">No livro, a serifada dá ritmo às perguntas. A letra dos botões permanece a mesma do portfólio.</p>
+<a class="av-jump" href="fpb-laboratorio.html">Abrir o laboratório <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+</div></div>
+<details class="av-details"><summary>Como as letras se combinam?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18"/><path class="av-cross" d="M12 3v18"/></svg></summary>
+<p>Uso DM Sans nos textos de leitura e nas ações. A Instrument Serif aparece em títulos e trechos em itálico. Nos índices curtos, a letra monoespaçada mantém os números alinhados.</p></details>
+</section>
+<p class="kicker">03 / Do Prisma ao livro</p>
+</main><footer class="case-footer av-footer">
+      <nav aria-label="Outros projetos" class="wrap">
+        <a class="av-next av-to-book" href="fpb.html">
+          <span class="av-proof"><img src="fpb.svg" alt="" width="800" height="600" loading="lazy" /></span>
+          <span><small>Próximo projeto <span>· 05 / 09</span></small>
+            <strong>Formação do Paladar Brasileiro</strong></span>
+          <svg class="av-arrow" viewBox="0 0 28 24" aria-hidden="true"><path d="M2 12h23m-8-8 8 8-8 8"/></svg>
+        </a>
+        <div class="av-tools">
+          <a href="index.html#obra3">← Voltar aos projetos</a>
+          <a class="album-link" href="gravuras.html#espectro">
+          <svg viewBox="0 0 50 40" aria-hidden="true" class="binding">
+            <path d="M2 9Q13 8 25 14Q37 8 48 9V37Q34 34 25 39Q16 34 2 37Z" fill="currentColor"/>
+            <path d="M25 35L6 31V4L25 10Z" fill="#ff6626" stroke="var(--paper)"/>
+            <path class="leaf" d="M25 35L43 30V3L25 10Z" fill="#ffc33f" stroke="var(--paper)"/>
+            <path stroke="var(--ink)" d="M11 12L20 15M11 17L20 20M11 22L17 24"/>
+          </svg>
+          Álbum de gravuras
+        </a>
+        </div>
+      </nav>
+    </footer>
+  
+<script>
+const profiles = [
+ ['av-prisma','prisma.svg','Círculo cromático do Prisma','prisma.html#convite','Abrir o Prisma'],
+ ['av-livro','fpb.svg','Dois pratos sobre a mesa','fpb.html','Abrir o livro'],
+ ['av-atlas','atlas.svg','Paisagem com uma casa ao entardecer','atlas.html','Abrir o Atlas']
+];
+const switches = document.querySelectorAll('.av-switch button');
+const art = document.querySelector('#art'), project = document.querySelector('#project');
+const play = document.querySelector('.av-replay'), prints = art.parentNode;
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+function syncMotion(){play.hidden = still.matches; if (play.hidden) prints.classList.remove('turn')}
+function replay(){
+ if(still.matches) return;
+ prints.classList.remove('turn');
+ void prints.offsetWidth;
+ prints.classList.add('turn');
+}
+play.addEventListener('click', replay);
+syncMotion();
+still.addEventListener('change',syncMotion);
+switches.forEach((button,i)=>button.addEventListener('click',()=>{
+ if(button.getAttribute('aria-pressed')==='true')return;
+ const [tone,src,alt,link,name]=profiles[i];
+ switches.forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
+ document.body.className=tone;art.src=src;art.alt=alt;project.href=link;project.textContent=name+' →';
+ replay();
+}));
+</script></body></html>
