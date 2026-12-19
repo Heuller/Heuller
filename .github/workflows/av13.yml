@@ -1,0 +1,213 @@
+name: AV1.3 • Núcleo
+on:
+  push:
+    branches: [qa/av13-b]
+    paths: ['.github/workflows/av13.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          pip install playwright==1.52.0
+          npm install --ignore-scripts --no-save --prefix "$RUNNER_TEMP" axe-core@4.10.3
+          mkdir shots
+          python -u - <<'PY'
+          import hashlib,pathlib,urllib.request,re,json,os,threading,http.server,functools,traceback
+          from playwright.sync_api import sync_playwright
+          import shutil
+          from textwrap import dedent
+          root=pathlib.Path('site')
+          out=pathlib.Path('shots')
+          shutil.copyfile('revisao/av12.html','site/av12.html')
+          files={"atelie-motion.js": "168ed06a28504512bfd51ce01a8425a074929a2e", "atelie.html": "f94e3785ff9ca432bad3f48df314577b7e04d195", "atelie.svg": "facd4d35041f70a05ec7e1c9eebd7362bcbc1683", "atlas.html": "1679d169904d843982234dd21d3e1ed36728b452", "atlas.svg": "35d492753be09f8119a00018bcb02dcedd92e50b", "braghin-interface.webp": "7e3a7feba617c41a87ff8bc99b2366111d87e8a4", "braghin.html": "a3b11a17fc1c88cb687072391ddca473b042726a", "braghin.svg": "c3b447eee93fd9696318186a860e8c8884068394", "camadas.svg": "22d8e4e10c69e05feade141a03b9763edc8507a6", "contato.css": "89c3006613bd890605edea52123491f7c93f31bd", "contato.html": "5c0761e5ee75c9076d3bfe70d008b59deb4243f3", "contato.js": "3b633849093ab35c68bd877daaec6db77e3827c2", "correio.js": "542db40c368b01f20b7b55bc6ae50a3957bd4b87", "correio.svg": "878a4d679bb402028dd4d40a62ea01de21f3fac5", "corte.svg": "1d2715087f18fa8515c87572a8a20cab173b9af4", "envelope.svg": "196848b436c77d2d0dcbf747076cfc676d755859", "estudos.css": "b4210ecbdf56cfdd6518f4ef2fd5ca13556b499b", "exposicao.js": "f6de29d1e2e69c46a9bf8f5d5264348dff4cf7b7", "flor.js": "26e6f0da2c0f14043bcfc201c95ed985cf37f10d", "flor.svg": "37a1ee728758faad6379d3e321353fd7b6022c00", "fonts/OFL": "74a6033fd182ed48ea6214d198d78a1031ef7166", "fonts/anton/OFL": "1dc43590a4940e2df9f51280324048c4780648e4", "fonts/anton/anton.woff2": "b9beea08045a9cbadc819734ff402abe8c081bfb", "fonts/dm-sans.woff2": "c57593e0adc4cf99dd9e67cb782242220a061a9d", "fonts/instrument/OFL": "da916812f71161b08a751133c74ac356a374585b", "fonts/instrument/instrument.woff2": "37ddf465bbcc252776a37dcf28179a3ca590363b", "fonts/instrument/italic.woff2": "24e6c99ca08b1e5acc92cf106c586f491ed15151", "fpb-lab.js": "6516600d50ee976df48e01f7cd4ad780e2b17b8a", "fpb-laboratorio.html": "2b6556a6be0b013cfd768154459bdaf28bd8ba95", "fpb-motion.js": "0c5555a6c6f0e3fe5eb8268d72105f8657819ff4", "fpb-player.js": "5937eb7ffdc5b303e801be05fd8a1a2e0c10db8c", "fpb-re2.css": "f73bdf95cd4da47f84403768805f1e0c429f4ea6", "fpb-scene.js": "2b8e14f2b0ef012a96b6bc352f2b3194206d1219", "fpb.css": "a6567254fd398b04b87269153c40d800ef8936b3", "fpb.html": "13f6fa742d1889b18de1eff9a4c3f4abf0e86dec", "fpb.svg": "fd8247a7c3dd048015db887f2aedf70ad9001d12", "gabi.html": "15f0b1dfde9559ef927083bdd32639e254f1beaa", "gabi.svg": "48d1357f15be36740378a502a92c11e457431e1c", "gravuras.css": "404e273bf803810dbffd8426760e27892e7997f7", "gravuras.html": "a4dc2eaf4a7c3b3834f92deccff28606a74aacf2", "gravuras.js": "1c1a96b87d2c67164f608140aa299c11b37f31ea", "hd-motion.js": "fa251420d2f043f62f616e974dfb20eac68031bb", "humanidades.html": "ff9076b93aa70da9fe46b087ae2232cfd778f41c", "humanidades.svg": "a6f9968423ab168b23a90917d6726b3fa98fb149", "index.html": "2fc7dede43b95f240ea863f4653eb8f8e326e701", "inside.css": "c92aca2c151d9da7b0a4cfdef8bf63d5a486221c", "inside.js": "cb6c4b89cca630103639f2de01860db7aab76286", "intervalo.svg": "c54bb95846efa42848ba2ea70bb330a44c2ad0b6", "jackeline-desktop.webp": "76efa04ad093389b492c9a2bf38de5ba3bde6468", "jackeline.html": "ba8c4fd3e90d3f83d6f137c7a04de217816fe19b", "jackeline.svg": "f8d3713ff5186f24dcd3427ca98c50b986cdbdf8", "maracuja.svg": "f61507ff25b7d46ba5851c6e78e51f730c10fe41", "marca.svg": "f3f36e2cf4e28f320dd14ee12997bef895c074e4", "noite.css": "1652a43598eb29938597cc98693d909e946fbe47", "noite.js": "044c09e96cf5f8e00aeb43db80dd19d3bfbf8997", "oficina-geometrica.svg": "0150a111812319d6c6031678d3231027db87ee89", "oficina-mesa.css": "1ed7cc5b96485d394c616d0235b3cd86ad74175b", "oficina-movimento.js": "1a6add2a31365226451ea41c33e32480c2a88379", "oficina-paladar.svg": "ad6bef80a943267b8b6279fcb76574d4d219f040", "oficina.css": "ed6fa9da77b7458eabd934ef7f60ccc0da065091", "oficina.html": "78956b25ae3ca2f7717e81a3f3a6dc86f05cc362", "pratica.css": "c5cf35774dbc9814c7018094c22c117153654651", "prisma-lab.js": "ad6f73db474eafe95fd81e65c0f018dd030a9a39", "prisma-laboratorio.html": "c962a71d7e490d8ae83341a2f94e7b3ef497521d", "prisma-motion.js": "10783210578bade1bb294923256cda87d3f5b767", "prisma-scene.js": "d52779a604f6ee3234f5ff3fd2bf8b3eb7791c18", "prisma.css": "03ed43dfa2d15f2c604094384bac833228b3e0ef", "prisma.html": "039a69343ee6e721092b8ac544b59316c7ffa0d3", "prisma.svg": "987dcda7eb2db8f261c0a1506d8df6a8b413a5d1", "servicos.html": "1e57e5765d7d3f3a6b597172c21c08f23b4f5137", "sobre.html": "7b77093c479c94ef53ca99f937ab4b37eabe1b62", "style.css": "e0cefdd6ff9f67a03253df730d97158dc20b3ad3", "tintas.css": "b999083e2d9a3dc64efdd2e0ca01e8bde2207b31", "torta-frutas.webp": "dd16ef8a451b1a4d2476bbb2046e4b9bb7b30da4", "ui.js": "ade94d89718f7059212877c652c0752aba519bf4", "voo.svg": "aac11743f901781aba60f9cb5b0b7281b856682a", "av12.html": "c0e9242c3293f1ebfa5ade84b5ce82f3bd5a9f5c", "nucleo.css": "af048686c6cd642ce4f9d0e890b9b0e76ab11749"}
+          def pull(n):return urllib.request.urlopen('https://heuller.vercel.app/'+n,timeout=22).read()
+          def check(n):
+           f=root/n
+           if n in ['gabi.html','braghin.html','jackeline.html']:
+            f.write_text(re.sub(r'<template id="registro"\s*>|</template>','',f.read_text(),count=2))
+           if n=='contato.html':
+            live=pull(n).decode()
+            channels=live[live.index('<div class="channels">'):].split('          <a href="#roteiro"')[0].rstrip()
+            f.write_text(f.read_text().replace('<!-- canais -->',channels))
+           if not f.exists():
+            f.parent.mkdir(exist_ok=True,parents=True)
+            f.write_bytes(pull(n))
+           if hashlib.sha1(f.read_bytes()).hexdigest()!=files[n]:print('HASH',n);return False
+           return True
+          verified=[check(n) for n in files]
+          print('MANIFEST',sum(verified),len(files))
+          class Quiet(http.server.SimpleHTTPRequestHandler):
+           def log_message(self,*a):pass
+          srv=http.server.ThreadingHTTPServer(('127.0.0.1',8124),functools.partial(Quiet,directory='site'))
+          threading.Thread(target=srv.serve_forever,daemon=True).start()
+          url='http://127.0.0.1:8124/'
+
+          errors=[]; results=[]; scans=[]; flows=[]
+          pages=['index','servicos','sobre','contato']
+          def go(n):
+           t.goto(url+n,wait_until='load')
+           t.evaluate('document.fonts.ready')
+          def shot(key,sel=None):
+           if sel:t.locator(sel).first.evaluate("a=>a.scrollIntoView({block:'start',behavior:'instant'})")
+           else:t.evaluate("scrollTo(0,document.documentElement.scrollHeight)")
+           t.wait_for_timeout(100)
+           t.screenshot(path=str(out/(key+'.jpg')),type="jpeg",quality=88,mask=[t.locator("#number"),t.locator("#instagram span")])
+          def geom(n,w,d,z=False):
+           g=t.evaluate("""()=>{const s='footer a,.modes button,.core-shelf a,.core-cta,.controls button,.return a,.return button,.jumps a,summary,.rows a,.actions a,.channels a,.channels button,.theme,.toggle,.draft-link,.steps button';
+            const els=[...document.querySelectorAll(s)].filter(a=>a.offsetWidth>0);
+            const all=els.filter(el=>{let r=el.getBoundingClientRect();return r.left<-.5||r.right>innerWidth+.5||r.height<43.9||r.width<43.9||el.scrollWidth>el.clientWidth+2});
+            const ext=[...document.querySelectorAll('body *')].filter(a=>a instanceof HTMLElement && a.offsetWidth&&a.getBoundingClientRect().right>innerWidth+1).slice(0,8).map(a=>[a.tagName,a.className,Math.round(a.getBoundingClientRect().right)]);
+            return [document.documentElement.scrollWidth-innerWidth,els.length,all.map(a=>[a.className||a.id,a.offsetWidth,a.offsetHeight,a.scrollWidth]),ext]}""")
+           results.append([n,w,d,z,*g])
+           if g[0]>0 or g[2]:errors.append([n,w,d,z,*g])
+          def test(n,fn):
+           try:fn();flows.append(n)
+           except Exception as e:errors.append([n,str(e)[:190]]);traceback.print_exc()
+          def scan(n,d):
+           err=t.evaluate("""async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>[v.id,v.nodes.slice(0,5).map(el=>el.target)])""")
+           scans.append([n,d,err])
+          def contact():
+           go('contato.html?area=arquitetura')
+           assert t.input_value('#area')=='arquitetura'
+           t.locator('#brief button[type=submit]').tap()
+           assert t.inner_text('#goal-error') and t.locator('#goal').evaluate('a=>a===document.activeElement')
+           t.fill('#goal','Quero facilitar a busca no acervo da escola.')
+           t.locator('#brief summary').press('Enter')
+           t.fill('#audience','Alunos e professores')
+           t.locator('#brief button[type=submit]').tap()
+           assert 'Alunos e professores' in t.input_value('#message')
+           assert t.locator('#open-chat').is_visible()
+           geom('revisao',390,False);shot('revisao','#review')
+           t.fill('#message','Teste '*305)
+           assert 'sem o rascunho' in t.inner_text('#review-hint')
+           t.fill('#message','');t.locator('#copy').press('Enter')
+           assert t.inner_text('#draft-error')
+           t.locator('#back').tap()
+           assert 'acervo' in t.input_value('#goal')
+          def modes():
+           go('index.html#projetos')
+           assert t.locator('.project').count()==9
+           shot('exposicao','#projetos')
+           t.locator('.modes button').last.tap()
+           assert t.locator('.projects.list').count()==1
+           shot('indice','#projetos')
+           for i in range(9):
+            a=t.locator('.project').nth(i)
+            assert a.locator('.cover').get_attribute('href')==a.locator('.study').get_attribute('href')
+           t.locator('#obra3 .study').tap()
+           t.wait_for_url(url+'prisma.html?via=indice')
+           t.locator('footer a[href*="index.html"]').tap()
+           t.wait_for_url(url+'index.html?modo=indice#obra3')
+           assert t.locator('.projects.list').count()==1
+           t.locator('.modes button').first.tap()
+           assert not t.locator('.projects.list').count()
+           for i in range(5):t.locator('.steps button').nth(i).press('Enter')
+          def service(key):
+           go('index.html#servicos')
+           t.locator('.rows a[href$="#'+key+'"]').tap()
+           t.wait_for_url(url+'servicos.html#'+key)
+           assert t.locator('#'+key+'[open]').count()==1
+           t.locator('#'+key+' .core-cta').tap()
+           t.wait_for_url(url+'contato.html?area='+key)
+           assert t.input_value('#area')==key
+           if key=='arquitetura':shot('volta-area')
+           t.locator('footer a[href*="servicos.html"]').tap()
+           t.wait_for_url(url+'servicos.html#'+key)
+           assert t.locator('#'+key+'[open]').count()==1
+          def menu(n):
+           go(n+'.html')
+           b=t.locator('header .toggle')
+           b.tap()
+           assert b.get_attribute('aria-expanded')=='true'
+           t.keyboard.press('Escape')
+           assert b.get_attribute('aria-expanded')=='false'
+           assert b.evaluate('a=>a===document.activeElement')
+           links=t.locator('footer a')
+           links.first.focus()
+           for j in range(links.count()):
+            if j:t.keyboard.press('Tab')
+            assert links.nth(j).evaluate('a=>a===document.activeElement')
+           href=links.last.get_attribute('href')
+           links.last.tap()
+           t.wait_for_url(url+href)
+           assert t.locator('main').is_visible()
+          def tapmotion():
+           go('index.html')
+           t.locator('.modes button').last.click()
+           t.locator('.modes button').first.click()
+           t.locator('.invitation h2 a').click()
+           t.wait_for_url(url+'contato.html')
+           go('servicos.html#sites')
+           c=t.locator('#sites .core-cta')
+           c.hover()
+           t.wait_for_timeout(460)
+           assert c.locator('svg').evaluate('e=>getComputedStyle(e).transform')!='none'
+           t.emulate_media(reduced_motion='reduce')
+           assert c.locator('svg').evaluate('e=>getComputedStyle(e).transform')=='none'
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(executable_path='/usr/bin/google-chrome')
+           print('Browser',b.version)
+           def tab(w,motion='reduce',js=True):
+            page=b.new_page(viewport={'width':w,'height':844},reduced_motion=motion,has_touch=w<=760,java_script_enabled=js)
+            page.set_default_timeout(3900)
+            page.on('pageerror',lambda e:errors.append(['js',str(e)[:100]]))
+            return page
+           for w in (390,320,360,375,412,760,761,768,1024,1366,1440):
+            t=tab(w)
+            for n in pages:
+             try:
+              go(n+'.html')
+              if w==390:t.add_script_tag(path=os.environ['RUNNER_TEMP']+'/node_modules/axe-core/axe.min.js')
+              for dark in [False,True]:
+               if dark:t.locator('.theme').press('Enter')
+               suffix=n+str(w)+('-dark' if dark else '')
+               geom(n,w,dark)
+               if w in (320,390,768,1366):shot(suffix)
+               if w==390:scan(n,dark)
+               if n in ('servicos','sobre'):
+                t.evaluate('document.querySelectorAll("main details").forEach(e=>e.open=true)')
+                geom(n+'-open',w,dark)
+                if w in (320,390,1366):
+                 shot('meio-'+suffix,'#ia .core-shelf' if n=='servicos' else '#qualificacoes .core-shelf')
+                if w==390:scan(n+'-open',dark)
+                t.evaluate('document.querySelectorAll("main details").forEach(e=>e.open=false)')
+               if w==390 and n=='contato':shot('carta'+suffix,'.letter')
+              t.locator('.theme').press('Enter')
+              if w in (320,390):
+               t.add_style_tag(content='html{font-size:200%!important}')
+               t.evaluate('document.querySelectorAll("main details").forEach(e=>e.open=true)')
+               geom(n,w,False,True)
+               shot(n+str(w)+'zoom')
+             except Exception as e:traceback.print_exc();errors.append([n,w,str(e)[:140]])
+            t.close()
+           t=tab(390)
+           for n in pages:test('menu e álbum '+n,lambda:menu(n))
+           test('coleção e método',modes)
+           test('edição sem envio',contact)
+           for k in ('sites','direcao','arquitetura','editorial','audiovisual','ia'):test('ida e volta '+k,lambda:service(k))
+           t.close()
+           t=tab(1366,'no-preference')
+           test('ponteiro e movimento',tapmotion)
+           t.close()
+           t=tab(390,js=False)
+           for n in pages:
+            go(n+'.html')
+            if not t.locator('main').is_visible() or not t.locator('footer').is_visible():errors.append(['sem JS',n])
+           t.close();b.close()
+          report=dict(verified=sum(verified),results=results,errors=errors,scans=scans,flows=flows)
+          (out/'qa.json').write_text(json.dumps(report,ensure_ascii=False))
+          print('RESULT',len(results),len(errors),str(errors)[:480],scans,flows)
+          assert len(scans)==12 and all(verified) and not errors and not any(item[2] for item in scans)
+
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: av13
+          path: shots
