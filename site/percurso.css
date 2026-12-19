@@ -1,0 +1,58 @@
+/* AV1.4 · O tom da próxima gravura acompanha a navegação. */
+
+.av-to-gabi { --av-destination:#963447; --av-backing:#ff7651; }
+.dark .av-to-gabi { --av-destination:#ffacc1; }
+
+.av-to-braghin { --av-destination:#465216; --av-backing:#a8bf3d; }
+.dark .av-to-braghin { --av-destination:#ddf69a; }
+
+.av-to-jackeline { --av-destination:#88402d; --av-backing:#bf8156; }
+.dark .av-to-jackeline { --av-destination:#ffbe97; }
+
+.av-to-prisma { --av-destination:#07503c; --av-backing:#ffcc19; }
+.dark .av-to-prisma { --av-destination:#8de3bf; }
+
+.av-to-fpb { --av-destination:#773c38; --av-backing:#d59a70; }
+.dark .av-to-fpb { --av-destination:#ffc5a8; }
+
+.av-to-oficina { --av-destination:#684813; --av-backing:#dcac49; }
+.dark .av-to-oficina { --av-destination:#ffdb84; }
+
+.av-to-atlas { --av-destination:#113e39; --av-backing:#ca945a; }
+.dark .av-to-atlas { --av-destination:#f6d49d; }
+
+.av-to-atelie { --av-destination:#005644; --av-backing:#3556dc; }
+.dark .av-to-atelie { --av-destination:#9fe7be; }
+
+.av-to-humanidades { --av-destination:#563578; --av-backing:#ff8763; }
+.dark .av-to-humanidades { --av-destination:#d9bafa; }
+
+footer.voyage {color:var(--ink);font-family:var(--av-body);padding:0;border:none}
+.voyage nav.wrap {padding-top:0;line-height:1.4;letter-spacing:normal}
+.voyage .av-next {position:relative;isolation:isolate;text-decoration:none}
+.voyage .av-next::after {
+ content:"";position:absolute;inset:-1px 0 auto;height:3px;pointer-events:none;
+ background:linear-gradient(90deg,var(--av-destination) 0 54%,var(--av-backing) 54% 100%);
+ width:clamp(48px,7vw,104px);transform-origin:left
+}
+.voyage .av-next strong {font-family:var(--av-serif);font-style:italic}
+.voyage .av-tools {font-size:clamp(.93rem,1.2vw,1.25rem)}
+.voyage .av-tools a {min-width:0;max-width:100%;line-height:1.38}
+.voyage .av-tools a:first-child {font-weight:550}
+.voyage .av-tools .binding {flex:none}
+.voyage .av-next .av-arrow {width:100%;height:auto}
+@media(prefers-reduced-motion:no-preference){
+ .voyage .av-next::after {transition:transform var(--av-turn)}
+ .voyage .av-next:is(:hover,:focus-visible)::after {transform:scaleX(1.68)}
+ .voyage .av-next strong {transition:color var(--av-turn)}
+}
+@media(max-width:600px){
+ .voyage .av-tools {flex-direction:row;align-items:center;gap:.3em .75em}
+ .voyage .av-tools a {font-size:clamp(.875rem,3.68vw,1rem)}
+ .voyage .av-tools a.album-link {font-size:inherit}
+}
+@container (max-width: 21rem){
+ .voyage .av-tools {align-items:stretch;flex-direction:column}
+ .voyage .av-tools .album-link {justify-content:flex-start;border-top:1px solid var(--line);padding-block:.65em}
+}
+
