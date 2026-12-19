@@ -42,6 +42,13 @@ jobs:
              t.wait_for_timeout(1800)
              snap('settled')
              t.screenshot(path=f'shots/{w}-page.jpg',full_page=True)
+             for i in [0,1,2]:
+              t.locator('.choices button').nth(i).press('Enter')
+              assert t.locator('.answers article').nth(i).is_visible()
+              assert t.locator('.answers article:visible').count()==1
+              t.locator('.desk').evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+              snap('case'+str(i))
+             t.locator('#extra>summary').press('Enter')
              for expected in [3,4,1]:
               t.locator('#ensaio button').press('Enter')
               assert t.locator('#ensaio li.hit').count()==expected
@@ -75,6 +82,8 @@ jobs:
              assert t.locator('.print').count()==16
              t.click('#remissivo .button')
              t.wait_for_url('**/humanidades.html#ficha')
+             go('humanidades.html#caderno')
+             assert t.locator('#ensaio').is_visible()
              go('atelie.html?via=indice')
              t.click('#next')
              t.wait_for_url('**/humanidades.html?via=indice')
@@ -86,6 +95,7 @@ jobs:
            t=b.new_page(java_script_enabled=False)
            go('humanidades.html')
            assert t.locator('#ficha article:visible').count()==3
+           assert t.locator('.answers article:visible').count()==3
            assert not errors,errors
           PY
       - uses: actions/upload-artifact@v4
