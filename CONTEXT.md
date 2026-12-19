@@ -1,5 +1,7 @@
 # CONTEXT — heuller. / memória operacional viva
 
+HD2.4 · https://heuller-mdke9cjsw-heullers-projects.vercel.app/humanidades.html · fb190b386d78af333304364c6bd60e53035508ca. Leitura para recrutadores. Simulação fictícia de segunda via com 3 caminhos predefinidos, aplicações e teste proposto, Carlos e Atlas como evidências, pesquisa e caderno opcional. CI 50430597647 passou em cinco larguras. Avaliação pendente. Produção AW7.
+
 HD2.3 · https://heuller-emhlbaox2-heullers-projects.vercel.app/humanidades.html · dfcc555b6fe4cdfd04744e78e492c64829f65511. Tesauro local, indexação, busca em 3 etapas e esboço de ontologia. Coursera já tinha grafo em 2018. Hoje é proposta de mediação, sem alegar superioridade técnica. CI 50429440860 aprovado. Aguardar avaliação. Produção AW7 intacta.
 
 HD2.2 · Prévia https://heuller-nnlqwq71m-heullers-projects.vercel.app/humanidades.html#ficha · ef42895187f1844cb32f3234497f645005225c44. Contexto e Hoje revisados. Busca em títulos com expansão da consulta, indexação por ingrediente e remissiva separadas. CI 50428515353 aprovado. Aguardar avaliação. Produção AW7 intacta.
