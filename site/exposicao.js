@@ -190,11 +190,9 @@ function carryPrint(url) {
 }
 window.addEventListener("pageswap", event => {
   if (event.viewTransition) {
-    const destination = event.activation?.entry?.url;
-    if (destination) for (const cover of covers) {
-      if (["espectro","partilha","mesa-investigacao","heranca"].includes(cover.dataset.motion) && new URL(cover.href).pathname === new URL(destination).pathname) stop(cover);
-    }
-    carryPrint(destination);
+    // Preservar na transição o quadro que o visitante tocou.
+    // A pausa ao sair continua sob responsabilidade de visibilitychange.
+    carryPrint(event.activation?.entry?.url);
   }
 });
 window.addEventListener("pagereveal", event => {
