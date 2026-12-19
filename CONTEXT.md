@@ -1,5 +1,7 @@
 # CONTEXT — heuller. / memória operacional viva
 
+HD2.5 · https://heuller-27pv75cza-heullers-projects.vercel.app/humanidades.html · preview/humanidades-hd1 96806fc15f0aaef074d76051322dcc9851deb4e7. Reconstrução da página a partir da auditoria editorial. Abertura original, trecho de duas frases da seção 2.3, contexto Coursera e releitura com a foto da torta. Gráfico 8 e pergunta 2.4 do apêndice A. Atlas, Ateliê e fechamento em Um Gole de Gabi. Caderno opcional. Central fictícia removida. CI 50432128868 aprovado, cinco larguras e axe 390/1366 claro e escuro. Prévia em avaliação. Produção AW7 inalterada.
+
 HD2.4 · https://heuller-mdke9cjsw-heullers-projects.vercel.app/humanidades.html · fb190b386d78af333304364c6bd60e53035508ca. Leitura para recrutadores. Simulação fictícia de segunda via com 3 caminhos predefinidos, aplicações e teste proposto, Carlos e Atlas como evidências, pesquisa e caderno opcional. CI 50430597647 passou em cinco larguras. Avaliação pendente. Produção AW7.
 
 HD2.3 · https://heuller-emhlbaox2-heullers-projects.vercel.app/humanidades.html · dfcc555b6fe4cdfd04744e78e492c64829f65511. Tesauro local, indexação, busca em 3 etapas e esboço de ontologia. Coursera já tinha grafo em 2018. Hoje é proposta de mediação, sem alegar superioridade técnica. CI 50429440860 aprovado. Aguardar avaliação. Produção AW7 intacta.
