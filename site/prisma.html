@@ -21,6 +21,163 @@
     <script defer blocking="render" src="inside.js"></script>
     <link href="tintas.css" rel="stylesheet" />
     <link href="prisma.css" rel="stylesheet" />
+    <style>
+/* Piloto AV1 • fecho do Prisma. O contraste muda com o papel. */
+.case-prisma {
+  --jade: #064c38;
+  --letter: #fff9e8;
+  --next-ink: #773c38;
+}
+.dark .case-prisma {
+  --jade: #a9e4c4;
+  --letter: #102b28;
+  --next-ink: #ffc5a8;
+}
+#convite { border-bottom: 0; }
+#convite h2 em { color: var(--jade); }
+#convite .work-example { border-color: var(--jade); }
+.prism-actions {
+  max-width: 32rem;
+  margin-top: 1.9rem;
+  color: var(--ink);
+}
+.prism-actions h3 {
+  font: 500 .82rem/1.45 ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: .075em;
+  color: var(--jade);
+  margin: 0 0 .55rem;
+}
+.prism-row {
+  display: grid;
+  grid-template-columns: 1.55rem minmax(0,1fr) 1.4rem;
+  align-items: center;
+  gap: clamp(.6rem,2.5vw,1rem);
+  font: 570 clamp(1rem,1.28vw,1.26rem)/1.3 DM,sans-serif;
+  min-height: 3.55rem;
+  padding: .82rem 0;
+  border-top: 1px solid var(--line);
+}
+.prism-row:last-of-type { border-bottom: 1px solid var(--line); }
+.prism-row svg:first-child { width: 100%; color: var(--jade); }
+.prism-arrow {
+  width: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--jade);
+}
+#convite .prism-contact {
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  background: var(--jade);
+  color: var(--letter);
+  border: 0;
+  padding: .95em 1.12em;
+  margin: 1.35rem 0 0;
+  gap: .65em;
+  font-size: clamp(1rem,1.3vw,1.25rem);
+  text-decoration: none;
+}
+.prism-contact svg { width: 1.7em; flex: none; overflow: visible; }
+#convite .prism-contact:is(:hover,:focus-visible) {
+  background: var(--ink);
+  color: var(--paper);
+}
+.prism-footer { border-top: 0; }
+.prism-footer nav {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 0;
+  padding: 0 0 max(1rem,env(safe-area-inset-bottom));
+  font-size: clamp(.94rem,1.12vw,1.14rem);
+  overflow-wrap: anywhere;
+}
+.prism-next {
+  display: grid;
+  grid-template-columns: clamp(4.4rem,16vw,12.5rem) minmax(0,1fr) clamp(1.65rem,4vw,3.6rem);
+  gap: clamp(.8rem,3vw,3.3rem);
+  align-items: center;
+  padding-block: clamp(2.05rem,5.1vw,5.8rem);
+  border-block: 1px solid var(--line);
+  color: var(--ink);
+}
+.prism-proof { position: relative; transform: rotate(-5deg); isolation: isolate; }
+.prism-proof::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #d59a70;
+  transform: rotate(8deg) translate(2%,1%);
+  z-index: -1;
+}
+.prism-proof img {
+  width: 100%;
+  height: auto;
+  display: block;
+  box-shadow: 0 5px 14px #34140724;
+}
+.prism-next small {
+  display: block;
+  font: 500 clamp(.8rem,1.08vw,1.06rem)/1.4 ui-monospace,monospace;
+  letter-spacing: .035em;
+  color: var(--next-ink);
+  margin-bottom: .45em;
+}
+.prism-next small span { white-space: nowrap; }
+.prism-next strong {
+  display: block;
+  font: italic 400 clamp(1.68rem,5.2vw,5.55rem)/1.04 Carta,Georgia,serif;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.prism-next .prism-arrow { color: var(--next-ink); stroke-width: 1.45; }
+.prism-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem .9rem;
+  flex-wrap: wrap;
+  padding-block: 1rem;
+}
+.prism-tools a { min-height: 44px; display: inline-flex; align-items: center; }
+.prism-tools .album-link {
+  width: auto;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  order: 0;
+  gap: .48em;
+  text-align: left;
+}
+.prism-tools .binding { width: 1.85em; }
+.prism-row:is(:hover,:focus-visible) { color: var(--jade); }
+.prism-next:is(:hover,:focus-visible) { color: var(--next-ink); }
+.prism-tools a:is(:hover,:focus-visible) { color: var(--blue); }
+.prism-row:is(:hover,:focus-visible) span,
+.prism-tools a:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 24rem) {
+  .prism-tools { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 22rem) {
+  .prism-next { grid-template-columns: 3.5rem minmax(0,1fr) 1.45rem; gap: .65rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .prism-proof, .prism-arrow, .prism-contact svg {
+    transition: transform .36s cubic-bezier(.2,.7,.2,1);
+  }
+  .prism-next:is(:hover,:focus-visible) .prism-proof { transform: rotate(-1deg) translateY(-3%); }
+  :is(.prism-next,.prism-row):is(:hover,:focus-visible) .prism-arrow { transform: translateX(10%); }
+  .prism-contact:is(:hover,:focus-visible) svg { transform: translate(8%,-7%) rotate(-8deg); }
+  .prism-contact { transition: background-color .18s ease, color .18s ease; }
+  .prism-next:active .prism-proof { transform: scale(.95); }
+  .prism-row:active .prism-arrow { transform: translateX(0); }
+}
+    </style>
     <script defer src="prisma-motion.js"></script>
     <script defer src="prisma-scene.js"></script>
   </head>
@@ -73,16 +230,50 @@
 </svg><dl class="spec-legend"><div><dt><span style="--chip:#183f35"></span>01 · Base</dt><dd>Fundo verde profundo</dd></div><div><dt><span style="--chip:#83a38b"></span>02 · Motivos</dt><dd>Folhagem e flores claras</dd></div><div><dt><span style="--chip:#d27d60"></span>03 · Acentos</dt><dd>Detalhes terracota</dd></div><div><dt><span style="--chip:#f4d97d"></span>04 · Localização</dt><dd>Gola e campo próximo ao rosto</dd></div></dl><figcaption><span class="prisma-index">FIG. 03</span> Estampa ilustrativa. As marcas indicam para onde olhar.</figcaption><button class="spec-replay" type="button" hidden>Repetir leitura <span aria-hidden="true">↻</span></button></figure><div><p class="prisma-index">01 / Como a informação vira decisão</p><h2 id="composicao">E se a flor ficar na gola?</h2><p id="contexto" class="prisma-intro">Na camisa acima, o verde ocupa quase todo o tecido. Mesmo assim, a primeira coisa que você vê pode ser uma flor clara.</p><p>Por isso, observo onde as cores aparecem. Uma flor junto à gola chama a atenção para o rosto. Junto à barra, o efeito pode ser outro.</p><p>A foto me dá pistas. A luz pode alterar os tons que vejo na tela.</p><a class="author-link" id="decisao-interativa" href="prisma-laboratorio.html#decisao-interativa">Comparar decisões demonstrativas ↗</a></div></div></section><section class="prisma-atlas prisma-chapter" aria-labelledby="atlas"><div class="wrap prisma-split">
         <div><p class="prisma-index">02 / O que construí</p><h2 id="atlas">Como encontro<br>uma cor de novo</h2><p>Dei um código a cada referência e reuni os tons em famílias. Assim, posso voltar à mesma amostra mesmo quando duas cores têm nomes parecidos. Na versão 1.2, o atlas reúne</p><div class="prisma-metrics"><div><strong>164</strong><span>referências</span></div><div><strong>12</strong><span>famílias</span></div></div><p class="prisma-small">O catálogo a seguir usa uma seleção ilustrativa à parte.</p><a class="author-link" id="atlas-interativo" href="prisma-laboratorio.html#atlas-interativo">Consultar catálogo demonstrativo ↗</a></div>
         <figure class="atlas-proof"><div class="atlas-caption"><span>PRISMA / ESTUDO DE LÂMINAS</span><span>06</span></div><div class="atlas-columns"><div class="atlas-lamina"><div aria-hidden="true"><span style="--sample:#682f3a"></span><span style="--sample:#a73740"></span><span style="--sample:#e75746"></span><span style="--sample:#f58c72"></span><span style="--sample:#f8c6a6"></span></div><span>Vermelhos</span></div><div class="atlas-lamina"><div aria-hidden="true"><span style="--sample:#6c5221"></span><span style="--sample:#a47b26"></span><span style="--sample:#e1b83c"></span><span style="--sample:#f5d96c"></span><span style="--sample:#f8ebae"></span></div><span>Amarelos</span></div><div class="atlas-lamina"><div aria-hidden="true"><span style="--sample:#214b34"></span><span style="--sample:#327848"></span><span style="--sample:#54a35f"></span><span style="--sample:#86c88b"></span><span style="--sample:#c5e1b7"></span></div><span>Verdes</span></div><div class="atlas-lamina"><div aria-hidden="true"><span style="--sample:#213d68"></span><span style="--sample:#375b9a"></span><span style="--sample:#4f83ce"></span><span style="--sample:#83abe6"></span><span style="--sample:#b9d1f1"></span></div><span>Azuis</span></div><div class="atlas-lamina"><div aria-hidden="true"><span style="--sample:#393568"></span><span style="--sample:#594b96"></span><span style="--sample:#7c73c7"></span><span style="--sample:#aaa1e2"></span><span style="--sample:#d2c6ee"></span></div><span>Violetas</span></div><div class="atlas-lamina"><div aria-hidden="true"><span style="--sample:#373a33"></span><span style="--sample:#686b5c"></span><span style="--sample:#9b9d8d"></span><span style="--sample:#c6c7b5"></span><span style="--sample:#eeeddb"></span></div><span>Neutros</span></div></div><figcaption>Fig. 02 — Seis famílias ilustradas com cores de exemplo.</figcaption></figure>
-      </div></section><section class="prisma-chapter prisma-system re4-system" aria-labelledby="metodo"><div class="wrap"><div class="prisma-section-head"><div><p class="prisma-index">03 / Arquitetura e decisões</p><h2 id="metodo">Como chego a uma sugestão</h2></div><p id="decisoes">Se a ideia é usar uma camisa discreta, começo pelo contraste entre a estampa e o fundo.</p></div><ol class="re4-flow"><li><span>01</span><div><h3>Identificar</h3><p>Descrevo o fundo e os desenhos. Anoto os códigos das cores que usei na comparação.</p></div></li><li><span>02</span><div><h3>Relacionar</h3><p>Comparo a diferença entre as cores e a posição de cada desenho na peça.</p></div></li><li><span>03</span><div><h3>Justificar e revisar</h3><p>Explico o que me levou à escolha e guardo a observação anterior se mudar de ideia.</p></div></li></ol><p class="prisma-small">São instruções de análise para a IA. Não treinei um modelo de visão computacional.</p><a class="author-link" id="dimensoes" href="prisma-laboratorio.html#dimensoes">Explorar os atributos e o método ↗</a></div></section><section class="prisma-chapter prisma-authorship re4-author" aria-labelledby="autoria"><div class="wrap"><div class="prisma-split"><div><p class="prisma-index">04 / Autoria e competências</p><h2 id="autoria">O que trouxe da biblioteca</h2><p class="author-credential">Heuller Richard <span>Bacharel em Biblioteconomia · UFG</span></p></div><div><p>Numa busca por “verde”, cabem muitas camisas. Se eu quiser uma de fundo verde com flores claras, preciso distinguir a cor do tecido da cor do desenho.</p><a class="author-link" href="sobre.html">Conhecer minha trajetória ↗</a></div></div><dl class="re4-competences"><div><dt>Organização do conhecimento</dt><dd>Defino as famílias de cores e os nomes usados nas fichas do catálogo.</dd></div><div><dt>Arquitetura da informação</dt><dd>Separo fundo e estampa para que cada um possa servir de filtro.</dd></div><div><dt>IA aplicada</dt><dd>Oriento a IA a explicar a sugestão e a indicar o que a foto deixa em dúvida.</dd></div></dl><p class="prisma-small">São exemplos de aplicação em um catálogo de roupas.</p><div class="re5-limits" id="limites"><h3>Estado e limites</h3><p>O Prisma é experimental. No laboratório, você compara ilustrações por regras já definidas. A página não analisa fotos nem consulta IA.</p><a class="author-link" id="laboratorio" href="prisma-laboratorio.html">Explorar o laboratório e as referências ↗</a></div></div></section><section class="wrap prisma-closing" aria-labelledby="encerramento"><div><svg class="prisma-sign" viewBox="0 0 108 54" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="54" cy="27" r="24" stroke-dasharray="2 4"/><circle cx="54" cy="27" r="17"/><path d="M43 36L54 14L65 36Z"/><path d="M3 27H47M60 27L104 14M60 27H104M60 27L104 40"/></g><path d="M78 22L104 14" stroke="#ec733c" stroke-width="3"/><path d="M78 27H104" stroke="#dbb825" stroke-width="3"/><path d="M78 32L104 40" stroke="#429e9c" stroke-width="3"/></svg><p class="prisma-index">05 / Síntese</p><h2 id="encerramento">O que você quer<br>encontrar por cor?</h2><a class="button" href="#convite">Ver o exemplo da loja <span aria-hidden="true">↗</span></a></div></section><section class="wrap commission" id="convite" aria-labelledby="pergunta">
+      </div></section><section class="prisma-chapter prisma-system re4-system" aria-labelledby="metodo"><div class="wrap"><div class="prisma-section-head"><div><p class="prisma-index">03 / Arquitetura e decisões</p><h2 id="metodo">Como chego a uma sugestão</h2></div><p id="decisoes">Se a ideia é usar uma camisa discreta, começo pelo contraste entre a estampa e o fundo.</p></div><ol class="re4-flow"><li><span>01</span><div><h3>Identificar</h3><p>Descrevo o fundo e os desenhos. Anoto os códigos das cores que usei na comparação.</p></div></li><li><span>02</span><div><h3>Relacionar</h3><p>Comparo a diferença entre as cores e a posição de cada desenho na peça.</p></div></li><li><span>03</span><div><h3>Justificar e revisar</h3><p>Explico o que me levou à escolha e guardo a observação anterior se mudar de ideia.</p></div></li></ol><p class="prisma-small">São instruções de análise para a IA. Não treinei um modelo de visão computacional.</p><a class="author-link" id="dimensoes" href="prisma-laboratorio.html#dimensoes">Explorar os atributos e o método ↗</a></div></section><section class="prisma-chapter prisma-authorship re4-author" aria-labelledby="autoria"><div class="wrap"><div class="prisma-split"><div><p class="prisma-index">04 / Autoria e competências</p><h2 id="autoria">O que trouxe da biblioteca</h2><p class="author-credential">Heuller Richard <span>Bacharel em Biblioteconomia · UFG</span></p></div><div><p>Numa busca por “verde”, cabem muitas camisas. Se eu quiser uma de fundo verde com flores claras, preciso distinguir a cor do tecido da cor do desenho.</p><a class="author-link" href="sobre.html">Conhecer minha trajetória ↗</a></div></div><dl class="re4-competences"><div><dt>Organização do conhecimento</dt><dd>Defino as famílias de cores e os nomes usados nas fichas do catálogo.</dd></div><div><dt>Arquitetura da informação</dt><dd>Separo fundo e estampa para que cada um possa servir de filtro.</dd></div><div><dt>IA aplicada</dt><dd>Oriento a IA a explicar a sugestão e a indicar o que a foto deixa em dúvida.</dd></div></dl><p class="prisma-small">São exemplos de aplicação em um catálogo de roupas.</p><div class="re5-limits" id="limites"><h3>Estado e limites</h3><p>O Prisma é experimental. No laboratório, você compara ilustrações por regras já definidas. A página não analisa fotos nem consulta IA.</p><a class="author-link" id="laboratorio" href="prisma-laboratorio.html">Explorar o laboratório e as referências ↗</a></div></div></section><section class="wrap prisma-closing" aria-labelledby="encerramento"><div><svg class="prisma-sign" viewBox="0 0 108 54" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="54" cy="27" r="24" stroke-dasharray="2 4"/><circle cx="54" cy="27" r="17"/><path d="M43 36L54 14L65 36Z"/><path d="M3 27H47M60 27L104 14M60 27H104M60 27L104 40"/></g><path d="M78 22L104 14" stroke="#ec733c" stroke-width="3"/><path d="M78 27H104" stroke="#dbb825" stroke-width="3"/><path d="M78 32L104 40" stroke="#429e9c" stroke-width="3"/></svg><p class="prisma-index">05 / Síntese</p><h2 id="encerramento">O que você quer<br>encontrar por cor?</h2><a class="button" href="#convite">Ver o exemplo da loja <span aria-hidden="true">↓</span></a></div></section><section class="wrap commission" id="convite" aria-labelledby="pergunta">
         <div><h2 id="pergunta">Como facilitar a busca <em>no seu catálogo?</em></h2>
           <p class="work-example" id="aplicacao">Quem pede uma camisa verde quer o fundo verde ou só as flores? Numa loja, eu separaria essas informações no cadastro. A IA poderia sugerir as cores a partir das fotos. A equipe conferiria as sugestões antes de liberar os filtros na loja.</p>
-          <a class="link" href="servicos.html#arquitetura">Ver organização e arquitetura da informação <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg></a>
-          <a class="link" href="servicos.html#ia">Ver inteligência artificial aplicada <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg></a>
-          <a class="button" href="contato.html?area=arquitetura">Conversar sobre meu projeto <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg></a>
+          <div class="prism-actions">
+            <h3>Serviços relacionados</h3>
+            <a class="prism-row" href="servicos.html#arquitetura">
+              <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                <path d="M14 8v6M5 20v-6h18v6"/><circle cx="14" cy="5" r="3.5" fill="#ffcc19"/>
+                <path d="M2 20h6v6H2zM20 20h6v6h-6z"/>
+              </svg>
+              <span>Organização e arquitetura da informação</span><svg class="prism-arrow" viewBox="0 0 28 24" aria-hidden="true"><path d="M2 12h23m-8-8 8 8-8 8"/></svg>
+            </a>
+            <a class="prism-row" href="servicos.html#ia">
+              <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5">
+                <ellipse cx="14" cy="14" rx="13" ry="6" transform="rotate(-42 14 14)"/>
+                <ellipse cx="14" cy="14" rx="13" ry="6" transform="rotate(42 14 14)"/>
+                <circle cx="14" cy="14" r="3.5" fill="#ffcc19"/>
+              </svg>
+              <span>Inteligência artificial aplicada</span><svg class="prism-arrow" viewBox="0 0 28 24" aria-hidden="true"><path d="M2 12h23m-8-8 8 8-8 8"/></svg>
+            </a>
+            <a class="button prism-contact" href="contato.html?area=arquitetura">
+              <span>Conversar sobre meu projeto</span>
+              <svg viewBox="0 0 50 46" aria-hidden="true">
+                <path d="M2 16 47 5 24 43 19 24Z" fill="#ff622e"/>
+                <path d="M19 24 47 5 22 27 16 35Z" fill="#274cff"/>
+                <path d="M3 16 47 5 19 23Z" fill="#ffcc19"/>
+                <path d="M3 16 47 5 24 43 19 24Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"/>
+              </svg>
+            </a>
+          </div>
         </div>
         <div class="case-envelope" aria-hidden="true"><img class="insert" width="800" height="600" src="prisma.svg" alt="" /><img class="pocket" width="360" height="230" src="envelope.svg" alt="" /></div>
       </section></main>
-    <footer class="case-footer"><nav aria-label="Outros projetos" class="wrap"><a href="index.html#obra3">← Projetos</a><a class="album-link" href="gravuras.html#espectro">
+    <footer class="case-footer prism-footer">
+      <nav aria-label="Outros projetos" class="wrap">
+        <a class="prism-next" href="fpb.html">
+          <span class="prism-proof"><img src="fpb.svg" alt="" width="800" height="600" loading="lazy" /></span>
+          <span><small>Próximo projeto <span>· 05 / 09</span></small>
+            <strong>Formação do Paladar Brasileiro</strong></span>
+          <svg class="prism-arrow" viewBox="0 0 28 24" aria-hidden="true"><path d="M2 12h23m-8-8 8 8-8 8"/></svg>
+        </a>
+        <div class="prism-tools">
+          <a href="index.html#obra3">← Voltar aos projetos</a>
+          <a class="album-link" href="gravuras.html#espectro">
           <svg viewBox="0 0 50 40" aria-hidden="true" class="binding">
             <path d="M2 9Q13 8 25 14Q37 8 48 9V37Q34 34 25 39Q16 34 2 37Z" fill="currentColor"/>
             <path d="M25 35L6 31V4L25 10Z" fill="#ff6626" stroke="var(--paper)"/>
@@ -90,5 +281,9 @@
             <path stroke="var(--ink)" d="M11 12L20 15M11 17L20 20M11 22L17 24"/>
           </svg>
           Álbum de gravuras
-        </a><a class="project-forward" href="fpb.html"><span>Próximo projeto</span>Formação do Paladar Brasileiro →</a></nav></footer>
-  </body></html>
+        </a>
+        </div>
+      </nav>
+    </footer>
+  </body>
+</html>
