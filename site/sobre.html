@@ -24,8 +24,9 @@
     <script defer="" src="ui.js"></script>
     <script defer src="inside.js"></script>
     <link href="tintas.css" rel="stylesheet" />
+    <link rel="stylesheet" href="nucleo.css" />
   </head>
-  <body data-proof="intervalo">
+  <body class="core core-sobre" data-proof="intervalo">
     <a class="skip" href="#conteudo">Ir para o conteúdo</a>
     <header class="wrap" id="topo">
       <a aria-label="Heuller, início" class="wordmark" href="index.html#topo">heuller<i>.</i></a>
@@ -33,8 +34,7 @@
         Menu <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"></path></svg>
       </button>
       <nav aria-label="Principal" id="menu">
-        <a href="index.html#topo">Início</a><a href="index.html#projetos">Projetos</a
-        ><a href="servicos.html">Serviços</a><a aria-current="page" href="sobre.html">Sobre</a>
+        <a href="index.html#topo">Início</a><a href="index.html#projetos">Projetos</a><a href="servicos.html">Serviços</a><a aria-current="page" href="sobre.html">Sobre</a>
         <a href="contato.html">Contato</a>
       </nav>
       <button aria-label="Tema escuro" aria-pressed="false" class="theme" hidden="">
@@ -291,7 +291,7 @@
             alguém consiga encontrá-la. Ao desenhar um site, volto à mesma pergunta. Por onde essa pessoa
             vai procurar?</p>
             <a href="gabi.html#contexto">Da foto de uma torta à técnica de Gabriela
-              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
           </div>
         </div>
       </section>
@@ -320,15 +320,10 @@
             <p>
               Ao organizar um acervo, escolho os termos pelos quais um assunto pode ser encontrado. Num site, esse cuidado começa no nome que dou a cada seção.
             </p>
-            <a class="qual-link" href="servicos.html"
-              >Ver serviços e método
-              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-                <path d="M4 20 20 4M5 4h15v15"></path></svg
-            ></a>
-            <a class="qual-link" href="prisma.html#autoria">Ver como descrevo as cores no Prisma <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg></a>
-            <a class="qual-link" href="atlas.html#autoria">Ver como organizo os livros no Atlas <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg></a>
-<a class="qual-link" href="atelie.html#autoria">Conhecer o Ateliê Web <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg></a>
-          </div>
+            <div class="core-shelf"><a href="servicos.html"><img width="80" height="60" alt="" loading="lazy" src="camadas.svg"><span>Ver serviços e método</span><svg aria-hidden="true" class="core-icon" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+<a href="prisma.html#autoria"><img width="80" height="60" alt="" loading="lazy" src="prisma.svg"><span>Ver como descrevo as cores no Prisma</span><svg aria-hidden="true" class="core-icon" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+<a href="atlas.html#autoria"><img width="80" height="60" alt="" loading="lazy" src="atlas.svg"><span>Ver como organizo os livros no Atlas</span><svg aria-hidden="true" class="core-icon" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+<a href="atelie.html#autoria"><img width="80" height="60" alt="" loading="lazy" src="atelie.svg"><span>Conhecer o Ateliê Web</span><svg aria-hidden="true" class="core-icon" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></div>
         </article>
         <article class="discipline">
           <svg
@@ -359,7 +354,7 @@
             <a class="qual-link" href="gabi.html#tecnica"
               >Como organizei o acervo de Gabriela
               <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-                <path d="M4 20 20 4M5 4h15v15"></path></svg
+                <path d="M3 12h18m-7-7 7 7-7 7"></path></svg
             ></a>
           </div>
         </article>
@@ -506,30 +501,32 @@
         </div>
         <div>
           <p>
-            Você pode começar pelos sites de Gabriela, Carlos e Jackeline ou acompanhar a pesquisa do meu livro na <a class="link" href="oficina.html">Oficina do Paladar Brasileiro</a>. Lá mostro como confiro uma hipótese antes de levá-la ao texto.
+            Você pode começar pelos sites de Gabriela, Carlos e Jackeline ou acompanhar a pesquisa do meu livro na <a class="inline-work" href="oficina.html">Oficina do Paladar Brasileiro</a>. Lá mostro como confiro uma hipótese antes de levá-la ao texto.
           </p>
-          <a class="button" href="contato.html"
-            >Conversar sobre um projeto
-            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg
-          ></a>
           <div class="actions">
             <a class="link" href="servicos.html"
               >Conhecer serviços e método
               <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-                <path d="M4 20 20 4M5 4h15v15"></path></svg></a
-            ><a class="link" href="index.html#projetos"
+                <path d="M3 12h18m-7-7 7 7-7 7"></path></svg></a><a class="link" href="index.html#projetos"
               >Ver trabalhos
               <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-                <path d="M4 20 20 4M5 4h15v15"></path></svg
+                <path d="M3 12h18m-7-7 7 7-7 7"></path></svg
             ></a>
+          
           </div>
+          <a class="button core-cta" href="contato.html"
+            ><span>Conversar sobre um projeto</span><svg viewBox="0 0 50 46" aria-hidden="true">
+                <path d="M2 16 47 5 24 43 19 24Z" fill="#ff622e"/>
+                <path d="M19 24 47 5 22 27 16 35Z" fill="#274cff"/>
+                <path d="M3 16 47 5 19 23Z" fill="#ffcc19"/>
+                <path d="M3 16 47 5 24 43 19 24Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"/>
+              </svg></a>
         </div>
       </section>
     </main>
-    <footer class="foot">
-      <nav aria-label="Navegação final" class="wrap">
-        <a href="index.html">← Início</a
-        >
+    <footer class="colophon-core">
+      <nav class="wrap" aria-label="Navegação final">
+        <div class="core-trail"><a href="index.html" class="core-utility"><svg aria-hidden="true" class="core-icon" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg> Início</a><a href="https://github.com/Heuller" class="core-utility">GitHub <svg aria-hidden="true" class="core-icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
         <a class="album-link" href="gravuras.html#intervalo">
           <svg viewBox="0 0 50 40" aria-hidden="true" class="binding">
             <path d="M2 9Q13 8 25 14Q37 8 48 9V37Q34 34 25 39Q16 34 2 37Z" fill="currentColor"/>
@@ -539,10 +536,6 @@
           </svg>
           Álbum de gravuras
         </a>
-        <a href="https://github.com/Heuller"
-          >GitHub
-          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg
-        ></a>
       </nav>
     </footer>
   </body>
