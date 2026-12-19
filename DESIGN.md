@@ -107,3 +107,12 @@ Zonas de texto separadas em diagramas, numerais indivisíveis, ficha compacta. T
 
 # RE1 — contrato editorial transversal
 Identidade, gravuras e coreografias aprovadas preservadas; subordinar complexidade do conteúdo e da interação à clareza da contribuição autoral. Três níveis de leitura, evidência antes de experimento, aprofundamento opcional, sem template visual único. Ver RE1-CONTRATO-EDITORIAL.md.
+
+## AV1.2 · Fundamentos em avaliação
+
+A referência para o acabamento continua sendo o Atlas Literário. A demonstração fica em `revisao/av12.html`, fora de `site/`. Consultar o [registro de parâmetros](revisao/design-spec.json) e a [prévia](https://heuller-qmhedzwv9-heullers-projects.vercel.app/av12.html).
+
+- A folha comum registra Instrument regular e itálica, já utilizadas no Atlas. A DM Sans conduz leitura e ações. A monoespaçada identifica índices breves. Preservar as famílias especiais dos demais projetos ao migrar controles.
+- As classes de cor do projeto e do destino são independentes. O convite conserva a cor da página. A gravura, o número e o título do próximo projeto usam o mesmo link e já anunciam a próxima paleta.
+- O foco de teclado tem contorno próprio. A opção escolhida conserva o ponto e o traço quando o foco muda. A animação é dispensável para compreender o estado.
+- O conjunto de serviços, convite e travessia está aplicado ao Prisma. Os outros padrões estão em demonstração. Reavaliar cada contexto antes de replicar. A montagem da prévia inclui a folha de revisão somente para homologação.
