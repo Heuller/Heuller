@@ -1,6 +1,6 @@
 # CONTEXT — heuller. / memória operacional viva
 
-AV1.2 · 19/12/2026. Prévia visual aguardando avaliação. Ver registro ao final. A produção foi preservada.
+AV1.3 · 19/12/2026. Início e páginas de apoio em prévia isolada. Ver o último registro para a montagem e os testes. Produção preservada.
 
 AT1 · revisão de 19/12/2026. Nove projetos em prévia, percurso completo e aplicações profissionais. Ver registro mais recente ao final. Sem publicação. Os marcos AL anteriores são históricos.
 
@@ -934,3 +934,12 @@ A etapa atual é a AV1.2, na branch preview/av12-fundamentos. O piloto AV1.1 do 
 - A folha de revisão fica fora do diretório de produção. Para reconstruir a prévia, manter a montagem dos canais e das imagens da AT1 e copiar revisao/av12.html para a raiz apenas do artefato de avaliação. Ver DESIGN.md e revisao/design-spec.json.
 - O Chrome confirmou Liberation Serif antes e Instrument Serif após a correção no livro e no laboratório. O encerramento do Prisma usa estilos compartilhados. Os seis controles conservaram as medidas em 390 e 1366 px. Resolvidos o excesso de 1 px na autoria, a divisão de palavras nos títulos e o tamanho dos alvos do rodapé do laboratório do Prisma.
 - [Testes finais](https://github.com/Heuller/Heuller/actions/runs/50528174115) na branch qa/av12-c. 160 verificações de largura, sem excedentes. Oito verificações automatizadas de acessibilidade em quatro páginas, sem violações no recorte. Repetir a avaliação visual e em dispositivos físicos antes de publicar. Sem homologação com leitor de tela, mescla ou publicação.
+
+## AV1.3 · Núcleo do portfólio · 19/12/2026
+
+- Branch preview/av13-nucleo a partir de 704ba58a88dcd8dfe68f16a94e09198a18701b9a. Código testado 3c34ff43191fde4e4a15a1a064da0221738d185e. [Prévia Vercel](https://heuller-q9uuo9j8u-heullers-projects.vercel.app/) · dpl_9Aiqh237jnpnf2aky3DtHCg1kAzG. Os 78 arquivos da prévia coincidem com a montagem testada. Sem mescla ou alteração em produção.
+- Reconstruir a montagem da AV1.2 com nucleo.css e as versões novas de index.html, servicos.html, sobre.html, contato.html e contato.js. Manter os canais no artefato montado, os registros dos três sites de clientes, os recursos de imagem e a cópia de revisao/av12.html exclusiva da avaliação.
+- Mudanças de hierarquia, foco, alvos e rodapés restritas às quatro páginas. Coleção, quatro links ilustrados de Sobre e 13 exemplos em Serviços preservam os destinos. A assinatura do rodapé da capa deixou de repetir o atalho ao topo. Não houve edição dos textos dos nove estudos ou das suas gravuras.
+- [Teste do núcleo](https://github.com/Heuller/Heuller/actions/runs/50529406760) em Chrome, 141 medições em 11 larguras e dois temas com recortes de fonte raiz a 200%, 12 varreduras axe em 390 px e 13 fluxos. A primeira rodada detectou o alvo de Criar entre 34 e 40 px. O mínimo passou a 44 px. A segunda rodada não registrou erros.
+- [Rodada ampliada](https://github.com/Heuller/Heuller/actions/runs/50529845747) com 52 fluxos aprovados. Os 36 percursos por capa e link de leitura nas duas visualizações voltam pelo rodapé ao projeto de origem em 390 px. Os primeiros testes ampliados clicavam no exemplo “Abrir o Índice completo” do Ateliê, que força esse modo. O seletor final foi restrito ao rodapé. Também foram testados os dois controles de reprodução sem navegar, as gravuras dos links, a formação pelo teclado, a falha simulada de cópia e a preparação do link de WhatsApp com abertura interceptada.
+- Limites da avaliação incluem teclado virtual em aparelho físico, leitor de tela e canais externos reais. Nenhuma mensagem enviada. Próximo passo do plano após avaliação de Heuller, AV1.4, tratar as nove passagens e eliminar os três avanços duplicados, mantendo o retorno circular do TCC.
