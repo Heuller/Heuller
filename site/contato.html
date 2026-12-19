@@ -25,8 +25,9 @@
     <script defer src="correio.js"></script>
     <script defer src="contato.js"></script>
     <link href="tintas.css" rel="stylesheet" />
+    <link rel="stylesheet" href="nucleo.css" />
   </head>
-  <body data-proof="correio">
+  <body class="core core-contato" data-proof="correio">
     <a class="skip" href="#conteudo">Ir para o conteúdo</a>
     <header class="wrap" id="topo">
       <a aria-label="Heuller, início" class="wordmark" href="index.html#topo">heuller<i>.</i></a>
@@ -427,7 +428,7 @@
               </details>
               <div class="controls">
                 <button class="button" type="submit">
-                  Revisar mensagem <span aria-hidden="true">→</span>
+                  Revisar mensagem <svg aria-hidden="true" class="core-icon" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
                 </button>
               </div>
             </form>
@@ -449,11 +450,11 @@
                     <path d="M4 20 20 4M5 4h15v15" />
                   </svg>
                 </button>
-                <button class="quiet" id="copy">Copiar mensagem</button>
+                <button class="quiet" id="copy"><svg aria-hidden="true" class="core-icon" viewBox="0 0 24 24"><path d="M9 8h11v13H9zM15 5V3H4v13h2"/></svg> Copiar mensagem</button>
               </div>
               <p id="feedback" role="status"></p>
               <div class="return">
-                <button class="quiet" id="back">← Voltar ao roteiro</button>
+                <button class="quiet" id="back"><svg aria-hidden="true" class="core-icon" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg> Voltar ao roteiro</button>
                 <a id="profile" hidden target="_blank" rel="noopener noreferrer"
                   >Abrir Instagram
                   <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
@@ -465,9 +466,9 @@
         </div>
       </section>
     </main>
-    <footer>
-      <nav aria-label="Navegação final" class="wrap">
-        <a href="servicos.html">← Serviços</a>
+    <footer class="colophon-core">
+      <nav class="wrap" aria-label="Navegação final">
+        <div class="core-trail"><a href="servicos.html" class="core-utility">← Serviços</a><a href="index.html#projetos" class="core-utility">Ver projetos <svg aria-hidden="true" class="core-icon" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
         <a class="album-link" href="gravuras.html#correio">
           <svg viewBox="0 0 50 40" aria-hidden="true" class="binding">
             <path d="M2 9Q13 8 25 14Q37 8 48 9V37Q34 34 25 39Q16 34 2 37Z" fill="currentColor"/>
@@ -477,8 +478,8 @@
           </svg>
           Álbum de gravuras
         </a>
-        <a href="index.html#projetos">Ver projetos →</a>
       </nav>
     </footer>
   </body>
 </html>
+
