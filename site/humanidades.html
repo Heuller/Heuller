@@ -215,7 +215,8 @@ main>details>summary,#extra>summary{font-size:clamp(17px,1.6vw,26px);letter-spac
  .opening figure{width:95%;max-width:none;display:flex;flex-direction:column}
  .opening figcaption{order:-1;margin:0 0 8px}
 }
-</style><script defer src="hd-motion.js"></script></head><body><a class="skip" href="#conteudo">Ir para o conteúdo</a><header class="wrap" id="topo">
+</style><script defer src="hd-motion.js"></script>  <link rel="stylesheet" href="percurso.css">
+</head><body><a class="skip" href="#conteudo">Ir para o conteúdo</a><header class="wrap" id="topo">
       <a aria-label="Heuller, início" class="wordmark" href="index.html#topo">heuller<i>.</i></a>
       <button aria-controls="menu" aria-expanded="false" class="toggle" hidden="">
         Menu <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"></path></svg>
@@ -289,5 +290,26 @@ ampliar.onclick=()=>{
  ensaio.querySelector('output').textContent=n+' de 4. '+['Só um título contém “mandioca”.','Falta o Bolo da avó. Seu título não revela o ingrediente.','O índice levou à página 12 mesmo sem o ingrediente no título.'][etapa];
  ampliar.textContent=['Buscar também por “aipim” e “macaxeira”','Procurar “macaxeira” no índice por assunto','Recomeçar pelos títulos'][etapa]
 };
-const bar=document.querySelector('#controls'),buttons=[...bar.children],cards=document.querySelectorAll('#ficha article');function show(n){buttons.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===n));cards[i].hidden=i!==n})}buttons.forEach((b,i)=>b.onclick=()=>show(i));show(0);bar.hidden=false</script><section id="torta"><figure><figcaption>Um Gole de Gabi · Dois exemplos</figcaption><dl><dt>“Quero aprender a fazer pão.”</dt><dd>Aula particular</dd><dt>“Quero treinar a equipe da padaria.”</dt><dd>Treinamento</dd></dl></figure><div><span class="note">09 → 01 / DE VOLTA AO INÍCIO</span><h2>Uma conversa de <em>biblioteca.</em></h2><p>Em 2018, perguntei às bibliotecas escolares se ajudavam professores e alunos a criar sites. Hoje, quando crio um site, faço o que aprendi no balcão da biblioteca. Antes de indicar um caminho, procuro entender o que a pessoa veio buscar.</p><p>Duas pessoas podem chegar ao site da Gabriela interessadas em pão. Uma quer aprender a fazer o seu. A outra precisa formar uma equipe. Cada uma ganhou uma entrada própria no site.</p></div></section></main><footer class="wrap colophon"><a id="next" href="gabi.html"><img src="gabi.svg" alt=""><span><small>PRIMEIRO PROJETO · 01 / 09</small>Um Gole de Gabi</span><b aria-hidden="true">→</b></a><div><a id="back" href="index.html#obra8">← Voltar ao portfólio</a><a href="gravuras.html#remissivo">Álbum de gravuras ↗</a></div></footer>
+const bar=document.querySelector('#controls'),buttons=[...bar.children],cards=document.querySelectorAll('#ficha article');function show(n){buttons.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===n));cards[i].hidden=i!==n})}buttons.forEach((b,i)=>b.onclick=()=>show(i));show(0);bar.hidden=false</script><section id="torta"><figure><figcaption>Um Gole de Gabi · Dois exemplos</figcaption><dl><dt>“Quero aprender a fazer pão.”</dt><dd>Aula particular</dd><dt>“Quero treinar a equipe da padaria.”</dt><dd>Treinamento</dd></dl></figure><div><span class="note">09 → 01 / DE VOLTA AO INÍCIO</span><h2>Uma conversa de <em>biblioteca.</em></h2><p>Em 2018, perguntei às bibliotecas escolares se ajudavam professores e alunos a criar sites. Hoje, quando crio um site, faço o que aprendi no balcão da biblioteca. Antes de indicar um caminho, procuro entender o que a pessoa veio buscar.</p><p>Duas pessoas podem chegar ao site da Gabriela interessadas em pão. Uma quer aprender a fazer o seu. A outra precisa formar uma equipe. Cada uma ganhou uma entrada própria no site.</p></div></section></main><footer class="av-footer voyage">
+      <nav aria-label="Outros projetos" class="wrap">
+        <a class="av-next av-to-gabi" id="next" href="gabi.html">
+          <span class="av-proof"><img src="gabi.svg" alt="" width="800" height="600" loading="lazy" /></span>
+          <span><small>Primeiro projeto <span>· 01 / 09</span></small>
+            <strong>Um Gole de Gabi</strong></span>
+          <svg class="av-arrow" viewBox="0 0 28 24" aria-hidden="true"><path d="M2 12h23m-8-8 8 8-8 8"/></svg>
+        </a>
+        <div class="av-tools">
+          <a id="back" href="index.html#obra8">← Voltar aos projetos</a>
+          <a class="album-link" href="gravuras.html#remissivo">
+          <svg viewBox="0 0 50 40" aria-hidden="true" class="binding">
+            <path d="M2 9Q13 8 25 14Q37 8 48 9V37Q34 34 25 39Q16 34 2 37Z" fill="currentColor"/>
+            <path d="M25 35L6 31V4L25 10Z" fill="#ff6626" stroke="var(--paper)"/>
+            <path class="leaf" d="M25 35L43 30V3L25 10Z" fill="#ffc33f" stroke="var(--paper)"/>
+            <path stroke="var(--ink)" d="M11 12L20 15M11 17L20 20M11 22L17 24"/>
+          </svg>
+          Álbum de gravuras
+        </a>
+        </div>
+      </nav>
+    </footer>
 </body></html>
