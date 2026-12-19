@@ -38,15 +38,15 @@ main{overflow-wrap:anywhere}
 .demo-caption{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-top:2.6rem}
 .demo-caption a{display:inline-flex;align-items:center;gap:.5em;min-height:44px;font-weight:620;border-bottom:1px solid}
 #aplicar{border-block:1px solid var(--line);scroll-margin-top:.5rem}
-.sheet h2{font-size:clamp(2rem,4.3vw,5.4rem)}
+.sheet h2{font-size:clamp(2rem,4.3vw,5.4rem);text-wrap:balance}
 .av-actions{margin:0}
-.sample{color:var(--av-accent);font:400 clamp(2.75rem,5.4vw,5.9rem)/1.04 var(--av-serif);letter-spacing:-.021em;text-wrap:balance}
+.sample{color:var(--av-accent);font:400 min(23vw,clamp(2.75rem,5.4vw,5.9rem))/1.04 var(--av-serif);letter-spacing:-.021em;text-wrap:balance}
 .types{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-block:1.5rem 2rem;align-items:center}
 .av-details p{max-width:62ch;padding-bottom:1.5rem}
 .av-footer{padding-top:1.3rem}
 @media(max-width:810px){
  .sheet,.types{grid-template-columns:minmax(0,1fr);gap:1.6rem}
- .sheet h1{font-size:clamp(2.65rem,12vw,5.2rem)}
+ .sheet h1{font-size:min(19vw,clamp(2.65rem,12vw,5.2rem))}
  .prints{width:min(88%,370px);margin-block:.85rem 0}
  .demo-caption{margin-top:1.35rem}
  .av-switch{gap:.35rem 1.25rem}
