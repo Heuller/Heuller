@@ -45,7 +45,7 @@
   border-bottom-width: 2px;
 }
 .core .projects.list .study .icon { color: var(--blue); }
-.core .steps button { display:inline-flex; }
+.core .steps button { display:inline-flex; min-width:var(--av-tap); justify-content:center; }
 .core .invitation .icon { color: var(--blue); }
 .core .invitation a:focus-visible::after { outline: 3px solid var(--blue); outline-offset: -5px; }
 .core .invitation a:focus-visible { outline: none; }
