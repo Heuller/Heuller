@@ -1,5 +1,7 @@
 # CONTEXT — heuller. / memória operacional viva
 
+AT1 · revisão de 19/12/2026. Nove projetos em prévia, percurso completo e aplicações profissionais. Ver registro mais recente ao final. Sem publicação. Os marcos AL anteriores são históricos.
+
 AL5.2 · 18/12/2026 · Continuidade visual implementada em prévia. Aguardar avaliação de Heuller. Produção suspensa.
 
 AL5.1 · 18/12/2026 · Cabeçalho integrado em prévia. Produção suspensa. Aguardar avaliação visual antes da AL5.2.
@@ -907,3 +909,17 @@ Vercel READY, HTTP 200 autenticado. GitHub Actions 50282305066 passou 10 testes 
 
 ## AL5.2 · 18/12/2026
 Heuller aprovou avançar da AL5.1 e pediu continuidade cromática ao longo da página. https://heuller-kvix0td9u-heullers-projects.vercel.app/atlas.html · preview/atlas-al52 · 334eed1770748f0b61eddcb718685249b238f659. Somente site/atlas.html no produto. Fundo do portfólio na abertura, passagem gradual entre jade, papel e azul, título DM + Instrument, livro orbital e vinheta antes do método. Quatro cenas preservadas. Vercel READY sem alias, HTTP autenticado 200. Actions 50283288246 passou 10 casos Chromium incluindo 320/390/768/1366 claro e escuro, sem JS e movimento. Revisão visual por capturas. Sem aparelho físico, WebKit ou auditoria integral. Sem publicação.
+
+
+## AT1 · Percurso de leitura e aplicação profissional · 19/12/2026
+
+A revisão de texto AT1 está na branch preview/at1-voz-editorial. A base anterior desta rodada foi b28b0a5f67077332e74383381fa66d72b031156e. O último ajuste editorial foi solicitado após a leitura da prévia. Esta versão aguarda avaliação.
+
+- Exposição e Índice seguem a sequência da página inicial, de Um Gole de Gabi até Humanidades Digitais e de volta ao primeiro trabalho. Corrigidos os destinos de Prisma, Formação do Paladar Brasileiro, Oficina e dos dois laboratórios. O retorno ao índice usa o modo e a âncora da obra. Centralizado em site/ui.js, com remoção das rotinas redundantes em site/inside.js e nos estudos. Conferir sempre o destino semântico, além da existência de cada arquivo.
+- Os nove estudos têm uma aplicação profissional identificada por #aplicacao. A IA auxilia uma rotina concreta, com conferência ou decisão humana. São possibilidades de uso. Não atribuir implantação, dados de clientes ou resultados às demonstrações. Manter o parágrafo de revisão editorial da Oficina em evidência.
+- No Atlas, distinguir edição e leitura sem expor preferências de formato. No TCC, a aba Hoje e o convite tratam do acesso a um trecho de treinamento. A conclusão volta à pergunta de 2018 e às duas entradas do site de Gabriela. Abertura, citação, contexto da pesquisa e laboratório foram preservados. O trecho final conserva o identificador anterior para manter links antigos.
+- O destaque editorial está em site/style.css. Foram corrigidos os destinos de contato e navegação. Não houve reformulação artística dos rodapés.
+- Versão verificada 4e9f54ab4e008fae7b45b059d37d68fb7b5a55e7. Prévia isolada https://heuller-n77zfjg5l-heullers-projects.vercel.app/ (dpl_AcGBBpy5uLbcCYN3Lyv8eDkbo14T). 76 arquivos, com canais e registros visuais incluídos na montagem. Produção mantida. Não publicar o diretório do repositório sem completar essa montagem.
+- Verificação em https://github.com/Heuller/Heuller/actions/runs/50490919617. Chrome, movimento reduzido, cinco larguras nas 16 páginas. Ciclo pelos nove projetos nos dois modos, entradas e saídas dos laboratórios, nove áreas de contato, validação de formulários sem envio, controles e conteúdo básico sem scripts. Conferência estática de 342 links internos para 114 destinos. Sem homologação em aparelhos físicos ou leitores de tela.
+
+Pendência de decisão do responsável sobre a prévia. Não houve mescla ou publicação.
