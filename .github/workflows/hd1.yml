@@ -27,8 +27,8 @@ jobs:
           with sync_playwright() as p:
            b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
            errors=[]
-           for w in [390,1366,320,412,768]:
-            t=b.new_page(viewport={'width':w,'height':870},reduced_motion='reduce' if w==320 else 'no-preference')
+           for w in [390,1366,320,360,412,768]:
+            t=b.new_page(viewport={'width':w,'height':740 if w==360 else 870},reduced_motion='reduce' if w==320 else 'no-preference')
             t.on('pageerror',lambda e:errors.append(str(e)))
             t.set_default_timeout(4000)
             def go(path):t.goto('http://localhost:8123/'+path)
@@ -53,6 +53,17 @@ jobs:
              snap('settled')
              ctrl=t.locator('#hdplay')
              ctrl.wait_for()
+             if w==360:
+              assert ctrl.bounding_box()['y']<740
+              t.locator('#ficha').evaluate("e=>e.scrollIntoView({block:'start',behavior:'instant'})")
+              t.wait_for_timeout(300)
+              still=t.locator('.hd-film .orbit').get_attribute('transform')
+              t.wait_for_timeout(450)
+              assert t.locator('.hd-film .orbit').get_attribute('transform')==still
+              t.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+              t.wait_for_timeout(600)
+              assert t.locator('.hd-film .orbit').get_attribute('transform')!=still
+              snap('resume')
              if w==320:
               assert ctrl.inner_text()=='Reproduzir' and not t.locator('.hd-film').is_visible()
               ctrl.press('Enter')
