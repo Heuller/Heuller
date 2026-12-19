@@ -210,3 +210,18 @@ main { overflow-wrap: anywhere; }
 .print#mesa-investigacao { --ink-1:#272b2c;--ink-2:#e3a249;--ink-3:#f0dfb8;--ink-4:#c06645; }
 
 .print#prancheta{--ink-1:#00513e;--ink-2:#203fc2;--ink-3:#ffca12;--ink-4:#ed502e}
+
+/* Dezesseis pranchas, quatro fileiras no celular. */
+@media screen {
+ .proofs{gap:.6rem clamp(.25rem,.64vw,.75rem)}
+ .proofs a{position:relative;min-height:48px}
+ .proofs a[aria-current]::after{content:"";position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);width:8px;height:8px;border-radius:50%;background:var(--blue)}
+ @media(max-width:980px){.proofs{grid-template-columns:repeat(8,minmax(0,1fr))}}
+ @media(max-width:560px){.proofs{grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:1.4em}}
+ .album-actions{display:flex;align-items:center;gap:.5em 1.4em;flex-wrap:wrap;padding-block:.5rem 1.5rem}
+ .album-actions .origin:not([hidden]),footer nav.wrap a {display:inline-flex;align-items:center;min-height:44px}
+ .album-actions .origin{font-weight:620}
+ .album-actions .print-book{margin-left:auto}
+ .turn button,.loupe:not([hidden]){min-width:44px;min-height:44px}
+}
+@media print{.album-actions,.print-book{display:none!important}}

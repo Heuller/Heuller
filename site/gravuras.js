@@ -153,3 +153,16 @@ edition.addEventListener("pointerup", (event) => {
 const printBook = document.querySelector(".print-book");
 printBook.hidden = false;
 printBook.addEventListener("click", () => window.print());
+
+// Usar somente a rota de origem do próprio portfólio, sem campos de formulário.
+if (document.referrer) {
+  const from = new URL(document.referrer);
+  const file = from.pathname.split("/").pop() || "index.html";
+  if (from.origin===location.origin && /^(index|servicos|sobre|contato|gabi|braghin|jackeline|prisma|fpb|oficina|atlas|atelie|humanidades|prisma-laboratorio|fpb-laboratorio)\.html$/.test(file)) {
+    const link = document.querySelector(".album-actions .origin");
+    const dest = new URL(file, location.href);
+    for(const key of ["via","modo"]) if (from.searchParams.get(key)==="indice") dest.searchParams.set(key,"indice");
+    link.href = dest.href;
+    link.hidden = false;
+  }
+}

@@ -70,3 +70,14 @@ if (new URLSearchParams(location.search).get("via") === "indice") {
     a.href = url.href;
   }
 }
+
+// A âncora de entrada permanece como referência durante o exercício.
+if (document.querySelector('[data-parent-study]')) {
+  const originId = new URLSearchParams(location.search).get("origem") === "livro" ? "livro" : location.hash.slice(1);
+  const anchors = location.pathname.endsWith('/fpb-laboratorio.html')
+    ? ['livro','arquivo-temas','lentes-interativas','fonte-narrativa']
+    : ['atlas-interativo','decisao-interativa','dimensoes','laboratorio'];
+  if (anchors.includes(originId)) {
+    for (const back of document.querySelectorAll('[data-parent-study]')) back.hash = originId;
+  }
+}
