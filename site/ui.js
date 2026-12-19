@@ -52,3 +52,21 @@ for (const [i, link] of [...menu.children].entries()) {
     </svg>`,
   );
 }
+
+
+// O Índice acompanha a visita aos estudos e aos dois laboratórios.
+if (new URLSearchParams(location.search).get("via") === "indice") {
+  const project = /^(gabi|braghin|jackeline|prisma|fpb|oficina|atlas|atelie|humanidades|prisma-laboratorio|fpb-laboratorio|gravuras)\.html$/;
+  for (const a of document.querySelectorAll('a[href*=".html"]')) {
+    const url = new URL(a.href);
+    if (url.origin !== location.origin) continue;
+    const file = url.pathname.split("/").pop();
+    if (file === "index.html" && /^#(obra[0-8]|projetos)$/.test(url.hash)) {
+      url.searchParams.set("modo", "indice");
+      if (a.closest("footer") && url.hash.startsWith("#obra")) a.textContent = "← Voltar ao índice";
+    } else if (project.test(file)) {
+      url.searchParams.set("via", "indice");
+    } else continue;
+    a.href = url.href;
+  }
+}
