@@ -1,0 +1,178 @@
+name: AT1
+on:
+  push:
+    branches: [preview/at1-voz-editorial]
+    paths: ['.github/workflows/at1.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          pip install playwright
+          npm install --ignore-scripts --no-save --prefix "$RUNNER_TEMP" axe-core@4.10.3
+          mkdir shots
+          python -u - <<'PY'
+          import hashlib,pathlib,urllib.request,re,json,os,threading,http.server,functools,traceback
+          from playwright.sync_api import sync_playwright
+          root=pathlib.Path('site')
+          out=pathlib.Path('shots')
+          files={"atelie-motion.js": "168ed06a28504512bfd51ce01a8425a074929a2e", "atelie.html": "f5af9e65978429798e2a5c3df3dacfb2590e528a", "atelie.svg": "facd4d35041f70a05ec7e1c9eebd7362bcbc1683", "atlas.html": "b937014b9cba5c2dff6ac69c399b10830210f3ac", "atlas.svg": "35d492753be09f8119a00018bcb02dcedd92e50b", "braghin-interface.webp": "7e3a7feba617c41a87ff8bc99b2366111d87e8a4", "braghin.html": "4458d19b467dfa221e9f6c58814a857bf62dbc4c", "braghin.svg": "c3b447eee93fd9696318186a860e8c8884068394", "camadas.svg": "22d8e4e10c69e05feade141a03b9763edc8507a6", "contato.css": "89c3006613bd890605edea52123491f7c93f31bd", "contato.html": "3ad7fae8b04203ceb295c2c07b8122e12935e96e", "contato.js": "f462deec34db0955bc7e2d1cad6521919b6100ea", "correio.js": "542db40c368b01f20b7b55bc6ae50a3957bd4b87", "correio.svg": "878a4d679bb402028dd4d40a62ea01de21f3fac5", "corte.svg": "1d2715087f18fa8515c87572a8a20cab173b9af4", "envelope.svg": "196848b436c77d2d0dcbf747076cfc676d755859", "estudos.css": "b4210ecbdf56cfdd6518f4ef2fd5ca13556b499b", "exposicao.js": "f6de29d1e2e69c46a9bf8f5d5264348dff4cf7b7", "flor.js": "26e6f0da2c0f14043bcfc201c95ed985cf37f10d", "flor.svg": "37a1ee728758faad6379d3e321353fd7b6022c00", "fonts/OFL": "74a6033fd182ed48ea6214d198d78a1031ef7166", "fonts/anton/OFL": "1dc43590a4940e2df9f51280324048c4780648e4", "fonts/anton/anton.woff2": "b9beea08045a9cbadc819734ff402abe8c081bfb", "fonts/dm-sans.woff2": "c57593e0adc4cf99dd9e67cb782242220a061a9d", "fonts/instrument/OFL": "da916812f71161b08a751133c74ac356a374585b", "fonts/instrument/instrument.woff2": "37ddf465bbcc252776a37dcf28179a3ca590363b", "fonts/instrument/italic.woff2": "24e6c99ca08b1e5acc92cf106c586f491ed15151", "fpb-lab.js": "6516600d50ee976df48e01f7cd4ad780e2b17b8a", "fpb-laboratorio.html": "713a7d416ecac3938a2defd167351e5ec9572dce", "fpb-motion.js": "0c5555a6c6f0e3fe5eb8268d72105f8657819ff4", "fpb-player.js": "5937eb7ffdc5b303e801be05fd8a1a2e0c10db8c", "fpb-re2.css": "f73bdf95cd4da47f84403768805f1e0c429f4ea6", "fpb-scene.js": "2b8e14f2b0ef012a96b6bc352f2b3194206d1219", "fpb.css": "27a6bfede5e22b46db95f5ed2f5fe119ab9ece52", "fpb.html": "f1349108bfcbd3c3cf772a0c41facad3e70e2427", "fpb.svg": "fd8247a7c3dd048015db887f2aedf70ad9001d12", "gabi.html": "59dd7ee4bbd9ecf94fc756eb96fb84ae0fac2a08", "gabi.svg": "48d1357f15be36740378a502a92c11e457431e1c", "gravuras.css": "404e273bf803810dbffd8426760e27892e7997f7", "gravuras.html": "a4dc2eaf4a7c3b3834f92deccff28606a74aacf2", "gravuras.js": "1c1a96b87d2c67164f608140aa299c11b37f31ea", "hd-motion.js": "fa251420d2f043f62f616e974dfb20eac68031bb", "humanidades.html": "8a000cff649a6f64a208323675d58791f1898268", "humanidades.svg": "a6f9968423ab168b23a90917d6726b3fa98fb149", "index.html": "cda3fd3dbbdb27e4b23af74848debe3250b5ce80", "inside.css": "c92aca2c151d9da7b0a4cfdef8bf63d5a486221c", "inside.js": "fb96be8139b9d5bcbab4e574d7aad6ae2f3257f6", "intervalo.svg": "c54bb95846efa42848ba2ea70bb330a44c2ad0b6", "jackeline-desktop.webp": "76efa04ad093389b492c9a2bf38de5ba3bde6468", "jackeline.html": "66c4aba952ad67564421cddcb5a4bcf82f1e7b1f", "jackeline.svg": "f8d3713ff5186f24dcd3427ca98c50b986cdbdf8", "maracuja.svg": "f61507ff25b7d46ba5851c6e78e51f730c10fe41", "marca.svg": "f3f36e2cf4e28f320dd14ee12997bef895c074e4", "noite.css": "1652a43598eb29938597cc98693d909e946fbe47", "noite.js": "044c09e96cf5f8e00aeb43db80dd19d3bfbf8997", "oficina-geometrica.svg": "0150a111812319d6c6031678d3231027db87ee89", "oficina-mesa.css": "1ed7cc5b96485d394c616d0235b3cd86ad74175b", "oficina-movimento.js": "1a6add2a31365226451ea41c33e32480c2a88379", "oficina-paladar.svg": "ad6bef80a943267b8b6279fcb76574d4d219f040", "oficina.css": "ed6fa9da77b7458eabd934ef7f60ccc0da065091", "oficina.html": "d40480f9b8ba39dd0f18a34c22548721a9f01d24", "pratica.css": "c5cf35774dbc9814c7018094c22c117153654651", "prisma-lab.js": "ad6f73db474eafe95fd81e65c0f018dd030a9a39", "prisma-laboratorio.html": "00fbf774ccadd008ea7822623e60d26254225088", "prisma-motion.js": "10783210578bade1bb294923256cda87d3f5b767", "prisma-scene.js": "d52779a604f6ee3234f5ff3fd2bf8b3eb7791c18", "prisma.css": "7efdbc3f41ad5add3d3af634867d622e2679f0e1", "prisma.html": "8853520916d1733e40ee96f6c136eec7dcc87300", "prisma.svg": "987dcda7eb2db8f261c0a1506d8df6a8b413a5d1", "servicos.html": "5028e0e80b89a31159f8906b6673795862191c1e", "sobre.html": "a61700246e698fde297b416fa2af7665b6d07401", "style.css": "be59f1c951ae7e22462f522785c8fdef0a5383f8", "tintas.css": "b999083e2d9a3dc64efdd2e0ca01e8bde2207b31", "torta-frutas.webp": "dd16ef8a451b1a4d2476bbb2046e4b9bb7b30da4", "ui.js": "db38e371a61bbd00e419df5776732264a6fa92b9", "voo.svg": "aac11743f901781aba60f9cb5b0b7281b856682a"}
+          def pull(n):return urllib.request.urlopen('https://heuller.vercel.app/'+n,timeout=22).read()
+          def check(n):
+           f=root/n
+           if n in ['gabi.html','braghin.html','jackeline.html']:
+            f.write_text(re.sub(r'<template id="registro"\s*>|</template>','',f.read_text(),count=2))
+           if n=='contato.html':
+            live=pull(n).decode()
+            channels=live[live.index('<div class="channels">'):].split('          <a href="#roteiro"')[0].rstrip()
+            f.write_text(f.read_text().replace('<!-- canais -->',channels))
+           if not f.exists():
+            f.parent.mkdir(exist_ok=True,parents=True)
+            f.write_bytes(pull(n))
+           if hashlib.sha1(f.read_bytes()).hexdigest()!=files[n]:print('HASH',n);return False
+           return True
+          verified=[check(n) for n in files]
+          print('MANIFEST',sum(verified),len(files))
+          class Quiet(http.server.SimpleHTTPRequestHandler):
+           def log_message(self,*a):pass
+          srv=http.server.ThreadingHTTPServer(('127.0.0.1',8124),functools.partial(Quiet,directory='site'))
+          threading.Thread(target=srv.serve_forever,daemon=True).start()
+          url='http://127.0.0.1:8124/'
+          pages=[n[:-5] for n in files if n.endswith('.html')]
+          errors=[]; results=[]; scans=[]; flows=[]
+          def snap(key,full=False):t.screenshot(path=str(out/(key+'.jpg')),quality=80,full_page=full,timeout=10000)
+          def go(n):
+           t.goto(url+n+'.html',wait_until='load')
+           t.evaluate("document.fonts.ready")
+           t.wait_for_timeout(95)
+          def record(tag):flows.append(tag);print('PASS',tag)
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(executable_path='/usr/bin/google-chrome')
+           for w in [390,1366,320,768,412]:
+            t=b.new_page(viewport={'width':w,'height':844},reduced_motion='reduce')
+            t.set_default_timeout(4800)
+            t.on('pageerror',lambda e:errors.append(str(e)))
+            for n in pages:
+             try:
+              go(n)
+              assert t.locator('main').count()==1
+              overflow=t.evaluate('Math.max(0,document.documentElement.scrollWidth-innerWidth)')
+              clipped=t.evaluate("""[...document.querySelectorAll('main p, main h1,main h2,main h3,main a,main button,summary')].filter(e=>e.offsetWidth&&e.scrollWidth>e.clientWidth+4&&['hidden','clip'].includes(getComputedStyle(e).overflowX)).map(e=>e.innerText.slice(0,36))""")
+              results.append([n,w,overflow,clipped])
+              if w in [390,1366] or overflow or clipped:
+               t.evaluate("document.querySelectorAll('img').forEach(x=>x.loading='eager')")
+               snap(str(w)+'-'+n,n!='index')
+              if w==390:
+               t.add_script_tag(path=os.environ['RUNNER_TEMP']+'/node_modules/axe-core/axe.min.js')
+               for theme in ['claro','escuro']:
+                v=t.evaluate("""async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(x=>[x.id,x.nodes.slice(0,5).map(n=>n.target)])""")
+                scans.append([n,theme,v])
+                t.locator('.theme').press('Enter')
+             except Exception as e:print('FAIL',w,n,str(e)[:135]);errors.append([w,n,str(e)[:135]])
+            print('WIDTH',w,len(results))
+            t.close()
+           t=b.new_page(viewport={'width':390,'height':844},reduced_motion='reduce')
+           t.on('pageerror',lambda e:errors.append(str(e)))
+           t.set_default_timeout(3500)
+           def key(q,i=0):t.locator(q).nth(i).press('Enter')
+           for n in pages:
+            try:
+             go(n)
+             if n=='index':
+              assert t.locator('.project').count()==9
+              t.get_by_role('button',name='Índice',exact=True).click()
+              assert t.locator('.projects.list').count()==1
+              t.get_by_role('button',name='Exposição',exact=True).click()
+             elif n=='servicos':
+              for i in range(6):key('details>summary',i)
+              assert t.locator('details[open]').count()>=6
+              assert t.locator('#editorial a[href="fpb.html#autoria"]').count()==1
+              snap('servicos-abertos',True)
+             elif n=='contato':
+              t.goto(url+'contato.html?area=sites')
+              assert t.input_value('#area')=='sites'
+              key('#brief button[type=submit]')
+              assert t.locator('#goal-error').inner_text()
+              t.fill('#goal','Gostaria de organizar meu acervo.')
+              key('#brief button[type=submit]')
+              assert 'acervo' in t.input_value('#message')
+              assert t.locator('#open-chat').is_visible()
+              t.fill('#message','Teste '*305)
+              assert 'sem o rascunho' in t.inner_text('#review-hint')
+              t.fill('#message','')
+              key('#copy')
+              assert t.inner_text('#draft-error')
+              key('#back')
+              assert t.locator('#goal').is_visible()
+             elif n=='humanidades':
+              for i in [1,2,0]:
+               key('#controls button',i)
+               assert t.locator('#ficha article').nth(i).is_visible()
+              key('#extra>summary')
+              for i in [3,4,1]:
+               key('#ensaio button')
+               assert t.locator('#ensaio .hit').count()==i
+             elif n=='prisma-laboratorio':
+              for query in ['D09','Floresta','#214B34']:
+               t.fill('#atlas-search',query)
+               assert 'Floresta' in t.inner_text('#atlas-detail-name')
+              t.fill('#atlas-search','zzzz')
+              assert 'Limpar filtros' in t.inner_text('#atlas-detail-note')
+              key('#atlas-clear')
+              assert t.locator('.atlas-record:visible').count()==24
+              t.locator('#lab-h').press('ArrowRight')
+              key('#lab-reset')
+              for i in range(3):
+               key('[data-pattern]',i)
+               for j in range(3):
+                t.locator('[name=demo-intent]').nth(j).check(force=True)
+                assert t.inner_text('#decision-title')
+             elif n=='fpb-laboratorio':
+              for i in range(6):key('button[data-lens]',i)
+              for i in range(4):key('[data-source-choice]',i)
+              t.fill('#fpb-query','farinha')
+              assert t.locator('.fpb-topic:visible').count()
+              t.fill('#fpb-query','zzzz')
+              assert t.locator('#fpb-empty').is_visible()
+              key('#fpb-archive-reset')
+              assert t.locator('.fpb-topic:visible').count()==12
+             elif n=='atlas':
+              for i in range(4):
+               key('[data-story]',i)
+               assert t.locator('[data-story]').nth(i).get_attribute('aria-pressed')=='true'
+             elif n=='atelie':
+              for i in [0,1,2,3]:key('main button',i)
+             elif n=='gravuras':
+              assert t.locator('.print').count()==16
+              key('#loupe');t.keyboard.press('Escape')
+             elif n in ['gabi','braghin','jackeline']:
+              if n=='braghin':t.locator('input[value=bebida]').check(force=True)
+              key('.record button')
+              assert t.locator('dialog:visible').count()
+              t.keyboard.press('Escape')
+             else:continue
+             record(n)
+            except Exception as e:traceback.print_exc();errors.append([n,str(e)[:130]]);print('FAIL',n,str(e)[:125])
+           t.close()
+           t=b.new_page(java_script_enabled=False,viewport={'width':390,'height':844})
+           for n in pages:
+            go(n)
+            if not t.locator('main').inner_text().strip():errors.append(['nojs',n])
+           record('conteúdo sem JS')
+           b.close()
+          report=dict(results=results,errors=errors,scans=scans,flows=flows,verified=sum(verified))
+          (out/'qa.json').write_text(json.dumps(report,ensure_ascii=False))
+          print('RESULT',len(results),[x[:3] for x in results if x[2]>1],len(scans),len(errors))
+          assert all(verified) and len(results)==80 and len(scans)==32 and not errors and all(r[2]<=1 for r in results)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: at1
+          path: shots
