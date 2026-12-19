@@ -11,12 +11,6 @@ window.addEventListener("pagereveal", event => {
   }
 });
 
-// Só os estudos abertos pelo Índice oferecem esse caminho de volta.
-const returnLink = document.querySelector(".case-footer a");
-if (returnLink && new URLSearchParams(location.search).get("via") === "indice") {
-  returnLink.search = "?modo=indice";
-  returnLink.textContent = "← Índice";
-}
 
 // Abrir o serviço antes da navegação pela âncora. Posicionar o foco
 // depois que o navegador terminar de localizar o fragmento.
