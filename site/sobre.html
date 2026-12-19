@@ -25,7 +25,12 @@
     <script defer src="inside.js"></script>
     <link href="tintas.css" rel="stylesheet" />
     <link rel="stylesheet" href="nucleo.css" />
-  </head>
+  <style>
+    .core .history .qual-link { display:inline-flex;align-items:center;margin-top:.65em; }
+    .core .history .ongoing h3 { font:560 1.15em/1.28 var(--av-body);letter-spacing:-.025em }
+    .core .history .ongoing p {margin-top:.25em}
+    .core .history .ongoing:before {background:transparent;border:2px solid var(--blue)}
+    </style></head>
   <body class="core core-sobre" data-proof="intervalo">
     <a class="skip" href="#conteudo">Ir para o conteúdo</a>
     <header class="wrap" id="topo">
@@ -379,10 +384,8 @@
           <h3>Gastronomia e pesquisa</h3>
           <div>
             <p>
-              Na El Guapo, desenvolvo receitas e estudo a fermentação das massas. Ao escrever
-              <em>Formação do Paladar Brasileiro</em>, volto à cozinha com outras perguntas sobre a história do que comemos.
-            </p>
-            <a class="qual-link" href="#cursos">Conhecer a formação complementar ↓</a>
+              Ao escrever <em>Formação do Paladar Brasileiro</em>, investigo como os ingredientes e os modos de preparo contam a história do que comemos.</p>
+            <a class="qual-link" href="fpb.html">Conhecer a pesquisa do livro →</a>
                 <a class="link" href="fpb.html">Conhecer o livro em desenvolvimento</a>
           </div>
         </article>
@@ -392,16 +395,6 @@
           <h2 class="aside">Trajetória profissional.</h2>
           <div>
             <ol class="timeline">
-              <li>
-                <span class="period">2023 — presente</span>
-                <div>
-                  <h3>El Guapo</h3>
-                  <p class="org">Empreendimento gastronômico autoral</p>
-                </div>
-                <p class="description">
-                  Desenvolvo receitas de panificação, acompanho a fermentação e registro ingredientes e procedimentos em fichas técnicas.
-                </p>
-              </li>
               <li>
                 <span class="period">2019 — presente</span>
                 <div>
@@ -413,26 +406,25 @@
                 </p>
               </li>
               <li>
+                <span class="period">Projeto autoral</span>
+                <div>
+                  <h3>Ateliê Web</h3>
+                  <p class="org">Direção criativa e arquitetura da informação</p>
+                </div>
+                <p class="description">Converso com cada cliente para entender o que as pessoas procuram no site. Organizo o conteúdo, desenho a navegação e oriento a IA na escrita do código.</p>
+                <a class="qual-link" href="atelie.html">Conhecer o Ateliê Web →</a>
+              </li>
+              <li>
                 <span class="period">2017 — 2018</span>
                 <div>
-                  <h3>SESC · Goiânia</h3>
+                  <h3>Sesc · Goiânia</h3>
                   <p class="org">Estágio em Biblioteconomia</p>
                 </div>
                 <p class="description">
-                  Seleção de acervo, projeto e implantação de gibiteca, atendimento e orientação de pesquisas.
+                  Participei da seleção do acervo e da criação da gibiteca. Também atendia os leitores e orientava pesquisas.
                 </p>
               </li>
-              <li>
-                <span class="period">Experiência anterior</span>
-                <div>
-                  <h3>INSS</h3>
-                  <p class="org">Estágio administrativo</p>
-                </div>
-                <p class="description">
-                  Organização de arquivos, gestão de processos, correspondências e atendimento.
-                </p>
-              </li>
-            </ol>
+</ol>
           </div>
         </div>
       </section>
@@ -442,48 +434,19 @@
           <div>
             <ol class="timeline">
               <li>
-                <span class="period">2015 — 2018</span>
+                <span class="period">Graduação concluída</span>
                 <div>
                   <h3>Universidade Federal de Goiás</h3>
                   <p class="org">Bacharelado em Biblioteconomia</p>
                 </div>
-                <p class="description">
-                  Concluído. Foi na graduação que investiguei o trabalho do bibliotecário com mídias digitais.
-                </p>
+                <p class="description">Em 2018, investiguei no meu TCC como o bibliotecário pode trabalhar com mídias digitais.</p>
+                <a href="humanidades.html" class="qual-link">Conhecer a pesquisa →</a>
               </li>
-              <li>
-                <span class="period">Desde 2025</span>
-                <div><h3>Tecnólogo em Gastronomia</h3></div>
-                <p class="description">
-                  Em curso. Estudo técnicas de preparo e a cultura alimentar.
-                </p>
+              <li class="ongoing">
+                <span class="period">Em curso desde 2025</span>
+                <div><h3>Tecnologia em Gastronomia</h3><p class="description">UniFatecie</p></div>
               </li>
             </ol>
-            <div id="cursos">
-              <h3>Formação complementar</h3>
-              <details>
-                <summary>Informação e tecnologia</summary>
-                <ul>
-                  <li>Tecnologias Digitais — Justiça Militar da União (2019)</li>
-                  <li>Indexando com Tesauro — Justiça Militar da União (2019)</li>
-                  <li>Biblioteca Escolar — Associação Brasileira de Educação Online (2019)</li>
-                </ul>
-              </details>
-              <details>
-                <summary>Gastronomia e bebidas · Senac</summary>
-                <ul>
-                  <li>Formação Básica em Confeitaria (2023)</li>
-                  <li>Técnicas de Panificação (2023)</li>
-                  <li>Pizzas Artesanais (2024)</li>
-                  <li>Técnicas para Panificação: pães doces modelados (2024)</li>
-                  <li>Formação de Sommelier: escolas e estilos cervejeiros (2024)</li>
-                  <li>Formação de Sommelier: vinhos do Velho Mundo (2025)</li>
-                  <li>Básico em Cachaça: degustação, harmonização e serviço (2025)</li>
-                  <li>Formação de Barista: métodos de preparo de cafés (2026)</li>
-                  <li>Avaliação Sensorial de Bebidas</li>
-                </ul>
-              </details>
-            </div>
           </div>
         </div>
       </section>
