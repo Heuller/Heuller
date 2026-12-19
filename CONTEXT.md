@@ -1,5 +1,7 @@
 # CONTEXT — heuller. / memória operacional viva
 
+HD2.2 · Prévia https://heuller-nnlqwq71m-heullers-projects.vercel.app/humanidades.html#ficha · ef42895187f1844cb32f3234497f645005225c44. Contexto e Hoje revisados. Busca em títulos com expansão da consulta, indexação por ingrediente e remissiva separadas. CI 50428515353 aprovado. Aguardar avaliação. Produção AW7 intacta.
+
 HD2.1 · Prévia https://heuller-hz1pilfs7-heullers-projects.vercel.app/humanidades.html#caderno · 353730dd969ec42ea5eaefca1a27d7f66fd8349f. Explicação da indexação pelo índice do caderno e botão com nomes explícitos. CI 50371684154 aprovado. Aguardar avaliação. Produção AW7 intacta.
 
 HD2 · 18/12/2026 · https://heuller-cah7v0dsm-heullers-projects.vercel.app/humanidades.html em avaliação. preview/humanidades-hd1 3bea2c99d6d8faff3f01b1ea577946e60907ce3a. Citação em fichário, busca ilustrativa por mandioca e nomes regionais, sete lombadas para resultados reais. Chrome CI 50369586266 aprovado em cinco larguras, axe em duas e dois temas. Produção AW7 permanece. Aguardar avaliação visual.
