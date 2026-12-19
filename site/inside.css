@@ -1048,3 +1048,12 @@ body:has(dialog[open]) {
     transform: translateY(-10%) rotate(-9deg);
   }
 }
+
+/* Mesma folha solta do Ateliê, sem arrastar a capa até a imagem interna. */
+@media (prefers-reduced-motion: no-preference) {
+  :root.lifting-print .case-visual { view-transition-name: none !important; }
+  :root.lifting-print::view-transition-image-pair(braghin) { animation-name: lift-print; }
+  :root.lifting-print::view-transition-new(root) {
+    animation: folha .48s cubic-bezier(.24,.72,.26,1) both;
+  }
+}
