@@ -33,11 +33,12 @@ jobs:
             t.set_default_timeout(4000)
             def go(path):t.goto('http://localhost:8123/'+path)
             def snap(name):
-             t.wait_for_timeout(400)
+             t.wait_for_timeout(235)
              t.screenshot(path=f'shots/{w}-{name}.jpg')
              assert t.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),name
             try:
              go('index.html#obra8')
+             t.wait_for_timeout(320)
              snap('home')
              t.locator('#hdplay').wait_for()
              assert t.locator('[data-remissivo]').count()==1
@@ -49,7 +50,7 @@ jobs:
              t.click('#obra8 .study')
              t.wait_for_url('**/humanidades.html')
              snap('hero')
-             t.wait_for_timeout(1800)
+             t.wait_for_timeout(1600 if w in [390,360] else 560)
              snap('settled')
              ctrl=t.locator('#hdplay')
              ctrl.wait_for()
@@ -77,7 +78,7 @@ jobs:
               assert path.get_attribute('transform')==state
               ctrl.press('Enter')
               for i in range(9):
-               t.wait_for_timeout(650)
+               t.wait_for_timeout(855)
                snap('motion'+str(i))
               t.wait_for_function("document.querySelector('#hdplay').textContent==='Rever'",timeout=9500)
               snap('complete')
