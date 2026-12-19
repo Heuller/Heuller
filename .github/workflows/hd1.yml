@@ -42,9 +42,10 @@ jobs:
              t.wait_for_timeout(1800)
              snap('settled')
              t.screenshot(path=f'shots/{w}-page.jpg',full_page=True)
-             for expected in [3,1]:
+             for expected in [3,4,1]:
               t.locator('#ensaio button').press('Enter')
               assert t.locator('#ensaio li.hit').count()==expected
+              t.locator('#ensaio').evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
               snap('recipes'+str(expected))
              t.locator('.indice summary').press('Enter')
              assert t.locator('.indice dl').is_visible()
