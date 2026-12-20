@@ -140,3 +140,15 @@ main .hd-reading>a::before{content:counter(ref,decimal-leading-zero);font:500 .8
 }
 .case-oficina .op-pair .av-actions h3 {overflow-wrap:anywhere}
 @media(max-width:760px){.case-oficina .op .op-pair {grid-template-columns:minmax(0,1fr)}}
+
+/* Na ampliação, manter inclusive as palavras em itálico dentro da coluna. */
+#challenge-title, #anthology-title, #author-title,
+#challenge-title em, #anthology-title em, #author-title em {overflow-wrap:anywhere;hyphens:auto}
+@media (max-width:780px){
+ main .authorship #author-title {font-size:min(2.6rem,18vw)}
+ .case-prisma .pattern-choice[aria-pressed=true]::after {left:12px;right:auto;top:12px}
+}
+main a:is(#source,.section-link,#arquivo-temas,#fonte-narrativa) {
+ display:inline-flex;align-items:center;min-height:44px;
+}
+.case-prisma .prisma-experiment input[type=range] {min-height:44px}

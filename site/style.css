@@ -1727,3 +1727,7 @@ footer .project-forward span {
   .av-next:active .av-proof { transform: scale(.95); }
   .av-row:active .av-arrow { transform: translateX(0); }
 }
+
+/* Altura mínima do link de início e dos convites isolados. */
+header .wordmark {display:inline-flex;align-items:center;min-height:44px}
+main a.button {min-height:44px}
