@@ -132,3 +132,11 @@ main .op-pair a.op-book{margin-top:.6rem;border:0}
 main .hd-reading{counter-reset:ref}
 main .hd-reading>a {display:grid;grid-template-columns:2.2em minmax(0,1fr);align-items:baseline;min-height:44px;padding-block:.7em;line-height:1.45;counter-increment:ref}
 main .hd-reading>a::before{content:counter(ref,decimal-leading-zero);font:500 .8em var(--av-index)}
+
+/* Largura intrínseca dos títulos e das ações com texto ampliado. */
+.case-oficina .op-pair > *, .case-oficina .op-pair .av-contact span {
+ min-width:0;
+ overflow-wrap:anywhere;
+}
+.case-oficina .op-pair .av-actions h3 {overflow-wrap:anywhere}
+@media(max-width:760px){.case-oficina .op .op-pair {grid-template-columns:minmax(0,1fr)}}
