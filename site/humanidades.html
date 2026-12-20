@@ -113,12 +113,12 @@ h1{margin-bottom:.52em}.opening h2{text-wrap:balance}.opening figure{min-width:0
 #torta figcaption{color:#422b52;font-size:11px;display:block;padding-top:12px}
 @media(max-width:760px){.route{margin-bottom:24px}#convite,#torta{grid-template-columns:1fr;gap:22px}#torta figure{max-width:270px}#torta figcaption{font-size:10px}#ficha blockquote{font-size:clamp(22px,5.9vw,28px)}#torta .note{margin-top:10px}}
 .hd-film{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#hdplay{position:relative;z-index:2;min-height:44px;font:600 14px/1.2 DM,sans-serif;color:var(--blue);display:inline-flex;align-items:center;gap:8px}
-#hdplay:before{content:"";display:block;width:10px;height:12px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
-#hdplay[data-action="Pausar"]:before{clip-path:polygon(0 0,32% 0,32% 100%,68% 100%,68% 0,100% 0,100% 100%,0 100%)}
-#hdplay[data-action="Rever"]:before{content:"↺";background:none;clip-path:none;font:20px/1 DM;height:auto;width:auto}
-#hdplay:hover{text-decoration:underline;text-underline-offset:4px}
-.list #hdplay{display:none}
+
+
+
+
+
+
 /* HD3 · Margens, tipos e ilustração */
 @font-face{font-family:Ins;src:url(fonts/instrument/instrument.woff2);font-style:normal;font-display:swap}
 body{--line:#35265438;--tint:#f9eddf;background:linear-gradient(var(--paper),#f7efe8 21%,var(--tint) 47%,var(--paper) 94%)}
@@ -139,7 +139,7 @@ main i{font-style:italic;color:inherit;font-synthesis:style}
 .hd-print img{animation:none;transform:none;width:100%;height:auto;margin:0;box-shadow:none}
 .opening figcaption{display:flex;align-items:center;gap:10px;min-height:44px;margin:12px 0 0;letter-spacing:.03em;font-size:clamp(10px,1vw,13px)}
 .opening figcaption span{margin-right:auto}
-.opening #hdplay{color:var(--pine);letter-spacing:0;font-size:14px}
+
 .route{margin:1.1em 0 0;font-size:clamp(14px,1.25vw,19px);gap:6px clamp(12px,2vw,35px)}
 main a{line-height:1.35;border-bottom-color:var(--pine);padding-block:6px;text-wrap:pretty}
 main a:hover{color:var(--blue);border-bottom-color:currentColor}
@@ -202,7 +202,7 @@ main>details>summary,#extra>summary{font-size:clamp(17px,1.6vw,26px);letter-spac
  #torta{gap:28px}#torta figure{max-width:305px}
  #convite{gap:14px}.note{margin-bottom:12px}
 }
-@media(max-width:360px){.opening figcaption{font-size:9px;gap:5px}.opening #hdplay{font-size:13px}.route{font-size:13px}.tag,.note{font-size:10px}#ficha button{font-size:13px}}
+@media(max-width:360px){.opening figcaption{font-size:9px;gap:5px}.route{font-size:13px}.tag,.note{font-size:10px}#ficha button{font-size:13px}}
 @media(max-width:460px) and (max-height:820px){
  main{padding-top:8px}
  h1{font-size:12.2vw;margin:.18em 0 .49em}
@@ -237,7 +237,7 @@ main>details>summary,#extra>summary{font-size:clamp(17px,1.6vw,26px);letter-spac
     </header>
 <main class="wrap" id="conteudo"><div class="tag">09 / BIBLIOTECONOMIA · UFG · 2018</div>
 <h1>Humanidades <em>Digitais</em><span>.</span></h1>
-<div class="opening"><div><h2>O que um bibliotecário pode fazer com a tecnologia?</h2><p>Em 2018, levei essa pergunta para o meu trabalho de conclusão de curso. Anos depois, voltei a uma passagem sobre inteligência artificial e aprendizado de máquina. Ali, no fim de uma frase, estava uma palavra que ainda orienta meu trabalho. <strong>Indexação.</strong></p></div><figure><div class="hd-print"><img data-remissivo fetchpriority="high" src="humanidades.svg" width="800" height="600" alt="Três fichas de assuntos ligadas por fios às páginas de um livro aberto."></div><figcaption><span>Fig. 16 · Índice remissivo</span><button id="hdplay" hidden>Reproduzir</button></figcaption></figure></div>
+<div class="opening"><div><h2>O que um bibliotecário pode fazer com a tecnologia?</h2><p>Em 2018, levei essa pergunta para o meu trabalho de conclusão de curso. Anos depois, voltei a uma passagem sobre inteligência artificial e aprendizado de máquina. Ali, no fim de uma frase, estava uma palavra que ainda orienta meu trabalho. <strong>Indexação.</strong></p></div><figure><div class="hd-print"><img data-remissivo fetchpriority="high" src="humanidades.svg" width="800" height="600" alt="Três fichas de assuntos ligadas por fios às páginas de um livro aberto."></div><figcaption><span>Fig. 16 · Índice remissivo</span></figcaption></figure></div>
 <nav class="route" aria-label="Neste projeto"><a href="#ficha">O trecho ↓</a><a href="#campo">A pesquisa ↓</a><a href="#hoje">Hoje ↓</a></nav><section id="ficha"><span class="note">01 / UFG · 2018 · SEÇÃO 2.3</span><h2>Quatro anos <em>antes do ChatGPT.</em></h2>
 <div id="controls" role="group" aria-label="Leituras do trecho" hidden><button>Original</button><button>Contexto</button><button>Hoje</button></div>
 <div aria-live="polite"><article><blockquote>“O resultado nos testes acaba influenciando e modificando individualmente o conteúdo que será apresentado a seguir, como se o conteúdo se adaptasse ao aluno, e não o contrário.<br><br>Esse tipo de ensino se faz possível a partir da junção de inteligência artificial, aprendizado de máquina, e consequentemente um bom trabalho de <mark>indexação e taxonomia</mark> feito por profissionais da informação.”</blockquote><small>Heuller Richard Gonçalves Sobrinho · Humanidades digitais na prática, 2018. Destaque acrescentado nesta página.</small></article>

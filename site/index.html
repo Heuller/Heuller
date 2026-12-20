@@ -71,16 +71,16 @@
  [data-ex2="b"] .projects:not(.list) .project { padding-block:2.2rem; gap:1.6rem; }
 }
 </style>
-<style>#awplay{position:relative;z-index:2;display:block;min-height:44px;margin-top:10px;color:var(--blue);font-weight:600}#awplay[hidden],.list #awplay{display:none}[data-sample]:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(31deg,#0001 0 1px,transparent 1px 3px);opacity:.048;pointer-events:none}</style><style>@font-face{font-family:Ins;src:url(fonts/instrument/italic.woff2);font-style:italic;font-display:swap}
+<style>[data-sample]:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(31deg,#0001 0 1px,transparent 1px 3px);opacity:.048;pointer-events:none}</style><style>@font-face{font-family:Ins;src:url(fonts/instrument/italic.woff2);font-style:italic;font-display:swap}
 .hd-film{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#hdplay{position:relative;z-index:2;min-height:44px;font:600 14px/1.2 DM,sans-serif;color:var(--blue);display:inline-flex;align-items:center;gap:8px}
-#hdplay:before{content:"";display:block;width:10px;height:12px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
-#hdplay[data-action="Pausar"]:before{clip-path:polygon(0 0,32% 0,32% 100%,68% 100%,68% 0,100% 0,100% 100%,0 100%)}
-#hdplay[data-action="Rever"]:before{content:"↺";background:none;clip-path:none;font:20px/1 DM;height:auto;width:auto}
-#hdplay:hover{text-decoration:underline;text-underline-offset:4px}
-.list #hdplay{display:none}
-#obra8 #hdplay{display:flex;margin-top:6px}
-.list #obra8 #hdplay{display:none}</style><script defer src="hd-motion.js"></script>  <link rel="stylesheet" href="nucleo.css" />
+
+
+
+
+
+
+
+</style><script defer src="hd-motion.js"></script>  <link rel="stylesheet" href="nucleo.css" />
   </head>
   <body class="core core-index" data-proof="floracao" data-ex2="b">
     <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -131,31 +131,6 @@
         <figure class="art">
           <div class="plate">
             <div aria-hidden="true" class="orbit"><span></span><span></span></div>
-            <svg class="sunproof" viewBox="0 0 500 500" aria-hidden="true" fill="none">
-              <defs>
-                <g id="corona" fill="#e85420">
-                  <path d="M-1.7 -25L0 -45L1.7 -25Z"/>
-                  <path transform="rotate(5)" d="M-.8 -25L0 -35L.8 -25Z"/>
-                  <path transform="rotate(10)" d="M-.8 -25L0 -35L.8 -25Z"/>
-                </g>
-                <g id="quadrant">
-                  <use href="#corona"/><use href="#corona" transform="rotate(15)"/>
-                  <use href="#corona" transform="rotate(30)"/><use href="#corona" transform="rotate(45)"/>
-                  <use href="#corona" transform="rotate(60)"/><use href="#corona" transform="rotate(75)"/>
-                </g>
-              </defs>
-              <path stroke="#d97a31" d="M16 165A250 250 0 0 1 178 11M479 150A250 250 0 0 1 500 247"/>
-              <path stroke="#8c92b1" stroke-dasharray="1 5" d="M36 155A234 234 0 0 1 400 70M447 376A234 234 0 0 1 159 466"/>
-              <g transform="translate(421 68)">
-                <circle r="25" fill="#ffbd25"/><circle r="21" stroke="#ffec93" stroke-width="2"/>
-                <use href="#quadrant"/><use href="#quadrant" transform="rotate(90)"/>
-                <use href="#quadrant" transform="rotate(180)"/><use href="#quadrant" transform="rotate(270)"/>
-              </g>
-              <g fill="#263eac">
-                <circle cx="45" cy="107" r="3"/><circle cx="64" cy="416" r="3"/>
-                <circle cx="484" cy="338" r="3"/>
-              </g>
-            </svg>
             <svg class="firmament" viewBox="0 0 500 500" fill="none" aria-hidden="true">
               <defs>
                 <path id="sparkle" d="M0-12Q1-1 9 0Q1 1 0 12Q-1 1-9 0Q-1-1 0-12" fill="#ffe19a"/>
@@ -229,11 +204,7 @@
               Fig. 01 — Floração
               <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg>
             </a>
-            <button aria-label="Repetir animação da flor" class="replay" hidden="">
-              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-                <path d="M3 5v6h6M3.5 11a8.5 8.5 0 1 1 2.1 7"></path>
-              </svg>
-            </button>
+            
           </figcaption>
         </figure>
       </section>
@@ -321,10 +292,10 @@
               <div class="story"><p class="folio"><span>07</span> Literatura, curadoria e IA aplicada</p><svg class="ex2-bridge" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" fill="none"><path pathLength="1" d="M0 8H116Q132 8 150 2T184 8H300" stroke="currentColor" vector-effect="non-scaling-stroke"/><circle cx="150" cy="2.5" r="2.5" fill="currentColor"/></svg><h3 id="atlas-title">Atlas Literário</h3><p class="story-text">O que aproxima quatro romances tão diferentes? Escolhi uma pergunta sobre herança e reuni os livros a partir dela.</p><a class="study" href="atlas.html" aria-label="Ver projeto Atlas Literário">Ver projeto <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
             </article><article class="project" id="obra7" aria-labelledby="atelie-title">
               <a href="atelie.html" class="cover" data-sample="new" data-tilt="left" tabindex="-1" aria-label="Ver projeto Ateliê Web"><img src="atelie.svg" width="800" height="600" alt="" loading="lazy"></a>
-              <div class="story"><p class="folio"><span>08</span> Direção criativa e arquitetura da informação</p><svg class="ex2-bridge" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" fill="none"><path pathLength="1" d="M0 8H116Q132 8 150 2T184 8H300" stroke="currentColor" vector-effect="non-scaling-stroke"/><circle cx="150" cy="2.5" r="2.5" fill="currentColor"/></svg><h3 id="atelie-title">Ateliê Web</h3><p class="story-text">A cor de uma página, o nome de um menu e até a luz em volta de um botão. Veja como decido cada detalhe e oriento a IA na escrita do código.</p><a class="study" href="atelie.html" aria-label="Ver projeto Ateliê Web">Ver projeto <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a><button hidden id="awplay">Reproduzir</button></div>
+              <div class="story"><p class="folio"><span>08</span> Direção criativa e arquitetura da informação</p><svg class="ex2-bridge" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" fill="none"><path pathLength="1" d="M0 8H116Q132 8 150 2T184 8H300" stroke="currentColor" vector-effect="non-scaling-stroke"/><circle cx="150" cy="2.5" r="2.5" fill="currentColor"/></svg><h3 id="atelie-title">Ateliê Web</h3><p class="story-text">A cor de uma página, o nome de um menu e até a luz em volta de um botão. Veja como decido cada detalhe e oriento a IA na escrita do código.</p><a class="study" href="atelie.html" aria-label="Ver projeto Ateliê Web">Ver projeto <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
             </article><article class="project" id="obra8" aria-labelledby="humanidades-title">
               <a href="humanidades.html" class="cover" data-tilt="left" tabindex="-1" aria-label="Ver projeto Humanidades Digitais"><img data-remissivo src="humanidades.svg" width="800" height="600" alt="" loading="lazy"></a>
-              <div class="story"><p class="folio"><span>09</span> Pesquisa · UFG, 2018</p><svg class="ex2-bridge" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" fill="none"><path pathLength="1" d="M0 8H116Q132 8 150 2T184 8H300" stroke="currentColor" vector-effect="non-scaling-stroke"/><circle cx="150" cy="2.5" r="2.5" fill="currentColor"/></svg><h3 id="humanidades-title">Humanidades Digitais</h3><p class="story-text">Quatro anos antes do lançamento do ChatGPT, escrevi sobre inteligência artificial no meu TCC de Biblioteconomia. O que essa pesquisa tem a ver com os sites que crio hoje?</p><a class="study" href="humanidades.html" aria-label="Ver projeto Humanidades Digitais">Ver projeto <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a><button id="hdplay" hidden>Reproduzir</button></div>
+              <div class="story"><p class="folio"><span>09</span> Pesquisa · UFG, 2018</p><svg class="ex2-bridge" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" fill="none"><path pathLength="1" d="M0 8H116Q132 8 150 2T184 8H300" stroke="currentColor" vector-effect="non-scaling-stroke"/><circle cx="150" cy="2.5" r="2.5" fill="currentColor"/></svg><h3 id="humanidades-title">Humanidades Digitais</h3><p class="story-text">Quatro anos antes do lançamento do ChatGPT, escrevi sobre inteligência artificial no meu TCC de Biblioteconomia. O que essa pesquisa tem a ver com os sites que crio hoje?</p><a class="study" href="humanidades.html" aria-label="Ver projeto Humanidades Digitais">Ver projeto <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
             </article>
           </div>
         </div>
@@ -454,11 +425,7 @@
               <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg>
             </a>
               <button hidden class="light-study">Ver à noite</button>
-              <button hidden class="fly" aria-label="Repetir o voo do beija-flor">
-                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-                  <path d="M3 5v6h6M3.5 11a8.5 8.5 0 1 1 2.1 7"/>
-                </svg>
-              </button>
+              
             </figcaption>
           </figure>
           <div class="profile">
