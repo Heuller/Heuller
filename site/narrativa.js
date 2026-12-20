@@ -17,6 +17,10 @@
   reduce.addEventListener?.('change',() => {
     if (reduce.matches) {
       active.forEach(anim => anim.cancel());
+      // A troca de preferência pode ocorrer no meio de uma sequência de toques.
+      for (const el of all('.am-scene,.am-map,.am-tail,.am-stamp')) {
+        el.getAnimations?.({subtree:true}).forEach(anim => anim.cancel());
+      }
       all('.am-read').forEach(el => el.classList.remove('am-read'));
     }
   });
