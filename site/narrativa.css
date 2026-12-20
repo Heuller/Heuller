@@ -1,0 +1,81 @@
+/* Margens, estudos e vinhetas. A forma estática é sempre a forma completa. */
+[data-am] {--am-paper:#fff8e5;--am-color:#194638;--am-wash:#53a781}
+[data-am=gabi] {--am-color:#761738;--am-paper:#ffe2e9;--am-wash:#ff91ac}
+[data-am=braghin] {--am-color:#1f2215;--am-paper:#dafa46;--am-wash:#b7d944}
+[data-am=jackeline] {--am-color:#63352f;--am-paper:#ffe5d3;--am-wash:#df957b}
+[data-am=prisma] {--am-color:#183f35;--am-paper:#ffdf86}
+[data-am=fpb] {--am-color:#772b3e;--am-wash:#df9241}
+[data-am=oficina] {--am-color:#193a55;--am-paper:#ffdc87;--am-wash:#f4b741}
+[data-am=humanidades] {--am-color:#51315f;--am-paper:#ffdf98;--am-wash:#cc833b}
+main .am-scene,main .am-map {width:100%;max-width:29rem;margin:1.65rem auto 1rem;min-width:0;color:inherit}
+main .am-map {margin-block:0 .8rem;max-width:none;background:#171912}
+main .am-plate {display:block;position:relative;width:100%;height:auto;margin:auto;max-width:29rem}
+main .am-scene figcaption {display:grid;grid-template-columns:minmax(0,1fr);margin:.85rem 0 0;text-align:left;font:inherit;font-size:clamp(.97rem,1.13vw,1.1rem);letter-spacing:normal;line-height:1.45;text-transform:none;color:inherit;text-wrap:pretty}
+main .am-scene figcaption>span {grid-area:1/1}
+main .am-scene figcaption>span[hidden] {display:block!important;visibility:hidden}
+main .am-switch:not([hidden]) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:currentColor;margin-top:.85rem;border:1px solid;isolation:isolate}
+main .am-switch button {appearance:none;cursor:pointer;background:var(--am-paper);color:var(--am-color);font:inherit;font-size:clamp(.94rem,1.1vw,1.05rem);font-weight:600;min-height:48px;margin:0;padding:.55rem .35rem;line-height:1.18;letter-spacing:-.015em;overflow-wrap:anywhere;border:0;border-radius:0}
+main .am-switch button[aria-pressed=true] {color:var(--am-paper);background:var(--am-color);box-shadow:inset 0 -3px 0 currentColor}
+main .am-switch button:focus-visible {outline:2px solid currentColor;outline-offset:-6px}
+@media(hover:hover){.am-switch button:hover{text-decoration:underline;text-underline-offset:.18em}}
+@media(forced-colors:active){main .am-switch button[aria-pressed=true]{border:3px solid Highlight}}
+main .am-stamp {display:block;width:clamp(24px,2.1vw,34px);height:auto;margin-top:.65rem;color:inherit}
+main .am-tail {display:block;width:min(68%,13rem);height:auto;margin:1rem 0 1.4rem;color:inherit}
+#plugin>.am-tail {grid-column:1/-1;justify-self:center;margin:0 auto}
+.aw-process li>.am-stamp {position:absolute;left:0;top:34px;color:var(--pine);width:27px}
+.aw-process li:has(.am-stamp) {min-height:84px}
+.am-only,.am-maybe {opacity:0}
+[data-state="1"] :is(.am-only,.am-maybe) {opacity:1}
+[data-state="1"] .am-pointer {opacity:0}
+[data-state="1"] .am-fruit {transform:translateY(-35px)}
+[data-state="1"] .am-cream {transform:translateY(-13px)}
+[data-state="1"] .am-shell {transform:translateY(7px)}
+.am-fork1,.choice:has([value=bebida]:checked) .am-fork0 {opacity:.35}
+.choice:has([value=bebida]:checked) .am-fork1 {opacity:1}
+.am-film {transform-origin:180px 96px;transform:scaleY(.03);opacity:0}
+[data-state="1"] .am-film {transform:scaleY(1);opacity:1}
+[data-state="1"] .am-up {transform:translateY(-33px)}
+[data-state="1"] .am-down {transform:translateY(34px)}
+.am-comparison {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:5%;align-items:start}
+.am-comparison .am-scene {margin:0;max-width:none;position:sticky;top:4rem}
+.am-comparison .am-plate {max-width:none}
+.am-petals {color:#fff4d6;transform-box:fill-box;transform-origin:center}
+[data-state="1"] .am-petals {color:#83a38b}
+.am-book {opacity:.42;transform:translateY(5px)}
+[data-state="0"] .am-book0,[data-state="1"] .am-book1,[data-state="2"] .am-book2,[data-state="3"] .am-book3 {opacity:1;transform:translateY(-5px)}
+[data-am=humanidades] .am-plate {background:#f9eddf}
+[data-am=humanidades] .am-scene {margin-inline:0}
+[data-am=fpb] .am-plate {background:radial-gradient(ellipse,#f0bd71 0%,transparent 68%)}
+[data-am=atelie] .proofs>div {transition:none}
+[data-am] .route.wrap li:before {background:color-mix(in srgb,var(--am-wash) 77%,var(--ink))}
+[data-am] .route.wrap li:after {content:"";position:absolute;top:calc(.7em - 3px);right:.2em;width:7px;height:7px;border-radius:50%;background:currentColor}
+[data-am] .release {background:linear-gradient(180deg,var(--paper),color-mix(in srgb,var(--am-wash) 11%,var(--white)) 48%,var(--paper))}
+[data-am] :is(.op-challenge,.re2-challenge,.prisma-atlas,#hoje,#autoria.block){background-image:radial-gradient(ellipse at 15% 60%,color-mix(in srgb,var(--am-wash) 9%,transparent),transparent 60%)}
+@media(max-width:760px){
+ .am-comparison {display:block}
+ .am-comparison .am-scene {position:static;margin:0 auto 2.25rem;max-width:29rem}
+ [data-am] .route.wrap li:after {display:none}
+ main .am-tail {width:min(52%,11rem)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .am-cream,.am-fruit,.am-shell,.am-up,.am-down,.am-book {transition:transform .68s cubic-bezier(.22,.8,.2,1),opacity .44s}
+ .am-fork,.am-only,.am-pointer,.am-maybe {transition:opacity .36s}
+ .am-film {transition:transform .52s cubic-bezier(.18,.8,.25,1),opacity .33s}
+ [data-state="1"] .am-film {transition-delay:.18s}
+ [data-state="1"] .am-week2 {transition-delay:.18s}
+ [data-state="1"] .am-week3 {transition-delay:.36s}
+ [data-state="1"] .am-copy .am-only {transition-delay:.3s}
+ .am-petals {transition:color .6s}
+ .am-read .am-ink {animation:am-line 1.16s cubic-bezier(.36,0,.17,1) backwards}
+ .am-read .am-seal {transform-box:fill-box;transform-origin:center;animation:am-print .65s .3s backwards}
+ .am-read .am-tail,.am-read.am-tail {animation:am-mark .6s backwards}
+ [data-am] .route.wrap li.am-read:before {animation:am-rule .58s var(--am-delay,0ms) backwards;transform-origin:left top}
+ [data-am] .route.wrap li.am-read:after {animation:am-print .35s calc(var(--am-delay,0ms) + .4s) backwards}
+ @media(max-width:760px){[data-am] .route.wrap li.am-read:before {animation-name:am-rule-y}}
+}
+@keyframes am-line {from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes am-print {from{transform:scale(.62) rotate(-9deg);opacity:.2}}
+@keyframes am-mark {from{opacity:.4}}
+@keyframes am-rule {from{transform:scaleX(.03)}}
+@keyframes am-rule-y {from{transform:scaleY(.03)}}
+@media print{main .am-switch:not([hidden]){display:none}}
