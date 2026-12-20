@@ -132,3 +132,25 @@ Em [prévia](https://heuller-q9uuo9j8u-heullers-projects.vercel.app/index.html#p
 - Distinguir a seleção persistente do foco. Usar o círculo dentro da amostra no Prisma e o contorno externo para teclado. Na Oficina e no livro, separar a leitura do exemplo, os serviços e o convite. Reservar a lupa para ampliar a imagem.
 - No Álbum, usar quatro colunas em telas de até 560 px, oito até 980 px e dezesseis em telas largas. Manter impressão com uma prancha por página. Lembrar que a referência de 44 px é uma meta interna para comandos independentes.
 - Em 320 px com fonte ampliada, o nome da obra pode passar para a linha seguinte. O Atlas permite pausar a órbita e o fio. Respeitar a preferência de movimento reduzido. Evidências e ressalvas em CONTEXT.md.
+
+## AM1 · Movimento ao longo da leitura · 20/12/2026
+
+Na abertura do Atlas Literário, o sol pertence à paisagem. Volta em escala menor nos controles e no fecho. A seleção das quatro obras muda o desenho e o argumento ao mesmo tempo. O traço que conduz o olhar reaparece quando a página apresenta obra, edição e leitura. Esse encadeamento foi o critério para os outros oito estudos.
+
+1. Abrir com a gravura própria da obra e sua pergunta. Preservar os estudos de capa e a orientação de leitura já aprovados.
+2. Dar ao visitante uma decisão concreta perto da explicação correspondente. Ao alterar uma variável, manter as demais referências visuais para que a diferença possa ser lida. Reservar espaço para a legenda mais alta. No texto, deixar claro o que é exemplo e o que é parte de um trabalho entregue.
+3. Usar a margem dos blocos de método para pequenos desenhos de uma tinta. Nas páginas de clientes, o traço liga as cinco etapas do percurso de leitura. No encerramento, retomar um elemento já visto e deixar livre o acesso à próxima obra.
+4. Desenhar só na primeira entrada em tela. O visitante controla as comparações e pode voltar à posição inicial. Evitar ocultar texto antes de rolar. Sem JavaScript, preservar a composição inicial, sua legenda e a explicação editorial. Com movimento reduzido, manter escolhas, rótulos e resposta imediata.
+
+| Projeto | Experiência de leitura | Continuidade |
+| --- | --- | --- |
+| Um Gole de Gabi | Separar fruta, creme e massa para passar do objeto pronto à pergunta sobre técnica. | Fruta na vinheta, paleta, preparo, ensino e vídeo nas margens. |
+| Carlos Braghin | Selecionar o ponto de entrada no controle já existente. Cada ramo converge para o mesmo encontro. | Microfone e xícara retomam cartaz, mídia e café. |
+| Jackeline Alves | Abrir um intervalo entre dois parágrafos para apresentar a voz. O desenho ilustra a posição do vídeo. | Os traços retomam o perfil, o intervalo, o celular e a revisão. O busto continua imóvel. |
+| Prisma | Conservar a matriz botânica e mudar a tinta das pétalas. | Entrada das seis lâminas, leitura da estampa e decomposição do feixe no prisma original. |
+| Formação do paladar brasileiro | Alternar o documento em primeiro plano e observar quais perguntas a receita e a lista deixam sem resposta. | Quatro marcas de pesquisa, do registro ao livro aberto. |
+| Oficina do Paladar Brasileiro | Contrapor uma entrega registrada a três semanas por investigar. | O calendário, o registro e as seis etapas mantêm separadas evidência e hipótese. |
+| Ateliê Web | Acompanhar as gravuras ao reorganizar a coleção e experimentar uma alteração de data refletida em cinco páginas. | Os cinco passos do trabalho e o cursor precedem o convite. A alteração da data é uma simulação local. |
+| Humanidades Digitais | Após a estante de sete volumes, ler a pergunta que reúne os quatro romances e selecionar uma de quatro relações. | O índice de receitas realça os resultados. A vinheta do livro antecede a volta à primeira obra. |
+
+A edição mantém o Atlas de referência intacto. A numeração 01–06, 08 e 09 acompanha o índice do site. A posição 07 corresponde ao Atlas.
