@@ -128,12 +128,25 @@ function drawFlower(ctx, t, pointer = 0) {
     ctx.lineWidth = flowerSize / 780;
     ctx.stroke(rim);
   }
+  // O pólen parte do miolo junto com a última corola. A prancha final fica livre.
+  if (t > .34 && t < 1 && !document.documentElement.classList.contains("dark")) {
+    for (let i=0;i<11;i++) {
+      const u=(t-.34-(i%4)*.048)/.51;
+      if(u<=0||u>=1)continue;
+      const a=petals[i*3].angle+1.2+sin(PI*u)*.11;
+      const r=28+(168+18*sin(i*5))*(1-(1-u)**1.65);
+      ctx.globalAlpha=.93*sin(PI*u)**.7;
+      ctx.beginPath();
+      ctx.ellipse(cos(a)*r+12*u*u,sin(a)*r-28*u*u,2.1+i%3,1.6+.44*(i%3),a+u*2,0,2*PI);
+      ctx.fillStyle=i%3===0?"#f9c842":"#ffdc81";
+      ctx.fill();ctx.strokeStyle="#99401c";ctx.lineWidth=.75;ctx.stroke();
+    }
+  }
   ctx.restore();
 }
 
 function iniciarFlor() {
   const stage = document.querySelector(".instrument");
-  const replay = document.querySelector(".replay");
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d");
   if (!ctx || !window.Path2D || !window.ResizeObserver || !window.IntersectionObserver) return;
@@ -177,49 +190,25 @@ function iniciarFlor() {
     stage.classList.remove("live");
     wake();
   }
-  function restart() {
-    if (reduced.matches) return;
-    previous = undefined;
-    elapsed = amount = target = 0;
-    wake();
-  }
   function resetPointer() {
     if (target === 0) return;
     target = 0;
     wake();
   }
   function syncMotion() {
-    replay.hidden = reduced.matches;
-    if (reduced.matches) {
-      stage.removeAttribute("role");
-      stage.removeAttribute("tabindex");
-      stage.removeAttribute("aria-label");
-      elapsed = duration;
-      amount = target = 0;
-    } else {
-      stage.setAttribute("role", "button");
-      stage.tabIndex = 0;
-      stage.setAttribute("aria-label", "Flor generativa: pressione Enter ou espaço para repetir a abertura");
-    }
+    previous = undefined;
+    elapsed = reduced.matches ? duration : 0;
+    amount = target = 0;
     wake();
   }
   stage.addEventListener("pointermove", (e) => {
-    if (reduced.matches) return;
+    if (reduced.matches || e.pointerType === "touch") return;
     const box = stage.getBoundingClientRect();
     target = Math.max(-1, Math.min(1, (2 * (e.clientX - box.left)) / box.width - 1));
     wake();
   });
   stage.addEventListener("pointerleave", resetPointer);
   stage.addEventListener("pointercancel", resetPointer);
-  // O clique preserva o toque de rolagem e a ativação por tecnologia assistiva.
-  stage.addEventListener("click", restart);
-  replay.addEventListener("click", restart);
-  stage.addEventListener("keydown", (e) => {
-    if (!reduced.matches && (e.key === "Enter" || e.key === " ")) {
-      e.preventDefault();
-      if (!e.repeat) restart();
-    }
-  });
   reduced.addEventListener("change", syncMotion);
   document.addEventListener("visibilitychange", syncVisibility);
   canvas.setAttribute("aria-hidden", "true");

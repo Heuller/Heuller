@@ -38,7 +38,7 @@ window.addEventListener("pageshow", event => {
 window.addEventListener("hashchange", () => focusService(showService()));
 
 const still = matchMedia("(prefers-reduced-motion: reduce)");
-const replay = document.querySelector(".again");
+const printFigure = document.querySelector(".front .engraving");
 const motions = new Set();
 function animate(el, frames, duration, delay = 0) {
   if (still.matches || !el) return;
@@ -92,18 +92,14 @@ function plates(figure) {
 }
 function playPrint() {
   if (still.matches) return;
-  const figure = replay.closest("figure");
+  const figure = printFigure;
+  if (!figure) return;
   figure.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());
   if (figure.querySelector(".cup")) coffee(figure);
   else plates(figure);
 }
-if (replay) {
-  replay.hidden = still.matches;
-  replay.addEventListener("click", playPrint);
-  if (!("IntersectionObserver" in window)) playPrint();
-}
+if (!("IntersectionObserver" in window)) playPrint();
 still.addEventListener("change", () => {
-  if (replay) replay.hidden = still.matches;
   if (still.matches) motions.forEach((motion) => motion.cancel());
 });
 if ("IntersectionObserver" in window) {

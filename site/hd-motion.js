@@ -1,8 +1,8 @@
 // Índice remissivo · a folha, a palavra, a ficha e as remissões.
 (()=>{
 'use strict';
-const img=document.querySelector('img[data-remissivo]'), play=document.querySelector('#hdplay');
-if(!img||!play||!window.IntersectionObserver) return;
+const img=document.querySelector('img[data-remissivo]');
+if(!img||!window.IntersectionObserver) return;
 const frame=img.parentElement, gallery=document.querySelector('.projects');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const length=10.8, ns='http://www.w3.org/2000/svg';
@@ -111,33 +111,29 @@ function prepare(svg){
   });
  };
 }
-let draw,film,visible=false,ready=false,elapsed=0,paused=reduce.matches,raf=0,prev=0;
+let draw,film,visible=false,ready=false,elapsed=0,raf=0,prev=0;
 const active=()=>visible&&!document.hidden&&!gallery?.classList.contains('list')&&
  (!gallery?.classList.contains('stacked')||frame.classList.contains('current'));
-function label(){
- const name=elapsed>=length?'Rever':paused?(elapsed?'Continuar':'Reproduzir'):'Pausar';
- play.textContent=name;set(play,'aria-label',name+' animação do índice remissivo');
- play.dataset.action=name;
-}
 function paint(){
- const still=(!visible&&!elapsed)||elapsed>=length||(!elapsed&&paused)||gallery?.classList.contains('list');
+ const still=!active()||elapsed>=length||reduce.matches;
  film.style.display=still?'none':'block';img.style.opacity=still?'':'0';
  if(!still)draw(elapsed);
 }
 function tick(now){
  if(now-prev>=1000/45){
-  elapsed=Math.min(length,elapsed+Math.min(.09,(now-prev)/1000));prev=now;paint();
+  elapsed=Math.min(length,elapsed+(now-prev)*length/4950);prev=now;paint();
  }
- if(elapsed>=length){raf=0;label();return}
+ if(elapsed>=length){raf=0;return}
  raf=requestAnimationFrame(tick);
 }
 function sync(){
  if(!ready)return;
  cancelAnimationFrame(raf);raf=0;
- if(active()&&!paused&&elapsed<length){
+ if(!active()||reduce.matches)elapsed=0;
+ if(active()&&!reduce.matches&&elapsed<length){
   prev=performance.now();raf=requestAnimationFrame(tick);
  }
- paint();label();
+ paint();
 }
 async function setup(){
  const res=await fetch(img.src,{mode:"same-origin",redirect:"error"});
@@ -146,18 +142,12 @@ async function setup(){
  if(root.localName!=='svg')return;
  film=document.importNode(root,true);film.style.display='none';
  frame.append(film);film.style.display='block';draw=prepare(film);
- play.onclick=()=>{
-  if(elapsed>=length){elapsed=0;paused=false}
-  else paused=!paused;
-  if(!active()&&!paused)frame.scrollIntoView({block:'center',behavior:'instant'});
-  sync();
- };
- ready=true;play.hidden=false;
- reduce.addEventListener('change',()=>{paused=reduce.matches;elapsed=0;sync()});
+ ready=true;
+ reduce.addEventListener('change',sync);
  new IntersectionObserver(([entry])=>{visible=entry.intersectionRatio>=.36;sync()},{threshold:[0,.36,.75]}).observe(frame);
  if(gallery)for(const node of [gallery,frame])new MutationObserver(sync).observe(node,{attributes:true,attributeFilter:['class']});
  document.addEventListener('visibilitychange',sync);
  sync();
 }
-setup().catch(()=>{film?.remove();img.style.opacity='';play.hidden=true});
+setup().catch(()=>{film?.remove();img.style.opacity='';});
 })();

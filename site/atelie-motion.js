@@ -73,17 +73,28 @@ function finalFrame(t){return svgStart+refined(t>=11.4?0:t)+'</svg>'}
 const nodes=[...document.querySelectorAll('[data-sample]')],home=!!document.querySelector('#obra7'),reduce=matchMedia('(prefers-reduced-motion:reduce)'),$=q=>document.querySelector(q);
 let clock=0,run=false,prev=0,raf,visible=false,active=false;
 function paint(){nodes[0].innerHTML=finalFrame(clock/1000)}
-$('#awplay').hidden=false;
-function stop(){run=false;cancelAnimationFrame(raf);$('#awplay').textContent=clock>=11600?'Rever':'Reproduzir'}
-function advance(now){if(!run)return;if(now-prev>=31){clock=Math.min(11600,clock+now-prev);prev=now;paint();if(clock>=11600){return stop()}}raf=requestAnimationFrame(advance)}
-function start(){stop();if(clock>=11600)clock=0;prev=performance.now();run=true;$('#awplay').textContent='Pausar';raf=requestAnimationFrame(advance)}
-$('#awplay').onclick=()=>run?stop():start();
-if(home){
- const holder=nodes[0],list=$('.projects')
- function sync(){let next=visible&&!document.hidden&&!list.classList.contains('list')&&(!list.classList.contains('stacked')||holder.classList.contains('current'));if(next===active)return;active=next;if(!next)stop();else if(!reduce.matches){clock=0;start()}}
- new IntersectionObserver(([e])=>{visible=e.intersectionRatio>.32;sync()},{threshold:[0,.33,.65]}).observe(holder);
- for(let el of [holder,list])new MutationObserver(sync).observe(el,{attributes:true,attributeFilter:['class']})
- document.addEventListener('visibilitychange',sync)
+// Uma passagem por entrada. Os nove projetos continuam acessíveis pelo Índice.
+function stop(){run=false;cancelAnimationFrame(raf)}
+function advance(now){
+ if(!run)return;
+ if(now-prev>=30){
+   clock=Math.min(11600,clock+(now-prev)*11600/4950);
+   prev=now;paint();
+   if(clock>=11600)return stop();
+ }
+ raf=requestAnimationFrame(advance);
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});reduce.onchange=()=>{if(reduce.matches){clock=0;paint();stop()}}
+if(home&&nodes[0]&&window.IntersectionObserver){
+ const holder=nodes[0],list=$('.projects');
+ function sync(){
+   const next=visible&&!reduce.matches&&!document.hidden&&!list.classList.contains('list')&&(!list.classList.contains('stacked')||holder.classList.contains('current'));
+   if(next===active)return;
+   active=next;stop();clock=0;paint();
+   if(next){prev=performance.now();run=true;raf=requestAnimationFrame(advance)}
+ }
+ new IntersectionObserver(([e])=>{visible=e.intersectionRatio>=.33;sync()},{threshold:[0,.33]}).observe(holder);
+ for(const el of [holder,list])new MutationObserver(sync).observe(el,{attributes:true,attributeFilter:['class']});
+ document.addEventListener('visibilitychange',sync);
+ reduce.addEventListener('change',sync);
+}
 })();

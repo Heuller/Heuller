@@ -522,7 +522,6 @@ plant();
 
 // Uma visita breve. O desenho estático e o texto não dependem da animação.
 const sky = document.querySelector(".sky");
-const fly = document.querySelector(".fly");
 let flight = [];
 function land() {
   for (const part of flight) part.cancel();
@@ -581,10 +580,7 @@ async function prepareVisit() {
   light.hidden = false;
   light.addEventListener("click", () => illuminate(!scene.classList.contains("night-scene")));
   document.querySelector(".theme").addEventListener("click", followTheme);
-  fly.hidden = reduced.matches;
-  fly.addEventListener("click", visit);
   reduced.addEventListener("change", () => {
-    fly.hidden = reduced.matches;
     if (reduced.matches) land();
   });
   let visited = false;
