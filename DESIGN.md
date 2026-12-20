@@ -154,3 +154,9 @@ Na abertura do Atlas Literário, o sol pertence à paisagem. Volta em escala men
 | Humanidades Digitais | Após a estante de sete volumes, ler a pergunta que reúne os quatro romances e selecionar uma de quatro relações. | O índice de receitas realça os resultados. A vinheta do livro antecede a volta à primeira obra. |
 
 A edição mantém o Atlas de referência intacto. A numeração 01–06, 08 e 09 acompanha o índice do site. A posição 07 corresponde ao Atlas.
+
+## FL2.1 · Abertura, tempo e catálogo · 20/12/2026
+
+- A Floração diurna tem uma só forma radial dominante. Na comparação entre sol, arcos residuais e margem limpa, a terceira composição deixa as pétalas conduzir o olhar. Onze grãos saem da corola durante a abertura, sem acrescentar marcas permanentes ao desenho. Conservar os quatro registros e o círculo tracejado. As outras obras mantêm seus sóis. Preservar a mariposa e as estrelas à noite.
+- A gravura se apresenta por conta própria ao entrar em cena. Eliminar a barra de comandos do desenho. A escolha da obra, a consulta ao Índice e as demonstrações permanecem interativas. Com redução de movimento do sistema, a ilustração continua legível em repouso. Evitar ciclos contínuos nas duas vinhetas do Atlas.
+- Em Serviços, separar título e amostra em linhas independentes. Ao abrir, a régua azul indica a seleção. A navegação por teclado sublinha o título e contorna o sinal de expansão. A pergunta usa Instrument sobre papel tingido, com um trecho em itálico e margem vermelha. Tinta sólida e hachura retomam Camadas nos rótulos de possibilidades e escopo. Reservar as pequenas capitulares aos projetos relacionados. Em larguras estreitas, aceitar duas linhas no título e preservar a ordem da leitura.
