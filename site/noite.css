@@ -120,3 +120,13 @@ body:has(.nocturne[open]) { overflow: hidden; }
   @keyframes moonrise { from { opacity: 0; transform: rotate(-10deg); } }
   @keyframes unseal { from { opacity: 0; transform: scale(.95) translateY(15px); } }
 }
+
+/* NT1 · A luz da gravura continua no título e nas ações da mariposa. */
+.dark .nocturne {
+  color-scheme: dark;
+  --paper: #192342;
+  --ink: #f1f3ff;
+  --blue: #ffde98;
+}
+.dark .nocturne-copy h2 { color: #fff0cc; }
+.dark .nocturne :focus-visible { outline-color: var(--blue); }

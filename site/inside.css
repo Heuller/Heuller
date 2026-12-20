@@ -1057,3 +1057,11 @@ body:has(dialog[open]) {
     animation: folha .48s cubic-bezier(.24,.72,.26,1) both;
   }
 }
+
+/* NT1 · Um Gole de Gabi. Rosa nos detalhes sobre um fundo de frutas vermelhas. */
+.dark .case-gabi .decisions {
+  --stock: #3e2031;
+  --type: #fff0f3;
+  --accent: #ffacc1;
+}
+.dark .case-gabi .decisions h2 { color: var(--accent); }

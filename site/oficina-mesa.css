@@ -148,3 +148,32 @@
 }
 
 .case-oficina .op-album-link{text-decoration:underline;text-underline-offset:.25em;min-height:44px;display:inline-flex;align-items:center}
+
+/* NT1 · Mesa de investigação. Grafite para leitura, âmbar para a navegação. */
+.dark .case-oficina .op[data-composition=c] {
+  --op-paper: #1b2022;
+  --op-ink: #f4ead7;
+  --op-muted: #d3c7af;
+  --op-line: #716652;
+  --op-accent: #ffca77;
+  --blue: #ffda94;
+}
+.dark .case-oficina .op[data-composition=c] :is(.op-table, .op-method) {
+  --op-paper: #362a20;
+  --op-ink: #fff0d6;
+  --op-light: var(--op-ink);
+  --op-muted: #e2ceb0;
+  --op-line: #907553;
+  --op-accent: #ffca77;
+  background: var(--op-paper);
+}
+.dark .case-oficina .op-table h1,
+.dark .case-oficina .op-method h2 { color: var(--op-accent); }
+.dark .case-oficina .op-c-intro { border-color: var(--op-accent); }
+.dark .case-oficina .desk-invite {
+  --av-accent: var(--op-accent);
+  --av-on-accent: var(--op-paper);
+  --ink: var(--op-ink);
+  --paper: var(--op-paper);
+  --line: var(--op-line);
+}
