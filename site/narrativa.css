@@ -21,15 +21,15 @@ main .am-switch button:focus-visible {outline:2px solid currentColor;outline-off
 @media(forced-colors:active){main .am-switch button[aria-pressed=true]{border:3px solid Highlight}}
 main .am-stamp {display:block;width:clamp(24px,2.1vw,34px);height:auto;margin-top:.65rem;color:inherit}
 main .am-tail {display:block;width:min(68%,13rem);height:auto;margin:1rem 0 1.4rem;color:inherit}
-#plugin>.am-tail {grid-column:1/-1;justify-self:center;margin:0 auto}
+#plugin .am-tail {margin:0 0 1rem}
 .aw-process li>.am-stamp {position:absolute;left:0;top:34px;color:var(--pine);width:27px}
 .aw-process li:has(.am-stamp) {min-height:84px}
 .am-only,.am-maybe {opacity:0}
 [data-state="1"] :is(.am-only,.am-maybe) {opacity:1}
 [data-state="1"] .am-pointer {opacity:0}
-[data-state="1"] .am-fruit {transform:translateY(-35px)}
+[data-state="1"] .am-fruit {transform:translateY(-41px)}
 [data-state="1"] .am-cream {transform:translateY(-13px)}
-[data-state="1"] .am-shell {transform:translateY(7px)}
+[data-state="1"] .am-shell {transform:translateY(11px)}
 .am-fork1,.choice:has([value=bebida]:checked) .am-fork0 {opacity:.35}
 .choice:has([value=bebida]:checked) .am-fork1 {opacity:1}
 .am-film {transform-origin:180px 96px;transform:scaleY(.03);opacity:0}
@@ -79,3 +79,31 @@ main .am-tail {display:block;width:min(68%,13rem);height:auto;margin:1rem 0 1.4r
 @keyframes am-rule {from{transform:scaleX(.03)}}
 @keyframes am-rule-y {from{transform:scaleY(.03)}}
 @media print{main .am-switch:not([hidden]){display:none}}
+/* A mesma função adota o desenho dos impressos de cada projeto. */
+[data-am=fpb] :is(.am-receipt,.am-recipe) {transform-box:fill-box;transform-origin:center}
+[data-state="0"] .am-receipt,[data-state="1"] .am-recipe {opacity:.79;transform:scale(.84) translateY(-6px)}
+[data-am=fpb] .am-switch {gap:.6rem;border:0;background:none}
+[data-am=fpb] .am-switch button {border:1px solid var(--fpb-wine-ink);border-radius:3px 14px 0 0}
+[data-am=jackeline] .am-switch {border-radius:2rem;overflow:hidden;background:var(--am-paper)}
+[data-am=jackeline] .am-switch button {border-radius:2rem;box-shadow:none}
+[data-am=gabi] .am-switch {border:0;gap:.5rem;background:none}
+[data-am=gabi] .am-switch button {border-radius:50% / 70%;border:1px solid var(--am-color);box-shadow:none}
+[data-am=humanidades] #hoje .remissao {margin-block:1.25rem 0}
+[data-am=humanidades] .am-switch {grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0}
+[data-am=humanidades] .am-switch button {padding-inline:.12rem;font-size:clamp(.86rem,1.06vw,1rem)}
+[data-am=humanidades] .am-switch button[aria-pressed=true] {background:#006456}
+[data-am=humanidades] .am-switch button:nth-child(2)[aria-pressed=true] {background:#973517}
+[data-am=humanidades] .am-switch button:nth-child(3)[aria-pressed=true] {background:#65365b}
+[data-am=humanidades] .am-switch button:nth-child(4)[aria-pressed=true] {background:#183b47}
+[data-am=humanidades] .am-scene {container-type:inline-size;width:100%}
+@container (max-width:20rem){[data-am=humanidades] .am-switch {grid-template-columns:1fr 1fr}}
+[data-am=prisma] .prisma-sign.am-tail {width:100px;margin:0 0 1rem}
+[data-am=prisma] .am-switch button::before {content:"";display:inline-block;width:.76em;height:.76em;margin-right:.5em;vertical-align:baseline;background:#fff4d6;border:1px solid;transform:rotate(45deg)}
+[data-am=prisma] .am-switch button+button::before {background:#83a38b}
+@media(prefers-reduced-motion:no-preference){
+ .am-receipt,.am-recipe {transition:transform .62s cubic-bezier(.2,.83,.25,1),opacity .46s}
+ .prisma-sign.am-read circle:first-child {transform-origin:54px 27px;animation:am-spin 1.5s ease-out}
+ .prisma-sign.am-read>path {transform-origin:78px 27px;animation:am-spectrum .84s .25s backwards}
+}
+@keyframes am-spin {from{transform:rotate(-125deg)}}
+@keyframes am-spectrum {from{transform:scale(.1)}}
