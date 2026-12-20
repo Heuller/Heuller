@@ -166,3 +166,10 @@ A edição mantém o Atlas de referência intacto. A numeração 01–06, 08 e 0
 - A abertura e o pólen permanecem automáticos. O visitante pode girar a flor com o dedo ou o mouse, sem botões adicionais. O traço circular e as marcas da margem permanecem imóveis, reforçando a percepção do deslocamento.
 - Usar a velocidade de soltura como impulso. No miolo, aceitar a passada horizontal. Na periferia, acompanhar o ângulo do dedo. O navegador mantém a rolagem vertical e o gesto de pinça. Um toque interrompe o movimento. Segurar antes de soltar suprime o impulso.
 - A resistência combina arrasto proporcional e atrito final até velocidade zero. A posição final permanece. As setas ajustam a orientação em passos de 15°. Com movimento reduzido, o movimento manual é direto, sem inércia.
+
+## NT1 · 20/12/2026 · Leitura noturna
+
+- Heuller aprovou o giro da FL3. Este ajuste preserva o tema diurno, a interação da flor, as animações, o conteúdo e as gravuras. Todas as regras novas dependem de .dark.
+- A mariposa mantém a gravura em azul e dourado. O texto de apoio passa para azul profundo. O foco por teclado usa o amarelo da lua.
+- Em Um Gole de Gabi, o rosa da seção de decisões se concentra no título, nos números e na ilustração da fruta sobre ameixa.
+- Na Oficina, a abertura e o método usam castanho e âmbar. Os trechos de leitura usam grafite e marfim. O comparador precisa conservar tinta azul sobre amarelo ao alternar entre registro e hipótese.

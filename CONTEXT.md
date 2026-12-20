@@ -1,5 +1,7 @@
 # CONTEXT — heuller. / memória operacional viva
 
+NT1.1 · 20/12/2026 · [Prévia da revisão noturna](https://heuller-kgtuhb7yp-heullers-projects.vercel.app/) em avaliação, no ramo preview/nt1-noturno. FL3 aprovada por Heuller. Sem publicação em produção.
+
 FL3 · 20/12/2026 · [Floração com giro manual](https://heuller-7maqtyfk0-heullers-projects.vercel.app/) em revisão. Código em preview/fl3-giro. Última versão anterior aprovada visualmente por Heuller, FL2.1. Produção preservada.
 
 FL2.1 · 20/12/2026 · [Prévia em avaliação](https://heuller-etnm3k0zx-heullers-projects.vercel.app/). Floração sem sol, reprodução automática e catálogo de Serviços. Código em preview/fl2-floracao-servicos, produto 459439c752816a77e3666ce124b7674225299986. Aguardar a avaliação de Heuller antes de publicar. Ver registro no fim do arquivo.
@@ -985,3 +987,12 @@ AV1.9 · 20/12/2026 · [Prévia protegida](https://heuller-99740bkj2-heullers-pr
 - O único arquivo funcional alterado foi site/flor.js. [Prévia](https://heuller-7maqtyfk0-heullers-projects.vercel.app/) dpl_HjXPhAY53VCSZMswjAHrL4HuAmHv com 81 arquivos conferidos, 80 idênticos à FL2.1. Página e script com HTTP 200. Sem publicação, produção em dpl_A76CSUJe1LRxp36R6dsMa8sze8Dx.
 - [Teste de interação](https://github.com/Heuller/Heuller/actions/runs/50668453247) no Chrome com eventos de toque simulados, mouse e teclado. 22 verificações passaram, inclusive larguras de 320 a 1366 px, freio, direção, rolagem, mariposa e redução de movimento. Na medição de 390 px, o mesmo percurso pelo centro gerou cerca de 66° e 335° adicionais após soltar em velocidades distintas. São resultados observados, não valores fixos.
 - [Gravação da interação](https://github.com/Heuller/Heuller/actions/runs/50668532609) com indicador de toque apenas na demonstração. Sem teste em celular físico ou WebKit. Aguardar retorno sobre a sensação do giro.
+
+## NT1 · 20/12/2026 · Leitura noturna
+
+- Heuller aprovou o giro da FL3. Este ajuste preserva o tema diurno, a interação da flor, as animações, o conteúdo e as gravuras. Todas as regras novas dependem de .dark.
+- A mariposa mantém a gravura em azul e dourado. O texto de apoio passa para azul profundo. O foco por teclado usa o amarelo da lua.
+- Em Um Gole de Gabi, o rosa da seção de decisões se concentra no título, nos números e na ilustração da fruta sobre ameixa.
+- Na Oficina, a abertura e o método usam castanho e âmbar. Os trechos de leitura usam grafite e marfim. O comparador precisa conservar tinta azul sobre amarelo ao alternar entre registro e hipótese.
+- Código 014695f76d75bf688cfa1a1fc81d6b2dc215795c em preview/nt1-noturno. [Prévia](https://heuller-kgtuhb7yp-heullers-projects.vercel.app/) com 81 arquivos conferidos, 3 CSS diferentes da FL3. Produção preservada.
+- [Capturas da FL3](https://github.com/Heuller/Heuller/actions/runs/50669256359) e [validação da NT1](https://github.com/Heuller/Heuller/actions/runs/50669641602) em Chrome com 16 páginas, 13 larguras, 448 combinações incluindo texto a 200% em 320 e 390 px. Sem estouro de largura. Dos 34 testes com axe, dois indicaram o mesmo problema de contraste no botão sobre amarelo da Oficina. NT1.1 corrige a cor herdada, com [novo teste dos dois estados](https://github.com/Heuller/Heuller/actions/runs/50669869241) sem violações apontadas. Sem Safari ou aparelho físico.
