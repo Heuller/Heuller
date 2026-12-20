@@ -129,7 +129,7 @@
   padding:var(--press) calc(var(--press) + 4px);
   margin:0;max-width:none;background:var(--wash);
   font:400 clamp(1.8rem,2.63vw,3.25rem)/1.12 var(--av-serif);
-  letter-spacing:-.014em;text-wrap:pretty;
+  letter-spacing:-.014em;text-wrap:balance;
 }
 .core-servicos .group .short:before {content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--vermillion);transform-origin:top}
 .core-servicos .group .short em {font-style:italic;color:var(--blue)}
@@ -155,10 +155,10 @@
  .core-servicos .group .detail dl {grid-template-columns:minmax(0,1fr);gap:1.25rem}
 }
 @media(max-width:800px){
- .core-servicos .directory {--tool:clamp(2.7rem,12.2vw,3.55rem);--interval:clamp(.68rem,3vw,1.2rem);--press:clamp(1rem,4.6vw,1.7rem)}
+ .core-servicos .directory {--tool:clamp(2.7rem,11.45vw,3.55rem);--interval:clamp(.62rem,2.75vw,1.2rem);--press:clamp(1rem,4.6vw,1.7rem)}
  .core-servicos .directory .layers {width:3.85rem;margin-bottom:.8rem}
  .core-servicos .guide h2 {font-size:clamp(1.91rem,8.3vw,2.65rem)}
- .core-servicos .group .service-name {font-size:clamp(1.32rem,5.65vw,1.75rem)}
+ .core-servicos .group .service-name {font-size:clamp(1.2rem,5.06vw,1.7rem)}
  .core-servicos .group summary {grid-template-columns:var(--tool) minmax(0,1fr) 1.85rem;gap:.38rem var(--interval);padding:1.35rem .15rem 1.35rem 0}
  .core-servicos .group summary::after {width:1.75rem;height:1.75rem}
  .core-servicos .group .short {font-size:clamp(1.65rem,7.25vw,2.1rem);line-height:1.13}
