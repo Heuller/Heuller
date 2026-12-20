@@ -177,3 +177,5 @@
   --paper: var(--op-paper);
   --line: var(--op-line);
 }
+/* Impede que o botão sobre o amarelo herde o texto claro da seção. */
+.dark .case-oficina .am-switch button[aria-pressed="false"] { color: var(--am-color); }
