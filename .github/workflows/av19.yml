@@ -1,0 +1,101 @@
+name: AV • nt1-a
+on:
+  push:
+    branches: [qa/nt1-a]
+    paths: ['.github/workflows/av19.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          pip install playwright==1.52.0
+          npm install --ignore-scripts --no-save --prefix "$RUNNER_TEMP" axe-core@4.10.3
+          mkdir shots
+          python -u - <<'PY'
+          import hashlib,pathlib,urllib.request,re,json,os,threading,http.server,functools,traceback
+          from playwright.sync_api import sync_playwright
+          import shutil
+          from textwrap import dedent
+          root=pathlib.Path('site')
+          out=pathlib.Path('shots')
+          shutil.copyfile('revisao/av12.html','site/av12.html')
+          files={"atelie-motion.js": "d8f99541c2e11faa108f357a9647b60c2b978bfd", "atelie.html": "befcaf81a15057e190049dde88a54fc7d2781856", "atelie.svg": "facd4d35041f70a05ec7e1c9eebd7362bcbc1683", "atlas.html": "4404e6a6ff7e9b3207e4f1138d573769ae18f738", "atlas.svg": "35d492753be09f8119a00018bcb02dcedd92e50b", "braghin-interface.webp": "7e3a7feba617c41a87ff8bc99b2366111d87e8a4", "braghin.html": "4c1f059f7880927233bde5ac5218944e2161faeb", "braghin.svg": "c3b447eee93fd9696318186a860e8c8884068394", "camadas.svg": "22d8e4e10c69e05feade141a03b9763edc8507a6", "contato.css": "89c3006613bd890605edea52123491f7c93f31bd", "contato.html": "940b27971140c5966fcc360d0926a3aa4ef7177a", "contato.js": "3b633849093ab35c68bd877daaec6db77e3827c2", "correio.js": "43b7cd065c086f245041681f1ea35063b75c839b", "correio.svg": "878a4d679bb402028dd4d40a62ea01de21f3fac5", "corte.svg": "1d2715087f18fa8515c87572a8a20cab173b9af4", "envelope.svg": "196848b436c77d2d0dcbf747076cfc676d755859", "estudos.css": "b4210ecbdf56cfdd6518f4ef2fd5ca13556b499b", "exposicao.js": "a51c9e295858a6594b3b41c07091649b6edbb087", "flor.js": "c018e0a724e985622d7732b4aaf4a8896f6e87b2", "flor.svg": "37a1ee728758faad6379d3e321353fd7b6022c00", "fonts/OFL": "74a6033fd182ed48ea6214d198d78a1031ef7166", "fonts/anton/OFL": "1dc43590a4940e2df9f51280324048c4780648e4", "fonts/anton/anton.woff2": "b9beea08045a9cbadc819734ff402abe8c081bfb", "fonts/dm-sans.woff2": "c57593e0adc4cf99dd9e67cb782242220a061a9d", "fonts/instrument/OFL": "da916812f71161b08a751133c74ac356a374585b", "fonts/instrument/instrument.woff2": "37ddf465bbcc252776a37dcf28179a3ca590363b", "fonts/instrument/italic.woff2": "24e6c99ca08b1e5acc92cf106c586f491ed15151", "fpb-lab.js": "a9d53dcadb2d3e1bf9ad958b031f47a6e03a03d4", "fpb-laboratorio.html": "3720207271e0dd236742bae4da4b02a5b702a56f", "fpb-motion.js": "0c5555a6c6f0e3fe5eb8268d72105f8657819ff4", "fpb-player.js": "5937eb7ffdc5b303e801be05fd8a1a2e0c10db8c", "fpb-re2.css": "f73bdf95cd4da47f84403768805f1e0c429f4ea6", "fpb-scene.js": "ef392cabac3a0386268ea4685539141220445b91", "fpb.css": "a6567254fd398b04b87269153c40d800ef8936b3", "fpb.html": "459d605d115ebcf97815fb17035bc8b2fdac4080", "fpb.svg": "fd8247a7c3dd048015db887f2aedf70ad9001d12", "gabi.html": "7561f10a1bd825246ceba927fb986e335fe2b7f9", "gabi.svg": "48d1357f15be36740378a502a92c11e457431e1c", "gravuras.css": "b38121f401853cf2375ac6d90d01e4c81c3c35d3", "gravuras.html": "a49315aa298254cb3db390a9bbabb8601407c9e8", "gravuras.js": "d29843770765c1e466e4cd687c9df867a7bd8b78", "hd-motion.js": "f995cd96819f6288fff948c721a4f345a7d1abbb", "humanidades.html": "9b3a12ce04861f92816de6d1d24aee0903a1f3ad", "humanidades.svg": "a6f9968423ab168b23a90917d6726b3fa98fb149", "index.html": "f02e1ebc9137f153de4a502836c3fde01daa5831", "inside.css": "c92aca2c151d9da7b0a4cfdef8bf63d5a486221c", "inside.js": "ffe6c2ea9b6fbd874983749d45c6844125135eed", "intervalo.svg": "c54bb95846efa42848ba2ea70bb330a44c2ad0b6", "jackeline-desktop.webp": "76efa04ad093389b492c9a2bf38de5ba3bde6468", "jackeline.html": "f85a1576b5d3b716094ae1eb8da857e408226d37", "jackeline.svg": "f8d3713ff5186f24dcd3427ca98c50b986cdbdf8", "maracuja.svg": "f61507ff25b7d46ba5851c6e78e51f730c10fe41", "marca.svg": "f3f36e2cf4e28f320dd14ee12997bef895c074e4", "noite.css": "1652a43598eb29938597cc98693d909e946fbe47", "noite.js": "044c09e96cf5f8e00aeb43db80dd19d3bfbf8997", "oficina-geometrica.svg": "0150a111812319d6c6031678d3231027db87ee89", "oficina-mesa.css": "1ed7cc5b96485d394c616d0235b3cd86ad74175b", "oficina-movimento.js": "3c2920e8c3d8781655f0b58478f7e8189e5190fb", "oficina-paladar.svg": "ad6bef80a943267b8b6279fcb76574d4d219f040", "oficina.css": "ba0ee602243f739182a557cd1cfb5b12250fcbd6", "oficina.html": "0a0ca2fae4453ae9f9a73f13a6e9c60c99a1ea31", "pratica.css": "c5cf35774dbc9814c7018094c22c117153654651", "prisma-lab.js": "ad6f73db474eafe95fd81e65c0f018dd030a9a39", "prisma-laboratorio.html": "46be475fc8dba92943b6e638d5c4c598b2b0b896", "prisma-motion.js": "10783210578bade1bb294923256cda87d3f5b767", "prisma-scene.js": "0077eb3929d2581ec523444feee7fc76a17db981", "prisma.css": "03ed43dfa2d15f2c604094384bac833228b3e0ef", "prisma.html": "12eb3bbe3cfd5895db03c76f7768ff3db59e9fc6", "prisma.svg": "987dcda7eb2db8f261c0a1506d8df6a8b413a5d1", "servicos.html": "109843a0081e144f6021631f4133b26ebad233db", "sobre.html": "d56557518da6be8a3890b9a7103fba4c85412e2d", "style.css": "6a8b5d7c681f4ea0469490c91e7e494e3bc053fb", "tintas.css": "793b0f12943d00a83d20d81dfd8d2cc1a9b9372f", "torta-frutas.webp": "dd16ef8a451b1a4d2476bbb2046e4b9bb7b30da4", "ui.js": "634c17f32351c7a5a25e7dd8d5b6f7d7a344693e", "voo.svg": "aac11743f901781aba60f9cb5b0b7281b856682a", "av12.html": "c0e9242c3293f1ebfa5ade84b5ce82f3bd5a9f5c", "nucleo.css": "af048686c6cd642ce4f9d0e890b9b0e76ab11749", "narrativa.js": "f2f115480043b9be201ae08995ee9d995a85ae63", "percurso.css": "229ade578c04905a62516134209047ae96d179ce", "narrativa.css": "7747016e7ae5c4c70b504f2de2f5f24e97db0d11"}
+          def pull(n):return urllib.request.urlopen('https://heuller.vercel.app/'+n,timeout=22).read()
+          def check(n):
+           f=root/n
+           if n in ['gabi.html','braghin.html','jackeline.html']:
+            f.write_text(re.sub(r'<template id="registro"\s*>|</template>','',f.read_text(),count=2))
+           if n=='contato.html':
+            live=pull(n).decode()
+            channels=live[live.index('<div class="channels">'):].split('          <a href="#roteiro"')[0].rstrip()
+            f.write_text(f.read_text().replace('<!-- canais -->',channels))
+           if not f.exists():
+            f.parent.mkdir(exist_ok=True,parents=True)
+            f.write_bytes(pull(n))
+           if hashlib.sha1(f.read_bytes()).hexdigest()!=files[n]:print('HASH',n);return False
+           return True
+          verified=[check(n) for n in files]
+          print('MANIFEST',sum(verified),len(files))
+          class Quiet(http.server.SimpleHTTPRequestHandler):
+           def log_message(self,*a):pass
+          srv=http.server.ThreadingHTTPServer(('127.0.0.1',8124),functools.partial(Quiet,directory='site'))
+          threading.Thread(target=srv.serve_forever,daemon=True).start()
+          url='http://127.0.0.1:8124/'
+
+          import time
+          assert all(verified)
+          pages="index servicos sobre contato gabi braghin jackeline prisma fpb oficina atlas atelie humanidades prisma-laboratorio fpb-laboratorio gravuras".split()
+          report={}; errors=[]
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(executable_path='/usr/bin/google-chrome')
+           for w in (390,1366):
+            t=b.new_page(viewport=dict(width=w,height=844),reduced_motion="reduce",has_touch=w<700)
+            t.add_init_script("localStorage.setItem('theme','dark')")
+            t.set_default_timeout(4600)
+            t.on('pageerror',lambda e:errors.append(str(e)[:100]))
+            def save(n):
+             t.screenshot(path=str(out/(n+str(w)+'.jpg')),type='jpeg',quality=82,full_page=True,mask=[t.locator('#number'),t.locator('#instagram span')])
+            for n in pages:
+             t.goto(url+n+'.html')
+             t.evaluate("document.fonts.ready")
+             t.evaluate("()=>{document.querySelectorAll('img').forEach(i=>i.loading='eager');document.querySelectorAll('main details').forEach(e=>e.open=true)}")
+             t.wait_for_timeout(150)
+             assert t.evaluate("document.documentElement.classList.contains('dark')"),n
+             save(n)
+             if w==390:
+              report[n]=t.evaluate("""()=>{
+               const data=[]; for (let e of document.querySelectorAll('body *:not(script,style,svg *)')){
+                if(!e.getClientRects().length||!e.offsetWidth||!e.offsetHeight)continue;
+                let st=getComputedStyle(e),r=e.getBoundingClientRect();
+                if(st.visibility!=='visible'||st.opacity==='0')continue;
+                for(let c of e.childNodes)if(c.nodeType===3&&c.nodeValue.trim()){
+                 let range=document.createRange();range.selectNodeContents(c);
+                 for(let q of range.getClientRects())if(q.width>=4&&q.y>=0)data.push([e.tagName.toLowerCase()+(e.id?'#'+e.id:e.className?'.'+e.className:''),st.color,parseFloat(st.fontSize),parseInt(st.fontWeight),...[q.left,q.top,q.width,q.height].map(Math.round)]);
+                }
+               }return data}""")
+              if n=='index':
+               t.locator('.moth').click()
+               t.screenshot(path=str(out/'mariposa.jpg'),type='jpeg',quality=88)
+               t.keyboard.press('Escape')
+               t.locator('.toggle').click()
+               t.screenshot(path=str(out/'menu.jpg'),type='jpeg',quality=88)
+              if n in ['gabi','braghin','jackeline']:
+               t.locator('.record button').click()
+               t.screenshot(path=str(out/(n+'-zoom.jpg')),type='jpeg',quality=87)
+            t.close()
+           b.close()
+          (out/'analysis.json').write_text(json.dumps(dict(report=report,errors=errors)))
+          assert not errors
+
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: nt1-a
+          path: shots
