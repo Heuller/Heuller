@@ -125,3 +125,10 @@ Em [prévia](https://heuller-q9uuo9j8u-heullers-projects.vercel.app/index.html#p
 - Reservar o avião de papel para iniciar a conversa. A revisão da mensagem permanece dentro da carta. A diagonal identifica a saída, a seta horizontal liga páginas e a vertical marca o deslocamento na página.
 - A faixa de quatro tintas marca a passagem entre o conteúdo e o rodapé. No celular, o Álbum ocupa uma linha inteira. O nome do serviço de origem pode quebrar sem deslocar a seta para outra linha. O retorno do Contato mantém o parâmetro de origem, mesmo depois de editar o assunto.
 - Em AV1.4, manter a faixa de passagem ilustrada do Prisma como referência para os estudos. O fecho de utilidades destas quatro páginas serve a outro contexto.
+
+## AV1.9 · 20 de dezembro de 2026 · Proposta em revisão
+
+- Usar uma única passagem por estudo. A gravura inclinada, o ordinal do destino, o título em Instrument Serif itálica e a seta formam um link. A dupla de tintas anuncia o destino. A volta à coleção e o Álbum são ações auxiliares. Preservar o modo da coleção.
+- Distinguir a seleção persistente do foco. Usar o círculo dentro da amostra no Prisma e o contorno externo para teclado. Na Oficina e no livro, separar a leitura do exemplo, os serviços e o convite. Reservar a lupa para ampliar a imagem.
+- No Álbum, usar quatro colunas em telas de até 560 px, oito até 980 px e dezesseis em telas largas. Manter impressão com uma prancha por página. Lembrar que a referência de 44 px é uma meta interna para comandos independentes.
+- Em 320 px com fonte ampliada, o nome da obra pode passar para a linha seguinte. O Atlas permite pausar a órbita e o fio. Respeitar a preferência de movimento reduzido. Evidências e ressalvas em CONTEXT.md.
