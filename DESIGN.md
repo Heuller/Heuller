@@ -179,3 +179,9 @@ A edição mantém o Atlas de referência intacto. A numeração 01–06, 08 e 0
 Heuller preferiu a opção B no [laboratório LG1](https://heuller-tgbvtmmwg-heullers-projects.vercel.app/lg1.html?v=b). O comparador continua isolado. Na [prévia integrada](https://heuller-18syiihtw-heullers-projects.vercel.app/), o menu mobile acompanha a rolagem somente enquanto aberto. O seletor Exposição / Índice aceita toque, arraste e teclado. O site mantém as gravuras, a Floração giratória e o tema noturno da NT1.1.
 - A difusão passou de 9 para 13 px para suavizar as letras sob o painel. A refração nas bordas depende de suporte no navegador. Há fundo sólido para contraste reforçado e redução de transparência e movimento simplificado com redução de animações.
 - A lupa, as imagens ampliadas e outros controles ficam para avaliação posterior. A preferência por B não autoriza produção.
+
+## LG3.1 · 20/12/2026 · Lupa Cristal
+
+Heuller aprovou a LG2. O [Álbum de gravuras](https://heuller-4enwm0v6h-heullers-projects.vercel.app/gravuras.html) recebe a lente de Cristal nas 16 pranchas. O detalhe usa a mesma gravura vetorial a 2,6×. O mapa de refração é reutilizado e restringe o deslocamento perceptível à periferia. O reflexo acompanha a posição. Movimento reduzido mantém a manipulação direta e elimina a mola e a rotação do brilho.
+- No toque, um círculo indica o ponto ampliado. A lente sobe e desvia lateralmente junto ao topo. Ao soltar, volta ao ponto escolhido. Mouse e teclado mantêm a lente junto ao foco. Shift com as setas reduz o passo. Esc fecha e devolve o foco. A troca de prancha encerra a inspeção.
+- O menu e o seletor continuam na LG2.1. Nenhuma alteração na impressão, nas matrizes das gravuras ou no gesto da flor da página inicial.

@@ -1,5 +1,7 @@
 # CONTEXT — heuller. / memória operacional viva
 
+LG3.1 · 20/12/2026 · [Lupa Cristal em avaliação](https://heuller-4enwm0v6h-heullers-projects.vercel.app/gravuras.html). LG2 aprovada. Ramo preview/lg3-lupa. Produção preservada.
+
 LG2.1 · 20/12/2026 · Heuller escolheu B na LG1. [Cristal em avaliação](https://heuller-18syiihtw-heullers-projects.vercel.app/) no ramo preview/lg2-cristal. Produção preservada.
 
 NT1.1 · 20/12/2026 · [Prévia da revisão noturna](https://heuller-kgtuhb7yp-heullers-projects.vercel.app/) em avaliação, no ramo preview/nt1-noturno. FL3 aprovada por Heuller. Sem publicação em produção.
@@ -1006,3 +1008,11 @@ Heuller preferiu a opção B no [laboratório LG1](https://heuller-tgbvtmmwg-heu
 - A lupa, as imagens ampliadas e outros controles ficam para avaliação posterior. A preferência por B não autoriza produção.
 - Código f65ee9e4d4ce0cba653b721d0f9575dcb0a9bdc4, Vercel dpl_FCeJA1o4jnnJZG9ZxgDMSY1qrY3s. Os 81 arquivos correspondem ao manifesto da prévia, com mudanças em style.css e ui.js.
 - [Teste no Chrome](https://github.com/Heuller/Heuller/actions/runs/50707554591) com 16 páginas, 115 medições e 32 varreduras axe sem violações detectadas. Arraste para os dois lados, cancelamento, toque, tecla Enter e Escape conferidos. Em 41 medições de desktop o detector marcou o prolongamento de 5 px dos alvos dos links. Os pontos adicionais responderam ao teste de clique a 761 px e nenhuma página excedeu a largura da janela. Nenhum teste em aparelho físico ou Safari.
+
+## LG3.1 · 20/12/2026 · Lupa Cristal
+
+Heuller aprovou a LG2. O [Álbum de gravuras](https://heuller-4enwm0v6h-heullers-projects.vercel.app/gravuras.html) recebe a lente de Cristal nas 16 pranchas. O detalhe usa a mesma gravura vetorial a 2,6×. O mapa de refração é reutilizado e restringe o deslocamento perceptível à periferia. O reflexo acompanha a posição. Movimento reduzido mantém a manipulação direta e elimina a mola e a rotação do brilho.
+- No toque, um círculo indica o ponto ampliado. A lente sobe e desvia lateralmente junto ao topo. Ao soltar, volta ao ponto escolhido. Mouse e teclado mantêm a lente junto ao foco. Shift com as setas reduz o passo. Esc fecha e devolve o foco. A troca de prancha encerra a inspeção.
+- O menu e o seletor continuam na LG2.1. Nenhuma alteração na impressão, nas matrizes das gravuras ou no gesto da flor da página inicial.
+- Código c6811374797adf0b7ddb60f356a5ca7894525783, prévia dpl_H3KoHxpM5aVtTw8nuk929mTtcZu2, 81 arquivos conferidos. Apenas gravuras.html, gravuras.css e gravuras.js diferem da LG2.1.
+- [Validação no Chrome](https://github.com/Heuller/Heuller/actions/runs/50708390699) com 45 medições sem erro, todas as pranchas em 390 e 1366 px. Testes de toque emulado, cancelamento, teclado, movimento reduzido, tela de 740 × 350, ampliação de texto, cores forçadas e CSS de impressão. Duas verificações axe, diurna e noturna, sem violações detectadas. Sem teste em aparelho físico ou Safari. Aguardar avaliação de Heuller antes da LG4.
