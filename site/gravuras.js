@@ -94,16 +94,26 @@ function openGlass() {
   const options = { signal: events.signal };
   let x = .5, y = .5, active = null, touch = false, frame = 0;
   let w, h, radius, originX, originY, upperSpace;
+  let side, settle;
 
   function draw() {
     frame = 0;
     // O ponto inspecionado independe da posição física da lente.
     const px = x * w, py = y * h;
-    const left = clamp(px - radius, 0, w - 2 * radius);
+    let left = clamp(px - radius, 0, w - 2 * radius);
     const top = touch
       ? clamp(py - 2 * radius - 20, -upperSpace, h - 2 * radius)
       : clamp(py - radius, 0, h - 2 * radius);
-    lens.style.transform = 'translate3d(' + left + 'px,' + top + 'px,0)';
+    // Quando a lente esbarra no alto, ela contorna o dedo pelo lado livre.
+    if (touch) {
+      const dy = py - (top + radius);
+      const margin = Math.min(18, w / 2 - 2 * radius + 3);
+      const reach = Math.sqrt(Math.max(0, (radius + margin) ** 2 - dy ** 2));
+      if (reach === 0 || !side) side = x <= .5 ? 1 : -1;
+      if (side * (px - w / 2) > 3) side *= -1;
+      left = clamp(px - radius + side * reach, 0, w - 2 * radius);
+    }
+    lens.style.translate = left + 'px ' + top + 'px';
     // A translação individual preserva a inclinação original de cada capa.
     const sx = 1.25 * radius - (px - originX) * zoom;
     const sy = 1.25 * radius - (py - originY) * zoom;
@@ -137,7 +147,11 @@ function openGlass() {
 
   function track(event) {
     if (!event.isPrimary || (active !== null && active !== event.pointerId)) return;
+    settle?.cancel();
     const rect = board.getBoundingClientRect();
+    if (touch) {
+      upperSpace = Math.max(0, Math.min(1.66 * radius, rect.top - 8, rect.top - turn.getBoundingClientRect().bottom - 9));
+    }
     x = clamp((event.clientX - rect.left) / rect.width, 0, 1);
     y = clamp((event.clientY - rect.top) / rect.height, 0, 1);
     schedule();
@@ -146,6 +160,7 @@ function openGlass() {
     if (!event.isPrimary || event.button !== 0) return;
     active = event.pointerId;
     touch = event.pointerType === "touch";
+    side = 0;
     board.setPointerCapture(active);
     board.classList.toggle("touching", touch);
     board.classList.add("pressed");
@@ -155,10 +170,17 @@ function openGlass() {
   function release(event) {
     if (event.pointerId !== active) return;
     if (event.type === "pointerup") track(event);
+    const from = lens.style.translate;
+    const animate = touch && !stillGlass.matches && lens.animate && from;
     active = null;
     touch = false;
     board.classList.remove("touching", "pressed");
-    schedule();
+    cancelAnimationFrame(frame);
+    draw();
+    if (animate) {
+      settle = lens.animate([{translate: from}, {translate: lens.style.translate}],
+        { duration: 205, easing: "cubic-bezier(.22,.78,.32,1.04)" });
+    }
   }
   for (const name of ["pointerup", "pointercancel", "lostpointercapture"]) board.addEventListener(name, release, options);
   board.addEventListener("keydown", event => {
@@ -166,6 +188,7 @@ function openGlass() {
     if (!Object.hasOwn(direction, event.key) || event.altKey || event.metaKey || event.ctrlKey) return;
     event.preventDefault();
     event.stopPropagation();
+    settle?.cancel();
     const [dx, dy] = direction[event.key];
     const step = event.shiftKey ? .012 : .05;
     x = clamp(x + dx * step, 0, 1);
@@ -175,6 +198,16 @@ function openGlass() {
   glass = { board, lens, point, events, size };
   measure();
   board.focus({ preventScroll: true });
+  function reveal() {
+    const rect = board.getBoundingClientRect();
+    if (rect.height < innerHeight && (rect.bottom > innerHeight || rect.top < 0)) {
+      board.scrollIntoView({block:"nearest",behavior:"instant"});
+    }
+  }
+  reveal();
+  window.addEventListener("resize", () => {
+    if (document.activeElement === board) reveal();
+  }, options);
 }
 loupe.hidden = !("ResizeObserver" in window);
 loupe.onclick = () => glass ? closeGlass() : openGlass();
