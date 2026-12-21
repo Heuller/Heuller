@@ -1,3 +1,12 @@
+## NT2 · 20/12/2026 · Compatibilidade de temas em prévia
+
+Heuller enviou uma captura do Samsung Internet com a lua no controle diurno e a paleta recolorida. A causa provável é o escurecimento automático do navegador. A Samsung documenta modos que priorizam a conversão forçada e modos que respeitam o esquema indicado pela página. Não há garantia de desativar a conversão em todas as configurações.
+
+- [Prévia](https://heuller-dhkoe4k27-heullers-projects.vercel.app/) · dpl_A4qsS6q2Ge4NfeT4qovE38Xcmdnq · fonte 9a734d33f5d0f63f5e6012a355f2d5bd431d5a76. A LG5 continua em produção. Os 80 arquivos da prévia foram verificados pelo identificador de conteúdo. Apenas as 16 páginas e style.css mudaram.
+- As páginas anunciam light dark antes das folhas de estilo. No tema claro, color-scheme restringe o esquema ao claro. A noite mantém o esquema escuro original. O link de visita noturna, a escolha explícita salva e a preferência do dispositivo são aplicados nessa ordem antes da pintura. Na falta de preferência, usar o dia. Ateliê e Humanidades seguem a mesma regra das demais páginas.
+- [Teste automatizado no Chromium](https://github.com/Heuller/Heuller/actions/runs/50712143517) com escurecimento por emulação, verificação de tema manual e gravação, armazenamento indisponível e cores forçadas. Foram 77 verificações de estado sem erros. A comparação da página inicial em 394 × 890 com movimento reduzido reproduziu o escurecimento, sem reproduzir todos os detalhes do print. Não substitui a verificação real no Samsung Internet.
+- Aguardar conferência da prévia por Heuller. Sem alteração na indexação, no domínio ou no comportamento do site em produção.
+
 # heuller. · LG5 em produção · 20/12/2026
 
 [Portfólio](https://heuller.vercel.app/) · [Projetos](https://heuller.vercel.app/#projetos) · [Álbum](https://heuller.vercel.app/gravuras.html) · [Registro da publicação](RELEASE-LG5.md)
