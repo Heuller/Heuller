@@ -173,3 +173,9 @@ A edição mantém o Atlas de referência intacto. A numeração 01–06, 08 e 0
 - A mariposa mantém a gravura em azul e dourado. O texto de apoio passa para azul profundo. O foco por teclado usa o amarelo da lua.
 - Em Um Gole de Gabi, o rosa da seção de decisões se concentra no título, nos números e na ilustração da fruta sobre ameixa.
 - Na Oficina, a abertura e o método usam castanho e âmbar. Os trechos de leitura usam grafite e marfim. O comparador precisa conservar tinta azul sobre amarelo ao alternar entre registro e hipótese.
+
+## LG2.1 · 20/12/2026 · Cristal
+
+Heuller preferiu a opção B no [laboratório LG1](https://heuller-tgbvtmmwg-heullers-projects.vercel.app/lg1.html?v=b). O comparador continua isolado. Na [prévia integrada](https://heuller-18syiihtw-heullers-projects.vercel.app/), o menu mobile acompanha a rolagem somente enquanto aberto. O seletor Exposição / Índice aceita toque, arraste e teclado. O site mantém as gravuras, a Floração giratória e o tema noturno da NT1.1.
+- A difusão passou de 9 para 13 px para suavizar as letras sob o painel. A refração nas bordas depende de suporte no navegador. Há fundo sólido para contraste reforçado e redução de transparência e movimento simplificado com redução de animações.
+- A lupa, as imagens ampliadas e outros controles ficam para avaliação posterior. A preferência por B não autoriza produção.

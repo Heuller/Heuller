@@ -1,5 +1,7 @@
 # CONTEXT — heuller. / memória operacional viva
 
+LG2.1 · 20/12/2026 · Heuller escolheu B na LG1. [Cristal em avaliação](https://heuller-18syiihtw-heullers-projects.vercel.app/) no ramo preview/lg2-cristal. Produção preservada.
+
 NT1.1 · 20/12/2026 · [Prévia da revisão noturna](https://heuller-kgtuhb7yp-heullers-projects.vercel.app/) em avaliação, no ramo preview/nt1-noturno. FL3 aprovada por Heuller. Sem publicação em produção.
 
 FL3 · 20/12/2026 · [Floração com giro manual](https://heuller-7maqtyfk0-heullers-projects.vercel.app/) em revisão. Código em preview/fl3-giro. Última versão anterior aprovada visualmente por Heuller, FL2.1. Produção preservada.
@@ -996,3 +998,11 @@ AV1.9 · 20/12/2026 · [Prévia protegida](https://heuller-99740bkj2-heullers-pr
 - Na Oficina, a abertura e o método usam castanho e âmbar. Os trechos de leitura usam grafite e marfim. O comparador precisa conservar tinta azul sobre amarelo ao alternar entre registro e hipótese.
 - Código 014695f76d75bf688cfa1a1fc81d6b2dc215795c em preview/nt1-noturno. [Prévia](https://heuller-kgtuhb7yp-heullers-projects.vercel.app/) com 81 arquivos conferidos, 3 CSS diferentes da FL3. Produção preservada.
 - [Capturas da FL3](https://github.com/Heuller/Heuller/actions/runs/50669256359) e [validação da NT1](https://github.com/Heuller/Heuller/actions/runs/50669641602) em Chrome com 16 páginas, 13 larguras, 448 combinações incluindo texto a 200% em 320 e 390 px. Sem estouro de largura. Dos 34 testes com axe, dois indicaram o mesmo problema de contraste no botão sobre amarelo da Oficina. NT1.1 corrige a cor herdada, com [novo teste dos dois estados](https://github.com/Heuller/Heuller/actions/runs/50669869241) sem violações apontadas. Sem Safari ou aparelho físico.
+
+## LG2.1 · 20/12/2026 · Cristal
+
+Heuller preferiu a opção B no [laboratório LG1](https://heuller-tgbvtmmwg-heullers-projects.vercel.app/lg1.html?v=b). O comparador continua isolado. Na [prévia integrada](https://heuller-18syiihtw-heullers-projects.vercel.app/), o menu mobile acompanha a rolagem somente enquanto aberto. O seletor Exposição / Índice aceita toque, arraste e teclado. O site mantém as gravuras, a Floração giratória e o tema noturno da NT1.1.
+- A difusão passou de 9 para 13 px para suavizar as letras sob o painel. A refração nas bordas depende de suporte no navegador. Há fundo sólido para contraste reforçado e redução de transparência e movimento simplificado com redução de animações.
+- A lupa, as imagens ampliadas e outros controles ficam para avaliação posterior. A preferência por B não autoriza produção.
+- Código f65ee9e4d4ce0cba653b721d0f9575dcb0a9bdc4, Vercel dpl_FCeJA1o4jnnJZG9ZxgDMSY1qrY3s. Os 81 arquivos correspondem ao manifesto da prévia, com mudanças em style.css e ui.js.
+- [Teste no Chrome](https://github.com/Heuller/Heuller/actions/runs/50707554591) com 16 páginas, 115 medições e 32 varreduras axe sem violações detectadas. Arraste para os dois lados, cancelamento, toque, tecla Enter e Escape conferidos. Em 41 medições de desktop o detector marcou o prolongamento de 5 px dos alvos dos links. Os pontos adicionais responderam ao teste de clique a 761 px e nenhuma página excedeu a largura da janela. Nenhum teste em aparelho físico ou Safari.
