@@ -1,16 +1,16 @@
 window.addEventListener("pagereveal", event => {
   const origin = window.navigation?.activation?.from?.url;
   if (event.viewTransition && origin && /\/(index\.html)?$/.test(new URL(origin).pathname)) {
-    document.documentElement.classList.add("from-gallery");
+    const root = document.documentElement;
+    root.classList.add("from-gallery");
+    // Isolar a gravura de saída só durante a entrada pela exposição.
+    // Na volta, a página recupera o nome da sua ilustração.
+    root.classList.add("lifting-print");
+    const restore = () => root.classList.remove("lifting-print");
+    event.viewTransition.finished.then(restore, restore);
   }
 });
 
-// Só os estudos abertos pelo Índice oferecem esse caminho de volta.
-const returnLink = document.querySelector(".case-footer a");
-if (returnLink && new URLSearchParams(location.search).get("via") === "indice") {
-  returnLink.search = "?modo=indice";
-  returnLink.textContent = "← Índice";
-}
 
 // Abrir o serviço antes da navegação pela âncora. Posicionar o foco
 // depois que o navegador terminar de localizar o fragmento.
@@ -38,7 +38,7 @@ window.addEventListener("pageshow", event => {
 window.addEventListener("hashchange", () => focusService(showService()));
 
 const still = matchMedia("(prefers-reduced-motion: reduce)");
-const replay = document.querySelector(".again");
+const printFigure = document.querySelector(".front .engraving");
 const motions = new Set();
 function animate(el, frames, duration, delay = 0) {
   if (still.matches || !el) return;
@@ -92,18 +92,14 @@ function plates(figure) {
 }
 function playPrint() {
   if (still.matches) return;
-  const figure = replay.closest("figure");
+  const figure = printFigure;
+  if (!figure) return;
   figure.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());
   if (figure.querySelector(".cup")) coffee(figure);
   else plates(figure);
 }
-if (replay) {
-  replay.hidden = still.matches;
-  replay.addEventListener("click", playPrint);
-  if (!("IntersectionObserver" in window)) playPrint();
-}
+if (!("IntersectionObserver" in window)) playPrint();
 still.addEventListener("change", () => {
-  if (replay) replay.hidden = still.matches;
   if (still.matches) motions.forEach((motion) => motion.cancel());
 });
 if ("IntersectionObserver" in window) {
@@ -197,9 +193,10 @@ if (record && typeof HTMLDialogElement !== "undefined") {
   const openButton = record.querySelector("button");
   const image = record.querySelector("img");
   const dialog = document.createElement("dialog");
+  dialog.className = "record-view";
   dialog.setAttribute("aria-label", "Registro do projeto");
   dialog.innerHTML =
-    '<div><button type="button" aria-pressed="false">Tamanho original</button><button type="button" autofocus>Fechar ×</button></div><div class="viewport" tabindex="0" role="region" aria-label="Imagem do projeto"></div>';
+    '<div class="glass-tools"><button type="button" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6"/><path d="M10 7v6"/></svg><span>Tamanho original</span></button><button type="button" autofocus>Fechar<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="viewport" tabindex="0" role="region" aria-label="Imagem do projeto"></div>';
   const [zoom, closeButton] = dialog.querySelectorAll("button");
   const viewport = dialog.querySelector(".viewport");
   const original = image.cloneNode();
@@ -211,8 +208,10 @@ if (record && typeof HTMLDialogElement !== "undefined") {
   function toggleZoom() {
     const natural = dialog.classList.toggle("zoom");
     zoom.setAttribute("aria-pressed", natural);
-    zoom.textContent = natural ? "Ajustar à tela" : "Tamanho original";
+    zoom.querySelector("span").textContent = natural ? "Ajustar à tela" : "Tamanho original";
     viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
+    viewport.scrollTop = 0;
+    if (!natural) updateZoom();
   }
   function updateZoom() {
     if (!dialog.open || dialog.classList.contains("zoom")) return;
@@ -222,6 +221,7 @@ if (record && typeof HTMLDialogElement !== "undefined") {
   function show() {
     // Ao abrir pela foto, dê ao diálogo a mesma origem de teclado do botão.
     openButton.focus({ preventScroll: true });
+    original.loading = "eager";
     dialog.showModal();
     updateZoom();
   }

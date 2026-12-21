@@ -25,8 +25,9 @@
     <script defer src="correio.js"></script>
     <script defer src="contato.js"></script>
     <link href="tintas.css" rel="stylesheet" />
+    <link rel="stylesheet" href="nucleo.css" />
   </head>
-  <body data-proof="correio">
+  <body class="core core-contato" data-proof="correio">
     <a class="skip" href="#conteudo">Ir para o conteúdo</a>
     <header class="wrap" id="topo">
       <a aria-label="Heuller, início" class="wordmark" href="index.html#topo">heuller<i>.</i></a>
@@ -340,11 +341,7 @@
               Fig. 04 — Correio
               <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg>
             </a>
-            <button hidden class="again" aria-label="Repetir animação da gravura">
-              <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
-                <path d="M4 10a8 8 0 1 1 1 7M4 3v7h7" />
-              </svg>
-            </button>
+            
           </figcaption>
         </figure>
       </section>
@@ -387,11 +384,10 @@
             <p class="byline">Roteiro opcional</p>
             <h2 id="draft-title" tabindex="-1"><span>Primeiro rascunho</span><i>.</i></h2>
             <p id="guidance">
-              Escreva o que você quer fazer. Se já souber para quem é o projeto, o que tem em mãos ou quando
-              precisa dele, acrescente esses detalhes.
+              Comece pelo que você quer fazer. Se preferir, deixe os detalhes para a nossa conversa.
             </p>
             <p class="privacy">
-              O rascunho fica nesta página enquanto ela estiver aberta. Você decide o que compartilhar.
+              O roteiro prepara um rascunho nesta página. Você escolhe o que enviar e por qual canal.
             </p>
           </div>
           <div class="letter">
@@ -415,10 +411,10 @@
                 aria-describedby="goal-hint goal-error"
                 placeholder="Quero reunir meus trabalhos em um site…"
               ></textarea>
-              <p id="goal-hint" class="hint">Só esta resposta é necessária para montar o rascunho.</p>
+              <p id="goal-hint" class="hint">Só este campo é obrigatório para criar o rascunho.</p>
               <p class="issue" id="goal-error" role="alert"></p>
               <details>
-                <summary>Acrescentar detalhes</summary>
+                <summary>Incluir público, materiais e prazo</summary>
                 <label for="audience">Para quem é o projeto?</label>
                 <input id="audience" placeholder="Pessoas que procuram minhas aulas" />
                 <label for="materials">Quais materiais você já tem?</label>
@@ -428,7 +424,7 @@
               </details>
               <div class="controls">
                 <button class="button" type="submit">
-                  Revisar mensagem <span aria-hidden="true">→</span>
+                  Revisar mensagem <svg aria-hidden="true" class="core-icon" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
                 </button>
               </div>
             </form>
@@ -440,7 +436,7 @@
                 aria-describedby="review-hint draft-error"
                 autocomplete="off"
               ></textarea>
-              <p class="hint" id="review-hint">Revise o texto e edite o que quiser antes de copiar.</p>
+              <p class="hint" id="review-hint">Confira o texto antes de copiar ou abrir a conversa.</p>
               <p class="issue" id="draft-error" role="alert"></p>
               <button class="quiet" id="restore" hidden>Recuperar edição anterior</button>
               <div class="controls">
@@ -450,11 +446,11 @@
                     <path d="M4 20 20 4M5 4h15v15" />
                   </svg>
                 </button>
-                <button class="quiet" id="copy">Copiar mensagem</button>
+                <button class="quiet" id="copy"><svg aria-hidden="true" class="core-icon" viewBox="0 0 24 24"><path d="M9 8h11v13H9zM15 5V3H4v13h2"/></svg> Copiar mensagem</button>
               </div>
               <p id="feedback" role="status"></p>
               <div class="return">
-                <button class="quiet" id="back">← Voltar ao roteiro</button>
+                <button class="quiet" id="back"><svg aria-hidden="true" class="core-icon" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg> Voltar ao roteiro</button>
                 <a id="profile" hidden target="_blank" rel="noopener noreferrer"
                   >Abrir Instagram
                   <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
@@ -466,9 +462,9 @@
         </div>
       </section>
     </main>
-    <footer>
-      <nav aria-label="Navegação final" class="wrap">
-        <a href="servicos.html">← Serviços</a>
+    <footer class="colophon-core">
+      <nav class="wrap" aria-label="Navegação final">
+        <div class="core-trail"><a href="servicos.html" class="core-utility"><svg aria-hidden="true" class="core-icon" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span>Serviços</span></a><a href="index.html#projetos" class="core-utility">Ver projetos <svg aria-hidden="true" class="core-icon" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
         <a class="album-link" href="gravuras.html#correio">
           <svg viewBox="0 0 50 40" aria-hidden="true" class="binding">
             <path d="M2 9Q13 8 25 14Q37 8 48 9V37Q34 34 25 39Q16 34 2 37Z" fill="currentColor"/>
@@ -478,8 +474,8 @@
           </svg>
           Álbum de gravuras
         </a>
-        <a href="index.html#projetos">Ver projetos →</a>
       </nav>
     </footer>
   </body>
 </html>
+

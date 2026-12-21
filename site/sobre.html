@@ -24,8 +24,14 @@
     <script defer="" src="ui.js"></script>
     <script defer src="inside.js"></script>
     <link href="tintas.css" rel="stylesheet" />
-  </head>
-  <body data-proof="intervalo">
+    <link rel="stylesheet" href="nucleo.css" />
+  <style>
+    .core .history .qual-link { display:inline-flex;align-items:center;margin-top:.65em; }
+    .core .history .ongoing h3 { font:560 1.15em/1.28 var(--av-body);letter-spacing:-.025em }
+    .core .history .ongoing p {margin-top:.25em}
+    .core .history .ongoing:before {background:transparent;border:2px solid var(--blue)}
+    </style></head>
+  <body class="core core-sobre" data-proof="intervalo">
     <a class="skip" href="#conteudo">Ir para o conteúdo</a>
     <header class="wrap" id="topo">
       <a aria-label="Heuller, início" class="wordmark" href="index.html#topo">heuller<i>.</i></a>
@@ -33,8 +39,7 @@
         Menu <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"></path></svg>
       </button>
       <nav aria-label="Principal" id="menu">
-        <a href="index.html#topo">Início</a><a href="index.html#projetos">Projetos</a
-        ><a href="servicos.html">Serviços</a><a aria-current="page" href="sobre.html">Sobre</a>
+        <a href="index.html#topo">Início</a><a href="index.html#projetos">Projetos</a><a href="servicos.html">Serviços</a><a aria-current="page" href="sobre.html">Sobre</a>
         <a href="contato.html">Contato</a>
       </nav>
       <button aria-label="Tema escuro" aria-pressed="false" class="theme" hidden="">
@@ -74,8 +79,7 @@
           </p>
           <h1>Heuller<br />Richard<i>.</i></h1>
           <p class="lead">
-            Sou bibliotecário e trabalho com comunicação e criação digital. Entre um acervo e uma interface,
-            também pesquiso a cultura alimentar brasileira.
+            Sou bibliotecário. Crio sites, trabalho com panificação e pesquiso a história da alimentação brasileira.
           </p>
           <nav aria-label="Nesta página" class="jumps">
             <a href="#pratica">Prática <i aria-hidden="true">↓</i></a
@@ -204,11 +208,7 @@
               Fig. 03 — Intervalo
               <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg>
             </a>
-            <button hidden class="again" aria-label="Repetir animação da gravura">
-              <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
-                <path d="M4 10a8 8 0 1 1 1 7M4 3v7h7" />
-              </svg>
-            </button>
+            
           </figcaption>
         </figure>
       </section>
@@ -287,13 +287,12 @@
           </figure>
           <div class="essay">
             <p>Uma lista de ingredientes, uma sequência de gestos ou a história de um lugar.</p>
-            <p>Quando pesquiso fermentação e cultura alimentar brasileira, a maneira de registrar cada
-            descoberta muda o que consigo fazer com ela depois.</p>
+            <p>Se eu anotar apenas quanto tempo uma massa levou para crescer, o que vou saber sobre ela amanhã? Também me interessa a temperatura que fazia na cozinha.</p>
             <p>Na Biblioteconomia, aprendi a selecionar, descrever e organizar a informação para que
             alguém consiga encontrá-la. Ao desenhar um site, volto à mesma pergunta. Por onde essa pessoa
             vai procurar?</p>
             <a href="gabi.html#contexto">Da foto de uma torta à técnica de Gabriela
-              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
           </div>
         </div>
       </section>
@@ -320,16 +319,12 @@
           <h3>Informação</h3>
           <div>
             <p>
-              Organizo acervos, defino categorias de busca e pesquiso referências bibliográficas. Uso esses
-              mesmos critérios ao desenhar a navegação de um site e estruturar sistemas de consulta e apoio à decisão.
+              Ao organizar um acervo, escolho os termos pelos quais um assunto pode ser encontrado. Num site, esse cuidado começa no nome que dou a cada seção.
             </p>
-            <a class="qual-link" href="servicos.html"
-              >Conhecer minha abordagem e serviços
-              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-                <path d="M4 20 20 4M5 4h15v15"></path></svg
-            ></a>
-            <a class="qual-link" href="prisma.html#autoria">Ver como apliquei esse conhecimento no Prisma <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg></a>
-          </div>
+            <div class="core-shelf"><a href="servicos.html"><img width="80" height="60" alt="" loading="lazy" src="camadas.svg"><span>Ver serviços e método</span><svg aria-hidden="true" class="core-icon" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+<a href="prisma.html#autoria"><img width="80" height="60" alt="" loading="lazy" src="prisma.svg"><span>Ver como descrevo as cores no Prisma</span><svg aria-hidden="true" class="core-icon" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+<a href="atlas.html#autoria"><img width="80" height="60" alt="" loading="lazy" src="atlas.svg"><span>Ver como organizo os livros no Atlas</span><svg aria-hidden="true" class="core-icon" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+<a href="atelie.html#autoria"><img width="80" height="60" alt="" loading="lazy" src="atelie.svg"><span>Conhecer o Ateliê Web</span><svg aria-hidden="true" class="core-icon" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></div>
         </article>
         <article class="discipline">
           <svg
@@ -355,13 +350,12 @@
           <h3>Criação digital</h3>
           <div>
             <p>
-              Sites, direção criativa, prototipagem e sistemas editoriais. Aprendizado tecnológico autodidata,
-              demonstrado pelos projetos publicados.
+              Aprendi a criar sites por conta própria. Hoje, desenho a navegação, experimento composições e trabalho com IA para escrever e revisar o código.
             </p>
             <a class="qual-link" href="gabi.html#tecnica"
               >Como organizei o acervo de Gabriela
               <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-                <path d="M4 20 20 4M5 4h15v15"></path></svg
+                <path d="M3 12h18m-7-7 7 7-7 7"></path></svg
             ></a>
           </div>
         </article>
@@ -386,12 +380,8 @@
           <h3>Gastronomia e pesquisa</h3>
           <div>
             <p>
-              Panificação artesanal, desenvolvimento de receitas e investigação da cultura alimentar
-              brasileira. O empreendimento El Guapo e a pesquisa para o livro
-              <em>Formação do Paladar Brasileiro</em>, ainda em desenvolvimento, integram esse repertório.
-            </p>
-            <a class="qual-link" href="#cursos">Conhecer a formação complementar ↓</a>
-                <a class="link" href="fpb.html">Conhecer o livro em desenvolvimento</a>
+              Ao escrever <em>Formação do Paladar Brasileiro</em>, investigo como os ingredientes e os modos de preparo contam a história do que comemos.</p>
+            <a class="qual-link" href="fpb.html">Conhecer a pesquisa do livro →</a>
           </div>
         </article>
       </section>
@@ -401,48 +391,35 @@
           <div>
             <ol class="timeline">
               <li>
-                <span class="period">2023 — presente</span>
-                <div>
-                  <h3>El Guapo</h3>
-                  <p class="org">Empreendimento gastronômico autoral</p>
-                </div>
-                <p class="description">
-                  Gestão técnica e operacional de panificação artesanal; desenvolvimento de receitas, estudos
-                  de fermentação, fichas técnicas e materiais de processo.
-                </p>
-              </li>
-              <li>
                 <span class="period">2019 — presente</span>
                 <div>
                   <h3>Prefeitura Municipal de Jardinópolis</h3>
                   <p class="org">Bibliotecário</p>
                 </div>
                 <p class="description">
-                  Gestão e organização de acervos, catalogação, políticas de acervo, fluxos de trabalho,
-                  automação de bibliotecas e produção de materiais informacionais.
+                  Organizo e catalogo o acervo, trabalho com a automação dos serviços da biblioteca e preparo materiais de consulta.
                 </p>
+              </li>
+              <li>
+                <span class="period">Projeto autoral</span>
+                <div>
+                  <h3>Ateliê Web</h3>
+                  <p class="org">Direção criativa e arquitetura da informação</p>
+                </div>
+                <p class="description">Converso com cada cliente para entender o que as pessoas procuram no site. Organizo o conteúdo, desenho a navegação e oriento a IA na escrita do código.</p>
+                <a class="qual-link" href="atelie.html">Conhecer o Ateliê Web →</a>
               </li>
               <li>
                 <span class="period">2017 — 2018</span>
                 <div>
-                  <h3>SESC · Goiânia</h3>
+                  <h3>Sesc · Goiânia</h3>
                   <p class="org">Estágio em Biblioteconomia</p>
                 </div>
                 <p class="description">
-                  Seleção de acervo, projeto e implantação de gibiteca, atendimento e orientação de pesquisas.
+                  Participei da seleção do acervo e da criação da gibiteca. Também atendia os leitores e orientava pesquisas.
                 </p>
               </li>
-              <li>
-                <span class="period">Experiência anterior</span>
-                <div>
-                  <h3>INSS</h3>
-                  <p class="org">Estágio administrativo</p>
-                </div>
-                <p class="description">
-                  Organização de arquivos, gestão de processos, correspondências e atendimento.
-                </p>
-              </li>
-            </ol>
+</ol>
           </div>
         </div>
       </section>
@@ -452,48 +429,19 @@
           <div>
             <ol class="timeline">
               <li>
-                <span class="period">2015 — 2018</span>
+                <span class="period">Graduação concluída</span>
                 <div>
                   <h3>Universidade Federal de Goiás</h3>
                   <p class="org">Bacharelado em Biblioteconomia</p>
                 </div>
-                <p class="description">
-                  Concluído. Fundamento acadêmico da minha prática com informação, pesquisa e comunicação.
-                </p>
+                <p class="description">Em 2018, investiguei no meu TCC como o bibliotecário pode trabalhar com mídias digitais.</p>
+                <a href="humanidades.html" class="qual-link">Conhecer a pesquisa →</a>
               </li>
-              <li>
-                <span class="period">Desde 2025</span>
-                <div><h3>Tecnólogo em Gastronomia</h3></div>
-                <p class="description">
-                  Em curso. Formação que amplia meu repertório de pesquisa e experimentação.
-                </p>
+              <li class="ongoing">
+                <span class="period">Em curso desde 2025</span>
+                <div><h3>Tecnologia em Gastronomia</h3><p class="description">UniFatecie</p></div>
               </li>
             </ol>
-            <div id="cursos">
-              <h3>Formação complementar</h3>
-              <details>
-                <summary>Informação e tecnologia</summary>
-                <ul>
-                  <li>Tecnologias Digitais — Justiça Militar da União (2019)</li>
-                  <li>Indexando com Tesauro — Justiça Militar da União (2019)</li>
-                  <li>Biblioteca Escolar — Associação Brasileira de Educação Online (2019)</li>
-                </ul>
-              </details>
-              <details>
-                <summary>Gastronomia e bebidas · Senac</summary>
-                <ul>
-                  <li>Formação Básica em Confeitaria (2023)</li>
-                  <li>Técnicas de Panificação (2023)</li>
-                  <li>Pizzas Artesanais (2024)</li>
-                  <li>Técnicas para Panificação: pães doces modelados (2024)</li>
-                  <li>Formação de Sommelier: escolas e estilos cervejeiros (2024)</li>
-                  <li>Formação de Sommelier: vinhos do Velho Mundo (2025)</li>
-                  <li>Básico em Cachaça: degustação, harmonização e serviço (2025)</li>
-                  <li>Formação de Barista: métodos de preparo de cafés (2026)</li>
-                  <li>Avaliação Sensorial de Bebidas</li>
-                </ul>
-              </details>
-            </div>
           </div>
         </div>
       </section>
@@ -511,31 +459,32 @@
         </div>
         <div>
           <p>
-            Veja como organizei o repertório gastronômico de Gabriela, as palestras de Carlos e o site de
-            Jackeline, além de aplicar a organização do conhecimento ao Prisma, à pesquisa autoral Formação do Paladar Brasileiro e à <a class="link" href="oficina.html">Oficina do Paladar Brasileiro</a>, ambiente especializado de apoio à investigação histórica.
+            Você pode começar pelos sites de Gabriela, Carlos e Jackeline ou acompanhar a pesquisa do meu livro na <a class="inline-work" href="oficina.html">Oficina do Paladar Brasileiro</a>. Lá mostro como confiro uma hipótese antes de levá-la ao texto.
           </p>
-          <a class="button" href="contato.html"
-            >Conversar sobre um projeto
-            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg
-          ></a>
           <div class="actions">
             <a class="link" href="servicos.html"
               >Conhecer serviços e método
               <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-                <path d="M4 20 20 4M5 4h15v15"></path></svg></a
-            ><a class="link" href="index.html#projetos"
+                <path d="M3 12h18m-7-7 7 7-7 7"></path></svg></a><a class="link" href="index.html#projetos"
               >Ver trabalhos
               <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-                <path d="M4 20 20 4M5 4h15v15"></path></svg
+                <path d="M3 12h18m-7-7 7 7-7 7"></path></svg
             ></a>
+          
           </div>
+          <a class="button core-cta" href="contato.html"
+            ><span>Conversar sobre um projeto</span><svg viewBox="0 0 50 46" aria-hidden="true">
+                <path d="M2 16 47 5 24 43 19 24Z" fill="#ff622e"/>
+                <path d="M19 24 47 5 22 27 16 35Z" fill="#274cff"/>
+                <path d="M3 16 47 5 19 23Z" fill="#ffcc19"/>
+                <path d="M3 16 47 5 24 43 19 24Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"/>
+              </svg></a>
         </div>
       </section>
     </main>
-    <footer class="foot">
-      <nav aria-label="Navegação final" class="wrap">
-        <a href="index.html">← Início</a
-        >
+    <footer class="colophon-core">
+      <nav class="wrap" aria-label="Navegação final">
+        <div class="core-trail"><a href="index.html" class="core-utility"><svg aria-hidden="true" class="core-icon" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg> Início</a><a href="https://github.com/Heuller" class="core-utility">GitHub <svg aria-hidden="true" class="core-icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
         <a class="album-link" href="gravuras.html#intervalo">
           <svg viewBox="0 0 50 40" aria-hidden="true" class="binding">
             <path d="M2 9Q13 8 25 14Q37 8 48 9V37Q34 34 25 39Q16 34 2 37Z" fill="currentColor"/>
@@ -545,10 +494,6 @@
           </svg>
           Álbum de gravuras
         </a>
-        <a href="https://github.com/Heuller"
-          >GitHub
-          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></svg
-        ></a>
       </nav>
     </footer>
   </body>

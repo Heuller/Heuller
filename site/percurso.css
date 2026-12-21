@@ -1,0 +1,154 @@
+/* AV1.4 · O tom da próxima gravura acompanha a navegação. */
+
+.av-to-gabi { --av-destination:#963447; --av-backing:#ff7651; }
+.dark .av-to-gabi { --av-destination:#ffacc1; }
+
+.av-to-braghin { --av-destination:#465216; --av-backing:#a8bf3d; }
+.dark .av-to-braghin { --av-destination:#ddf69a; }
+
+.av-to-jackeline { --av-destination:#88402d; --av-backing:#bf8156; }
+.dark .av-to-jackeline { --av-destination:#ffbe97; }
+
+.av-to-prisma { --av-destination:#07503c; --av-backing:#ffcc19; }
+.dark .av-to-prisma { --av-destination:#8de3bf; }
+
+.av-to-fpb { --av-destination:#773c38; --av-backing:#d59a70; }
+.dark .av-to-fpb { --av-destination:#ffc5a8; }
+
+.av-to-oficina { --av-destination:#684813; --av-backing:#dcac49; }
+.dark .av-to-oficina { --av-destination:#ffdb84; }
+
+.av-to-atlas { --av-destination:#113e39; --av-backing:#ca945a; }
+.dark .av-to-atlas { --av-destination:#f6d49d; }
+
+.av-to-atelie { --av-destination:#005644; --av-backing:#3556dc; }
+.dark .av-to-atelie { --av-destination:#9fe7be; }
+
+.av-to-humanidades { --av-destination:#563578; --av-backing:#ff8763; }
+.dark .av-to-humanidades { --av-destination:#d9bafa; }
+
+footer.voyage {color:var(--ink);font-family:var(--av-body);padding:0;border:none}
+.voyage nav.wrap {padding-top:0;line-height:1.4;letter-spacing:normal}
+.voyage .av-next {position:relative;isolation:isolate;text-decoration:none}
+.voyage .av-next::after {
+ content:"";position:absolute;inset:-1px 0 auto;height:3px;pointer-events:none;
+ background:linear-gradient(90deg,var(--av-destination) 0 54%,var(--av-backing) 54% 100%);
+ width:clamp(48px,7vw,104px);transform-origin:left
+}
+.voyage .av-next strong {font-family:var(--av-serif);font-style:italic}
+.voyage .av-tools {font-size:clamp(.93rem,1.2vw,1.25rem)}
+.voyage .av-tools a {min-width:0;max-width:100%;line-height:1.38}
+.voyage .av-tools a:first-child {font-weight:550}
+.voyage .av-tools .binding {flex:none}
+.voyage .av-next .av-arrow {width:100%;height:auto}
+@media(prefers-reduced-motion:no-preference){
+ .voyage .av-next::after {transition:transform var(--av-turn)}
+ .voyage .av-next:is(:hover,:focus-visible)::after {transform:scaleX(1.68)}
+ .voyage .av-next strong {transition:color var(--av-turn)}
+}
+@media(max-width:600px){
+ .voyage .av-tools {flex-direction:row;align-items:center;gap:.3em .75em}
+ .voyage .av-tools a {font-size:clamp(.875rem,3.68vw,1rem)}
+ .voyage .av-tools a.album-link {font-size:inherit}
+}
+@container (max-width: 21rem){
+ .voyage .av-tools {align-items:stretch;flex-direction:column}
+ .voyage .av-tools .album-link {justify-content:flex-start;border-top:1px solid var(--line);padding-block:.65em}
+}
+
+/* Convites e saídas dos estudos */
+.commission.av-invite .av-contact::after {display:none}
+.commission.av-invite a.av-contact.button {max-width:29rem;width:100%;align-items:center}
+.av-invite .av-contact.button svg {color:inherit}
+main .av-invite .av-contact.button {border:0;line-height:1.32;align-items:center;min-height:48px;letter-spacing:-.018em}
+main .av-invite a.av-contact.button:hover {text-decoration:underline;text-underline-offset:.26em}
+main .av-invite .av-contact:focus-visible {outline:3px solid currentColor;outline-offset:-6px}
+.case-gabi .commission {--av-accent:#832c46;--av-on-accent:#fff6eb}
+.case-braghin .commission {--av-accent:#1a2112;--av-on-accent:#dbfb4a}
+.case-jackeline .commission {--av-accent:#783d29;--av-on-accent:#fff5e7}
+.dark :is(.case-gabi,.case-jackeline,.case-braghin) .commission {--av-accent:var(--ink);--av-on-accent:var(--paper)}
+.record figcaption {flex-wrap:wrap;row-gap:.25rem}
+.record button .icon {width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+a.live {min-height:44px;text-underline-offset:.24em}
+dialog > div:first-child {gap:.3rem 1rem;flex-wrap:wrap;align-items:center}
+dialog button:last-child {margin-inline-start:auto}
+dialog button[aria-pressed=true] {text-decoration:underline;text-underline-offset:.25em}
+@media(prefers-reduced-motion:no-preference){
+ .record button .icon,.live .icon {transition:transform .21s ease}
+ .record button:is(:hover,:focus-visible) .icon {transform:scale(1.13)}
+ .live:is(:hover,:focus-visible) .icon {transform:translate(2px,-2px)}
+}
+.case-braghin .choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0;margin-top:1rem;gap:0;border-block:1px solid;font:560 1rem/1.22 var(--av-body)}
+.case-braghin .choices label {min-height:54px;padding:.65em .45em;justify-content:center;gap:.42em;overflow-wrap:anywhere}
+.case-braghin .choices label:has(:checked){background:#15180f;color:#dafa46}
+.case-braghin .choices label:has(:focus-visible){outline:2px solid currentColor;outline-offset:-5px}
+.case-braghin .choices input:focus-visible{outline:none}
+@media(max-width:20rem){.case-braghin .choices {grid-template-columns:1fr}}
+@media(forced-colors:active){.case-braghin .choices label:has(:checked){border-bottom:4px solid Highlight}}
+
+/* Estudo, exercício e retorno */
+.voyage .lab-back, .case-fpb .topic-return {display:flex;align-items:center;min-height:48px;width:fit-content;font:650 1.02rem/1.4 var(--av-body);text-decoration:underline;text-underline-offset:.24em;padding-block:.8em}
+.voyage .lab-back {margin-block:1rem}
+.case-fpb .topic-return {margin:-.55rem 0 1rem;color:var(--lab-accent)}
+.case-fpb .topic-return[hidden]{display:none}
+.case-fpb .fpb-source-choices [aria-pressed=true]{box-shadow:inset 0 -5px #dba85b}
+.case-fpb .fpb-lens-buttons [aria-pressed=true]{border-radius:0 1.15rem 0 0}
+.case-fpb .fpb-topic-detail[open] .fpb-topic-id {text-decoration:underline;text-underline-offset:.3em}
+.case-fpb .fpb-topic-detail[open] .fpb-topic-body{border-inline-start:3px solid var(--lab-accent)}
+.case-fpb :is(.fpb-source-choices,.fpb-lens-buttons) button:focus-visible{outline:3px solid currentColor;outline-offset:-6px}
+.case-prisma :is(.atlas-record,.pattern-choice)[aria-pressed=true] {position:relative;outline:0;box-shadow:inset 0 0 0 2px var(--ink)}
+.case-prisma :is(.atlas-record,.pattern-choice)[aria-pressed=true]::after{
+ content:"";position:absolute;right:8px;top:8px;width:15px;height:15px;box-sizing:border-box;border:4px solid #fff;
+ background:#101b29;box-shadow:0 0 0 1.5px #101b29;border-radius:50%;pointer-events:none
+}
+.case-prisma .prisma-experiment button:is(.atlas-record,.pattern-choice):focus-visible {outline:3px solid var(--blue);outline-offset:2px}
+@media(forced-colors:active){.case-prisma :is(.atlas-record,.pattern-choice)[aria-pressed=true]{border:3px double Highlight}}
+.case-fpb .re2-author .fpb-link{display:inline-flex;align-items:center;min-height:44px;margin-top:1em}
+.case-fpb .book-invite {--av-accent:#fff3d1;--av-on-accent:#602823;--ink:#fff3d1;--paper:#773c38;--line:#f6d49d99}
+.case-oficina .desk-invite {--av-accent:#272b2c;--av-on-accent:#fff0c7;--ink:#272b2c;--paper:#fff0c7;--line:#9b8967}
+main .av-actions a.av-service, main .op-pair a.op-book {min-height:48px;padding:.74em 0;display:flex;align-items:center;justify-content:space-between;gap:.7em;font:580 1.04rem/1.4 var(--av-body);color:inherit;border-block-start:1px solid var(--line);text-decoration:none}
+main .av-actions a.av-service::after,main .op-pair a.op-book::after{content:"→";font-size:1.3em}
+main .av-actions a.av-service:is(:hover,:focus-visible),main .op-pair a.op-book {text-decoration:underline;text-underline-offset:.24em}
+main .op-pair a.op-book{margin-top:.6rem;border:0}
+.case-oficina .op-flow li{position:relative}
+.case-oficina .op-step{border-bottom:3px solid currentColor;padding-bottom:.4em;width:1.8em}
+.case-oficina .op-c-grid > *,.case-oficina .op-c-grid .op-art{min-width:0;overflow-wrap:anywhere}
+.case-oficina .op-c-grid :is(.op-action,.op-album-link,h1){overflow-wrap:anywhere;max-width:100%}
+@media(max-width:760px){.case-oficina .op-c-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Movimento e estados dos três últimos estudos */
+#atlas-motion:not([hidden]){display:flex;align-items:center;gap:.55em;min-height:44px;margin:.5em 0 0;font:580 .94rem/1.35 var(--av-body);color:inherit}
+#atlas-motion::before{content:"";width:4px;height:13px;border-inline:3px solid currentColor;box-sizing:content-box}
+#atlas-motion[aria-pressed=true] {text-decoration:underline;text-underline-offset:.25em}
+#atlas-motion[aria-pressed=true]::before{border:0;width:11px;height:11px;background:currentColor}
+.atlas-paused :is(.meridian circle,.divider-art path){animation-play-state:paused}
+#plugin .aw-close {grid-column:-2/-1;max-width:32rem;--av-accent:var(--pine);--av-on-accent:var(--paper)}
+#plugin .aw-close .av-contact {margin:0}
+.lab .av-demo{display:block;text-align:center;letter-spacing:.09em;text-transform:uppercase;font:500 .8rem/1.4 var(--av-index);margin-bottom:1rem}
+.lab .av-switch{--av-accent:var(--pine)}
+.lab .av-switch button{font-weight:600}
+#ficha #controls button[aria-pressed=true]{box-shadow:inset 5px 0 #e55630}
+#ensaio output,.hd-reading{font-variant-numeric:tabular-nums}
+main .hd-reading{counter-reset:ref}
+main .hd-reading>a {display:grid;grid-template-columns:2.2em minmax(0,1fr);align-items:baseline;min-height:44px;padding-block:.7em;line-height:1.45;counter-increment:ref}
+main .hd-reading>a::before{content:counter(ref,decimal-leading-zero);font:500 .8em var(--av-index)}
+
+/* Largura intrínseca dos títulos e das ações com texto ampliado. */
+.case-oficina .op-pair > *, .case-oficina .op-pair .av-contact span {
+ min-width:0;
+ overflow-wrap:anywhere;
+}
+.case-oficina .op-pair .av-actions h3 {overflow-wrap:anywhere}
+@media(max-width:760px){.case-oficina .op .op-pair {grid-template-columns:minmax(0,1fr)}}
+
+/* Na ampliação, manter inclusive as palavras em itálico dentro da coluna. */
+#challenge-title, #anthology-title, #author-title,
+#challenge-title em, #anthology-title em, #author-title em {overflow-wrap:anywhere;hyphens:auto}
+@media (max-width:780px){
+ main .authorship #author-title {font-size:min(2.6rem,18vw)}
+ .case-prisma .pattern-choice[aria-pressed=true]::after {left:12px;right:auto;top:12px}
+}
+main a:is(#source,.section-link,#arquivo-temas,#fonte-narrativa) {
+ display:inline-flex;align-items:center;min-height:44px;
+}
+.case-prisma .prisma-experiment input[type=range] {min-height:44px}

@@ -1,3 +1,13 @@
+# heuller. · LG5 em produção · 20/12/2026
+
+[Portfólio](https://heuller.vercel.app/) · [Projetos](https://heuller.vercel.app/#projetos) · [Álbum](https://heuller.vercel.app/gravuras.html) · [Registro da publicação](RELEASE-LG5.md)
+
+Heuller aprovou a LG3 e autorizou concluir a LG4, validar na LG5 e publicar o conjunto pendente após os testes. A versão pública reúne nove projetos em 16 páginas e 80 arquivos conferidos. Foram publicados o percurso revisado, as microanimações dos projetos, a reprodução automática das capas, a Floração com giro manual, Serviços, a revisão noturna e os controles Cristal. O site mantém `noindex,nofollow`. A indexação exige decisão separada.
+
+Produção Vercel `dpl_EH5gZ7F9HVmZNCjEnWAm4Y1hwFBo`. Fonte consolidada `8e7bab867076f1a81bbd7e276c7573f74835aea0`. A publicação usa o manifesto de [80 arquivos](RELEASE-LG5.sha256). As instruções de espera e os endereços de prévia anteriores são históricos. Para continuar, partir de main e criar prévias separadas.
+
+## Histórico
+
 # Produção · 1.1 Continuidade espacial · 17/12/2026
 
 Publicado em 17/12/2026 com autorização expressa. [Portfólio](https://heuller.vercel.app/) · [EX5](EX5-HOMOLOGACAO.md) · [Registro do release](RELEASE-1.1.md). Seis projetos, 13 páginas, noindex,nofollow preservados. Implantação dpl_2ooR1An5iYf5LQY1VAbzNwDwSsA2 READY, 67 arquivos. Código de produto 45e997419787c084df87ff573840daa7a4b96f8e. A indexação permanece sujeita a autorização específica.

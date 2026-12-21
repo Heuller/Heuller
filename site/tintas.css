@@ -89,13 +89,6 @@ body[data-proof] main > section:first-child::before {
 }
 
 /* As margens retomam o tema de cada matriz. */
-.sunproof {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  pointer-events: none;
-}
-.dark .sunproof { display: none; }
 .coffee-ring, .sun-ink { color: #f0a220; }
 .coffee-ring { opacity: .77; }
 .dark .coffee-ring { opacity: .4; }

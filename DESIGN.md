@@ -1,3 +1,15 @@
+# Cristal · LG4 e LG5 · 20/12/2026
+
+Heuller escolheu a alternativa B. O vidro identifica os controles que o visitante manipula. O texto, a flor, as capas, a leitura dos estudos e o miolo das imagens preservam suas cores e superfícies.
+
+- Na navegação, manter o menu móvel e o seletor Exposição / Índice da LG2. No álbum, manter a lente de 2,6× da LG3, com a refração reservada à periferia e deslocamento para o dedo não encobrir o detalhe.
+- O botão de tema mede 44 × 44 px. A lua azul indica a opção de passar à noite. O sol dourado indica a volta ao dia. O contorno de foco deve continuar perceptível nos dois temas. Desativar a rotação e a compressão para quem prefere menos movimento.
+- Na ampliação dos registros, os comandos ficam 12 px acima da área da imagem. Preservar a imagem sem filtro e o acesso ao fechamento durante a rolagem. O reflexo usa o rosa de Um Gole de Gabi, o verde de Carlos Braghin e o pêssego de Jackeline Alves.
+- Manter o contraste dos controles com transparência reduzida e cores forçadas. O foco volta ao botão de origem depois do fechamento. O menu, a lupa e o diálogo respondem a Escape.
+- A Floração continua com giro e desaceleração, sem sol no desenho diurno. A rolagem vertical continua disponível. As nove capas reproduzem automaticamente e respeitam a preferência de movimento reduzido.
+
+## Histórico da direção de arte
+
 # EX4 · Continuidade espacial — direção consolidada (17/12/2026)
 
 Heuller selecionou B entre A–F, rejeitou a gramática Fio da EX3 e autorizou a consolidação sem novos experimentos. O contrato visual da B foi transferido literalmente de `experiments/ex2/b.html` para `site/index.html` na branch `preview/ex4-consolidacao`. Sem alteração de geometria, tipografia, cores, conteúdo, duração, comportamento ou ilustrações em relação à B escolhida.
@@ -107,3 +119,81 @@ Zonas de texto separadas em diagramas, numerais indivisíveis, ficha compacta. T
 
 # RE1 — contrato editorial transversal
 Identidade, gravuras e coreografias aprovadas preservadas; subordinar complexidade do conteúdo e da interação à clareza da contribuição autoral. Três níveis de leitura, evidência antes de experimento, aprofundamento opcional, sem template visual único. Ver RE1-CONTRATO-EDITORIAL.md.
+
+## AV1.2 · Fundamentos em avaliação
+
+A referência para o acabamento continua sendo o Atlas Literário. A demonstração fica em `revisao/av12.html`, fora de `site/`. Consultar o [registro de parâmetros](revisao/design-spec.json) e a [prévia](https://heuller-qmhedzwv9-heullers-projects.vercel.app/av12.html).
+
+- A folha comum registra Instrument regular e itálica, já utilizadas no Atlas. A DM Sans conduz leitura e ações. A monoespaçada identifica índices breves. Preservar as famílias especiais dos demais projetos ao migrar controles.
+- As classes de cor do projeto e do destino são independentes. O convite conserva a cor da página. A gravura, o número e o título do próximo projeto usam o mesmo link e já anunciam a próxima paleta.
+- O foco de teclado tem contorno próprio. A opção escolhida conserva o ponto e o traço quando o foco muda. A animação é dispensável para compreender o estado.
+- O conjunto de serviços, convite e travessia está aplicado ao Prisma. Os outros padrões estão em demonstração. Reavaliar cada contexto antes de replicar. A montagem da prévia inclui a folha de revisão somente para homologação.
+
+## AV1.3 · Início e páginas de apoio · 19/12/2026
+
+Em [prévia](https://heuller-q9uuo9j8u-heullers-projects.vercel.app/index.html#projetos). Apenas Início, Serviços, Sobre e Contato carregam nucleo.css. O ponto do seletor de Exposição e Índice acompanha o traço. O foco de teclado tem contorno independente. Manter pelo menos 44 px em cada direção nos comandos do método, inclusive em “Criar”.
+
+- A gravura acompanha a linha clicável em Serviços e em Conhecimento em prática. Ao passar o ponteiro ou receber foco, ela se endireita e o título ganha sublinhado. Com redução de movimento, o sublinhado basta. As miniaturas são decorativas e usam as ilustrações do portfólio.
+- Reservar o avião de papel para iniciar a conversa. A revisão da mensagem permanece dentro da carta. A diagonal identifica a saída, a seta horizontal liga páginas e a vertical marca o deslocamento na página.
+- A faixa de quatro tintas marca a passagem entre o conteúdo e o rodapé. No celular, o Álbum ocupa uma linha inteira. O nome do serviço de origem pode quebrar sem deslocar a seta para outra linha. O retorno do Contato mantém o parâmetro de origem, mesmo depois de editar o assunto.
+- Em AV1.4, manter a faixa de passagem ilustrada do Prisma como referência para os estudos. O fecho de utilidades destas quatro páginas serve a outro contexto.
+
+## AV1.9 · 20 de dezembro de 2026 · Proposta em revisão
+
+- Usar uma única passagem por estudo. A gravura inclinada, o ordinal do destino, o título em Instrument Serif itálica e a seta formam um link. A dupla de tintas anuncia o destino. A volta à coleção e o Álbum são ações auxiliares. Preservar o modo da coleção.
+- Distinguir a seleção persistente do foco. Usar o círculo dentro da amostra no Prisma e o contorno externo para teclado. Na Oficina e no livro, separar a leitura do exemplo, os serviços e o convite. Reservar a lupa para ampliar a imagem.
+- No Álbum, usar quatro colunas em telas de até 560 px, oito até 980 px e dezesseis em telas largas. Manter impressão com uma prancha por página. Lembrar que a referência de 44 px é uma meta interna para comandos independentes.
+- Em 320 px com fonte ampliada, o nome da obra pode passar para a linha seguinte. O Atlas permite pausar a órbita e o fio. Respeitar a preferência de movimento reduzido. Evidências e ressalvas em CONTEXT.md.
+
+## AM1 · Movimento ao longo da leitura · 20/12/2026
+
+Na abertura do Atlas Literário, o sol pertence à paisagem. Volta em escala menor nos controles e no fecho. A seleção das quatro obras muda o desenho e o argumento ao mesmo tempo. O traço que conduz o olhar reaparece quando a página apresenta obra, edição e leitura. Esse encadeamento foi o critério para os outros oito estudos.
+
+1. Abrir com a gravura própria da obra e sua pergunta. Preservar os estudos de capa e a orientação de leitura já aprovados.
+2. Dar ao visitante uma decisão concreta perto da explicação correspondente. Ao alterar uma variável, manter as demais referências visuais para que a diferença possa ser lida. Reservar espaço para a legenda mais alta. No texto, deixar claro o que é exemplo e o que é parte de um trabalho entregue.
+3. Usar a margem dos blocos de método para pequenos desenhos de uma tinta. Nas páginas de clientes, o traço liga as cinco etapas do percurso de leitura. No encerramento, retomar um elemento já visto e deixar livre o acesso à próxima obra.
+4. Desenhar só na primeira entrada em tela. O visitante controla as comparações e pode voltar à posição inicial. Evitar ocultar texto antes de rolar. Sem JavaScript, preservar a composição inicial, sua legenda e a explicação editorial. Com movimento reduzido, manter escolhas, rótulos e resposta imediata.
+
+| Projeto | Experiência de leitura | Continuidade |
+| --- | --- | --- |
+| Um Gole de Gabi | Separar fruta, creme e massa para passar do objeto pronto à pergunta sobre técnica. | Fruta na vinheta, paleta, preparo, ensino e vídeo nas margens. |
+| Carlos Braghin | Selecionar o ponto de entrada no controle já existente. Cada ramo converge para o mesmo encontro. | Microfone e xícara retomam cartaz, mídia e café. |
+| Jackeline Alves | Abrir um intervalo entre dois parágrafos para apresentar a voz. O desenho ilustra a posição do vídeo. | Os traços retomam o perfil, o intervalo, o celular e a revisão. O busto continua imóvel. |
+| Prisma | Conservar a matriz botânica e mudar a tinta das pétalas. | Entrada das seis lâminas, leitura da estampa e decomposição do feixe no prisma original. |
+| Formação do paladar brasileiro | Alternar o documento em primeiro plano e observar quais perguntas a receita e a lista deixam sem resposta. | Quatro marcas de pesquisa, do registro ao livro aberto. |
+| Oficina do Paladar Brasileiro | Contrapor uma entrega registrada a três semanas por investigar. | O calendário, o registro e as seis etapas mantêm separadas evidência e hipótese. |
+| Ateliê Web | Acompanhar as gravuras ao reorganizar a coleção e experimentar uma alteração de data refletida em cinco páginas. | Os cinco passos do trabalho e o cursor precedem o convite. A alteração da data é uma simulação local. |
+| Humanidades Digitais | Após a estante de sete volumes, ler a pergunta que reúne os quatro romances e selecionar uma de quatro relações. | O índice de receitas realça os resultados. A vinheta do livro antecede a volta à primeira obra. |
+
+A edição mantém o Atlas de referência intacto. A numeração 01–06, 08 e 09 acompanha o índice do site. A posição 07 corresponde ao Atlas.
+
+## FL2.1 · Abertura, tempo e catálogo · 20/12/2026
+
+- A Floração diurna tem uma só forma radial dominante. Na comparação entre sol, arcos residuais e margem limpa, a terceira composição deixa as pétalas conduzir o olhar. Onze grãos saem da corola durante a abertura, sem acrescentar marcas permanentes ao desenho. Conservar os quatro registros e o círculo tracejado. As outras obras mantêm seus sóis. Preservar a mariposa e as estrelas à noite.
+- A gravura se apresenta por conta própria ao entrar em cena. Eliminar a barra de comandos do desenho. A escolha da obra, a consulta ao Índice e as demonstrações permanecem interativas. Com redução de movimento do sistema, a ilustração continua legível em repouso. Evitar ciclos contínuos nas duas vinhetas do Atlas.
+- Em Serviços, separar título e amostra em linhas independentes. Ao abrir, a régua azul indica a seleção. A navegação por teclado sublinha o título e contorna o sinal de expansão. A pergunta usa Instrument sobre papel tingido, com um trecho em itálico e margem vermelha. Tinta sólida e hachura retomam Camadas nos rótulos de possibilidades e escopo. Reservar as pequenas capitulares aos projetos relacionados. Em larguras estreitas, aceitar duas linhas no título e preservar a ordem da leitura.
+
+## FL3 · Giro pelo gesto · 20/12/2026
+
+- A abertura e o pólen permanecem automáticos. O visitante pode girar a flor com o dedo ou o mouse, sem botões adicionais. O traço circular e as marcas da margem permanecem imóveis, reforçando a percepção do deslocamento.
+- Usar a velocidade de soltura como impulso. No miolo, aceitar a passada horizontal. Na periferia, acompanhar o ângulo do dedo. O navegador mantém a rolagem vertical e o gesto de pinça. Um toque interrompe o movimento. Segurar antes de soltar suprime o impulso.
+- A resistência combina arrasto proporcional e atrito final até velocidade zero. A posição final permanece. As setas ajustam a orientação em passos de 15°. Com movimento reduzido, o movimento manual é direto, sem inércia.
+
+## NT1 · 20/12/2026 · Leitura noturna
+
+- Heuller aprovou o giro da FL3. Este ajuste preserva o tema diurno, a interação da flor, as animações, o conteúdo e as gravuras. Todas as regras novas dependem de .dark.
+- A mariposa mantém a gravura em azul e dourado. O texto de apoio passa para azul profundo. O foco por teclado usa o amarelo da lua.
+- Em Um Gole de Gabi, o rosa da seção de decisões se concentra no título, nos números e na ilustração da fruta sobre ameixa.
+- Na Oficina, a abertura e o método usam castanho e âmbar. Os trechos de leitura usam grafite e marfim. O comparador precisa conservar tinta azul sobre amarelo ao alternar entre registro e hipótese.
+
+## LG2.1 · 20/12/2026 · Cristal
+
+Heuller preferiu a opção B no [laboratório LG1](https://heuller-tgbvtmmwg-heullers-projects.vercel.app/lg1.html?v=b). O comparador continua isolado. Na [prévia integrada](https://heuller-18syiihtw-heullers-projects.vercel.app/), o menu mobile acompanha a rolagem somente enquanto aberto. O seletor Exposição / Índice aceita toque, arraste e teclado. O site mantém as gravuras, a Floração giratória e o tema noturno da NT1.1.
+- A difusão passou de 9 para 13 px para suavizar as letras sob o painel. A refração nas bordas depende de suporte no navegador. Há fundo sólido para contraste reforçado e redução de transparência e movimento simplificado com redução de animações.
+- A lupa, as imagens ampliadas e outros controles ficam para avaliação posterior. A preferência por B não autoriza produção.
+
+## LG3.1 · 20/12/2026 · Lupa Cristal
+
+Heuller aprovou a LG2. O [Álbum de gravuras](https://heuller-4enwm0v6h-heullers-projects.vercel.app/gravuras.html) recebe a lente de Cristal nas 16 pranchas. O detalhe usa a mesma gravura vetorial a 2,6×. O mapa de refração é reutilizado e restringe o deslocamento perceptível à periferia. O reflexo acompanha a posição. Movimento reduzido mantém a manipulação direta e elimina a mola e a rotação do brilho.
+- No toque, um círculo indica o ponto ampliado. A lente sobe e desvia lateralmente junto ao topo. Ao soltar, volta ao ponto escolhido. Mouse e teclado mantêm a lente junto ao foco. Shift com as setas reduz o passo. Esc fecha e devolve o foco. A troca de prancha encerra a inspeção.
+- O menu e o seletor continuam na LG2.1. Nenhuma alteração na impressão, nas matrizes das gravuras ou no gesto da flor da página inicial.

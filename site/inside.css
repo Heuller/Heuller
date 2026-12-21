@@ -1048,3 +1048,119 @@ body:has(dialog[open]) {
     transform: translateY(-10%) rotate(-9deg);
   }
 }
+
+/* Mesma folha solta do Ateliê, sem arrastar a capa até a imagem interna. */
+@media (prefers-reduced-motion: no-preference) {
+  :root.lifting-print .case-visual { view-transition-name: none !important; }
+  :root.lifting-print::view-transition-image-pair(braghin) { animation-name: lift-print; }
+  :root.lifting-print::view-transition-new(root) {
+    animation: folha .48s cubic-bezier(.24,.72,.26,1) both;
+  }
+}
+
+/* NT1 · Um Gole de Gabi. Rosa nos detalhes sobre um fundo de frutas vermelhas. */
+.dark .case-gabi .decisions {
+  --stock: #3e2031;
+  --type: #fff0f3;
+  --accent: #ffacc1;
+}
+.dark .case-gabi .decisions h2 { color: var(--accent); }
+
+/* LG4 · Um único controle de vidro acima da imagem, sem cobrir a obra. */
+.record-view {
+  --reflection: #ffaecb;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  width: fit-content;
+  max-width: min(96vw, 104rem);
+  max-height: 96dvh;
+  overscroll-behavior: contain;
+}
+.case-braghin .record-view { --reflection: #bade48; }
+.case-jackeline .record-view { --reflection: #efb99c; }
+.record-view[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-block: 5px;
+}
+.record-view::backdrop { background: #070d20d9; }
+.record-view .viewport {
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: min(82dvh,calc(96dvh - 78px));
+  overscroll-behavior: contain;
+  border-radius: 4px;
+  scrollbar-color: var(--muted) #1e284099;
+}
+.record-view:not(.zoom) .viewport img { max-height: min(82dvh,calc(96dvh - 78px)); }
+.record-view .viewport:focus-visible { outline: 3px solid #ffc879; outline-offset: -4px; }
+.record-view .glass-tools:first-child {
+  display: flex;
+  position: relative;
+  isolation: isolate;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  max-width: 100%;
+  width: max-content;
+  margin: 0 auto;
+  padding: 4px 6px;
+  gap: 2px;
+  border-radius: 30px;
+  border: 1px solid rgb(var(--lg-shine)/.62);
+  background: rgb(var(--lg-base));
+  box-shadow: var(--lg-depth);
+}
+.record-view .glass-tools button {
+  color: var(--lg-ink);
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  justify-content: center;
+  gap: .36em;
+  padding: .5rem .82rem;
+  font: 620 clamp(.94rem,1.1vw,1.125rem)/1.25 DM,sans-serif;
+  border-radius: 26px;
+  overflow-wrap: anywhere;
+}
+.record-view .glass-tools button:last-child { margin-inline: auto; }
+.record-view .glass-tools .icon { width: 1.2em; height: 1.2em; stroke-linecap: round; stroke-linejoin: round; }
+.record-view .glass-tools button[aria-pressed=true] .icon path:last-child { visibility: hidden; }
+.record-view .glass-tools button:is(:hover,:focus-visible,[aria-pressed=true]) {
+  color: var(--lg-active);
+  background: rgb(var(--lg-sky)/.11);
+}
+.record-view .glass-tools button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .record-view .glass-tools:first-child {
+    background:
+      linear-gradient(125deg,color-mix(in srgb,var(--reflection) 25%,transparent),transparent 62%,rgb(var(--lg-sky)/.11)),
+      rgb(var(--lg-base)/.90);
+    -webkit-backdrop-filter: blur(15px) saturate(145%);
+    backdrop-filter: blur(15px) saturate(145%);
+  }
+}
+@media (max-width:370px) {
+  .record-view .glass-tools button { padding-inline: .55rem; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .record-view[open] .glass-tools { animation: reveal-tools .32s cubic-bezier(.22,.82,.29,1.13); }
+  @keyframes reveal-tools { from { opacity: 0; transform: translateY(6px) scale(.94); } }
+  .record-view .glass-tools button { transition: scale .18s ease, background-color .18s ease; }
+  .record-view .glass-tools button:active { scale: .94; }
+}
+@media (forced-colors:active),(prefers-contrast:more),(prefers-reduced-transparency:reduce) {
+  .record-view .glass-tools:first-child {
+    background: var(--white);
+    box-shadow: none;
+    border-color: currentColor;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .record-view .glass-tools::after { display: none; }
+}

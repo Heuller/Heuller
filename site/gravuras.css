@@ -64,25 +64,81 @@ main { overflow-wrap: anywhere; }
   }
   .inspecting > img { pointer-events: none; }
   .impression:focus-visible { outline-offset: 5px; }
+  /* LG3 · Borda de cristal. A luz e os reflexos ficam fora do centro de leitura. */
   .lens {
+    --inclination: 0deg;
+    --rim: #fff8e5;
+    --halo: #37507780;
     position: absolute;
     inset: 0 auto auto 0;
-    width: clamp(124px, 42%, 238px);
-    max-width: 80%;
     aspect-ratio: 1;
     border-radius: 50%;
-    background: var(--paper);
     pointer-events: none;
     overflow: hidden;
-    box-shadow: 0 0 0 3px #fff9eb, 0 0 0 5px #1a2441, 1px 7px 18px #0c143a47;
+    isolation: isolate;
+    background: var(--paper);
+    box-shadow: 0 0 0 1px var(--halo),0 1px 2px 1px #19244359,0 6px 9px -2px #1b22434a,0 17px 24px -9px #0b204e61;
   }
+  .dark .lens { --rim: #daecff; --halo: #c4dafe88; box-shadow: 0 0 0 1px var(--halo),0 1px 3px 1px #0007,0 9px 24px -3px #010519ad; }
   #corte .lens { background: #0c362d; }
+  .lens-field { position: absolute; inset: -12.5%; overflow: hidden; }
+  .lens-field.curved { filter: url("#loupe-optics"); }
   .impression .lens img {
     display: block;
     position: absolute;
+    left: 0;
+    top: 0;
     max-width: none;
   }
-  .print:is(#gomo,#grao,#eco,#espectro,#partilha,#mesa-investigacao) .lens img { max-width: none; }
+  .print:is(#gomo,#grao,#eco,#espectro,#partilha,#mesa-investigacao,#heranca,#prancheta) .lens img { max-width: none; }
+  .lens::before, .lens::after {
+    z-index: 1;
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    rotate: var(--inclination);
+  }
+  .lens::before {
+    background:
+      radial-gradient(closest-side,transparent 71%,#1620481a 85%,#101d4638 91%,#b9e3ff42 94%,#fff8 97%,#16244c70),
+      radial-gradient(ellipse 20% 6% at 48% 8%,#fff9,transparent),
+      radial-gradient(ellipse 15% 5% at 63% 92%,#fff7,transparent);
+    rotate: calc(var(--inclination) - 32deg);
+    box-shadow: inset 0 1px 2px 1px #ffffffe0,inset 0 -2px 3px #d7edffad,inset 0 0 0 5px #d9e7ff24;
+  }
+  @supports (mask-image:radial-gradient(black,transparent)) or (-webkit-mask-image:radial-gradient(black,transparent)) {
+    .lens::after {
+      background: conic-gradient(from 4deg,var(--rim),#ffffff40 8%,#2645833b 20%,#fff7 28%,#fff2 31%,#fff 39%,#d9f0ff66 48%,#38477466 56%,#fff3 68%,#fff 78%,#fff6 82%,#fff 90%,#fff3 96%,var(--rim));
+      -webkit-mask-image: radial-gradient(closest-side,transparent 87%,#000 89%,transparent 92%,#000 97%);
+      mask-image: radial-gradient(closest-side,transparent 87%,#000 89%,transparent 92%,#000 97%);
+    }
+  }
+  .lens-point {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px #17264e, inset 0 0 0 1px #17264e;
+    border-radius: 50%;
+    pointer-events: none;
+    visibility: hidden;
+  }
+  .touching .lens-point { visibility: visible; }
+  .edition:has(.touching) .lens { z-index: 1; }
+  main:has(.touching) #lens-tip { opacity: 0; }
+  @media (prefers-reduced-motion:no-preference) {
+    .lens { animation: settle-glass .32s cubic-bezier(.2,.86,.3,1.17);transition: scale .22s cubic-bezier(.21,.88,.3,1.35); }
+    .pressed .lens { scale: 1.028; }
+    @keyframes settle-glass { from { opacity: 0; scale: .84; } }
+  }
+  @media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active) {
+    .lens::before,.lens::after { display: none; }
+    .lens-field.curved { filter: none; }
+    .lens { outline: 3px solid var(--ink); box-shadow: 0 0 0 5px var(--paper); }
+  }
 }
 .turn button {
   width: 48px;
@@ -110,7 +166,7 @@ main { overflow-wrap: anywhere; }
   touch-action: pan-y pinch-zoom;
 }
 .impression img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
-.print:is(#gomo,#grao,#eco,#espectro,#partilha,#mesa-investigacao) img {
+.print:is(#gomo,#grao,#eco,#espectro,#partilha,#mesa-investigacao,#heranca,#prancheta) img {
   max-width: 92%;
   transform: rotate(-2deg);
   filter: drop-shadow(0 6px 7px #18161320);
@@ -132,7 +188,7 @@ main { overflow-wrap: anywhere; }
 .note .button { margin-top: 1.3em; }
 .proofs {
   display: grid;
-  grid-template-columns: repeat(var(--plate-count, 13),minmax(0,1fr));
+  grid-template-columns: repeat(var(--plate-count, 14),minmax(0,1fr));
   border-top: 1px solid var(--line);
   gap: 1.5%;
   padding-block: 1.5em 2.5em;
@@ -177,7 +233,7 @@ main { overflow-wrap: anywhere; }
     --blue: #274cff;
     background: #fff9eb;
   }
-  header, footer, .skip, .spine, .proofs, .note .button, .lens, #lens-tip { display: none; }
+  header, footer, .skip, .spine, .proofs, .note .button, .lens, .lens-point, #lens-tip { display: none; }
   main.wrap { width: 100%; }
   .edition .print {
     display: block !important;
@@ -208,3 +264,20 @@ main { overflow-wrap: anywhere; }
 .print#partilha { --ink-1:#773c38;--ink-2:#c89461;--ink-3:#335c41;--ink-4:#e3cf9c; }
 
 .print#mesa-investigacao { --ink-1:#272b2c;--ink-2:#e3a249;--ink-3:#f0dfb8;--ink-4:#c06645; }
+
+.print#prancheta{--ink-1:#00513e;--ink-2:#203fc2;--ink-3:#ffca12;--ink-4:#ed502e}
+
+/* Dezesseis pranchas, quatro fileiras no celular. */
+@media screen {
+ .proofs{gap:.6rem clamp(.25rem,.64vw,.75rem)}
+ .proofs a{position:relative;min-height:48px}
+ .proofs a[aria-current]::after{content:"";position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);width:8px;height:8px;border-radius:50%;background:var(--blue)}
+ @media(max-width:980px){.proofs{grid-template-columns:repeat(8,minmax(0,1fr))}}
+ @media(max-width:560px){.proofs{grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:1.4em}}
+ .album-actions{display:flex;align-items:center;gap:.5em 1.4em;flex-wrap:wrap;padding-block:.5rem 1.5rem}
+ .album-actions .origin:not([hidden]),footer nav.wrap a {display:inline-flex;align-items:center;min-height:44px}
+ .album-actions .origin{font-weight:620}
+ .album-actions .print-book{margin-left:auto}
+ .turn button,.loupe:not([hidden]){min-width:44px;min-height:44px}
+}
+@media print{.album-actions,.print-book{display:none!important}}

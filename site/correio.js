@@ -7,7 +7,6 @@
   const trail = drawing.querySelector(".postal-route");
   if (!trail || !plane) return;
   const postmark = drawing.querySelector(".postmark");
-  const replay = drawing.querySelector(".again");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const duration = invitation ? 2440 : 1680;
   const length = trail.getTotalLength();
@@ -82,13 +81,11 @@
     }
   }
   function syncPreference() {
-    if (replay) replay.hidden = reduced.matches;
     if (reduced.matches) finish();
     waitForView(!seen && !reduced.matches);
   }
   syncPreference();
   reduced.addEventListener("change", syncPreference);
-  if (replay) replay.addEventListener("click", fly);
   const threshold = invitation ? .75 : .55;
   const arrival = new IntersectionObserver(entries => {
     for (const entry of entries) {

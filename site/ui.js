@@ -23,7 +23,7 @@ function expand(open) {
 }
 toggle.addEventListener("click", () => expand(!menu.classList.contains("expanded")));
 document.addEventListener("click", (event) => {
-  if (!toggle.contains(event.target)) expand(false);
+  if (!toggle.contains(event.target) && !theme.contains(event.target)) expand(false);
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && menu.classList.contains("expanded")) {
@@ -52,3 +52,147 @@ for (const [i, link] of [...menu.children].entries()) {
     </svg>`,
   );
 }
+
+
+// O Índice acompanha a visita aos estudos e aos dois laboratórios.
+if (new URLSearchParams(location.search).get("via") === "indice") {
+  const project = /^(gabi|braghin|jackeline|prisma|fpb|oficina|atlas|atelie|humanidades|prisma-laboratorio|fpb-laboratorio|gravuras)\.html$/;
+  for (const a of document.querySelectorAll('a[href*=".html"]')) {
+    const url = new URL(a.href);
+    if (url.origin !== location.origin) continue;
+    const file = url.pathname.split("/").pop();
+    if (file === "index.html" && /^#(obra[0-8]|projetos)$/.test(url.hash)) {
+      url.searchParams.set("modo", "indice");
+      if (a.closest("footer") && url.hash.startsWith("#obra")) a.textContent = "← Voltar ao índice";
+    } else if (project.test(file)) {
+      url.searchParams.set("via", "indice");
+    } else continue;
+    a.href = url.href;
+  }
+}
+
+// A âncora de entrada permanece como referência durante o exercício.
+if (document.querySelector('[data-parent-study]')) {
+  const originId = new URLSearchParams(location.search).get("origem") === "livro" ? "livro" : location.hash.slice(1);
+  const anchors = location.pathname.endsWith('/fpb-laboratorio.html')
+    ? ['livro','arquivo-temas','lentes-interativas','fonte-narrativa']
+    : ['atlas-interativo','decisao-interativa','dimensoes','laboratorio'];
+  if (anchors.includes(originId)) {
+    for (const back of document.querySelectorAll('[data-parent-study]')) back.hash = originId;
+  }
+}
+
+// LG2 · Cristal. A navegação e a escolha do modo continuam nos controles nativos.
+(() => {
+  const mobile = matchMedia("(max-width: 760px)");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const opaque = matchMedia("(prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)");
+  const bar = menu.parentElement;
+  let map, key, frame;
+  mobile.addEventListener("change", () => expand(false));
+
+  function sizePanel() {
+    if (!mobile.matches || !menu.classList.contains("expanded")) return;
+    menu.style.setProperty("--lg-header", bar.offsetHeight + "px");
+    if (opaque.matches || !CSS.supports("backdrop-filter", 'url("#lg-bend") blur(1px)')) return;
+    // Um mapa de deslocamento a meia resolução, recalculado apenas se mudar o tamanho.
+    const width = Math.round(menu.offsetWidth / 2), height = Math.round(menu.offsetHeight / 2);
+    if (!width || !height || key === width + ":" + height) return;
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const pixels = ctx.createImageData(width, height);
+    const r = parseFloat(getComputedStyle(menu).borderRadius) / 2;
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        const i = (y * width + x) * 4;
+        const u = x - width / 2, v = y - height / 2;
+        const dx = Math.max(0, Math.abs(u) - width / 2 + r);
+        const dy = Math.max(0, Math.abs(v) - height / 2 + r);
+        const length = Math.sqrt(dx * dx + dy * dy);
+        const depth = Math.max(0, Math.min(1, (r - length) / 12));
+        const bend = 96 * (1 - depth) ** 2 / (length || 1);
+        pixels.data[i] = 128 - Math.sign(u) * dx * bend;
+        pixels.data[i + 1] = 128 - Math.sign(v) * dy * bend;
+        pixels.data[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(pixels, 0, 0);
+    if (!map) {
+      document.body.insertAdjacentHTML("beforeend", '<svg width="0" height="0" aria-hidden="true" style="position:absolute;top:0;left:0"><defs><filter id="lg-bend" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage preserveAspectRatio="none" x="0" y="0" width="100%" height="100%" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>');
+      map = document.querySelector("#lg-bend feImage");
+    }
+    map.setAttribute("href", canvas.toDataURL());
+    key = width + ":" + height;
+    menu.classList.add("lg-lens");
+  }
+  if ("ResizeObserver" in window) {
+    const sizes = new ResizeObserver(sizePanel);
+    sizes.observe(menu);
+    sizes.observe(bar);
+  }
+  menu.addEventListener("pointermove", e => {
+    if (frame || reduced.matches || opaque.matches || !menu.classList.contains("expanded")) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      const r = menu.getBoundingClientRect();
+      menu.style.setProperty("--lg-x", Math.round(e.clientX - r.left) + "px");
+      menu.style.setProperty("--lg-y", Math.round(e.clientY - r.top + menu.scrollTop) + "px");
+    });
+  }, {passive: true});
+
+  const group = document.querySelector(".core-index .modes.av-switch");
+  if (!group) return;
+  const choices = group.querySelectorAll("button");
+  const marker = document.createElement("span");
+  marker.className = "lg-marker";
+  marker.setAttribute("aria-hidden", "true");
+  group.append(marker);
+  let drag, ignoreClick = false;
+  group.addEventListener("pointerdown", e => {
+    if (!e.isPrimary || e.button !== 0) return;
+    ignoreClick = false;
+    drag = {
+      id: e.pointerId, start: e.clientX, step: (group.clientWidth - 8) / 2,
+      value: choices[1].getAttribute("aria-pressed") === "true" ? 1 : 0,
+      active: false
+    };
+  });
+  group.addEventListener("pointermove", e => {
+    if (e.pointerId !== drag?.id || !e.buttons) return;
+    const delta = e.clientX - drag.start;
+    if (!drag.active) {
+      if (Math.abs(delta) < 5) return;
+      drag.active = true;
+      group.setPointerCapture(e.pointerId);
+      group.classList.add("lg-drag");
+    }
+    drag.position = Math.min(1, Math.max(0, drag.value + delta / drag.step));
+    marker.style.setProperty("--lg-slide", drag.position * 100 + "%");
+  });
+  function finish(e) {
+    if (e.pointerId !== drag?.id || (e.type === "lostpointercapture" && e.target !== group)) return;
+    const last = drag;
+    drag = null;
+    if (!last.active) return;
+    group.classList.remove("lg-drag");
+    marker.style.removeProperty("--lg-slide");
+    if (e.type === "pointerup") {
+      ignoreClick = true;
+      choices[Math.round(last.position)].click();
+    }
+  }
+  for (const name of ["pointerup", "pointercancel", "lostpointercapture"]) group.addEventListener(name, finish);
+  group.addEventListener("click", e => {
+    // O navegador pode enviar um clique adicional depois do arraste.
+    if (e.isTrusted && ignoreClick && e.detail) {
+      ignoreClick = false;
+      e.stopImmediatePropagation();
+      return;
+    }
+    if (reduced.matches || !marker.animate || !e.target.closest('button[aria-pressed="false"]')) return;
+    marker.animate([{scale:"1"},{scale:"1.13 .94",offset:.37},{scale:"1"}], {duration:345,easing:"ease-out"});
+  }, true);
+})();

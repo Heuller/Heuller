@@ -52,7 +52,7 @@
       q("#atlas-detail-id",atlas).textContent=d?d.id+" / "+d.familyLabel:"SEM REGISTRO";
       q("#atlas-detail-name",atlas).textContent=d?d.name:"Nenhum resultado";
       q("#atlas-detail-hex",atlas).textContent=d?d.hex:"—";
-      q("#atlas-detail-note",atlas).textContent=d?"Registro ilustrativo; sua identidade não representa uma recomendação pessoal.":"Altere a busca ou a família para consultar outra referência.";
+      q("#atlas-detail-note",atlas).textContent=d?"Cor de exemplo. A escolha de uma peça depende do conjunto.":"Tente outro nome ou selecione “Limpar filtros”.";
     }
     function filter(){
       const term=norm(search.value),key=family.value,visible=[];
@@ -72,19 +72,19 @@
   if(demo){
     const rules={
       botanica:{
-        discreto:["Considere com ressalvas: a base escura é discreta, mas as flores claras criam pontos de atenção.","A base escura domina a composição.","O contraste dos motivos pode ser mais perceptível de perto.","Combine com uma peça lisa escura para não acrescentar estímulos concorrentes."],
-        coordenado:["Boa candidata para retomar uma cor da estampa.","Folhas verde-sálvia e flores creme oferecem referências para outras peças.","Repetir todos os acentos pode tornar o conjunto visualmente disputado.","Escolha uma cor secundária da estampa para uma peça lisa."],
-        impacto:["O impacto é distribuído pelos motivos, não concentrado em um bloco.","A diferença entre fundo e flores cria ritmo visual.","A escala dos motivos influencia a leitura à distância.","Deixe a estampa como protagonista; evite acrescentar outro padrão sem intenção."]
+        discreto:["O fundo é discreto. As flores claras chamam a atenção.","A base escura domina a composição.","O contraste dos motivos pode ser mais perceptível de perto.","Experimente uma peça lisa e escura para deixar as flores em destaque."],
+        coordenado:["Você pode repetir uma das cores da estampa.","Folhas verde-sálvia e flores creme oferecem referências para outras peças.","Se repetir todas as cores, fica mais difícil destacar uma delas.","Escolha uma cor secundária da estampa para uma peça lisa."],
+        impacto:["Para chamar a atenção, observe as flores espalhadas pela camisa.","A diferença entre fundo e flores cria ritmo visual.","A escala dos motivos influencia a leitura à distância.","Experimente a camisa com uma peça lisa e compare o efeito."]
       },
       listras:{
-        discreto:["Priorize neste cenário: os tons próximos criam uma leitura mais contida.","As listras permanecem em uma mesma região cromática, com diferenças moderadas.","A repetição pode ganhar destaque de perto.","Combine com um neutro de claridade semelhante."],
-        coordenado:["Boa base para uma coordenação tonal.","Os azuis acinzentados permitem retomar uma nuance próxima.","Uma cor externa muito intensa muda o foco.","Escolha uma peça lisa azul ou grafite e compare as claridades."],
-        impacto:["Menor prioridade se o objetivo for contraste cromático marcante.","O ritmo das listras oferece interesse mesmo sem cores muito distantes.","A semelhança dos tons reduz a separação cromática.","Acrescente um contraste deliberado em outra peça, se essa for a intenção."]
+        discreto:["Os azuis próximos entre si deixam as listras discretas.","As listras permanecem em uma mesma região cromática, com diferenças moderadas.","A repetição pode ganhar destaque de perto.","Combine com um neutro de claridade semelhante."],
+        coordenado:["Experimente combinar dois tons de azul.","Os azuis acinzentados permitem retomar uma nuance próxima.","Uma cor externa muito intensa muda o foco.","Coloque uma peça lisa azul ou grafite ao lado da camisa e compare."],
+        impacto:["As listras têm pouco contraste entre si.","Repare no ritmo das listras quando você olha de perto.","A semelhança dos tons reduz a separação cromática.","Para aumentar o contraste, acrescente outra cor ao conjunto."]
       },
       blocos:{
-        discreto:["Menor prioridade neste cenário: os grandes blocos atraem atenção.","O fundo azul escuro ancora a composição.","O laranja e o creme criam áreas de forte presença visual.","Se desejar discrição, prefira uma versão com blocos menores ou tons próximos."],
-        coordenado:["Funciona se a coordenação respeitar a hierarquia dos blocos.","O azul e o creme oferecem pontos de partida para peças lisas.","Repetir o laranja em outra grande área pode competir com a composição.","Retome o azul escuro ou o creme em uma peça complementar."],
-        impacto:["Priorize neste cenário: a separação entre grandes áreas produz presença visual.","O contraste entre azul, laranja e creme estrutura o foco.","A posição de um bloco próximo ao rosto modifica a leitura.","Mantenha o restante do conjunto mais simples para preservar a hierarquia."]
+        discreto:["Os blocos grandes chamam a atenção.","O azul escuro ocupa o fundo da estampa.","O laranja e o creme criam áreas de forte presença visual.","Se desejar discrição, prefira uma versão com blocos menores ou tons próximos."],
+        coordenado:["Escolha um dos blocos para repetir a cor em outra peça.","O azul e o creme oferecem pontos de partida para peças lisas.","Repetir o laranja em outra grande área pode competir com a composição.","Retome o azul escuro ou o creme em uma peça complementar."],
+        impacto:["O contraste entre os blocos funciona bem para chamar a atenção.","O laranja se destaca ao lado do azul.","A posição de um bloco próximo ao rosto modifica a leitura.","Experimente uma peça lisa e deixe os blocos em destaque."]
       }
     };
     const names={botanica:"Botânica",listras:"Listras tonais",blocos:"Blocos de cor"},intents={discreto:"Discrição",coordenado:"Coordenação",impacto:"Impacto visual"};
