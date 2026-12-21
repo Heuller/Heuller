@@ -1,0 +1,169 @@
+name: AV • lg2-a
+on:
+  push:
+    branches: [qa/lg2-a]
+    paths: ['.github/workflows/lg2.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          pip install playwright==1.52.0
+          npm install --ignore-scripts --no-save --prefix "$RUNNER_TEMP" axe-core@4.10.3
+          mkdir shots
+          python -u - <<'PY'
+          import hashlib,pathlib,urllib.request,re,json,os,threading,http.server,functools,traceback
+          from playwright.sync_api import sync_playwright
+          import shutil
+          from textwrap import dedent
+          root=pathlib.Path('site')
+          out=pathlib.Path('shots')
+          shutil.copyfile('revisao/av12.html','site/av12.html')
+          files={"atelie-motion.js": "d8f99541c2e11faa108f357a9647b60c2b978bfd", "atelie.html": "befcaf81a15057e190049dde88a54fc7d2781856", "atelie.svg": "facd4d35041f70a05ec7e1c9eebd7362bcbc1683", "atlas.html": "4404e6a6ff7e9b3207e4f1138d573769ae18f738", "atlas.svg": "35d492753be09f8119a00018bcb02dcedd92e50b", "braghin-interface.webp": "7e3a7feba617c41a87ff8bc99b2366111d87e8a4", "braghin.html": "4c1f059f7880927233bde5ac5218944e2161faeb", "braghin.svg": "c3b447eee93fd9696318186a860e8c8884068394", "camadas.svg": "22d8e4e10c69e05feade141a03b9763edc8507a6", "contato.css": "89c3006613bd890605edea52123491f7c93f31bd", "contato.html": "940b27971140c5966fcc360d0926a3aa4ef7177a", "contato.js": "3b633849093ab35c68bd877daaec6db77e3827c2", "correio.js": "43b7cd065c086f245041681f1ea35063b75c839b", "correio.svg": "878a4d679bb402028dd4d40a62ea01de21f3fac5", "corte.svg": "1d2715087f18fa8515c87572a8a20cab173b9af4", "envelope.svg": "196848b436c77d2d0dcbf747076cfc676d755859", "estudos.css": "b4210ecbdf56cfdd6518f4ef2fd5ca13556b499b", "exposicao.js": "a51c9e295858a6594b3b41c07091649b6edbb087", "flor.js": "c018e0a724e985622d7732b4aaf4a8896f6e87b2", "flor.svg": "37a1ee728758faad6379d3e321353fd7b6022c00", "fonts/OFL": "74a6033fd182ed48ea6214d198d78a1031ef7166", "fonts/anton/OFL": "1dc43590a4940e2df9f51280324048c4780648e4", "fonts/anton/anton.woff2": "b9beea08045a9cbadc819734ff402abe8c081bfb", "fonts/dm-sans.woff2": "c57593e0adc4cf99dd9e67cb782242220a061a9d", "fonts/instrument/OFL": "da916812f71161b08a751133c74ac356a374585b", "fonts/instrument/instrument.woff2": "37ddf465bbcc252776a37dcf28179a3ca590363b", "fonts/instrument/italic.woff2": "24e6c99ca08b1e5acc92cf106c586f491ed15151", "fpb-lab.js": "a9d53dcadb2d3e1bf9ad958b031f47a6e03a03d4", "fpb-laboratorio.html": "3720207271e0dd236742bae4da4b02a5b702a56f", "fpb-motion.js": "0c5555a6c6f0e3fe5eb8268d72105f8657819ff4", "fpb-player.js": "5937eb7ffdc5b303e801be05fd8a1a2e0c10db8c", "fpb-re2.css": "f73bdf95cd4da47f84403768805f1e0c429f4ea6", "fpb-scene.js": "ef392cabac3a0386268ea4685539141220445b91", "fpb.css": "a6567254fd398b04b87269153c40d800ef8936b3", "fpb.html": "459d605d115ebcf97815fb17035bc8b2fdac4080", "fpb.svg": "fd8247a7c3dd048015db887f2aedf70ad9001d12", "gabi.html": "7561f10a1bd825246ceba927fb986e335fe2b7f9", "gabi.svg": "48d1357f15be36740378a502a92c11e457431e1c", "gravuras.css": "b38121f401853cf2375ac6d90d01e4c81c3c35d3", "gravuras.html": "a49315aa298254cb3db390a9bbabb8601407c9e8", "gravuras.js": "d29843770765c1e466e4cd687c9df867a7bd8b78", "hd-motion.js": "f995cd96819f6288fff948c721a4f345a7d1abbb", "humanidades.html": "9b3a12ce04861f92816de6d1d24aee0903a1f3ad", "humanidades.svg": "a6f9968423ab168b23a90917d6726b3fa98fb149", "index.html": "f02e1ebc9137f153de4a502836c3fde01daa5831", "inside.css": "1f540f3ea7a964ab956ae4a09baeec70d8acb1da", "inside.js": "ffe6c2ea9b6fbd874983749d45c6844125135eed", "intervalo.svg": "c54bb95846efa42848ba2ea70bb330a44c2ad0b6", "jackeline-desktop.webp": "76efa04ad093389b492c9a2bf38de5ba3bde6468", "jackeline.html": "f85a1576b5d3b716094ae1eb8da857e408226d37", "jackeline.svg": "f8d3713ff5186f24dcd3427ca98c50b986cdbdf8", "maracuja.svg": "f61507ff25b7d46ba5851c6e78e51f730c10fe41", "marca.svg": "f3f36e2cf4e28f320dd14ee12997bef895c074e4", "noite.css": "da440d53f9993dd96784031b7c6f47e2e347f617", "noite.js": "044c09e96cf5f8e00aeb43db80dd19d3bfbf8997", "oficina-geometrica.svg": "0150a111812319d6c6031678d3231027db87ee89", "oficina-mesa.css": "6bad96588ea8a162d80d0e6f00b0f97bd9f6fe67", "oficina-movimento.js": "3c2920e8c3d8781655f0b58478f7e8189e5190fb", "oficina-paladar.svg": "ad6bef80a943267b8b6279fcb76574d4d219f040", "oficina.css": "ba0ee602243f739182a557cd1cfb5b12250fcbd6", "oficina.html": "0a0ca2fae4453ae9f9a73f13a6e9c60c99a1ea31", "pratica.css": "c5cf35774dbc9814c7018094c22c117153654651", "prisma-lab.js": "ad6f73db474eafe95fd81e65c0f018dd030a9a39", "prisma-laboratorio.html": "46be475fc8dba92943b6e638d5c4c598b2b0b896", "prisma-motion.js": "10783210578bade1bb294923256cda87d3f5b767", "prisma-scene.js": "0077eb3929d2581ec523444feee7fc76a17db981", "prisma.css": "03ed43dfa2d15f2c604094384bac833228b3e0ef", "prisma.html": "12eb3bbe3cfd5895db03c76f7768ff3db59e9fc6", "prisma.svg": "987dcda7eb2db8f261c0a1506d8df6a8b413a5d1", "servicos.html": "109843a0081e144f6021631f4133b26ebad233db", "sobre.html": "d56557518da6be8a3890b9a7103fba4c85412e2d", "style.css": "2f7adfa723926a03a38eb4a4df4857208fdd9a24", "tintas.css": "793b0f12943d00a83d20d81dfd8d2cc1a9b9372f", "torta-frutas.webp": "dd16ef8a451b1a4d2476bbb2046e4b9bb7b30da4", "ui.js": "9b92f9c4e7f22d682f30ebcb1b0b34ebe6770dbc", "voo.svg": "aac11743f901781aba60f9cb5b0b7281b856682a", "av12.html": "c0e9242c3293f1ebfa5ade84b5ce82f3bd5a9f5c", "nucleo.css": "af048686c6cd642ce4f9d0e890b9b0e76ab11749", "narrativa.js": "f2f115480043b9be201ae08995ee9d995a85ae63", "percurso.css": "229ade578c04905a62516134209047ae96d179ce", "narrativa.css": "7747016e7ae5c4c70b504f2de2f5f24e97db0d11"}
+          def pull(n):return urllib.request.urlopen('https://heuller.vercel.app/'+n,timeout=22).read()
+          def check(n):
+           f=root/n
+           if n in ['gabi.html','braghin.html','jackeline.html']:
+            f.write_text(re.sub(r'<template id="registro"\s*>|</template>','',f.read_text(),count=2))
+           if n=='contato.html':
+            live=pull(n).decode()
+            channels=live[live.index('<div class="channels">'):].split('          <a href="#roteiro"')[0].rstrip()
+            f.write_text(f.read_text().replace('<!-- canais -->',channels))
+           if not f.exists():
+            f.parent.mkdir(exist_ok=True,parents=True)
+            f.write_bytes(pull(n))
+           if hashlib.sha1(f.read_bytes()).hexdigest()!=files[n]:print('HASH',n);return False
+           return True
+          verified=[check(n) for n in files]
+          print('MANIFEST',sum(verified),len(files))
+          class Quiet(http.server.SimpleHTTPRequestHandler):
+           def log_message(self,*a):pass
+          srv=http.server.ThreadingHTTPServer(('127.0.0.1',8124),functools.partial(Quiet,directory='site'))
+          threading.Thread(target=srv.serve_forever,daemon=True).start()
+          url='http://127.0.0.1:8124/'
+
+          import time
+          assert all(verified)
+          pages="index servicos sobre contato gabi braghin jackeline prisma fpb oficina atlas atelie humanidades prisma-laboratorio fpb-laboratorio gravuras".split()
+          errors=[];rows=[];axes=[];flows=[]
+          with sync_playwright() as p:
+           b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
+           def setup(w,h=844,rm='reduce'):
+            global t
+            t=b.new_page(viewport={'width':w,'height':h},has_touch=w<=760,reduced_motion=rm)
+            t.set_default_timeout(4000)
+            t.on('pageerror',lambda e:errors.append(str(e)[:125]))
+           def go(n):
+            t.goto(url+n+'.html')
+            t.evaluate('document.fonts.ready')
+           def shot(k):
+            t.screenshot(path=str(out/(k+'.jpg')),quality=90,type='jpeg',mask=[t.locator('#number'),t.locator('#instagram span')])
+           def axe(i):
+            if not t.evaluate('!!window.axe'):t.add_script_tag(path=os.environ['RUNNER_TEMP']+'/node_modules/axe-core/axe.min.js')
+            axes.append([i,t.evaluate("""async()=> (await axe.run(document,{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}})).violations.map(v=>[v.id,v.nodes.slice(0,4).map(el=>[el.target,el.failureSummary.slice(-160)])])""")])
+           def check(tag):
+            info=t.evaluate("""()=>{const root=document.documentElement,m=document.querySelector('#menu'),sm=innerWidth<=760,s=m.getBoundingClientRect();
+            const a=[...document.querySelectorAll('#menu a,header button,.modes button')].filter(e=>e.offsetWidth).filter(e=>{let r=e.getBoundingClientRect();return r.left<-.6||r.right>innerWidth+.6||Math.min(r.width,r.height)<43.5||e.scrollWidth>e.clientWidth+2});
+            return [root.scrollWidth-innerWidth,sm?!m.classList.contains('expanded'):m.classList.contains('expanded'),sm&&s.bottom>innerHeight+.5,m.scrollWidth-m.clientWidth,a.map(e=>e.className||e.innerText),getComputedStyle(m).backdropFilter]}""")
+            rows.append([tag,info])
+            if any(info[:5]):errors.append([tag,info])
+           def drag(i,stop=False):
+            item=t.locator('.modes button').nth(i)
+            box=item.bounding_box()
+            c=t.context.new_cdp_session(t)
+            for j in range(10):
+             c.send('Input.dispatchTouchEvent',{'type':'touchStart' if j==0 else 'touchMove','touchPoints':[{'x':box['x']+box['width']*.5+(1-2*i)*j*box['width']/10,'y':box['y']+21}]})
+             t.wait_for_timeout(18)
+            c.send('Input.dispatchTouchEvent',{'type':'touchCancel' if stop else 'touchEnd','touchPoints':[]})
+            t.wait_for_timeout(440)
+            c.detach()
+            assert t.locator('.modes button').nth(i if stop else 1-i).get_attribute('aria-pressed')=='true'
+            flows.append('drag'+str(i)+str(stop))
+           setup(390,844,'no-preference')
+           go('index')
+           def gestures():
+            t.locator('.toggle').tap()
+            t.wait_for_timeout(500)
+            shot('open')
+            t.mouse.move(182,210);t.mouse.wheel(0,250);t.wait_for_timeout(580)
+            shot('over')
+            assert t.evaluate("scrollY>140&&document.querySelector('#menu').getBoundingClientRect().y<100")
+            t.locator('.theme').tap()
+            assert t.locator('#menu').is_visible()
+            t.wait_for_timeout(400)
+            shot('night')
+            t.keyboard.press('Escape')
+            assert t.locator('.toggle').evaluate('e=>e===document.activeElement')
+            t.locator('.toggle').tap()
+            t.locator('#menu a').nth(1).tap()
+            t.wait_for_timeout(850)
+            t.locator('.modes').evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+            shot('switch')
+            drag(0)
+            assert t.locator('.projects.list').count()==1 and 'modo=indice' in t.url
+            shot('list')
+            drag(1)
+            drag(0,True)
+            t.locator('.modes button').nth(1).tap()
+            assert t.locator('.projects.list').count()==1
+            t.locator('.modes button').first.focus()
+            t.keyboard.press('Enter')
+            assert not t.locator('.projects.list').count()
+            flows.append('tap-key')
+           try:gestures()
+           except Exception as e:errors.append(['gestures',str(e)[:100]]);traceback.print_exc()
+           t.close()
+           for w in (390,320,360,375,412,760,761,768,1024,1280,1440):
+            setup(w,640 if w==320 else 844)
+            for n in (pages if w in (390,320,761) else ['index']):
+             try:
+              go(n)
+              if w<=760:t.locator('.toggle').click()
+              for dark in (False,True):
+               t.evaluate("d=>document.documentElement.classList.toggle('dark',d)",dark)
+               suffix=n+str(w)+('d' if dark else '')
+               check(suffix)
+               if w==390:
+                axe(suffix)
+                if n in ('index','gabi','atlas','servicos','oficina','gravuras','prisma','humanidades'):shot(suffix)
+               if w==320 and n=='index' and dark:
+                t.add_style_tag(content='html{font-size:200%!important}')
+                t.wait_for_timeout(160)
+                check('zoom')
+                shot('zoom')
+              if w<=760:
+               t.keyboard.press('Escape')
+               assert not t.locator('#menu').is_visible()
+              if n=='index':
+               t.evaluate("document.documentElement.classList.remove('dark');document.querySelector('#projetos').scrollIntoView({behavior:'instant'})")
+               shot('projects'+str(w))
+               if w>760:
+                t.locator('.modes button').nth(1).click()
+                assert t.locator('.projects.list').count()
+             except Exception as e:errors.append([n,w,str(e)[:100]])
+            t.close()
+           setup(640,335)
+           go('index');t.locator('.toggle').tap()
+           for i in range(5):t.keyboard.press('Tab')
+           shot('landscape')
+           check('landscape')
+           t.set_viewport_size({'width':820,'height':400})
+           t.wait_for_timeout(170)
+           check('rotate')
+           t.close()
+           b.close()
+          (out/'report.json').write_text(json.dumps(dict(rows=rows,errors=errors,axes=axes,flows=flows)))
+          print('STATE',len(rows),flows,str(errors)[:220],flush=True)
+
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: lg2-a
+          path: shots
