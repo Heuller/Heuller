@@ -4,6 +4,23 @@
   <head>
     <link rel="icon" href="marca.svg" type="image/svg+xml" />
     <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark">
+    <script>
+      (() => {
+        let choice;
+        const address = new URL(location.href);
+        if (address.searchParams.get("luz") === "noite") {
+          choice = "dark";
+          try { sessionStorage.setItem("light-study", choice); } catch {}
+          address.searchParams.delete("luz");
+          if (location.protocol !== "file:") history.replaceState(history.state, "", address);
+        }
+        try { choice ||= sessionStorage.getItem("light-study"); } catch {}
+        try { choice ||= localStorage.getItem("theme"); } catch {}
+        if (choice === "dark" || (!choice && matchMedia("(prefers-color-scheme: dark)").matches))
+          document.documentElement.classList.add("dark");
+      })();
+    </script>
     <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
     <meta content="width=device-width,initial-scale=1" name="viewport" />
     <meta content="noindex,nofollow" name="robots" />
@@ -12,18 +29,7 @@
       name="description"
     />
     <title>Heuller Richard — Sites e direção criativa</title>
-    <script>
-      try {
-        if (new URLSearchParams(location.search).get("luz") === "noite") {
-          sessionStorage.setItem("light-study", "dark");
-          const address = new URL(location.href);
-          address.searchParams.delete("luz");
-          if (location.protocol !== "file:") history.replaceState(history.state, "", address);
-        }
-        if ((sessionStorage.getItem("light-study") || localStorage.getItem("theme")) === "dark")
-          document.documentElement.classList.add("dark");
-      } catch {}
-    </script>
+    
     <link href="noite.css" rel="stylesheet" />
     <link href="style.css" rel="stylesheet" />
     <script defer src="ui.js"></script>
