@@ -4,17 +4,22 @@
   <head>
     <link rel="icon" href="marca.svg" type="image/svg+xml" />
     <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark">
+    <script>
+      (() => {
+        let choice;
+        try { choice ||= sessionStorage.getItem("light-study"); } catch {}
+        try { choice ||= localStorage.getItem("theme"); } catch {}
+        if (choice === "dark" || (!choice && matchMedia("(prefers-color-scheme: dark)").matches))
+          document.documentElement.classList.add("dark");
+      })();
+    </script>
     <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <meta content="noindex,nofollow" name="robots" />
     <meta content="Serviços e método de trabalho de Heuller Richard." name="description" />
     <title>Serviços e método · heuller.</title>
-    <script>
-      try {
-        if ((sessionStorage.getItem("light-study") || localStorage.getItem("theme")) === "dark")
-          document.documentElement.classList.add("dark");
-      } catch {}
-    </script>
+    
     <link href="style.css" rel="stylesheet" />
     <link href="inside.css" rel="stylesheet" />
     <link href="oficina.css" rel="stylesheet" />

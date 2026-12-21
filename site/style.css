@@ -5,6 +5,9 @@
   font-display: swap;
 }
 :root {
+  /* A paleta é resolvida pelo site antes da primeira pintura. */
+  color-scheme: light;
+  color-scheme: only light;
   --paper: #eff3fc;
   --white: #fcfdff;
   --ink: #111628;
