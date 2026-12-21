@@ -1,3 +1,13 @@
+# heuller. · NT2 em produção · 20/12/2026
+
+[Portfólio](https://heuller.vercel.app/) · [Manifesto de produção](RELEASE-NT2.sha256) · [Validação pública](https://github.com/Heuller/Heuller/actions/runs/50712567966)
+
+Heuller aprovou a prévia e autorizou a publicação. As 16 páginas declaram os dois esquemas de cores. A escolha manual do visitante tem prioridade sobre o tema do dispositivo. O link especial de visita noturna continua disponível. Preservados os controles Cristal, os registros, os canais de contato e a diretiva `noindex,nofollow`.
+
+Produção `dpl_EihB9QJSQtk37p9V6LuWFXacBLaS` com os mesmos 80 identificadores de conteúdo da prévia `dpl_A4qsS6q2Ge4NfeT4qovE38Xcmdnq`. Fonte do site `9a734d33f5d0f63f5e6012a355f2d5bd431d5a76`. A montagem segue o procedimento da [LG5](RELEASE-LG5.md) com o manifesto NT2. Para reverter, restaurar `dpl_EH5gZ7F9HVmZNCjEnWAm4Y1hwFBo` e conferir o domínio e os canais de contato.
+
+A raiz e os 80 arquivos públicos responderam com HTTP 200 e conteúdo idêntico ao previsto por SHA-256. O teste confirmou a escolha manual após recarga e durante a navegação, além de menu, índice, galeria, lupa, serviços e presença dos canais de contato. A validação em Chromium incluiu o escurecimento automático emulado. Configurações de navegador que impõem uma transformação das cores podem prevalecer. Os registros de espera pela publicação abaixo são históricos.
+
 ## NT2 · 20/12/2026 · Compatibilidade de temas em prévia
 
 Heuller enviou uma captura do Samsung Internet com a lua no controle diurno e a paleta recolorida. A causa provável é o escurecimento automático do navegador. A Samsung documenta modos que priorizam a conversão forçada e modos que respeitam o esquema indicado pela página. Não há garantia de desativar a conversão em todas as configurações.
