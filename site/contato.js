@@ -12,7 +12,9 @@ if (requested && [...area.options].some((opt) => opt.value === requested)) {
   const back = document.querySelector('footer a[href="servicos.html"]');
   if (back && requested !== "outro") {
     back.hash = requested;
-    back.textContent = "← " + area.selectedOptions[0].textContent;
+    const label = back.querySelector("span");
+    if (label) label.textContent = area.selectedOptions[0].textContent;
+    else back.textContent = "← " + area.selectedOptions[0].textContent;
   }
   document.querySelector(".correspondence .lead").textContent =
     "Você escolheu “" +
@@ -37,7 +39,7 @@ async function copy(text, node, status, success) {
       selection.removeAllRanges();
       selection.addRange(range);
     }
-    status.textContent = "A cópia automática falhou. Use a opção Copiar no texto selecionado.";
+    status.textContent = "Não consegui copiar. Use a opção “Copiar” no texto selecionado.";
   }
 }
 if (get("instagram")) {
@@ -83,17 +85,17 @@ function resetFeedback() {
   get("review-hint").textContent = !whatsapp
     ? "Edite o texto antes de copiar."
     : long
-      ? "Para uma mensagem longa, copie o texto e cole na conversa. O WhatsApp vai abrir sem o rascunho."
-      : "Ao abrir o WhatsApp, o texto será compartilhado com o aplicativo. Você confirma o envio lá. Para usar o Instagram, copie a mensagem.";
+      ? "A mensagem é longa. Copie o texto e cole na conversa. O WhatsApp vai abrir sem o rascunho."
+      : "Ao abrir o WhatsApp, você leva o rascunho para a conversa. O envio é feito lá. Para usar o Instagram, copie o texto.";
 }
 const instructions = get("guidance").textContent;
 function showReview(on) {
   brief.hidden = on;
   review.hidden = !on;
   get("roteiro").scrollIntoView({ behavior: "instant" });
-  document.querySelector("#draft-title span").textContent = on ? "Última leitura" : "Primeiro rascunho";
+  document.querySelector("#draft-title span").textContent = on ? "Revisar mensagem" : "Primeiro rascunho";
   get("guidance").textContent = on
-    ? "A mensagem é sua. Edite o texto como preferir antes de abrir a conversa."
+    ? "Faça os ajustes que quiser. Você ainda não enviou a mensagem."
     : instructions;
   get("draft-title").focus({ preventScroll: true });
 }
@@ -102,7 +104,7 @@ let generated = "",
 brief.addEventListener("submit", (event) => {
   event.preventDefault();
   if (!goal.value.trim()) {
-    error(goal, "goal-error", "Conte em uma frase o que você gostaria de fazer.");
+    error(goal, "goal-error", "Escreva o que você quer fazer para preparar o rascunho.");
     return;
   }
   const next = compose();
@@ -141,5 +143,5 @@ get("open-chat").onclick = () => {
   const link = whatsapp.href + (encoded.length > 1750 ? "" : "?text=" + encoded);
   window.open(link, "_blank", "noopener,noreferrer");
   get("feedback").textContent =
-    "Se a conversa não abrir, copie a mensagem e use o número no início da página.";
+    "Se o WhatsApp não abrir, copie a mensagem e use o número no início da página.";
 };

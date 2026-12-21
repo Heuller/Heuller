@@ -1,7 +1,6 @@
 (() => {
   const stage = document.querySelector("#espectro-stage");
-  const replay = document.querySelector("#espectro-replay");
-  if (!stage || !replay || !window.IntersectionObserver || !Element.prototype.animate || typeof window.espectroGyro !== "function") return;
+  if (!stage || !window.IntersectionObserver || !Element.prototype.animate || typeof window.espectroGyro !== "function") return;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let running = [], loading = null;
   function stop() { for (const effect of running) effect.cancel(); running=[]; }
@@ -33,30 +32,23 @@
       running.push(effect);
     });
   }
-  async function configure() {
-    ++generation;
-    stop();
-    replay.hidden=true;
-    if (!reduced.matches && await prepare() && !reduced.matches) replay.hidden=false;
+  let visible=false;
+  function sync(){
+    ++generation;stop();
+    if(visible&&!reduced.matches&&!document.hidden) play(window.espectroGyro);
   }
-  replay.addEventListener("click",()=>{
-    const rect=stage.getBoundingClientRect();
-    if(rect.top<0||rect.bottom>innerHeight)stage.scrollIntoView({block:"center",behavior:"instant"});
-    play(window.espectroGyro);
-  });
-  reduced.addEventListener("change",configure);
-  document.addEventListener("visibilitychange",()=>{if(document.hidden){++generation;stop()}});
-  window.addEventListener("pagehide",()=>{++generation;stop()});
-  const observer=new IntersectionObserver(entries=>{if(!entries.some(e=>e.isIntersecting)){++generation;stop()}},{threshold:.15});
-  observer.observe(stage);
-  // Arrival is intentionally still: preserve the shared sheet transition. Replay is explicit.
-  configure();
+  reduced.addEventListener('change',sync);
+  document.addEventListener('visibilitychange',sync);
+  new IntersectionObserver(([e])=>{
+    const next=e.isIntersecting&&e.intersectionRatio>=.32;
+    if(next!==visible){visible=next;sync()}
+  },{threshold:[0,.32]}).observe(stage);
 })();
 
 // P3.1: a one-shot analytical reading of the synthetic garment, not an actual scan.
 (() => {
-  const figure=document.querySelector(".prisma-specimen"),svg=figure?.querySelector(".specimen-art"),button=figure?.querySelector(".spec-replay");
-  if(!svg||!button||!Element.prototype.animate||!window.IntersectionObserver)return;
+  const figure=document.querySelector(".prisma-specimen"),svg=figure?.querySelector(".specimen-art");
+  if(!svg||!Element.prototype.animate||!window.IntersectionObserver)return;
   const still=matchMedia("(prefers-reduced-motion: reduce)");
   let effects=[],seen=false,visible=false;
   function stop(){for(const a of effects)a.cancel();effects=[];}
@@ -73,8 +65,7 @@
   }
   const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting&&entry.intersectionRatio>=.42;if(visible&&!seen&&!still.matches&&!document.hidden){seen=true;play();}else if(!visible)stop();},{threshold:.42});
   observer.observe(svg);
-  button.addEventListener("click",()=>{seen=true;const rect=svg.getBoundingClientRect();if(rect.top<0||rect.bottom>innerHeight)svg.scrollIntoView({block:"center",behavior:"instant"});play();});
-  function configure(){stop();button.hidden=still.matches;if(!still.matches&&visible&&!seen&&!document.hidden){seen=true;play();}}
+  function configure(){stop();if(!still.matches&&visible&&!seen&&!document.hidden){seen=true;play();}}
   still.addEventListener("change",configure);
   document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
   window.addEventListener("pagehide",stop);

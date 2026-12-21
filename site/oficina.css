@@ -91,3 +91,92 @@
   .group summary::after { transition: rotate .35s; }
   .group [open] > summary::after { rotate: 180deg; }
 }
+
+/* FL2. O serviço aberto segue as duas tintas e a régua de Camadas. */
+.core-servicos .directory {
+  --rule:color-mix(in srgb,var(--ink) 19%,var(--white));
+  --wash:color-mix(in srgb,var(--white) 94%,var(--blue));
+  --interval:clamp(1rem,2vw,2.2rem);
+  --tool:clamp(3.25rem,5.1vw,5.65rem);
+  --press:clamp(1rem,2.25vw,2.5rem);
+  --small:clamp(.94rem,1.14vw,1.22rem);
+}
+.core-servicos .directory .layers {width:4.6rem;height:auto;display:block;color:var(--blue);margin-bottom:1.05rem}
+.core-servicos #complementares .layers {transform:scaleX(-1);color:var(--blue)}
+.core-servicos .guide h2 {text-wrap:balance;line-height:1.04;letter-spacing:-.057em}
+.core-servicos .guide p {font-size:clamp(1rem,1.2vw,1.3rem);line-height:1.45;margin-top:.85rem;text-wrap:pretty}
+.core-servicos .directory details {border-color:var(--rule);position:relative;scroll-margin-top:1.15rem}
+.core-servicos .group>div,.core-servicos .group details,.core-servicos .group summary>* {min-width:0}
+.core-servicos .group summary {
+  position:relative;display:grid;
+  grid-template-columns:var(--tool) minmax(0,1fr) 2.1rem;
+  grid-template-areas:"sign name toggle" "sign sample toggle";
+  gap:.35rem var(--interval);padding:clamp(1.2rem,2.4vw,2.6rem) 0;
+  -webkit-tap-highlight-color:transparent;
+}
+.core-servicos .group summary .tool {grid-area:sign;overflow:visible}
+.core-servicos .group .service-name {grid-area:name;align-self:end;font-size:clamp(1.5rem,2.36vw,2.95rem);line-height:1.08;letter-spacing:-.048em;font-weight:600;text-wrap:balance}
+.core-servicos .group summary .sample {grid-area:sample;align-self:start;margin:0;line-height:1.36;font-size:var(--small);text-wrap:pretty}
+.core-servicos .group summary::after {grid-area:toggle;align-self:center;width:2rem;height:2rem;border-color:color-mix(in srgb,var(--blue) 50%,transparent);margin-left:auto}
+.core-servicos .group summary:focus-visible {outline:none}
+.core-servicos .group summary:focus-visible::after {outline:2px solid var(--blue);outline-offset:4px}
+.core-servicos .group summary:focus-visible .service-name {text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1.5px}
+.core-servicos .group details[open] {border-top:2px solid var(--blue)}
+.core-servicos .group [open]>summary {color:var(--blue);padding-bottom:clamp(1.2rem,1.8vw,2rem)}
+.core-servicos .group .scope {margin-left:0;padding-bottom:clamp(2.5rem,4vw,4.5rem)}
+.core-servicos .group .short {
+  position:relative;isolation:isolate;
+  padding:var(--press) calc(var(--press) + 4px);
+  margin:0;max-width:none;background:var(--wash);
+  font:400 clamp(1.8rem,2.63vw,3.25rem)/1.12 var(--av-serif);
+  letter-spacing:-.014em;text-wrap:balance;
+}
+.core-servicos .group .short:before {content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--vermillion);transform-origin:top}
+.core-servicos .group .short em {font-style:italic;color:var(--blue)}
+.core-servicos .group .detail dl {margin-top:clamp(1.5rem,2.6vw,2.8rem);grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:2rem}
+.core-servicos .group .detail dl>div {padding:0;border:0}
+.core-servicos .group .detail dt,.core-servicos .group .folio-label {
+  color:var(--ink);font:650 clamp(1.04rem,1.32vw,1.44rem)/1.24 var(--av-body);
+  text-transform:none;letter-spacing:-.034em;margin:0 0 .48rem;
+}
+.core-servicos .group .detail dt:before {content:"";display:inline-block;width:.49em;height:.49em;background:var(--blue);margin-right:.52em;vertical-align:.1em}
+.core-servicos .group .detail dl>div+div dt:before {background:repeating-linear-gradient(120deg,var(--blue) 0 1.45px,transparent 1.45px 3px);outline:1px solid var(--blue)}
+.core-servicos .group .detail dd {font-size:clamp(1rem,1.22vw,1.33rem);line-height:1.5;letter-spacing:-.018em;max-width:55ch;text-wrap:pretty}
+.core-servicos .group .core-shelf {margin-top:clamp(1.55rem,2.7vw,2.7rem);border-top:0}
+.core-servicos .group .folio-label {display:flex;align-items:center;gap:1rem;margin-bottom:.2rem;color:var(--muted);font:550 clamp(.76rem,.91vw,.94rem)/1.4 var(--av-index);letter-spacing:.066em;text-transform:uppercase}
+.core-servicos .group .folio-label:after {content:"";flex:1;height:1px;background:var(--rule)}
+.core-servicos .group .core-shelf a {font-weight:565;line-height:1.28;padding:1rem .12rem;letter-spacing:-.028em;gap:1.2rem;border-color:var(--rule)}
+.core-servicos .group .core-shelf a:last-child {border:0}
+.core-servicos .group .core-shelf a img {border:1px solid var(--white);box-shadow:0 .12rem .35rem #11162825;transform:rotate(-3deg)}
+.core-servicos .group .core-shelf a:nth-of-type(even) img {transform:rotate(3deg)}
+.core-servicos .group .core-shelf a:is(:focus-visible,:hover) img {transform:rotate(0)}
+.core-servicos .group .scope a.core-cta {margin-top:.8rem}
+@media(max-width:1060px){
+ .core-servicos .group .detail dl {grid-template-columns:minmax(0,1fr);gap:1.25rem}
+}
+@media(max-width:800px){
+ .core-servicos .directory {--tool:clamp(2.7rem,11.45vw,3.55rem);--interval:clamp(.62rem,2.75vw,1.2rem);--press:clamp(1rem,4.6vw,1.7rem)}
+ .core-servicos .directory .layers {width:3.85rem;margin-bottom:.8rem}
+ .core-servicos .guide h2 {font-size:clamp(1.91rem,8.3vw,2.65rem)}
+ .core-servicos .group .service-name {font-size:clamp(1.2rem,5.06vw,1.7rem)}
+ .core-servicos .group summary {grid-template-columns:var(--tool) minmax(0,1fr) 1.85rem;gap:.38rem var(--interval);padding:1.35rem .15rem 1.35rem 0}
+ .core-servicos .group summary::after {width:1.75rem;height:1.75rem}
+ .core-servicos .group .short {font-size:clamp(1.65rem,7.25vw,2.1rem);line-height:1.13}
+ .core-servicos .group .core-shelf a {gap:.92rem;grid-template-columns:min(15.5vw,4.4rem) minmax(0,1fr) 1.26rem;padding:.89rem .1rem}
+}
+@media(max-width:359px){
+ .core-servicos .group summary {grid-template-areas:"sign name toggle" "sample sample sample";row-gap:.7rem}
+ .core-servicos .group .service-name {align-self:center}
+}
+@media(prefers-reduced-motion:no-preference){
+ .core-servicos .group [open] .short:before {animation:sv-rule .46s ease-out both}
+ .core-servicos .group [open] .short em {animation:sv-ink .66s .09s ease-out backwards}
+ .core-servicos .group [open] .scope {animation:sv-unfold .38s cubic-bezier(.22,.7,.25,1)}
+ .core-servicos .group [open] .tool {animation:sv-tool .58s cubic-bezier(.22,.75,.25,1)}
+ .core-servicos .group .core-shelf img {transition:transform .3s}
+}
+@keyframes sv-rule {from{transform:scaleY(.05)}}
+@keyframes sv-ink {from{color:var(--ink)}}
+@keyframes sv-unfold {from{transform:translateY(-6px);opacity:.52}}
+@keyframes sv-tool {from{transform:rotate(-7deg) scale(.9)}}
+@media(forced-colors:active){.core-servicos .group summary:focus-visible {outline:2px solid Highlight;outline-offset:2px}}

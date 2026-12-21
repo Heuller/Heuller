@@ -128,102 +128,225 @@ function drawFlower(ctx, t, pointer = 0) {
     ctx.lineWidth = flowerSize / 780;
     ctx.stroke(rim);
   }
+  // O pólen parte do miolo junto com a última corola. A prancha final fica livre.
+  if (t > .34 && t < 1 && !document.documentElement.classList.contains("dark")) {
+    for (let i=0;i<11;i++) {
+      const u=(t-.34-(i%4)*.048)/.51;
+      if(u<=0||u>=1)continue;
+      const a=petals[i*3].angle+1.2+sin(PI*u)*.11;
+      const r=28+(168+18*sin(i*5))*(1-(1-u)**1.65);
+      ctx.globalAlpha=.93*sin(PI*u)**.7;
+      ctx.beginPath();
+      ctx.ellipse(cos(a)*r+12*u*u,sin(a)*r-28*u*u,2.1+i%3,1.6+.44*(i%3),a+u*2,0,2*PI);
+      ctx.fillStyle=i%3===0?"#f9c842":"#ffdc81";
+      ctx.fill();ctx.strokeStyle="#99401c";ctx.lineWidth=.75;ctx.stroke();
+    }
+  }
   ctx.restore();
 }
 
 function iniciarFlor() {
   const stage = document.querySelector(".instrument");
-  const replay = document.querySelector(".replay");
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d");
   if (!ctx || !window.Path2D || !window.ResizeObserver || !window.IntersectionObserver) return;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const duration = 3200;
-  let visible = false,
-    elapsed = 0,
-    previous,
-    frame = 0,
-    amount = 0,
-    target = 0;
+  const turn = 2 * PI;
+  const drag = 1.08;     // resistência proporcional à velocidade, em 1/s
+  const friction = .70;  // desaceleração final, em rad/s²
+  let visible = false, elapsed = 0, previous, frame = 0;
+  let amount = 0, target = 0, dirty = true;
+  let angle = 0, speed = 0, gesture = null, lastSpin = 0;
+  let hover = true;
 
   function wake() {
     if (visible && !document.hidden && !frame) frame = requestAnimationFrame(step);
   }
+
+  function renderAngle() {
+    // A pintura é a mesma durante o giro. Só a camada da flor se move.
+    canvas.style.transform = 'rotate(' + angle + 'rad)';
+    const degrees = Math.round(angle * 360 / turn) % 360;
+    const value = String((degrees + 360) % 360);
+    if (stage.getAttribute('aria-valuenow') !== value) {
+      stage.setAttribute('aria-valuenow', value);
+      stage.setAttribute('aria-valuetext', value + '°');
+    }
+  }
+
+  function coast(now) {
+    if (!speed || now <= lastSpin) return;
+    // Integração exata até o instante de parada, mesmo se um quadro atrasar.
+    const v = Math.abs(speed), sign = Math.sign(speed);
+    const stop = Math.log1p(drag * v / friction) / drag;
+    const dt = Math.min(stop, (now - lastSpin) / 1000);
+    const loss = (v + friction / drag) * -Math.expm1(-drag * dt);
+    angle += sign * (loss - friction * dt) / drag;
+    speed = dt >= stop ? 0 : sign * (v - loss);
+    lastSpin = now;
+    renderAngle();
+  }
+
+  function step(now) {
+    frame = 0;
+    const delta = previous === undefined ? 0 : Math.max(0, now - previous);
+    previous = now;
+    coast(now);
+    if (dirty || elapsed < duration || amount !== target) {
+      elapsed = Math.min(duration, elapsed + delta);
+      amount += (target - amount) * (1 - Math.exp(-Math.min(60, delta) / 105));
+      if (Math.abs(amount - target) < .002) amount = target;
+      ctx.clearRect(0, 0, flowerSize, flowerSize);
+      drawFlower(ctx, elapsed / duration, amount);
+      stage.classList.add('live');
+      dirty = false;
+    }
+    if (elapsed < duration || amount !== target || speed) wake();
+    else previous = undefined;
+  }
+
+  function cancel() {
+    speed = 0;
+    const id = gesture?.id;
+    gesture = null;
+    if (id !== undefined && stage.hasPointerCapture(id)) stage.releasePointerCapture(id);
+  }
   function syncVisibility() {
     if (!visible || document.hidden) {
+      cancel();
       cancelAnimationFrame(frame);
       frame = 0;
       previous = undefined;
     } else wake();
   }
-  function step(now) {
-    frame = 0;
-    const delta = previous === undefined ? 0 : Math.max(0, now - previous);
-    previous = now;
-    elapsed = Math.min(duration, elapsed + delta);
-    amount += (target - amount) * (1 - Math.exp(-Math.min(60, delta) / 105));
-    if (Math.abs(amount - target) < 0.002) amount = target;
-    ctx.clearRect(0, 0, flowerSize, flowerSize);
-    drawFlower(ctx, elapsed / duration, amount);
-    stage.classList.add("live");
-    if (elapsed < duration || amount !== target) wake();
-  }
-
   function measure() {
     const side = Math.round(stage.clientWidth * Math.min(2, devicePixelRatio));
     if (!side || (side === canvas.width && side === canvas.height)) return;
+    cancel();
     canvas.width = canvas.height = side;
     ctx.setTransform(side / flowerSize, 0, 0, side / flowerSize, 0, 0);
-    stage.classList.remove("live");
-    wake();
-  }
-  function restart() {
-    if (reduced.matches) return;
-    previous = undefined;
-    elapsed = amount = target = 0;
-    wake();
-  }
-  function resetPointer() {
-    if (target === 0) return;
-    target = 0;
+    dirty = true;
     wake();
   }
   function syncMotion() {
-    replay.hidden = reduced.matches;
-    if (reduced.matches) {
-      stage.removeAttribute("role");
-      stage.removeAttribute("tabindex");
-      stage.removeAttribute("aria-label");
-      elapsed = duration;
-      amount = target = 0;
-    } else {
-      stage.setAttribute("role", "button");
-      stage.tabIndex = 0;
-      stage.setAttribute("aria-label", "Flor generativa: pressione Enter ou espaço para repetir a abertura");
-    }
+    cancel();
+    previous = undefined;
+    elapsed = reduced.matches ? duration : 0;
+    amount = target = 0;
+    dirty = true;
     wake();
   }
-  stage.addEventListener("pointermove", (e) => {
-    if (reduced.matches) return;
-    const box = stage.getBoundingClientRect();
-    target = Math.max(-1, Math.min(1, (2 * (e.clientX - box.left)) / box.width - 1));
-    wake();
-  });
-  stage.addEventListener("pointerleave", resetPointer);
-  stage.addEventListener("pointercancel", resetPointer);
-  // O clique preserva o toque de rolagem e a ativação por tecnologia assistiva.
-  stage.addEventListener("click", restart);
-  replay.addEventListener("click", restart);
-  stage.addEventListener("keydown", (e) => {
-    if (!reduced.matches && (e.key === "Enter" || e.key === " ")) {
-      e.preventDefault();
-      if (!e.repeat) restart();
+
+  function begin(e) {
+    if (!e.isPrimary) { cancel(); return; }
+    if (e.button !== 0 || gesture) return;
+    // Tocar novamente detém a rotação na posição atual.
+    speed = 0;
+    hover = false;
+    target = amount;
+    const rect = stage.getBoundingClientRect();
+    const r = rect.width / 2;
+    const cx = rect.left + r, cy = rect.top + r;
+    const x = e.clientX - cx, y = e.clientY - cy;
+    gesture = { id:e.pointerId, cx, cy, r, x, y, time:e.timeStamp,
+      mode:'', velocity:0, moved:false };
+    stage.setPointerCapture(e.pointerId);
+  }
+
+  function move(e) {
+    const g = gesture;
+    const x = e.clientX - g.cx, y = e.clientY - g.cy;
+    const dx = x - g.x, dy = y - g.y;
+    if (!g.mode) {
+      if (Math.hypot(dx,dy) < 5) return;
+      // O navegador continua responsável pela rolagem vertical e pela pinça.
+      if (e.pointerType === 'touch' && Math.abs(dy) > Math.abs(dx)) {
+        cancel();
+        return;
+      }
+      // Perto do miolo não há ângulo estável. Aceitar uma varredura horizontal.
+      g.mode = Math.abs(g.y) < .32*g.r && Math.abs(dx) >= Math.abs(dy) ? 'line' : 'arc';
+    }
+    const dt = Math.max(1, e.timeStamp - g.time);
+    if (!dx && !dy) return;
+    let change;
+    if (g.mode === 'line') {
+      change = dx / (.62 * g.r);
+    } else {
+      // Ângulo assinado entre raios sucessivos, sem salto ao cruzar ±π.
+      const dead = .19*g.r;
+      const dot = g.x*x + g.y*y;
+      const cross = g.x*y - g.y*x;
+      change = Math.atan2(cross, Math.max(dot, dead*dead));
+    }
+    angle += change;
+    const instant = Math.max(-24, Math.min(24, change * 1000 / dt));
+    const blend = g.moved ? -Math.expm1(-dt/40) : 1;
+    g.velocity += (instant - g.velocity) * blend;
+    g.x = x; g.y = y; g.time = e.timeStamp; g.moved = true;
+    renderAngle();
+  }
+
+  stage.addEventListener('pointerdown',begin);
+  stage.addEventListener('pointermove',e=>{
+    if (gesture?.id === e.pointerId) {
+      const samples = e.getCoalescedEvents?.() || [];
+      for (const point of samples) {
+        if (!gesture) return;
+        move(point);
+      }
+      if (gesture) move(e);
+    } else if (!gesture && hover && e.pointerType === 'mouse' && !reduced.matches) {
+      const box = stage.getBoundingClientRect();
+      target = Math.max(-1, Math.min(1, 2*(e.clientX-box.left)/box.width-1));
+      wake();
     }
   });
-  reduced.addEventListener("change", syncMotion);
-  document.addEventListener("visibilitychange", syncVisibility);
-  canvas.setAttribute("aria-hidden", "true");
+  stage.addEventListener('pointerup',e=>{
+    if (gesture?.id !== e.pointerId) return;
+    const g = gesture;
+    if (g.moved) move(e);
+    const rest = Math.max(0,e.timeStamp - g.time);
+    const impulse = g.velocity * Math.exp(-Math.max(0,rest-24)/37);
+    cancel();
+    if (reduced.matches || !g.moved || rest > 130 || Math.abs(impulse)<.35) return;
+    speed = 16.8 * Math.tanh(impulse / 16.8);
+    lastSpin = performance.now();
+    wake();
+  });
+  for (const type of ['pointercancel','lostpointercapture']) {
+    stage.addEventListener(type,e=>{ if (gesture?.id === e.pointerId) cancel(); });
+  }
+  stage.addEventListener('pointerleave',e=>{
+    if (!gesture && hover && e.pointerType === 'mouse') { target=0; wake(); }
+  });
+  stage.addEventListener('dragstart',e=>e.preventDefault());
+  stage.addEventListener('keydown',e=>{
+    const direction = {ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1,PageUp:3,PageDown:-3}[e.key];
+    if (!direction && e.key!=='Home' && e.key!=='End') return;
+    e.preventDefault();
+    cancel();
+    hover = false; target = amount;
+    if (direction) angle += direction * turn/24;
+    else angle = e.key==='Home' ? 0 : 359*turn/360;
+    renderAngle();
+  });
+
+  stage.setAttribute('role','slider');
+  stage.setAttribute('aria-label','Girar a flor');
+  stage.setAttribute('aria-valuemin','0');
+  stage.setAttribute('aria-valuemax','359');
+  stage.tabIndex = 0;
+  stage.style.overflow = 'hidden';
+  stage.style.userSelect = 'none';
+  canvas.style.pointerEvents = 'none';
+  canvas.setAttribute('aria-hidden','true');
   stage.append(canvas);
+  renderAngle();
+  reduced.addEventListener('change', syncMotion);
+  document.addEventListener('visibilitychange', syncVisibility);
+  window.addEventListener('pagehide', cancel);
   syncMotion();
   measure();
   new ResizeObserver(measure).observe(stage);
