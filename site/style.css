@@ -1740,7 +1740,7 @@ main a.button {min-height:44px}
   /* Estende a área clicável das palavras curtas sem deslocar a tipografia. */
   #topo #menu a::after { content: ""; position: absolute; inset: 0 -5px; }
 }
-#menu.expanded, .core-index .modes.av-switch {
+#menu.expanded, .core-index .modes.av-switch, #topo .theme, .record-view .glass-tools {
   --lg-base: 245 249 255;
   --lg-shine: 255 255 255;
   --lg-edge: 32 52 107;
@@ -1755,7 +1755,7 @@ main a.button {min-height:44px}
     inset -2px -3px 5px rgb(var(--lg-shine)/.3),
     inset 0 -1px 8px rgb(var(--lg-edge)/.19);
 }
-.dark #menu.expanded, .dark .core-index .modes.av-switch {
+.dark #menu.expanded, .dark .core-index .modes.av-switch, .dark #topo .theme, .dark .record-view .glass-tools {
   --lg-base: 16 25 49;
   --lg-shine: 185 212 255;
   --lg-edge: 5 9 26;
@@ -1825,7 +1825,7 @@ main a.button {min-height:44px}
   }
 }
 @supports ((mask-composite:exclude) or (-webkit-mask-composite:xor)) {
-  #menu.expanded::after, .modes .lg-marker::after {
+  #menu.expanded::after, .modes .lg-marker::after, #topo .theme::after, .record-view .glass-tools::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -1898,4 +1898,43 @@ main a.button {min-height:44px}
   }
   #menu.expanded::before, #menu.expanded::after, .modes .lg-marker::after { display: none; }
   .core-index .modes.av-switch button[aria-pressed=true] { text-decoration: underline; }
+}
+
+/* LG4 · A cor da luz antecipa o tema disponível. */
+#topo .theme {
+  position: relative;
+  isolation: isolate;
+  flex: 0 0 44px;
+  border: 1px solid rgb(var(--lg-sky)/.25);
+  background:
+    radial-gradient(ellipse 70% 56% at 28% 10%,#fff,transparent),
+    linear-gradient(138deg,#e0edff,#f5f9ff 52%,#c5d3ff);
+  color: #1d3994;
+  box-shadow: inset 0 1px 2px #fff,inset -1px -2px 4px #6491ef40,
+    0 1px 2px #17295721,0 5px 12px -6px #2f52bd65;
+}
+.dark #topo .theme {
+  border-color: #c4d6ff66;
+  color: #ffe39d;
+  background:
+    radial-gradient(ellipse 70% 50% at 28% 3%,#b9dbff66,transparent),
+    radial-gradient(ellipse at 72% 89%,#f3ae583d,transparent 62%),
+    linear-gradient(140deg,#334774,#162340 64%,#253355);
+  box-shadow: inset 0 1px 3px #c7dfff4d,inset -1px -2px 3px #0a1221aa,
+    0 3px 8px #050c2338;
+}
+#topo .theme::after { padding: 1.2px; }
+#topo .theme .icon { width: 21px; height: 21px; stroke-width: 1.85; }
+#topo .theme:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+@media (prefers-reduced-motion:no-preference) {
+  #topo .theme { transition: scale .23s cubic-bezier(.24,.8,.28,1.5); }
+  #topo .theme:active { scale: .91; }
+  #topo .theme::after { transition: rotate .45s cubic-bezier(.2,.7,.25,1); }
+  .dark #topo .theme::after { rotate: 105deg; }
+  #topo .theme .icon { animation: crystal-turn .36s cubic-bezier(.21,.7,.29,1.16); }
+  @keyframes crystal-turn { from { opacity: .32; scale: .7; rotate: -40deg; } }
+}
+@media (forced-colors:active),(prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+  #topo .theme, .dark #topo .theme { background: var(--white); color: var(--ink); border-color: currentColor; box-shadow: none; }
+  #topo .theme::after { display: none; }
 }

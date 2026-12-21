@@ -193,9 +193,10 @@ if (record && typeof HTMLDialogElement !== "undefined") {
   const openButton = record.querySelector("button");
   const image = record.querySelector("img");
   const dialog = document.createElement("dialog");
+  dialog.className = "record-view";
   dialog.setAttribute("aria-label", "Registro do projeto");
   dialog.innerHTML =
-    '<div><button type="button" aria-pressed="false">Tamanho original</button><button type="button" autofocus>Fechar ×</button></div><div class="viewport" tabindex="0" role="region" aria-label="Imagem do projeto"></div>';
+    '<div class="glass-tools"><button type="button" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6"/><path d="M10 7v6"/></svg><span>Tamanho original</span></button><button type="button" autofocus>Fechar<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="viewport" tabindex="0" role="region" aria-label="Imagem do projeto"></div>';
   const [zoom, closeButton] = dialog.querySelectorAll("button");
   const viewport = dialog.querySelector(".viewport");
   const original = image.cloneNode();
@@ -207,8 +208,10 @@ if (record && typeof HTMLDialogElement !== "undefined") {
   function toggleZoom() {
     const natural = dialog.classList.toggle("zoom");
     zoom.setAttribute("aria-pressed", natural);
-    zoom.textContent = natural ? "Ajustar à tela" : "Tamanho original";
+    zoom.querySelector("span").textContent = natural ? "Ajustar à tela" : "Tamanho original";
     viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
+    viewport.scrollTop = 0;
+    if (!natural) updateZoom();
   }
   function updateZoom() {
     if (!dialog.open || dialog.classList.contains("zoom")) return;
@@ -218,6 +221,7 @@ if (record && typeof HTMLDialogElement !== "undefined") {
   function show() {
     // Ao abrir pela foto, dê ao diálogo a mesma origem de teclado do botão.
     openButton.focus({ preventScroll: true });
+    original.loading = "eager";
     dialog.showModal();
     updateZoom();
   }
