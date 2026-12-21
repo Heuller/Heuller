@@ -4,18 +4,58 @@ const proofs = [...document.querySelectorAll(".proofs a")];
 const turn = document.querySelector(".turn");
 document.querySelector(".proofs").style.setProperty("--plate-count", String(prints.length));
 let current = 0;
-// A lente reutiliza a matriz vetorial. A posição relativa sobre a impressão
-// mantém o detalhe sob a lente quando a página muda de tamanho.
+// LG3 · Cristal. O núcleo é a própria gravura em escala. Só a periferia
+// comprime a imagem, com um mapa radial reutilizado nas dezesseis pranchas.
+let lensMap;
+const stillGlass = matchMedia("(prefers-reduced-motion: reduce)");
+function curveRim(field, diameter) {
+  if (!CSS.supports("filter", "url(#loupe-optics)")) return;
+  if (!lensMap) {
+    const canvas = document.createElement("canvas");
+    const side = 320;
+    canvas.width = canvas.height = side;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const map = ctx.createImageData(side, side);
+    // A caixa óptica tem 12,5% de reserva por lado para as amostras da borda.
+    for (let j = 0; j < side; j++) {
+      for (let i = 0; i < side; i++) {
+        const index = (j * side + i) * 4;
+        const dx = i + .5 - side/2, dy = j + .5 - side/2;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        const u = Math.min(1, Math.max(0, (distance / (.4 * side) - .70) / .30));
+        const displacement = 127 * u * u / (distance || 1);
+        map.data[index] = 128 + displacement * dx;
+        map.data[index + 1] = 128 + displacement * dy;
+        map.data[index + 3] = 255;
+      }
+    }
+    ctx.putImageData(map, 0, 0);
+    document.body.insertAdjacentHTML("beforeend",
+      '<svg aria-hidden="true" width="0" height="0" style="position:absolute;top:0;left:0">' +
+      '<defs><filter id="loupe-optics" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
+      '<feImage x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="bend"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="bend" xChannelSelector="R" yChannelSelector="G"/>' +
+      '</filter></defs></svg>');
+    const filter = document.getElementById("loupe-optics");
+    filter.firstElementChild.setAttribute("href", canvas.toDataURL());
+    lensMap = filter.lastElementChild;
+  }
+  lensMap.setAttribute("scale", diameter * .20);
+  field.classList.add("curved");
+}
+
 const loupe = document.querySelector(".loupe");
 const hint = document.querySelector("#lens-tip");
 let glass;
 function closeGlass() {
   if (!glass) return;
-  const { board, lens, events, size } = glass;
+  const { board, lens, point, events, size } = glass;
   events.abort();
   size.disconnect();
   lens.remove();
-  board.classList.remove("inspecting");
+  point.remove();
+  board.classList.remove("inspecting", "touching", "pressed");
   for (const name of ["tabindex", "aria-describedby", "aria-label", "role"]) board.removeAttribute(name);
   hint.hidden = true;
   loupe.setAttribute("aria-pressed", "false");
@@ -26,12 +66,19 @@ function openGlass() {
   const board = prints[current].querySelector(".impression");
   const art = board.querySelector("img");
   const lens = document.createElement("div");
+  const field = document.createElement("div");
+  const point = document.createElement("span");
   const detail = art.cloneNode();
   lens.className = "lens";
+  field.className = "lens-field";
+  point.className = "lens-point";
+  point.setAttribute("aria-hidden", "true");
   lens.setAttribute("aria-hidden", "true");
   detail.alt = "";
-  lens.append(detail);
-  board.append(lens);
+  detail.loading = "eager";
+  field.append(detail);
+  lens.append(field);
+  board.append(lens, point);
   board.classList.add("inspecting");
   board.tabIndex = 0;
   board.setAttribute("role", "group");
@@ -40,50 +87,93 @@ function openGlass() {
   hint.hidden = false;
   loupe.setAttribute("aria-pressed", "true");
   loupe.querySelector("span").textContent = "Fechar lupa";
-  let x = .5, y = .5;
+
   const zoom = 2.6;
-  const bound = (n, max = 1) => Math.max(0, Math.min(n, max));
-  function draw() {
-    const w = board.clientWidth, h = board.clientHeight;
-    const r = lens.clientWidth / 2;
-    const left = bound(x * w - r, w - 2 * r);
-    const top = bound(y * h - r, h - 2 * r);
-    lens.style.transform = 'translate(' + left + 'px,' + top + 'px)';
-    // Controle independente do recorte nas bordas, inclusive nas capas inclinadas.
-    detail.style.left = (r - (x * w - art.offsetLeft) * zoom) + "px";
-    detail.style.top = (r - (y * h - art.offsetTop) * zoom) + "px";
-  }
-  const size = new ResizeObserver(() => {
-    detail.style.width = art.offsetWidth * zoom + "px";
-    detail.style.height = art.offsetHeight * zoom + "px";
-    draw();
-  });
-  size.observe(board);
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(v, hi));
   const events = new AbortController();
   const options = { signal: events.signal };
+  let x = .5, y = .5, active = null, touch = false, frame = 0;
+  let w, h, radius, originX, originY, upperSpace;
+
+  function draw() {
+    frame = 0;
+    // O ponto inspecionado independe da posição física da lente.
+    const px = x * w, py = y * h;
+    const left = clamp(px - radius, 0, w - 2 * radius);
+    const top = touch
+      ? clamp(py - 2 * radius - 20, -upperSpace, h - 2 * radius)
+      : clamp(py - radius, 0, h - 2 * radius);
+    lens.style.transform = 'translate3d(' + left + 'px,' + top + 'px,0)';
+    // A translação individual preserva a inclinação original de cada capa.
+    const sx = 1.25 * radius - (px - originX) * zoom;
+    const sy = 1.25 * radius - (py - originY) * zoom;
+    detail.style.translate = sx + "px " + sy + "px";
+    if (touch) point.style.transform = "translate(" + px + "px," + py + "px)";
+    const light = stillGlass.matches ? 0 : (x - .5) * 48 + (y - .5) * 24;
+    lens.style.setProperty("--inclination", light.toFixed(1) + "deg");
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(draw);
+  }
+  function measure() {
+    w = board.clientWidth;
+    h = board.clientHeight;
+    originX = art.offsetLeft;
+    originY = art.offsetTop;
+    const d = Math.round(Math.min(w * .76, h * .84, 264, Math.max(132, w * .46)));
+    radius = d / 2;
+    lens.style.width = d + "px";
+    upperSpace = Math.max(0, Math.min(d*.83, board.getBoundingClientRect().top - turn.getBoundingClientRect().bottom - 9));
+    detail.style.width = art.offsetWidth * zoom + "px";
+    detail.style.height = art.offsetHeight * zoom + "px";
+    curveRim(field, d);
+    schedule();
+  }
+  const size = new ResizeObserver(measure);
+  size.observe(board);
+  size.observe(art);
+  size.observe(hint);
+  events.signal.addEventListener("abort", () => cancelAnimationFrame(frame));
+
   function track(event) {
-    if (!event.isPrimary) return;
-    const box = board.getBoundingClientRect();
-    x = bound((event.clientX - box.left) / box.width);
-    y = bound((event.clientY - box.top) / box.height);
-    draw();
+    if (!event.isPrimary || (active !== null && active !== event.pointerId)) return;
+    const rect = board.getBoundingClientRect();
+    x = clamp((event.clientX - rect.left) / rect.width, 0, 1);
+    y = clamp((event.clientY - rect.top) / rect.height, 0, 1);
+    schedule();
   }
   board.addEventListener("pointerdown", event => {
-    if (event.isPrimary) board.setPointerCapture(event.pointerId);
+    if (!event.isPrimary || event.button !== 0) return;
+    active = event.pointerId;
+    touch = event.pointerType === "touch";
+    board.setPointerCapture(active);
+    board.classList.toggle("touching", touch);
+    board.classList.add("pressed");
     track(event);
   }, options);
   board.addEventListener("pointermove", track, options);
+  function release(event) {
+    if (event.pointerId !== active) return;
+    if (event.type === "pointerup") track(event);
+    active = null;
+    touch = false;
+    board.classList.remove("touching", "pressed");
+    schedule();
+  }
+  for (const name of ["pointerup", "pointercancel", "lostpointercapture"]) board.addEventListener(name, release, options);
   board.addEventListener("keydown", event => {
     const direction = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
     if (!Object.hasOwn(direction, event.key) || event.altKey || event.metaKey || event.ctrlKey) return;
     event.preventDefault();
     event.stopPropagation();
     const [dx, dy] = direction[event.key];
-    x = bound(x + dx * .06);
-    y = bound(y + dy * .06);
-    draw();
+    const step = event.shiftKey ? .012 : .05;
+    x = clamp(x + dx * step, 0, 1);
+    y = clamp(y + dy * step, 0, 1);
+    schedule();
   }, options);
-  glass = { board, lens, events, size };
+  glass = { board, lens, point, events, size };
+  measure();
   board.focus({ preventScroll: true });
 }
 loupe.hidden = !("ResizeObserver" in window);
