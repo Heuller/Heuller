@@ -70,7 +70,7 @@
       liquid.style.setProperty('--slide',drag.pos*100+'%');
     });
     function finish(e){
-      if(drag?.id!==e.pointerId)return;
+      if(drag?.id!==e.pointerId || (e.type==='lostpointercapture' && e.target!==modes))return;
       const old=drag;drag=null;
       if(!old.active)return;
       modes.classList.remove('held');
@@ -88,6 +88,47 @@
       liquid.animate([{scale:'1'},{scale:mat==='c'?'1.27 .87':'1.13 .94',offset:.37},{scale:'1'}],{duration:mat==='c'?475:345,easing:'ease-out'});
     },true);
   }
+  // Mapa da borda arredondada. O mapa permanece estático até mudar o tamanho do painel.
+  function optics(w,d,nav){
+    const html=d.documentElement;
+    const bar=nav.parentElement;
+    new w.ResizeObserver(()=>html.style.setProperty('--bar',bar.offsetHeight+'px')).observe(bar);
+    if(!w.CSS.supports("backdrop-filter",'url("#lg-bend") blur(1px)'))return;
+    d.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" aria-hidden="true" style="position:absolute;top:0;left:0"><defs><filter id="lg-bend" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage preserveAspectRatio="none" x="0" y="0" width="100%" height="100%" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>');
+    const map=d.querySelector('#lg-bend feImage');
+    let key='';
+    function bake(){
+      const material=html.dataset.lg;
+      if(!['b','c'].includes(material)||!nav.offsetWidth)return;
+      const width=Math.round(nav.offsetWidth/2),height=Math.round(nav.offsetHeight/2);
+      const next=[width,height,material].join(':');
+      if(next===key)return;
+      key=next;
+      const canvas=d.createElement('canvas');
+      canvas.width=width;canvas.height=height;
+      const ctx=canvas.getContext('2d');
+      if(!ctx)return;
+      const pixels=ctx.createImageData(width,height);
+      const r=parseFloat(w.getComputedStyle(nav).borderRadius)/2;
+      // Desvio progressivo perpendicular à borda, sem distorcer o texto.
+      for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+        const i=(y*width+x)*4;
+        const u=x-width/2,v=y-height/2;
+        const dx=Math.max(0,Math.abs(u)-width/2+r),dy=Math.max(0,Math.abs(v)-height/2+r);
+        const l=Math.sqrt(dx*dx+dy*dy);
+        const a=Math.max(0,Math.min(1,(r-l)/12));
+        const strength=(material==='c'?125:96)*(1-a)**2/(l||1);
+        pixels.data[i]=128-Math.sign(u)*dx*strength;
+        pixels.data[i+1]=128-Math.sign(v)*dy*strength;
+        pixels.data[i+3]=255;
+      }
+      ctx.putImageData(pixels,0,0);
+      map.setAttribute('href',canvas.toDataURL());
+      html.classList.add('optics');
+    }
+    new w.ResizeObserver(bake).observe(nav);
+    new w.MutationObserver(bake).observe(html,{attributes:true,attributeFilter:['data-lg']});
+  }
   function setup(){
     const w=frame.contentWindow,d=frame.contentDocument;
     if(!d)return;
@@ -100,6 +141,7 @@
     d.documentElement.classList.add('lab');
     update();
     slide(w,modes);
+    optics(w,d,nav);
     let pending=0;
     nav.addEventListener('pointermove',e=>{
       if(mat==='0'||mat==='a'||pending||w.matchMedia('(prefers-reduced-motion: reduce)').matches)return;

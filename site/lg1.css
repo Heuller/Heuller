@@ -64,3 +64,27 @@ html.lab{scroll-behavior:auto}
  .lab[data-lg] #menu:before,.lab[data-lg] #menu:after,.lab[data-lg] .modes .liquid:after{display:none}
  .lab[data-lg] .core .modes.av-switch button[aria-pressed=true]{text-decoration:underline}
 }
+/* Transição entre a barra fixa de comparação e a área móvel. */
+.lab header#topo:after{bottom:-26px;background:linear-gradient(var(--paper) calc(100% - 26px),transparent)}
+.lab header#topo:has(#menu.expanded):after{bottom:-46px;background:linear-gradient(var(--paper) calc(100% - 40px),transparent);pointer-events:none}
+.lab header#topo:after{pointer-events:none}
+.lab .core header#topo #menu.expanded{top:100%;max-height:calc(100dvh - var(--bar,78px) - 6px)}
+.lab[data-lg=c] .core header #menu.expanded a{justify-content:flex-end;gap:.8em}
+.lab[data-lg=b] .core header#topo #menu.expanded{--diffuse:9px}
+.lab[data-lg=c] .core header#topo #menu.expanded{--diffuse:6px}
+.lab[data-lg=b]:not(.dark) .core header#topo #menu.expanded{--opacity:.58}
+.lab[data-lg] .core #work-title{overflow-wrap:anywhere}
+.lab .core .section-head #work-title{max-width:100%;width:10ch;overflow-wrap:anywhere}
+.lab .core #menu.expanded a{overflow-wrap:anywhere}
+.lab .core #menu.expanded .emblem{max-width:19%}
+@supports (backdrop-filter:url("#lg-bend") blur(1px)){
+ @media (prefers-reduced-transparency:no-preference) and (prefers-contrast:no-preference) and (forced-colors:none){
+  .lab.optics:is([data-lg=b],[data-lg=c]) .core header#topo #menu.expanded{
+    backdrop-filter:url("#lg-bend") blur(var(--diffuse)) saturate(145%)}
+ }
+}
+@media(max-width:480px){
+ .lab .core header#topo .wordmark{font-size:clamp(31px,9vw,41px)}
+ .lab .core header#topo .toggle{gap:5px;font-size:min(1rem,5.5vw)}
+ .lab .core header#topo{column-gap:6px}
+}

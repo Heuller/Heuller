@@ -56,6 +56,14 @@ iframe{border:0;width:100%;display:block;height:clamp(540px,calc(100vh - 48px),8
 @media(max-width:365px){aside{padding-inline:8px}h2{font-size:1.23rem}.mats{gap:2px}}
 @media(max-height:430px) and (max-width:819px){main{min-height:420px}}
 @media(max-width:819px) and (min-resolution:1dpi){.tools{max-height:39dvh;overflow:auto}}
+@media(max-width:819px){
+ .tools{grid-template-columns:auto minmax(0,1fr);column-gap:.35rem}
+ .tools h2{text-align:right;overflow-wrap:anywhere}
+ .tools .mats{max-width:calc(100vw - 6rem)}
+ .strip button,.mats button,.mats button:first-child{font-size:clamp(14px,4vw,18px)}
+ .tools h2{font-size:clamp(20px,6vw,27px)}
+}
+@media(max-width:366px){.tools .mats{max-width:198px}.mats button:first-child{padding-inline:7px}}
 </style>
 </head>
 <body>
