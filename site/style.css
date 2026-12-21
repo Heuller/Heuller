@@ -1207,11 +1207,11 @@ a.live .icon,
     width: 1.6em;
     height: 1.54em;
   }
-  .toggle[aria-expanded="true"] .icon { transform: rotate(45deg); }
+
 }
 @media (prefers-reduced-motion: no-preference) {
   .theme:is(:focus-visible, :hover) svg { transform: rotate(-25deg); }
-  .theme svg, .toggle .icon { transition: transform .34s ease-out; }
+  .theme svg, .toggle .icon path { transition: transform .34s ease-out; }
   .nib { transition: stroke-dashoffset .36s cubic-bezier(.45,.05,.25,1); }
   .expanded .emblem { animation: impression .46s cubic-bezier(.24,.68,.28,1) backwards; }
   .expanded a:nth-child(2) .emblem { animation-delay: 45ms; }
@@ -1733,6 +1733,13 @@ header .wordmark {display:inline-flex;align-items:center;min-height:44px}
 main a.button {min-height:44px}
 
 /* LG2 · Cristal. O painel compartilha a luz e a espessura do seletor. */
+#topo .toggle { min-height: 44px; }
+#topo .toggle .icon path { transform-origin: center; }
+#topo .toggle[aria-expanded=true] .icon path { transform: rotate(45deg); }
+@media (min-width:761px) {
+  /* Estende a área clicável das palavras curtas sem deslocar a tipografia. */
+  #topo #menu a::after { content: ""; position: absolute; inset: 0 -5px; }
+}
 #menu.expanded, .core-index .modes.av-switch {
   --lg-base: 245 249 255;
   --lg-shine: 255 255 255;
@@ -1800,11 +1807,11 @@ main a.button {min-height:44px}
     #topo #menu.expanded {
       background: linear-gradient(124deg,rgb(var(--lg-shine)/.09),transparent 36%,rgb(var(--lg-sky)/.05)),
         rgb(var(--lg-base)/var(--lg-density));
-      -webkit-backdrop-filter: blur(9px) saturate(145%);
-      backdrop-filter: blur(9px) saturate(145%);
+      -webkit-backdrop-filter: blur(13px) saturate(145%);
+      backdrop-filter: blur(13px) saturate(145%);
     }
     #topo #menu.expanded.lg-lens {
-      backdrop-filter: url("#lg-bend") blur(9px) saturate(145%);
+      backdrop-filter: url("#lg-bend") blur(13px) saturate(145%);
     }
   }
   #menu.expanded::before {
