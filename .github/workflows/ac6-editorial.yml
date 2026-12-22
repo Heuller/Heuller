@@ -1,0 +1,24 @@
+name: AC6 leitura e navegacao
+on:
+  push:
+    branches: [preview/ac5-ac6-editorial]
+    paths: ['qa-ac6/**', '.github/workflows/ac6-editorial.yml']
+permissions:
+  contents: read
+jobs:
+  conferir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p evidencias
+          python -m pip install playwright pillow
+          npm install --no-save axe-core
+          google-chrome --version
+          if test -f qa-ac6/test.py; then python qa-ac6/test.py; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ac6
+          path: evidencias/
