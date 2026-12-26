@@ -1,0 +1,59 @@
+name: AC6 conferir dominio publico
+on:
+  push:
+    branches: [qa/ac6-publica-20261226]
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install playwright
+      - name: Validar publicacao
+        run: |
+          python - <<'PY'
+          from urllib.request import urlopen
+          from concurrent.futures import ThreadPoolExecutor
+          from pathlib import Path
+          import hashlib,time
+          from playwright.sync_api import sync_playwright
+          base="https://heuller.vercel.app/"
+          hashes={f:h for h,f in (l.split() for l in Path("AC6-PREVIEW.sha256").read_text().splitlines())}
+          hashes[""]=hashes["index.html"]
+          def check(f):
+            for attempt in range(3):
+              try:
+                with urlopen(base+f,timeout=15) as r:
+                  data=r.read()
+                  assert r.status==200 and hashlib.sha256(data).hexdigest()==hashes[f],f
+                  if f.endswith(".html") or not f:
+                    assert b'noindex,nofollow' in data and 'text/html' in r.headers['Content-Type']
+                  return 1
+              except Exception:
+                if attempt==2:raise
+                time.sleep(2)
+          with ThreadPoolExecutor(5) as pool:
+            print('HTTP e SHA256',sum(pool.map(check,sorted(hashes,key=lambda f:not f.endswith('.html')))))
+          with sync_playwright() as pw:
+            b=pw.chromium.launch(channel="chrome")
+            p=b.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True,reduced_motion='reduce')
+            p.set_default_timeout(10000)
+            p.goto(base)
+            assert "Sou bibliotecário. Crio sites" in p.locator('.offer').inner_text()
+            assert p.locator('.project h3').all_text_contents()[:3]==['Um Gole de Gabi','Carlos Braghin','Jackeline Alves']
+            p.locator('.modes button').last.click()
+            p.locator('#obra2 .study').click()
+            p.wait_for_url('**/jackeline.html?via=indice')
+            p.locator('footer a[href*="obra2"]').click()
+            p.wait_for_url('**/index.html?modo=indice#obra2')
+            p.goto(base+'servicos.html')
+            p.locator('#ia summary').click()
+            p.locator('#ia a[href*="area=ia"]').click()
+            p.wait_for_url('**/contato.html?area=ia')
+            assert p.locator('#area').input_value()=='ia'
+            assert p.locator('#whatsapp').is_visible() and p.locator('#instagram').is_visible()
+            print("OK chrome",b.version,"ordem A, indice, Jackeline, retorno, IA, contato")
+            b.close()
+          PY
