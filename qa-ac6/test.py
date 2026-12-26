@@ -40,7 +40,7 @@ r['diag']=p.evaluate("""async()=>{
 let nodes=[...document.querySelectorAll('a[data-motion=espectro],a[data-motion=mesa-investigacao]')];
 let svg=nodes.map(a=>a.querySelector('svg'));
 let out=[];
-for(let i=0;i<7;i++){
+for(let i=0;i<9;i++){
  for(let [j,a] of nodes.entries()){
  let s=svg[j];let label=j?'Ver projeto Oficina do Paladar Brasileiro':'Ver projeto Prisma'
  if(i==1)a.setAttribute('aria-label',label+' '+s.textContent.trim().replace(/\\s+/g,' '))
@@ -48,13 +48,15 @@ for(let i=0;i<7;i++){
  if(i==3){s.setAttribute('role','img');a.setAttribute('aria-label',label)}
  if(i==4){let span=document.createElement('span');span.style.cssText='position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap';span.textContent=label;a.append(span);a.removeAttribute('aria-label')}
  if(i==5){s.removeAttribute('aria-hidden');s.setAttribute('aria-label',label)}
+ if(i==7){a.setAttribute('aria-label',label+' '+a.innerText.trim().replace(/\\s+/g,' '))}
+ if(i==8){s.setAttribute("aria-hidden","true");s.querySelectorAll('text').forEach(e=>e.after(document.createTextNode(' ')));a.setAttribute('aria-label',label+' '+[...s.querySelectorAll('text')].map(t=>t.textContent).join(' '))}
  if(i==6){s.querySelectorAll('title,desc').forEach(x=>x.remove());a.setAttribute('aria-label',label+' '+s.textContent.trim().replace(/\\s+/g,' '))}
  }
  let res=await axe.run(document,{runOnly:['label-content-name-mismatch']});
- out.push([i,res.violations.map(x=>x.nodes.length),nodes.map(a=>[a.getAttribute('aria-label'),axe.commons.text.visible(a),axe.commons.text.accessibleText(a)])])
+ out.push([i,res.violations.map(x=>x.nodes.length),nodes.map(a=>[a.getAttribute('aria-label'),a.innerText.slice(0,220)])])
 }
 return out
 }""")
-save()
+print('diag',[(n,errors) for n,errors,_ in r['diag']]);save()
 b.close()
 pw.stop()
