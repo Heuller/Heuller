@@ -16,11 +16,29 @@ if (requested && [...area.options].some((opt) => opt.value === requested)) {
     if (label) label.textContent = area.selectedOptions[0].textContent;
     else back.textContent = "← " + area.selectedOptions[0].textContent;
   }
-  document.querySelector(".correspondence .lead").textContent =
-    "Você escolheu “" +
-    area.selectedOptions[0].textContent +
-    "”. Pode me chamar diretamente ou preparar uma mensagem abaixo.";
 }
+// Apenas a origem determina o link de retorno. Os exemplos nunca entram no texto digitado.
+const examples = {
+  "": "Minha equipe perde tempo procurando documentos. Quero entender o que podemos melhorar.",
+  "sites": "Dou aulas e presto consultoria. Quero apresentar as duas atividades no mesmo site.",
+  "direcao": "Já tenho uma marca e quero definir a aparência das minhas apresentações e publicações.",
+  "arquitetura": "Temos dez anos de boletins. Precisamos abrir vários arquivos para encontrar um assunto.",
+  "ia": "Quero testar uma forma de localizar as fontes usadas nos relatórios da equipe.",
+  "editorial": "Preciso de um modelo de apresentação que minha equipe possa atualizar a cada reunião.",
+  "audiovisual": "Quero mostrar no meu site como as peças de um produto se encaixam.",
+  "outro": "Gostaria de conversar sobre…"
+};
+const lead = document.querySelector(".correspondence .lead");
+const defaultLead = lead.textContent.trim();
+function syncArea() {
+  goal.placeholder = examples[area.value] || examples[""];
+  lead.textContent = area.value
+    ? "Você escolheu “" + area.selectedOptions[0].textContent + "”. Fale comigo pelo WhatsApp ou pelo Instagram. Se preferir, prepare uma mensagem abaixo."
+    : defaultLead;
+}
+syncArea();
+area.addEventListener("change", syncArea);
+window.addEventListener("pageshow", syncArea);
 get("roteiro").hidden = false;
 document.querySelector(".draft-link").hidden = false;
 
@@ -39,7 +57,7 @@ async function copy(text, node, status, success) {
       selection.removeAllRanges();
       selection.addRange(range);
     }
-    status.textContent = "Não consegui copiar. Use a opção “Copiar” no texto selecionado.";
+    status.textContent = "O texto está selecionado. Use a opção “Copiar” do seu dispositivo.";
   }
 }
 if (get("instagram")) {
@@ -54,13 +72,11 @@ if (whatsapp) {
 }
 
 function compose() {
-  const lines = [
-    "Olá, Heuller!",
-    area.value && area.value !== "outro"
-      ? "Quero conversar sobre " + area.selectedOptions[0].textContent.toLocaleLowerCase("pt-BR") + "."
-      : "Gostaria de conversar sobre um projeto.",
-    goal.value.trim(),
-  ];
+  const lines = ["Olá, Heuller!"];
+  if (!area.value) lines.push("Gostaria de conversar sobre um projeto.");
+  else if (area.value !== "outro")
+    lines.push("Quero conversar sobre " + area.selectedOptions[0].textContent.toLocaleLowerCase("pt-BR") + ".");
+  lines.push(goal.value.trim());
   for (const [id, label] of [
     ["audience", "Público"],
     ["materials", "Materiais disponíveis"],
@@ -83,10 +99,10 @@ function resetFeedback() {
   error(message, "draft-error", "");
   const long = encodeURIComponent(message.value.trim()).length > 1750;
   get("review-hint").textContent = !whatsapp
-    ? "Edite o texto antes de copiar."
+    ? "Revise o texto antes de copiar."
     : long
-      ? "A mensagem é longa. Copie o texto e cole na conversa. O WhatsApp vai abrir sem o rascunho."
-      : "Ao abrir o WhatsApp, você leva o rascunho para a conversa. O envio é feito lá. Para usar o Instagram, copie o texto.";
+      ? "Copie a mensagem e cole na conversa do WhatsApp ou do Instagram. O WhatsApp vai abrir sem o rascunho."
+      : "O WhatsApp abre com o rascunho. Você decide quando enviar. Para usar o Instagram, copie a mensagem e cole na conversa.";
 }
 const instructions = get("guidance").textContent;
 function showReview(on) {
@@ -95,7 +111,7 @@ function showReview(on) {
   get("roteiro").scrollIntoView({ behavior: "instant" });
   document.querySelector("#draft-title span").textContent = on ? "Revisar mensagem" : "Primeiro rascunho";
   get("guidance").textContent = on
-    ? "Faça os ajustes que quiser. Você ainda não enviou a mensagem."
+    ? "Faça os ajustes que quiser. A mensagem ainda não foi enviada."
     : instructions;
   get("draft-title").focus({ preventScroll: true });
 }
@@ -104,12 +120,13 @@ let generated = "",
 brief.addEventListener("submit", (event) => {
   event.preventDefault();
   if (!goal.value.trim()) {
-    error(goal, "goal-error", "Escreva o que você quer fazer para preparar o rascunho.");
+    error(goal, "goal-error", "Conte em poucas palavras o que você precisa.");
     return;
   }
   const next = compose();
   if (next !== generated || !message.value.trim()) {
-    previous = message.value.trim() && message.value !== generated ? message.value : "";
+    if (message.value.trim() && message.value !== generated) previous = message.value;
+    else if (previous === generated) previous = "";
     get("restore").textContent = "Recuperar edição anterior";
     get("restore").hidden = !previous;
     generated = next;
@@ -143,5 +160,5 @@ get("open-chat").onclick = () => {
   const link = whatsapp.href + (encoded.length > 1750 ? "" : "?text=" + encoded);
   window.open(link, "_blank", "noopener,noreferrer");
   get("feedback").textContent =
-    "Se o WhatsApp não abrir, copie a mensagem e use o número no início da página.";
+    "Se a conversa não abrir, copie a mensagem e use o número no início da página.";
 };
