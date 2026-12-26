@@ -23,6 +23,12 @@ async function prepare(cover) {
     if (svg.localName !== "svg" || !img.isConnected) return;
     if (cover.dataset.motion === "espectro" && reduced.matches) return;
     svg.setAttribute("aria-hidden", "true");
+    // As inscrições fazem parte das gravuras. Incluí-las no nome da capa
+    // mantém o texto visível disponível também para comandos por voz.
+    const words = Array.from(svg.querySelectorAll("text"), t => t.textContent.trim()).filter(Boolean);
+    if (words.length && cover.hasAttribute("aria-label")) {
+      cover.setAttribute("aria-label", cover.getAttribute("aria-label") + ". " + words.join(" "));
+    }
     img.replaceWith(document.importNode(svg, true));
     if (cover.classList.contains("playing")) play(cover);
   } catch {
@@ -564,6 +570,12 @@ async function prepareVisit() {
     if (svg.localName !== "svg" || !svg.querySelector(".visitor")) return;
     svg.setAttribute("role", "img");
     svg.setAttribute("aria-label", img.alt);
+    // As inscrições fazem parte das gravuras. Incluí-las no nome da capa
+    // mantém o texto visível disponível também para comandos por voz.
+    const words = Array.from(svg.querySelectorAll("text"), t => t.textContent.trim()).filter(Boolean);
+    if (words.length && cover.hasAttribute("aria-label")) {
+      cover.setAttribute("aria-label", cover.getAttribute("aria-label") + ". " + words.join(" "));
+    }
     img.replaceWith(document.importNode(svg, true));
   } catch {
     return;
@@ -601,3 +613,4 @@ if ("IntersectionObserver" in window) {
   }, { rootMargin: "550px" });
   nearby.observe(sky);
 }
+

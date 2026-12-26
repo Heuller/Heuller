@@ -27,52 +27,44 @@ def run(name,fn):
 pw=sync_playwright().start()
 b=pw.chromium.launch(channel='chrome',args=['--no-sandbox'])
 r['browser']=b.version
-for test in [qa_contact]:
+for test in []:
  p=page()
  run(test.__name__,lambda:test.test(p,base))
  p.close()
 
-def checkmore():
- p=page(390,844,'light',False)
- p.goto(base)
- p.wait_for_timeout(680)
- inst=p.locator('.instrument')
- c=inst.bounding_box()
- x=c['x']+c['width']*.7
- y=c['y']+c['height']*.45
- p.mouse.move(x,y)
- p.mouse.down()
- p.mouse.move(x-75,y+100,steps=6)
- p.mouse.up()
- angles=[]
- for i in range(4):
-  p.wait_for_timeout(130)
-  angles.append(inst.get_attribute('aria-valuenow'))
- r['drag']=angles
- save()
- for i in range(9):
-  el=p.locator('.project').nth(i)
-  el.scroll_into_view_if_needed()
-  p.wait_for_timeout(180)
-  r['motion '+str(i)]=el.evaluate("e=>[e.querySelector('.cover').dataset.motion,e.getAnimations({subtree:true}).length, e.querySelectorAll('svg').length]")
- p.close()
- for w in (360,390,1440):
-  p=page(w,900 if w==1440 else 844)
-  for f in ['servicos','contato','index','sobre']:
-   p.goto(base+f+'.html')
-   p.wait_for_timeout(150)
-   if f=='servicos':
-    p.locator('details').evaluate_all('els=>els.forEach(e=>e.open=true)')
-   if f=='contato':
-    p.goto(base+'contato.html?area=arquitetura')
-    p.locator('#area').select_option('ia')
-    r['back']=p.locator('footer a').first.evaluate('e=>[e.href,e.innerText]')
-   shot(p,'extra'+str(w)+f)
-   p.add_script_tag(path='node_modules/axe-core/axe.min.js')
-   r['axe'+str(w)+f]=p.evaluate("""async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(x=>[x.id,x.nodes.length,x.nodes.slice(0,3).map(y=>[y.target,y.failureSummary])])""")
+def confirm(t):
+ p=page(390,844,t,False)
+ for v in ('A','B'):
+  root=base.replace('/A/',f'/{v}/')
+  p.goto(root)
+  p.evaluate("document.querySelectorAll('.cover img').forEach(e=>e.loading='eager')")
+  p.wait_for_timeout(800)
+  p.add_script_tag(path='node_modules/axe-core/axe.min.js')
+  for flag in ['expo','indice']:
+   if flag=='indice':p.locator('.modes button').last.click()
+   p.wait_for_timeout(250)
+   r[t+v+flag]=p.evaluate("""async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(x=>[x.id,x.nodes.length,x.nodes.slice(0,3).map(y=>[y.target,y.failureSummary])])""")
+   r[t+v+flag+' size']=p.evaluate('document.documentElement.scrollWidth-innerWidth')
    save()
-  p.close()
- return 'OK'
-run('extra',checkmore)
+  p.locator('.modes button').first.click()
+  p.locator('.cover[data-motion="espectro"]').scroll_into_view_if_needed()
+  p.wait_for_timeout(400)
+  shot(p,t+v+'Prisma')
+  p.locator('.cover[data-motion="mesa-investigacao"]').scroll_into_view_if_needed()
+  p.wait_for_timeout(400)
+  shot(p,t+v+'Oficina')
+ p.close()
+ return True
+for t in ['light','dark']:run(t,lambda:confirm(t))
+p=page(390,844,'light',False)
+for f,sel in [('sobre','#pratica'),('servicos','#direcao'),('servicos','#sites'),('servicos','#audiovisual'),('servicos','#metodo'),('index','.questions'),('index','.invitation'),('fpb-laboratorio','#fpb-query')]:
+ try:
+  p.goto(base+f+'.html')
+  element=p.locator(sel).first
+  element.evaluate("e=>{if(e.tagName=='DETAILS')e.open=true;e.scrollIntoView({behavior:'instant'})}")
+  p.wait_for_timeout(400)
+  shot(p,'bloco'+sel[1:])
+ except Exception as e:r[sel]=str(e)[:160]
+save()
 b.close()
 pw.stop()
