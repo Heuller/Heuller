@@ -1,3 +1,13 @@
+# heuller. · AC6 em produção · AC7 iniciada · 26/12/2026
+
+[Portfólio](https://heuller.vercel.app/) · [Integração aprovada](https://github.com/Heuller/Heuller/pull/3) · [Validação pública](https://github.com/Heuller/Heuller/actions/runs/51974661688) · [Manifesto](AC6-PREVIEW.sha256)
+
+Heuller aprovou a sequência A e autorizou a publicação. Código integrado em `6e9577e68086faea7d837dc8c5015dba3ed5b97f`. Produção `dpl_AkLN7rQaULRqp348J4FB6tDwgAQx`, com os mesmos 80 identificadores de conteúdo da prévia `dpl_ou3qoheQL264FxRmQ4JKUQBm7LT8`. Para reversão, restaurar NT2 `dpl_EihB9QJSQtk37p9V6LuWFXacBLaS` e repetir a validação pública com o manifesto NT2.
+
+O domínio público respondeu com HTTP 200 e SHA-256 esperado nos 80 arquivos e na raiz. As 16 páginas mantêm `noindex,nofollow`. Chrome 158 em 390 × 844 px confirmou a ordem dos três sites, o acesso pelo Índice, o retorno de Jackeline, o percurso de IA até Contato e os canais WhatsApp e Instagram, sem envio.
+
+AC7 em preparação para observação com participantes reais na versão A. Registrar a primeira impressão antes das tarefas, a entrega esperada, a evidência usada e a forma de contato. Ainda não há resultados humanos. As seções anteriores abaixo documentam o histórico da publicação.
+
 # heuller. · AC5 e AC6 · Prévia editorial · 26/12/2026
 
 [Prévia protegida no Vercel](https://heuller-cmwfluni5-heullers-projects.vercel.app/) · [Manifesto dos 80 arquivos](AC6-PREVIEW.sha256) · [Produção NT2](https://heuller.vercel.app/)
