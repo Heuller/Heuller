@@ -31,13 +31,17 @@
       const backgrounds=contexts[ctx.value]||contexts.neutral;
       vis.style.setProperty("--lab-bg1",backgrounds[0]);vis.style.setProperty("--lab-bg2",backgrounds[1]);
       q("#lab-hex",lab).textContent=result.hex;
-      q("#lab-effective",lab).textContent="OKLCH: "+decimal(L*100,0)+"% / "+decimal(result.c,3)+" / "+H+"°";
-      q("#lab-gamut",lab).textContent=result.limited?"Croma solicitado "+decimal(C,3)+"; exibido "+decimal(result.c,3)+" após ajuste à gama sRGB.":"Cor dentro da gama sRGB para estes parâmetros.";
-      q(".lab-pair",lab).setAttribute("aria-label","Duas amostras idênticas "+result.hex+" sobre entornos "+backgrounds.join(" e "));
+      q("#lab-effective",lab).textContent="OKLCH · "+decimal(L*100,0)+"% / "+decimal(result.c,3)+" / "+H+"°";
+      q("#lab-gamut",lab).textContent=result.limited?"Croma solicitado de "+decimal(C,3)+". A amostra usa "+decimal(result.c,3)+" para caber na gama sRGB.":"Esta cor está dentro da gama sRGB.";
+      q(".lab-pair",lab).setAttribute("aria-label","Duas amostras da cor "+result.hex+" sobre os fundos "+backgrounds.join(" e ")+".");
     }
     [h,c,l].forEach(el=>el.addEventListener("input",update));ctx.addEventListener("change",update);
     q("#lab-reset",lab).addEventListener("click",()=>{h.value=150;c.value=.12;l.value=65;ctx.value="neutral";update();});
-    update();controls.hidden=false;
+    const initialName=q(".lab-pair",lab).getAttribute("aria-label");
+    update();
+    if(+h.value===150 && +c.value===.12 && +l.value===65 && ctx.value==="neutral")
+      q(".lab-pair",lab).setAttribute("aria-label",initialName);
+    controls.hidden=false;
   }
   const atlas=q("#atlas-interativo");
   if(atlas){
@@ -49,10 +53,10 @@
       for(const item of cards)item.setAttribute("aria-pressed",String(item===selected));
       const d=selected?.dataset;
       q("#atlas-detail-swatch",atlas).style.setProperty("--chip",d?.hex||"#777777");
-      q("#atlas-detail-id",atlas).textContent=d?d.id+" / "+d.familyLabel:"SEM REGISTRO";
+      q("#atlas-detail-id",atlas).textContent=d?d.id+" / "+d.familyLabel:"Sem registro";
       q("#atlas-detail-name",atlas).textContent=d?d.name:"Nenhum resultado";
       q("#atlas-detail-hex",atlas).textContent=d?d.hex:"—";
-      q("#atlas-detail-note",atlas).textContent=d?"Cor de exemplo. A escolha de uma peça depende do conjunto.":"Tente outro nome ou selecione “Limpar filtros”.";
+      q("#atlas-detail-note",atlas).textContent=d?"Cor de exemplo. Para escolher uma peça, considere também as outras cores do conjunto.":"Tente outro nome ou selecione “Limpar filtros”.";
     }
     function filter(){
       const term=norm(search.value),key=family.value,visible=[];
@@ -60,33 +64,78 @@
         const d=card.dataset,match=(key==="all"||d.family===key)&&norm([d.id,d.name,d.hex,d.familyLabel].join(" ")).includes(term);
         card.hidden=!match;if(match)visible.push(card);
       }
-      q("#atlas-count",atlas).textContent=visible.length+" de "+cards.length+" registros demonstrativos";
+      q("#atlas-count",atlas).textContent=visible.length+" de "+cards.length+" registros de demonstração";
       if(!visible.includes(selected))choose(visible[0]||null);
     }
     cards.forEach(card=>{card.disabled=false;card.addEventListener("click",()=>choose(card));});
     family.addEventListener("change",filter);search.addEventListener("input",filter);
     q("#atlas-clear",atlas).addEventListener("click",()=>{family.value="all";search.value="";filter();});
-    choose(cards[0]);filter();controls.hidden=false;
+    choose(cards[0]);if(search.value || family.value!=="all")filter();controls.hidden=false;
   }
   const demo=q("#decisao-interativa");
   if(demo){
     const rules={
-      botanica:{
-        discreto:["O fundo é discreto. As flores claras chamam a atenção.","A base escura domina a composição.","O contraste dos motivos pode ser mais perceptível de perto.","Experimente uma peça lisa e escura para deixar as flores em destaque."],
-        coordenado:["Você pode repetir uma das cores da estampa.","Folhas verde-sálvia e flores creme oferecem referências para outras peças.","Se repetir todas as cores, fica mais difícil destacar uma delas.","Escolha uma cor secundária da estampa para uma peça lisa."],
-        impacto:["Para chamar a atenção, observe as flores espalhadas pela camisa.","A diferença entre fundo e flores cria ritmo visual.","A escala dos motivos influencia a leitura à distância.","Experimente a camisa com uma peça lisa e compare o efeito."]
+      "botanica": {
+            "discreto": [
+                  "A camisa fica mais discreta com uma peça lisa.",
+                  "O verde-escuro ocupa a maior parte da camisa.",
+                  "As flores claras contrastam com o verde.",
+                  "Combine a camisa com uma peça lisa no tom do fundo."
+            ],
+            "coordenado": [
+                  "Uma das cores da estampa pode orientar a escolha das outras peças.",
+                  "O verde-sálvia das folhas e o creme das flores oferecem duas opções.",
+                  "Repetir todas as cores dificulta destacar uma delas.",
+                  "Compare uma peça lisa creme com outra verde-sálvia."
+            ],
+            "impacto": [
+                  "As flores claras atraem o olhar.",
+                  "A repetição das flores cria um ritmo sobre o fundo escuro.",
+                  "À distância, as flores menores podem perder definição.",
+                  "Observe a camisa de perto e de longe ao lado de uma peça lisa."
+            ]
       },
-      listras:{
-        discreto:["Os azuis próximos entre si deixam as listras discretas.","As listras permanecem em uma mesma região cromática, com diferenças moderadas.","A repetição pode ganhar destaque de perto.","Combine com um neutro de claridade semelhante."],
-        coordenado:["Experimente combinar dois tons de azul.","Os azuis acinzentados permitem retomar uma nuance próxima.","Uma cor externa muito intensa muda o foco.","Coloque uma peça lisa azul ou grafite ao lado da camisa e compare."],
-        impacto:["As listras têm pouco contraste entre si.","Repare no ritmo das listras quando você olha de perto.","A semelhança dos tons reduz a separação cromática.","Para aumentar o contraste, acrescente outra cor ao conjunto."]
+      "listras": {
+            "discreto": [
+                  "A proximidade dos tons de azul torna as listras discretas.",
+                  "As faixas têm pouco contraste entre si.",
+                  "De perto, a repetição fica mais evidente.",
+                  "Compare a camisa com uma peça cinza de claridade semelhante."
+            ],
+            "coordenado": [
+                  "Dois tons de azul podem ligar as peças do conjunto.",
+                  "As listras oferecem três referências de azul acinzentado.",
+                  "Uma cor muito intensa pode desviar a atenção das listras.",
+                  "Coloque uma peça azul e outra grafite ao lado da camisa, uma de cada vez."
+            ],
+            "impacto": [
+                  "O contraste pode vir de outra peça.",
+                  "De perto, a repetição das faixas dá ritmo à estampa.",
+                  "De longe, os três tons podem parecer um só.",
+                  "Acrescente uma cor contrastante ao conjunto e observe o resultado à distância."
+            ]
       },
-      blocos:{
-        discreto:["Os blocos grandes chamam a atenção.","O azul escuro ocupa o fundo da estampa.","O laranja e o creme criam áreas de forte presença visual.","Se desejar discrição, prefira uma versão com blocos menores ou tons próximos."],
-        coordenado:["Escolha um dos blocos para repetir a cor em outra peça.","O azul e o creme oferecem pontos de partida para peças lisas.","Repetir o laranja em outra grande área pode competir com a composição.","Retome o azul escuro ou o creme em uma peça complementar."],
-        impacto:["O contraste entre os blocos funciona bem para chamar a atenção.","O laranja se destaca ao lado do azul.","A posição de um bloco próximo ao rosto modifica a leitura.","Experimente uma peça lisa e deixe os blocos em destaque."]
+      "blocos": {
+            "discreto": [
+                  "Os blocos grandes chamam a atenção.",
+                  "O fundo azul-escuro oferece uma referência discreta.",
+                  "O laranja e o creme ocupam áreas extensas.",
+                  "Compare com uma versão de blocos menores ou tons mais próximos."
+            ],
+            "coordenado": [
+                  "Uma das cores dos blocos pode se repetir em outra peça.",
+                  "O azul e o creme combinam com peças lisas desses mesmos tons.",
+                  "Uma segunda área grande de laranja pode disputar a atenção com a camisa.",
+                  "Compare o conjunto com uma peça azul-escura e depois com uma peça creme."
+            ],
+            "impacto": [
+                  "Os blocos de cores contrastantes atraem o olhar.",
+                  "O laranja se destaca ao lado do azul.",
+                  "Um bloco perto da gola pode atrair o olhar para o rosto.",
+                  "Use uma peça lisa para manter o destaque na camisa."
+            ]
       }
-    };
+};
     const names={botanica:"Botânica",listras:"Listras tonais",blocos:"Blocos de cor"},intents={discreto:"Discrição",coordenado:"Coordenação",impacto:"Impacto visual"};
     const choices=all(".pattern-choice",demo);let pattern="botanica";
     function update(){const intent=q("input[name=demo-intent]:checked",demo)?.value||"discreto",r=rules[pattern][intent];q("#decision-title",demo).textContent=names[pattern]+" · "+intents[intent];["summary","plus","minus","action"].forEach((id,i)=>q("#decision-"+id,demo).textContent=r[i]);for(const b of choices)b.setAttribute("aria-pressed",String(b.dataset.pattern===pattern));}

@@ -23,6 +23,16 @@ async function prepare(cover) {
     if (svg.localName !== "svg" || !img.isConnected) return;
     if (cover.dataset.motion === "espectro" && reduced.matches) return;
     svg.setAttribute("aria-hidden", "true");
+    // A capa ilustrada e o link de leitura nomeiam o mesmo projeto.
+    // Ao inserir uma gravura com inscrições, separar o nome do link da arte.
+    if (svg.querySelector("text") && cover.hasAttribute("aria-label")) {
+      svg.setAttribute("role", "img");
+      const name = document.createElement("span");
+      name.style.cssText = "position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap";
+      name.textContent = cover.getAttribute("aria-label");
+      cover.append(name);
+      cover.removeAttribute("aria-label");
+    }
     img.replaceWith(document.importNode(svg, true));
     if (cover.classList.contains("playing")) play(cover);
   } catch {
@@ -564,6 +574,16 @@ async function prepareVisit() {
     if (svg.localName !== "svg" || !svg.querySelector(".visitor")) return;
     svg.setAttribute("role", "img");
     svg.setAttribute("aria-label", img.alt);
+    // A capa ilustrada e o link de leitura nomeiam o mesmo projeto.
+    // Ao inserir uma gravura com inscrições, separar o nome do link da arte.
+    if (svg.querySelector("text") && cover.hasAttribute("aria-label")) {
+      svg.setAttribute("role", "img");
+      const name = document.createElement("span");
+      name.style.cssText = "position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap";
+      name.textContent = cover.getAttribute("aria-label");
+      cover.append(name);
+      cover.removeAttribute("aria-label");
+    }
     img.replaceWith(document.importNode(svg, true));
   } catch {
     return;
@@ -601,3 +621,4 @@ if ("IntersectionObserver" in window) {
   }, { rootMargin: "550px" });
   nearby.observe(sky);
 }
+

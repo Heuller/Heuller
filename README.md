@@ -1,3 +1,16 @@
+# heuller. · AC5 e AC6 · Prévia editorial · 26/12/2026
+
+[Prévia protegida no Vercel](https://heuller-cmwfluni5-heullers-projects.vercel.app/) · [Manifesto dos 80 arquivos](AC6-PREVIEW.sha256) · [Produção NT2](https://heuller.vercel.app/)
+
+A candidata `dpl_ou3qoheQL264FxRmQ4JKUQBm7LT8` é exclusiva para avaliação. Produção segue em NT2. A AC7 será realizada com leitores reais. Não foi alterada a diretiva `noindex,nofollow`. A integração usa a revisão independente de 21/12/2026.
+
+- **AC5.** Redação e metadados das 16 páginas. Mantidos a abertura AC3.1-B, a autoria e os trechos acadêmicos. Atualizados os nove estudos, os dois laboratórios, os textos acessíveis e os estados dinâmicos. Preservados os arquivos de fontes, gravuras, fotografias e folhas de estilo.
+- **Serviços e contato.** Seis áreas, na ordem Sites, Direção criativa, Arquitetura da informação, IA, Conteúdo, Imagens. Preservados os destinos históricos, inclusive `#complementares`. Os exemplos acompanham a seleção sem preencher o rascunho. O rodapé retorna à origem. “Outro assunto” usa somente a saudação e o pedido, além dos dados opcionais informados. Canais preservados.
+- **Sequências.** A é a versão navegável. Em B, cópia local temporária, Prisma passa a 03, Jackeline a 04 e Ateliê Web a 05, antes de livro, Oficina e Atlas. Ambas terminam em Humanidades. A mantém os sites agrupados. B antecipa o exemplo de IA. Nenhum seletor de comparação foi incorporado ao portfólio.
+- **Montagem.** Usar somente os caminhos do manifesto. Repetir a montagem completa de NT2 descrita em [LG5](RELEASE-LG5.md), preservando as três imagens WebP e o bloco de canais da implantação autorizada. Substituir o marcador em Contato uma única vez e remover só o invólucro do template de registro nos três sites. Conferir os hashes antes de usar o pacote. Não servir a raiz do repositório.
+- **AC6.** Chrome 158 em Linux. Testes em cópias locais da exportação conferidas por hash. 360 × 800 e 1440 × 900 px com movimento reduzido, 390 × 844 px com animações. Dia e noite. Verificação de avanço e retorno das nove obras, com Exposição, Índice e leitura sem JavaScript nas duas ordens. [Percursos e comparação](https://github.com/Heuller/Heuller/actions/runs/51948332350) · [Contato e gestos](https://github.com/Heuller/Heuller/actions/runs/51948471483) · [Revisão das capas](https://github.com/Heuller/Heuller/actions/runs/51949004338).
+- **Conferência.** As 21 verificações de contato passaram após ajustar o teste para aceitar a URL resolvida pelo navegador. Os limites de 1.750 e 1.751 caracteres codificados foram testados com interceptação local. Nenhuma mensagem enviada. Os estados de leitura das capas animadas do Prisma e da Oficina foram revistos após alerta do axe. A repetição nos oito cenários de ordem, modo e tema não encontrou novas violações. As 16 URLs da prévia responderam com HTTP 200, título, descrição e diretiva esperados. Não houve teste em celular físico, Safari nativo ou leitor de tela. As verificações automáticas não avaliam compreensão nem intenção de contratação.
+
 # heuller. · NT2 em produção · 20/12/2026
 
 [Portfólio](https://heuller.vercel.app/) · [Manifesto de produção](RELEASE-NT2.sha256) · [Validação pública](https://github.com/Heuller/Heuller/actions/runs/50712567966)
