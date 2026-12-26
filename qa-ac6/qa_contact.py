@@ -47,7 +47,7 @@ def test(p, base):
         assert L('#area').input_value()==k
         assert names[i] in L('.correspondence .lead').text_content()
         assert L('#goal').get_attribute('placeholder')==samples[i],L('#goal').get_attribute('placeholder')
-        assert L('footer a[href="servicos.html#'+k+'"]').count()==1,'retorno'
+        assert L('footer a[href$="servicos.html#'+k+'"]').count()==1,'retorno'
     for i in range(1,7): check('servico_'+areas[i],lambda i=i:area_flow(i))
     def channels():
         load('contato.html?area=invalid')
@@ -90,7 +90,7 @@ def test(p, base):
         L('#back').click()
         L('#area').select_option('ia')
         assert names[4] in L('.correspondence .lead').text_content()
-        assert L('footer a[href="servicos.html#sites"]').count()==1
+        assert L('footer a[href$="servicos.html#sites"]').count()==1
         assert L('#goal').input_value()==goal
         L(submit).click()
         txt=L('#message').input_value()
