@@ -61,7 +61,7 @@ with sync_playwright() as pw:
    assert note.is_visible() and note.bounding_box()['y'] < p.locator('#decision-controls').bounding_box()['y']
    if w==390 and not dark:p.screenshot(path='../lab71.png')
    titles=set()
-   for a in p.locator('#decision-controls strong').all():
+   for a in p.locator('.decision-demo .pattern-choice').all():
     a.click()
     for j in range(3):
      p.locator('.intent-options label').nth(j).click()
