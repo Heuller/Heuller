@@ -1,3 +1,15 @@
+# heuller. · AC7.1 · Prévia de refinamentos
+
+[Prévia protegida](https://heuller-fib1e0vrx-heullers-projects.vercel.app/) · [Produção AC6](https://heuller.vercel.app/)
+
+A simulação com seis agentes gerou hipóteses para a visita com leitores reais. A sequência A permanece em produção. A prévia `dpl_4zS5dtbLSq9KjcDe3G5dhKNZ35qx` conserva 77 dos 80 arquivos da publicação sem mudanças.
+
+- [Um Gole de Gabi](https://heuller-fib1e0vrx-heullers-projects.vercel.app/gabi.html#contexto) identifica a comparação como demonstração e descreve as legendas técnicas. A origem individual das fotos deixou de ser prometida após a verificação de duas ampliações na galeria pública.
+- [Prisma](https://heuller-fib1e0vrx-heullers-projects.vercel.app/prisma-laboratorio.html#decisao-interativa) explica antes dos controles que os pareceres foram escritos previamente. A explicação também está associada ao grupo por `aria-describedby`.
+- [Floração](https://heuller-fib1e0vrx-heullers-projects.vercel.app/gravuras.html#floracao) indica o retorno ao início e a possibilidade de girar a flor. A interação permanece a mesma.
+
+[Verificação em Chrome](https://github.com/Heuller/Heuller/actions/runs/52047802428) sobre cópia conferida com os 80 identificadores de conteúdo da prévia. Em 320, 390, 768 e 1366 px, com preferência clara e escura (movimento reduzido no segundo caso), passaram a ida e a volta da flor, os dois estados da torta e os nove títulos de pareceres do Prisma. Sem erros de execução ou rolagem horizontal nos pontos verificados. As três páginas também responderam HTTP 200 na prévia. Falta validar a compreensão com leitores reais em seus próprios aparelhos.
+
 # heuller. · AC6 em produção · AC7 iniciada · 26/12/2026
 
 [Portfólio](https://heuller.vercel.app/) · [Integração aprovada](https://github.com/Heuller/Heuller/pull/3) · [Validação pública](https://github.com/Heuller/Heuller/actions/runs/51974661688) · [Manifesto](AC6-PREVIEW.sha256)
