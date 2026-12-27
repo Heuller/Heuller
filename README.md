@@ -1,3 +1,11 @@
+# heuller. · AC7.1 em produção · 27/12/2026
+
+[Portfólio](https://heuller.vercel.app/) · [Integração aprovada](https://github.com/Heuller/Heuller/pull/4) · [Verificação pública](https://github.com/Heuller/Heuller/actions/runs/52119369956)
+
+A versão aprovada foi integrada em `2bf0557692b672f6ac3215dc7a1fb7bfcecbcf92` e publicada em `dpl_6VbPt7A6cf1epBotRyCTBy46xCFK`. Os 80 arquivos coincidem com a prévia. O domínio respondeu HTTP 200 com SHA-256 esperado na raiz e nos 80 arquivos. As 16 páginas mantêm `noindex,nofollow`. Chrome validou o retorno da gravura, os dois estados da torta e as nove combinações do Prisma em 390 e 1366 px, nos temas claro e escuro. Para reversão, restaurar AC6 em `dpl_AkLN7rQaULRqp348J4FB6tDwgAQx` e verificar novamente o domínio com o manifesto AC6.
+
+Próxima etapa sugerida para a sequência A: observação de leitores reais, sobretudo no celular. As sessões anteriores foram simulações. Segue o histórico da prévia.
+
 # heuller. · AC7.1 · Prévia de refinamentos
 
 [Prévia protegida](https://heuller-fib1e0vrx-heullers-projects.vercel.app/) · [Produção AC6](https://heuller.vercel.app/)
