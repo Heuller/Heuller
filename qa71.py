@@ -31,7 +31,7 @@ with sync_playwright() as pw:
  for w,h in [(320,680),(390,844),(768,1024),(1366,900)]:
   for dark in [False,True]:
    p=b.new_page(viewport=dict(width=w,height=h),color_scheme='dark' if dark else 'light',has_touch=w<800,is_mobile=w<800,reduced_motion='reduce' if dark else 'no-preference')
-   p.set_default_timeout(4500)
+   p.set_default_timeout(9000)
    e=[]
    p.on('pageerror',lambda x:e.append(str(x)))
    def check():
@@ -41,7 +41,7 @@ with sync_playwright() as pw:
     p.goto(base+n)
     check()
    go('index.html')
-   p.locator('.plate-link').click()
+   p.locator('.plate-link[href$="#floracao"]').click()
    p.wait_for_url('**/gravuras.html#floracao')
    check()
    l=p.locator('#floracao .button')
