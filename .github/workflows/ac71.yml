@@ -1,0 +1,16 @@
+name: AC71
+on:
+  push:
+    branches: ['qa/ac71-visitas']
+permissions:
+  contents: read
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m pip install playwright==1.55.0
+      - run: python -u qa71.py
