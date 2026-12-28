@@ -192,5 +192,7 @@ if args.public_site:
         ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = url
     ET.ElementTree(sitemap).write(output / "sitemap.xml", encoding="utf-8", xml_declaration=True)
     (output / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {origin}sitemap.xml\n")
-    paths.extend(["robots.txt", "sitemap.xml"])
+    verification = "googlefe5983b0b6768882.html"
+    (output / verification).write_text("google-site-verification: " + verification)
+    paths.extend(["robots.txt", "sitemap.xml", verification])
 print(f"P0 • {len(paths)} arquivos • {output}")
