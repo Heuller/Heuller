@@ -1,4 +1,4 @@
-# heuller. · AC7.1 em produção · 27/12/2026
+# heuller. · Portfólio de Heuller Richard
 
 [Portfólio](https://heuller.vercel.app/) · [Integração aprovada](https://github.com/Heuller/Heuller/pull/4) · [Verificação pública](https://github.com/Heuller/Heuller/actions/runs/52119369956)
 
@@ -58,6 +58,14 @@ A raiz e os 80 arquivos públicos responderam com HTTP 200 e conteúdo idêntico
 Heuller aprovou a LG3 e autorizou concluir a LG4, validar na LG5 e publicar o conjunto pendente após os testes. A versão pública reúne nove projetos em 16 páginas e 80 arquivos conferidos. Foram publicados o percurso revisado, as microanimações dos projetos, a reprodução automática das capas, a Floração com giro manual, Serviços, a revisão noturna e os controles Cristal. O site mantém `noindex,nofollow`. A indexação exige decisão separada.
 
 Produção Vercel `dpl_EH5gZ7F9HVmZNCjEnWAm4Y1hwFBo`. Fonte consolidada `8e7bab867076f1a81bbd7e276c7573f74835aea0`. A publicação usa o manifesto de [80 arquivos](RELEASE-LG5.sha256). As instruções de espera e os endereços de prévia anteriores são históricos. Para continuar, partir de main e criar prévias separadas.
+
+## AC9.3 • Candidata em revisão
+
+[Prévia protegida](https://heuller-b8ojg4yeq-heullers-projects.vercel.app/) · Revisão funcional `cdb2abe34ef4`. A integração e a publicação dependem de aprovação.
+
+A abertura dá acesso direto a Serviços e entregas. Os nove projetos indicam sua natureza e seu estágio. A exportação inclui os recursos de Ateliê Web e Humanidades Digitais, metadados sociais e endereços canônicos.
+
+A prévia completa tem 80 arquivos e mantém as 16 páginas fora da indexação. Somente após aprovação, gerar outra exportação em pasta vazia, fora do repositório, com `python tools/portable.py DESTINO --private-media MIDIAS --contact CANAIS.json --public-site`. Verificar os 82 arquivos, incluindo sitemap.xml e robots.txt, as mídias, o roteiro e os contatos. Não promover a prévia bloqueada diretamente nem versionar contatos privados ou mídias restritas.
 
 ## Histórico
 
