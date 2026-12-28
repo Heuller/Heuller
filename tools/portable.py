@@ -3,6 +3,8 @@
 from pathlib import Path
 from shutil import copyfile
 import argparse
+from html import escape
+from html.parser import HTMLParser
 import hashlib
 import json
 import re
@@ -19,7 +21,11 @@ parser.add_argument(
 parser.add_argument(
     "--contact", type=Path, help="JSON com os canais autorizados, fora do repositório."
 )
+parser.add_argument("--public-site", action="store_true",
+                    help="Gerar a edição indexável, apenas para publicação aprovada.")
 args = parser.parse_args()
+if args.public_site and not (args.contact and args.private_media):
+    parser.error("A publicação requer os canais e as mídias autorizadas.")
 output = args.output.resolve()
 channels = ""
 if args.contact:
@@ -83,6 +89,7 @@ paths = [
     "sobre.html",
     "pratica.css",
     "style.css",
+    "nucleo.css", "percurso.css", "narrativa.css", "narrativa.js",
     "tintas.css",
     "inside.css",
     "estudos.css",
@@ -131,4 +138,59 @@ if args.private_media:
     for name in [photo] + [item["name"] for item in captures]:
         copyfile(args.private_media / name, output / name)
         paths.append(name)
+class Head(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.title = self.description = ""
+        self.in_title = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "title":
+            self.in_title = True
+        if tag == "meta" and dict(attrs).get("name") == "description":
+            self.description = dict(attrs)["content"]
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.title += data
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self.in_title = False
+
+
+origin = "https://heuller.vercel.app/"
+urls = []
+for name in sorted(output.glob("*.html")):
+    source = name.read_text()
+    head = Head()
+    head.feed(source)
+    if not head.title or not head.description or source.count("noindex,nofollow") != 1:
+        raise SystemExit(f"Revisar os metadados de {name.name}")
+    url = origin if name.name == "index.html" else origin + name.name
+    urls.append(url)
+    if args.public_site:
+        source = source.replace("noindex,nofollow", "index,follow")
+    tags = [f'<link rel="canonical" href="{url}">']
+    for key, value in {
+        "url": url, "type": "website", "locale": "pt_BR",
+        "site_name": "Heuller Richard", "title": head.title,
+        "description": head.description,
+    }.items():
+        tags.append(f'<meta property="og:{key}" content="{escape(value)}">')
+    tags.append('<meta name="twitter:card" content="summary">')
+    if name.name == "index.html":
+        person = {"@context": "https://schema.org", "@type": "Person",
+                  "name": "Heuller Richard", "url": origin, "jobTitle": "Bibliotecário"}
+        tags.append(f'<script type="application/ld+json">{json.dumps(person)}</script>')
+    name.write_text(source.replace("</head>", "\n".join(tags) + "\n</head>", 1))
+
+if args.public_site:
+    from xml.etree import ElementTree as ET
+    sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    for url in urls:
+        ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = url
+    ET.ElementTree(sitemap).write(output / "sitemap.xml", encoding="utf-8", xml_declaration=True)
+    (output / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {origin}sitemap.xml\n")
+    paths.extend(["robots.txt", "sitemap.xml"])
 print(f"P0 • {len(paths)} arquivos • {output}")
