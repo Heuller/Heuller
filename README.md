@@ -1,3 +1,9 @@
+# Portfólio de Heuller Richard
+
+[Estado atual, montagem e validação SEG2](CONTEXT.md) · 29/12/2026. As versões abaixo são históricas.
+
+---
+
 # heuller. · Portfólio de Heuller Richard
 
 [Portfólio](https://heuller.vercel.app/) · [Integração aprovada](https://github.com/Heuller/Heuller/pull/4) · [Verificação pública](https://github.com/Heuller/Heuller/actions/runs/52119369956)

@@ -1,6 +1,20 @@
 // Os canais são links diretos. O roteiro opcional vive apenas nesta página.
 const get = (id) => document.getElementById(id);
 const whatsapp = get("whatsapp");
+// A mensagem direta e o roteiro partem sempre do número sem parâmetros.
+const chatBase = whatsapp?.href;
+const subjects = new Map([
+  ["sites", "um site"],
+  ["direcao", "direção criativa"],
+  ["arquitetura", "arquitetura da informação"],
+  ["ia", "o uso de inteligência artificial em um projeto"],
+  ["editorial", "um projeto editorial"],
+  ["audiovisual", "imagens e animações"],
+]);
+function chatLink(text) {
+  const encoded = encodeURIComponent(text);
+  return encoded && encoded.length <= 1750 ? chatBase + "?text=" + encoded : chatBase;
+}
 const brief = get("brief");
 const review = get("review");
 const message = get("message");
@@ -32,9 +46,21 @@ const lead = document.querySelector(".correspondence .lead");
 const defaultLead = lead.textContent.trim();
 function syncArea() {
   goal.placeholder = examples[area.value] || examples[""];
-  lead.textContent = area.value
-    ? "Você escolheu “" + area.selectedOptions[0].textContent + "”. Fale comigo pelo WhatsApp ou pelo Instagram. Se preferir, prepare uma mensagem abaixo."
-    : defaultLead;
+  const subject = subjects.get(area.value);
+  const greeting = subject ? "Olá, Heuller! Gostaria de conversar sobre " + subject + "." : "";
+  if (whatsapp) whatsapp.href = chatLink(greeting);
+  if (!greeting || !whatsapp) {
+    lead.textContent = defaultLead;
+    return;
+  }
+  const quote = document.createElement("span");
+  quote.style.display = "block";
+  quote.style.marginBottom = ".55em";
+  quote.textContent = "“" + greeting + "”";
+  const hint = document.createElement("span");
+  hint.style.fontSize = ".85em";
+  hint.textContent = "Você pode editar essa frase no WhatsApp antes de enviar.";
+  lead.replaceChildren(quote, hint);
 }
 syncArea();
 area.addEventListener("change", syncArea);
@@ -102,16 +128,17 @@ function resetFeedback() {
     ? "Revise o texto antes de copiar."
     : long
       ? "Copie a mensagem e cole na conversa do WhatsApp ou do Instagram. O WhatsApp vai abrir sem o rascunho."
-      : "O WhatsApp abre com o rascunho. Você decide quando enviar. Para usar o Instagram, copie a mensagem e cole na conversa.";
+      : "O WhatsApp abre com o texto acima. Para usar o Instagram, copie a mensagem e cole na conversa.";
 }
 const instructions = get("guidance").textContent;
 function showReview(on) {
   brief.hidden = on;
   review.hidden = !on;
+  get("draft-intro-note").hidden = on;
   get("roteiro").scrollIntoView({ behavior: "instant" });
   document.querySelector("#draft-title span").textContent = on ? "Revisar mensagem" : "Primeiro rascunho";
   get("guidance").textContent = on
-    ? "Faça os ajustes que quiser. A mensagem ainda não foi enviada."
+    ? "Edite o texto como preferir. A mensagem ainda não foi enviada."
     : instructions;
   get("draft-title").focus({ preventScroll: true });
 }
@@ -156,8 +183,7 @@ get("copy").onclick = () => {
 get("open-chat").onclick = () => {
   const text = checkedText();
   if (!text || !whatsapp) return;
-  const encoded = encodeURIComponent(text);
-  const link = whatsapp.href + (encoded.length > 1750 ? "" : "?text=" + encoded);
+  const link = chatLink(text);
   window.open(link, "_blank", "noopener,noreferrer");
   get("feedback").textContent =
     "Se a conversa não abrir, copie a mensagem e use o número no início da página.";

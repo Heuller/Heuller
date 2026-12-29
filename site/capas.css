@@ -1,0 +1,60 @@
+.mount{--a:-8deg;--b:3deg;--lift:0 2px 3px #24132924,0 12px 22px -8px #40203938,0 34px 44px -27px #1d113e55;max-width:530px;justify-self:center;min-width:0}
+.case-braghin .mount{--a:7deg;--b:-3deg}
+.case-jackeline .mount{--a:-5deg;--b:1.6deg}
+.dark .mount{--lift:0 2px 4px #0008,0 15px 32px -8px #0009,0 38px 55px -30px #000b}
+.ap-stack{display:grid;width:100%;padding:5% 0 3%;isolation:isolate;perspective:1400px}
+.ap-stack button,.ap-action,.ap-close{font:inherit;cursor:pointer;color:inherit;padding:0;border:0;background:none}
+.ap-stack .case-visual,.ap-stack .ap-shot{grid-area:1/1;align-self:start;box-shadow:var(--lift);border:clamp(3px,.39vw,6px) solid #fffdf8;display:block;position:relative;line-height:0;transform-origin:center;min-width:0}
+.ap-stack .case-visual{width:84%;justify-self:start;margin:3% 0 0 4%;transform:rotate(var(--a)) translate(var(--dx,0px),var(--dy,0px));aspect-ratio:auto}
+.ap-stack .ap-shot{width:69%;max-width:310px;justify-self:end;margin:10% 4% 0 0;border-radius:clamp(12px,1.3vw,20px);overflow:hidden;background:#fffdf8;transform:rotate(var(--b)) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));z-index:2}
+.ap-shot img{display:block;width:100%;height:auto}
+.case-braghin .ap-shot{justify-self:start;margin:10% 0 0 4%}
+.case-braghin .ap-stack .case-visual{justify-self:end;margin:3% 4% 0 0}
+.case-jackeline .ap-shot{aspect-ratio:390/599}
+.case-jackeline .ap-shot img{position:absolute;inset:0}
+/* A tela se recolhe sem inverter a ordem de pintura. */
+.ap-stack{--in:1;--radius:clamp(12px,1.3vw,20px)}
+.case-braghin .ap-stack{--in:-1}
+.ap-stack .case-visual,.ap-stack .case-visual:hover{rotate:none;background:#fffdf8}
+.ap-stack .ap-shot{clip-path:inset(-25% -35% -30% -35% round var(--radius))}
+.ap-stack.reversed .case-visual{transform:translate(calc(var(--in)*7.14%),var(--center,36%)) rotate(calc(var(--a)*.45)) scale(1.05)}
+.ap-stack.reversed .ap-shot{transform:translate(calc(var(--in)*-12%),-4%) rotate(calc(var(--b)*1.7)) scale(.91);clip-path:inset(0 0 100% 0 round var(--radius));visibility:hidden;pointer-events:none}
+.mount figcaption{width:100%;flex-wrap:wrap;gap:0 1.15rem;margin-top:8px}
+.mount .ap-action,.ap-close{min-height:44px;color:var(--blue);font:650 .93rem/1.2 DM,sans-serif;text-decoration:underline;text-underline-offset:5px}
+.ap-stack button:focus-visible,.ap-action:focus-visible,.ap-close:focus-visible{outline:3px solid var(--blue);outline-offset:5px}
+.ap-stack:has(.case-visual:focus-visible){outline:2px solid var(--blue);outline-offset:3px}
+.ap-dialog{border:none;color:inherit;background:var(--sheet,#fff);padding:0 12px 12px;width:min(94vw,505px);max-height:92dvh;border-radius:16px;overscroll-behavior:contain}
+.dark .ap-dialog{background:var(--night-sheet,#101828)}
+.ap-dialog::backdrop{background:#070913ce}
+.ap-dialog div{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;background:inherit;padding:6px 0;font-size:1rem}
+.ap-dialog img{display:block;width:100%;height:auto}
+html:has(.ap-dialog[open]){overflow:hidden}
+@media(max-width:760px){
+.front.opening-case{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:18px}
+.front.opening-case>div:first-child{display:contents}
+.front.opening-case h1{max-width:none;font-size:clamp(36px,11.2vw,73px);margin:12px 0 0;letter-spacing:-.073em}
+.front.opening-case .case-index{margin:0}
+.front.opening-case .mount{align-self:center;max-width:440px;margin:6px 0 0}
+.opening-case .lead{order:3;margin:14px 0 0}
+.opening-case .case-links{order:4;margin-top:16px;gap:4px 20px}
+.mount figcaption{gap:0 14px}
+.mount .ap-action{font-size:.875rem}
+.mount .plate-link{min-height:44px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .ap-stack .case-visual{transition:transform .56s cubic-bezier(.25,.68,.22,1)}
+.ap-stack .ap-shot{transition:transform .52s cubic-bezier(.2,.74,.22,1),clip-path .48s cubic-bezier(.45,0,.23,1),visibility .48s}
+.ap-stack.entering .ap-shot{animation:ap-arrive .74s .1s cubic-bezier(.2,.82,.23,1) backwards}
+@keyframes ap-arrive{from{clip-path:inset(0 0 100% 0 round var(--radius));transform:translateY(25px) scale(.93) rotate(calc(var(--b)*-2))}}
+.ap-dialog[open]{animation:ap-open .24s ease-out}
+@keyframes ap-open{from{opacity:0;transform:translateY(12px)}}
+}
+@media(prefers-reduced-motion:reduce){.ap-stack *{animation:none!important;transition:none!important}}
+@media(max-width:760px){.front.opening-case .mount{width:100%}}
+@media(min-width:761px){
+.front.opening-case{padding-top:clamp(28px,3vw,64px)}
+.mount{max-width:clamp(350px,55vh,530px)}
+.case-gabi .ap-shot{max-width:clamp(215px,32vh,310px)}
+.case-gabi .mount{max-width:clamp(330px,50vh,490px)}
+}
+@media(max-width:760px) and (max-height:680px){.front.opening-case .mount{max-width:clamp(240px,48vh,340px)}}

@@ -1,3 +1,24 @@
+# SEG2 · Reconciliação do portfólio · 29/12/2026
+
+A referência de produção é [heuller.vercel.app](https://heuller.vercel.app/), publicação `dpl_FC19KzxxQBWpdLmCQsa9WAfBz34B`. Esta branch parte de `7c49a3657fea898957a53145519147ff952a4a19`. Não houve nova publicação. Para a versão atual, este registro substitui as indicações de versão e reversão dos registros anteriores.
+
+## Montagem
+
+O [manifesto SEG2](SEG2.sha1) registra os identificadores de conteúdo informados pela Vercel. Servem para comparar versões. Não autenticam a origem dos arquivos. Mantenha fontes locais em site/fonts conforme o inventário. Mantenha fora do Git o JSON de contato (whatsapp e instagram), as três imagens WebP autorizadas, as três capas JPG e a pasta social com 16 JPG. Respeite os nomes e caminhos do manifesto. Use uma pasta de saída nova, fora do repositório.
+
+```sh
+python tools/portable.py ../saida --public-site --private-media ../midia --contact ../contato.json
+python tools/check_seg2.py ../saida
+```
+
+Sem parâmetros opcionais, o exportador mantém a demonstração sem canais, mídias externas ou indexação. A edição pública monta as capas de Gabriela, Jackeline e Carlos a partir de fragmentos em site, além dos cartões sociais definidos em tools/social.json. A abertura, os serviços e o roteiro de contato foram reconciliados com a publicação. A leitura do título agora termina no fim do cabeçalho para excluir títulos internos de SVG.
+
+## Evidência e pendências
+
+Os 78 arquivos textuais públicos conferiram com os identificadores da Vercel e com o resultado da montagem de ensaio. O ensaio usou substitutos para os 26 binários em uma cópia de teste, com inventários temporários. O verificador real apontou exatamente esses 26 itens. Antes de integrar, execute a montagem com os originais e exija 104 correspondências. Se houver divergência, investigue a origem antes de alterar o manifesto. Não publique pastas de trabalho. A próxima etapa de segurança é verificar o histórico e as proteções contra segredos.
+
+---
+
 # heuller. · NT2 em produção · 20/12/2026
 
 [Portfólio](https://heuller.vercel.app/) · [Manifesto de produção](RELEASE-NT2.sha256) · [Validação pública](https://github.com/Heuller/Heuller/actions/runs/50712567966)

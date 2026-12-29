@@ -138,6 +138,33 @@ if args.private_media:
     for name in [photo] + [item["name"] for item in captures]:
         copyfile(args.private_media / name, output / name)
         paths.append(name)
+covers = ("braghin", "gabi", "jackeline")
+if args.public_site:
+    social = json.loads(Path(__file__).with_name("social.json").read_text())
+    for asset in ("capas.css", "capas.js"):
+        copyfile(site / asset, output / asset)
+        paths.append(asset)
+    for stem in covers:
+        target = output / (stem + ".html")
+        fragment = (site / f"capa-{stem}.html.inc").read_text()
+        page, count = re.subn(r'<figure class="mount">.*?</figure>',
+                              lambda _: fragment, target.read_text(), flags=re.S)
+        if count != 1:
+            raise SystemExit(f"Confira a figura de {stem}.")
+        target.write_text(page)
+    manifest = {line[42:]: line[:40] for line in
+                (site.parent / "SEG2.sha1").read_text().splitlines()}
+    images = [f"capa-{stem}.jpg" for stem in covers]
+    images.extend(f"social/{page.stem}-v1.jpg" for page in sorted(output.glob("*.html")))
+    for asset in images:
+        src = args.private_media / asset
+        if hashlib.sha1(src.read_bytes()).hexdigest() != manifest[asset]:
+            raise SystemExit(f"Imagem diferente da referência de produção: {asset}")
+        (output / asset).parent.mkdir(parents=True, exist_ok=True)
+        copyfile(src, output / asset)
+        paths.append(asset)
+
+
 class Head(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -164,7 +191,7 @@ urls = []
 for name in sorted(output.glob("*.html")):
     source = name.read_text()
     head = Head()
-    head.feed(source)
+    head.feed(source.split("</head>", 1)[0])
     if not head.title or not head.description or source.count("noindex,nofollow") != 1:
         raise SystemExit(f"Revisar os metadados de {name.name}")
     url = origin if name.name == "index.html" else origin + name.name
@@ -178,12 +205,26 @@ for name in sorted(output.glob("*.html")):
         "description": head.description,
     }.items():
         tags.append(f'<meta property="og:{key}" content="{escape(value)}">')
-    tags.append('<meta name="twitter:card" content="summary">')
+    if args.public_site:
+        image = origin + f"social/{name.stem}-v1.jpg"
+        alt = social[name.stem]
+        for key, value in {"image": image, "image:type": "image/jpeg",
+                           "image:width": "1200", "image:height": "630",
+                           "image:alt": alt}.items():
+            tags.append(f'<meta property="og:{key}" content="{escape(value)}">')
+        for key, value in {"card": "summary_large_image", "title": head.title,
+                           "description": head.description, "image": image,
+                           "image:alt": alt}.items():
+            tags.append(f'<meta name="twitter:{key}" content="{escape(value)}">')
+    else:
+        tags.append('<meta name="twitter:card" content="summary">')
     if name.name == "index.html":
         person = {"@context": "https://schema.org", "@type": "Person",
                   "name": "Heuller Richard", "url": origin, "jobTitle": "Bibliotecário"}
         tags.append(f'<script type="application/ld+json">{json.dumps(person)}</script>')
-    name.write_text(source.replace("</head>", "\n".join(tags) + "\n</head>", 1))
+    if args.public_site and name.stem in covers:
+        tags.append('<link rel="stylesheet" href="capas.css"><script defer src="capas.js"></script>')
+    name.write_text(source.replace("</head>", "\n".join(tags) + ("</head>" if args.public_site and name.stem in covers else "\n</head>"), 1))
 
 if args.public_site:
     from xml.etree import ElementTree as ET
