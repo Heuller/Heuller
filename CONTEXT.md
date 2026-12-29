@@ -1,3 +1,13 @@
+# SEG3 · Prevenção de credenciais · 29/12/2026
+
+A SEG2 continua sendo a referência de montagem. Nenhuma publicação nesta etapa. Foram examinadas as mensagens e diferenças disponíveis de 269 commits do histórico principal e da SEG2. Das 1.312 alterações de arquivo, 1.297 vieram com diferenças. Sete versões de HTML e SVG foram lidas separadamente e oito alterações de fontes binárias não foram examinadas por conteúdo. Nenhum padrão pesquisado foi identificado nesse material. A revisão não inclui todas as branches, arquivos binários ou alertas administrativos do GitHub.
+
+O .gitignore agora cobre configurações locais e material privado. O verificador opcional examina o conteúdo preparado no índice Git e indica apenas nomes de arquivo. Requer Python 3. Em cada clone, confira antes se já há ganchos configurados. Preserve os existentes e incorpore a chamada ao verificador se necessário. Se não houver ganchos próprios, habilite no clone com `git config --local core.hooksPath .githooks`. Para conferir manualmente, use `python3 -I tools/check_staged.py` na raiz. O gancho local não cobre edições pelo navegador nem pela API. Não substitui as proteções do GitHub.
+
+Os testes em repositório temporário cobriram 19 decisões de exclusão, seis bloqueios simulados e um exemplo vazio permitido. Não inclua valores reais em modelos. Em caso de exposição, revogue a credencial junto ao provedor e avalie o alcance antes de alterar o histórico.
+
+---
+
 # SEG2 · Reconciliação do portfólio · 29/12/2026
 
 A referência de produção é [heuller.vercel.app](https://heuller.vercel.app/), publicação `dpl_FC19KzxxQBWpdLmCQsa9WAfBz34B`. Esta branch parte de `7c49a3657fea898957a53145519147ff952a4a19`. Não houve nova publicação. Para a versão atual, este registro substitui as indicações de versão e reversão dos registros anteriores.
