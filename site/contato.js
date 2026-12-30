@@ -12,8 +12,7 @@ const subjects = new Map([
   ["audiovisual", "imagens e animações"],
 ]);
 function chatLink(text) {
-  let encoded;
-  try { encoded = encodeURIComponent(text); } catch { return chatBase; }
+  const encoded = encodeURIComponent(text);
   return encoded && encoded.length <= 1750 ? chatBase + "?text=" + encoded : chatBase;
 }
 const brief = get("brief");
@@ -121,27 +120,15 @@ function error(field, id, text) {
     field.focus();
   } else field.removeAttribute("aria-invalid");
 }
-const includeDraft = get("include-draft");
-function updateHint() {
-  const text = message.value.trim();
-  const canInclude = whatsapp && text && chatLink(text) !== chatBase;
-  get("link-choice").hidden = !canInclude;
-  if (!canInclude) includeDraft.checked = false;
-  get("review-hint").textContent = !whatsapp || !text
-    ? "Revise o texto antes de copiar."
-    : !canInclude
-      ? "O texto é longo para um link. Copie a mensagem e cole na conversa."
-      : includeDraft.checked
-        ? "Ao abrir a conversa, o WhatsApp recebe o texto no link, que pode ficar no histórico do navegador. Você decide se envia a mensagem."
-        : "Copie a mensagem e cole na conversa. O WhatsApp abre sem o rascunho.";
-}
-includeDraft.onchange = updateHint;
-window.addEventListener("pageshow", resetFeedback);
 function resetFeedback() {
   get("feedback").textContent = "";
   error(message, "draft-error", "");
-  includeDraft.checked = false;
-  updateHint();
+  const long = encodeURIComponent(message.value.trim()).length > 1750;
+  get("review-hint").textContent = !whatsapp
+    ? "Revise o texto antes de copiar."
+    : long
+      ? "Copie a mensagem e cole na conversa do WhatsApp ou do Instagram. O WhatsApp vai abrir sem o rascunho."
+      : "O WhatsApp abre com o texto acima. Para usar o Instagram, copie a mensagem e cole na conversa.";
 }
 const instructions = get("guidance").textContent;
 function showReview(on) {
@@ -196,7 +183,7 @@ get("copy").onclick = () => {
 get("open-chat").onclick = () => {
   const text = checkedText();
   if (!text || !whatsapp) return;
-  const link = includeDraft.checked ? chatLink(text) : chatBase;
+  const link = chatLink(text);
   window.open(link, "_blank", "noopener,noreferrer");
   get("feedback").textContent =
     "Se a conversa não abrir, copie a mensagem e use o número no início da página.";

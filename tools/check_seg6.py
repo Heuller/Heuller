@@ -52,22 +52,21 @@ with sync_playwright() as pw:
         assert p.input_value("#area")=="sites"
         p.fill("#goal",marker+" & ação")
         p.click("#brief button[type=submit]")
-        assert not p.is_checked("#include-draft")
+        assert p.locator("#include-draft").count()==0
         assert not p.evaluate("calls.length+copies.length")
         p.click("#copy")
         assert marker in p.evaluate("copies[0]")
         p.click("#open-chat")
         url,tab,flags=p.evaluate("calls[0]")
-        assert urlsplit(url).hostname=="wa.me" and not urlsplit(url).query and tab=="_blank" and flags=="noopener,noreferrer"
-        p.check("#include-draft")
+        assert urlsplit(url).hostname=="wa.me" and tab=="_blank" and flags=="noopener,noreferrer"
+        assert parse_qs(urlsplit(url).query)["text"]==[p.input_value("#message").strip()]
+        p.fill("#message",marker+" edição")
         p.click("#open-chat")
         assert parse_qs(urlsplit(p.evaluate("calls[1][0]")).query)["text"]==[p.input_value("#message").strip()]
-        p.fill("#message",marker+" edição")
-        assert not p.is_checked("#include-draft")
         p.fill("#message","a"*1751)
         assert not p.is_visible("#link-choice")
         p.click("#open-chat")
-        assert p.evaluate("calls[2][0]")==url
+        assert p.evaluate("calls[2][0]")==url.split("?")[0]
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
         clean()
         p.reload()
