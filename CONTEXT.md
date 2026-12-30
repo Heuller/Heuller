@@ -1,3 +1,15 @@
+# SEG7 · Homologação da prévia · 30/12/2026
+
+[Prévia](https://heuller-pb07wvxry-heullers-projects.vercel.app/) · [Contato](https://heuller-pb07wvxry-heullers-projects.vercel.app/contato.html#roteiro) · fonte `9bdbaaa136f4ede9f64b782629739574c5aeba8f`. Heuller pediu a reversão do controle de inclusão do rascunho. Esta decisão substitui a mudança de interface da SEG6. O botão abre a conversa com texto preenchido quando a mensagem codificada tem até 1.750 caracteres. Nesse caso, o link contém o texto antes do envio e pode ficar no histórico. Para mensagens maiores, o roteiro orienta copiar e colar. A detecção de segredos permanece ligada e a proteção por push desligada.
+
+O manifesto SEG6 voltou a coincidir com SEG2. A prévia SEG7 reproduz os 105 identificadores da SEG5, incluindo vercel.json. A raiz e os 17 HTML retornaram 200 com os cinco cabeçalhos esperados e noindex na prévia. A montagem dos 104 arquivos públicos coincidiu byte a byte com a produção. A produção continua sem a nova configuração de cabeçalhos.
+
+Chromium isolado, com os cabeçalhos da candidata. As 16 páginas passaram pelas três rodadas da SEG5, 24 interações e 32 comparações da primeira tela com movimento reduzido. Abertura externa e cópia simuladas em 390 e 1440 px. Verificados rascunho original, edição, mensagem longa, botão de abertura e foco seguinte em copiar. Nenhuma mensagem enviada.
+
+Axe-core 4.14.1 indicou contraste no início da apresentação em index.html e braghin.html. A repetição após 2,8 segundos não reproduziu os alertas. Com movimento reduzido, as 16 páginas em 360 claro, 390 escuro, 768 claro, 1440 claro e 1440 escuro não apresentaram violações nas regras WCAG A/AA executadas ou rolagem horizontal. Os avisos transitórios permanecem registrados. Não há certificação de acessibilidade, teste em aparelho físico, Safari ou Firefox. Não houve integração na main ou publicação. A SEG8 depende de aprovação explícita.
+
+---
+
 # SEG6 · Privacidade do contato · 30/12/2026
 
 [Prévia protegida](https://heuller-p0v2l9wv9-heullers-projects.vercel.app/contato.html#roteiro) · dpl_FKaBUzxay6DYqCrynn7AJJp3v2gG. A produção continua na referência SEG2. A SEG6 altera apenas contato.html, contato.css e contato.js em relação à prévia SEG5. Mantém a CSP. O HTML entregue na prévia pode receber o script externo da barra de comentários da Vercel após o documento. A política não autoriza esse script.
