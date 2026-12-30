@@ -1,3 +1,26 @@
+# SEG6 · Privacidade do contato · 30/12/2026
+
+[Prévia protegida](https://heuller-p0v2l9wv9-heullers-projects.vercel.app/contato.html#roteiro) · dpl_FKaBUzxay6DYqCrynn7AJJp3v2gG. A produção continua na referência SEG2. A SEG6 altera apenas contato.html, contato.css e contato.js em relação à prévia SEG5. Mantém a CSP. O HTML entregue na prévia pode receber o script externo da barra de comentários da Vercel após o documento. A política não autoriza esse script.
+
+Ao abrir o WhatsApp pela revisão, o link padrão contém apenas o número profissional. O visitante pode copiar e colar o texto ou optar pelo preenchimento no link. O aviso explica a transferência e o histórico. Editar, restaurar ou recriar a mensagem desmarca a opção. Rascunhos longos exigem cópia manual. O acesso direto do topo mantém uma saudação predefinida por serviço, sem aproveitar o rascunho.
+
+As páginas usam theme no armazenamento local e light-study na sessão. Os parâmetros luz, modo, via, origem e area controlam tema, navegação e interesse por serviço. O roteiro não grava campos nesses armazenamentos. A cópia usa a área de transferência do dispositivo. Esta análise não cobre retenção de registros da hospedagem, histórico do dispositivo ou políticas de terceiros.
+
+Em uma montagem isolada no Chromium, 16 páginas em 390 e 1440 px passaram sem chamadas externas, cookies ou bancos IndexedDB observados. A abertura de links e a cópia foram simuladas. O ensaio incluiu área válida e inválida, cópia, link vazio de rascunho, inclusão voluntária, edição e limite. O teste da SEG5 passou novamente. A evidência visual da SEG5 compara cabeçalhos ligados e desligados, não as telas da SEG5 e SEG6.
+
+Para repetir a verificação local, gere a exportação fora do repositório com os canais e mídias autorizados, conforme a SEG2. Execute na raiz:
+
+```sh
+python3 tools/check_seg6.py ../saida
+python3 tools/check_seg5.py ../saida vercel.json
+python3 tools/check_media.py ../saida
+(cd ../saida && sha1sum -c ../Heuller/SEG6.sha1)
+```
+
+Ajuste o caminho do manifesto ao nome da pasta local. SEG6.sha1 cobre os 104 arquivos da candidata. Acrescente vercel.json separadamente. Para reproduzir a referência anterior com tools/seg4_verify.py e tools/check_seg2.py, use o commit d0521fc7ace58407085a60ac2bdd35ccf11d24cd. A SEG7 ainda deve revisar o fluxo final. Sem publicação.
+
+---
+
 # SEG5 · Cabeçalhos de segurança em prévia · 30/12/2026
 
 [Prévia protegida](https://heuller-e2ialdg6z-heullers-projects.vercel.app/) · `dpl_AVPHpj9CM5AWJWXiY5fRKBc8tCPQ`. A produção SEG2/SEG4 continua intacta. A prévia mantém os mesmos 104 identificadores de conteúdo e inclui vercel.json como configuração adicional. A branch utilizada foi atelie/seg2-reconciliacao, a partir de `07485ffabc9d424393ac4ff0f69e201ed38b518f`.

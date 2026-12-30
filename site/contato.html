@@ -438,12 +438,16 @@
                 aria-describedby="review-hint draft-error"
                 autocomplete="off"
               ></textarea>
+              <label class="draft-link-choice" id="link-choice" hidden>
+                <input type="checkbox" id="include-draft" autocomplete="off" aria-describedby="review-hint">
+                Incluir o texto no link do WhatsApp
+              </label>
               <p class="hint" id="review-hint">Confira o texto antes de copiar ou abrir a conversa.</p>
               <p class="issue" id="draft-error" role="alert"></p>
               <button class="quiet" id="restore" hidden>Recuperar edição anterior</button>
               <div class="controls">
                 <button class="button" id="open-chat" hidden>
-                  Abrir no WhatsApp
+                  Abrir WhatsApp
                   <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
                     <path d="M4 20 20 4M5 4h15v15" />
                   </svg>
@@ -480,4 +484,3 @@
     </footer>
   </body>
 </html>
-

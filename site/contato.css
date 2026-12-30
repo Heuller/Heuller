@@ -316,3 +316,22 @@
   #whatsapp { flex-basis: 100%; }
   #instagram { margin-top: 0; }
 }
+
+.letter .draft-link-choice:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: .7em;
+  cursor: pointer;
+  min-height: 44px;
+  font-size: 1em;
+  letter-spacing: -.02em;
+}
+.letter #include-draft {
+  appearance: auto;
+  width: 1.2em;
+  min-height: 0;
+  height: 1.2em;
+  flex: none;
+  margin: 0;
+  padding: 0;
+}
