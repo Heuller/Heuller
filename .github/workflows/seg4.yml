@@ -1,0 +1,17 @@
+name: SEG4 - Metadados e montagem
+on:
+  push:
+    branches: [atelie/seg2-reconciliacao]
+    paths: ['.github/workflows/seg4.yml', 'tools/check_media.py', 'tools/seg4_verify.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 tools/seg4_verify.py
