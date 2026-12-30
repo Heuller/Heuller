@@ -1,5 +1,32 @@
 {
   "git": {
     "deploymentEnabled": false
-  }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-/Vg+2dYW75I3ye0AQK6sxlWOZn+AUglJwB4paVXwq0U=' 'sha256-0HtvsbXVSrO46Cs7tIBYGPxESF56jRhQhtJy4j+cISQ=' 'sha256-3ajj5bdUEHSzpxOUAa2LiyuGOHvDmhN1xgP5/BiG5s4=' 'sha256-9BB72S9BLeNSLrDweRGYzCsosJyCEQqAAtqKmFmP4T4=' 'sha256-ChPJB2vXjydxLl2cYT7OMjOeI0DgzwwuYbZIFZs9tT0=' 'sha256-S8l0nBOGXHpLYnfrVGDPKjqme7t7QNDM8XIWoGgSMpk=' 'sha256-n76x9pTRSGzYFFLPEcX5CCEDIJ69eEVcQxsl/8dkcBM=' 'sha256-oxN/QfnSI9ptw9BXMW5jJvgAC1NRSbtvheaJEaMCoW8=' 'sha256-zH8a7kCpINxPusuPElI47+DaeFbkFdmDzx09zvQWG0s='; script-src-attr 'none'; style-src 'self' 'sha256-3Yo8igkkeQKwjpBT7fBAOYm5GaPBQzUt5Uemm7mu/CY=' 'sha256-6QHLsCn+7nUa2XfbnnfZ6JPt3QxeaQlMfKkw1dk9YFg=' 'sha256-93lMZfOTZbWyqsS/3nwcqNAEUwZPXcvhjjJaw7bEFJU=' 'sha256-HZ4rB03Xrq48TXRrshZ0A/rzCbrI8O6Hcrjxi45i7Q8=' 'sha256-MyrNzFuvYQVhBCstFvPSDO2n1vrKFCMaGqXnCrsMOf4=' 'sha256-Vgtdb/uF1bauUv7TVmWEb5SU28cNxh2GCEDLOclb3YM=' 'sha256-g9WF7UL15SFUNP9V87YXie/RRRlPTl5gINROdtmxweI=' 'sha256-gvMbJuA03u1TgKgfGqcLN9jIaYI5lTJfl3w2qEoMESU=' 'sha256-ke4P2eIr+llmewUHyUy5AsxJtgnc/ECOcaWQeXg9QDA=' 'sha256-ogzlB+Pgv6zHukBGtdF0On/m0MdLXmfJQb0On/hy1oQ=' 'sha256-qvu1NLmJG77lPXGq+XU7pz0DNSp/gRGtqKkZA18czGU=' 'sha256-zFO5P03Wu72oaJCuYAviZUGr5a2WGsBPurqZYrN9fPs='; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+        }
+      ]
+    }
+  ]
 }

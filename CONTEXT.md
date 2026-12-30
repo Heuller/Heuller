@@ -1,3 +1,30 @@
+# SEG5 · Cabeçalhos de segurança em prévia · 30/12/2026
+
+[Prévia protegida](https://heuller-e2ialdg6z-heullers-projects.vercel.app/) · `dpl_AVPHpj9CM5AWJWXiY5fRKBc8tCPQ`. A produção SEG2/SEG4 continua intacta. A prévia mantém os mesmos 104 identificadores de conteúdo e inclui vercel.json como configuração adicional. A branch utilizada foi atelie/seg2-reconciliacao, a partir de `07485ffabc9d424393ac4ff0f69e201ed38b518f`.
+
+## O que foi verificado
+
+- Vercel entregou os cinco cabeçalhos esperados e noindex na raiz, em 17 HTML e em cinco recursos de tipos diferentes. Não foi criado link de acesso público.
+- A montagem temporária reproduziu os 104 arquivos da produção. O Chromium executou a cópia com os cabeçalhos da prévia. Foram 16 páginas em modo de observação a 390 px e com bloqueio efetivo a 390 e 1440 px. Sem violações ou erros registrados. O modo de observação foi local e não envia relatórios externos.
+- Em cada rodada foram verificados troca e persistência do tema, lupa Cristal, laboratórios Prisma e FPB, rascunho de contato sem envio e ampliação das três capas. A flor mudou de quadro com movimento ativo.
+- As 32 capturas da primeira tela com movimento reduzido foram idênticas com e sem cabeçalhos, em 390 px no tema escuro e 1440 px no claro. A comparação não cobre rolagem integral, Safari, Firefox, telefones reais ou a barra que a Vercel pode inserir em sessões autenticadas.
+
+## Política e manutenção
+
+A CSP aceita scripts locais e blocos incorporados reconhecidos por SHA-256. Atributos de estilo seguem permitidos para preservar o desenho e as interações. As imagens em data: são usadas pelo CSS do FPB. O formulário produz um rascunho local e não depende de submissão HTTP. A política proíbe submissões, incorporação da página em quadros e acesso a câmera, microfone, geolocalização, pagamento e USB. O HSTS permanece sob gestão da plataforma.
+
+Monte o diretório público conforme a SEG2. Use Python 3.11+ com Playwright e Chromium instalados. Execute na raiz do repositório:
+
+```sh
+python3 tools/seg5_headers.py ../saida > ../candidato.json
+diff -u vercel.json ../candidato.json
+python3 tools/check_seg5.py ../saida vercel.json
+```
+
+Se o conteúdo incorporado mudar, inspecione os blocos antes de aceitar novos hashes. Para simular apenas a observação, use a opção --report-only no gerador. Na Vercel, envie os arquivos de ../saida e a configuração vercel.json na raiz da publicação. Não envie a árvore de desenvolvimento. A configuração é adicional ao manifesto dos 104 arquivos. Qualquer revisão exige uma nova prévia. A publicação definitiva ainda depende de aprovação.
+
+---
+
 # SEG4 · Privacidade das imagens e validação da SEG2 · 30/12/2026
 
 A publicação `dpl_FC19KzxxQBWpdLmCQsa9WAfBz34B` foi reproduzida a partir de `c889510f82742b892d716909fd5de6cfa6ecf710` em um ambiente temporário da Vercel, encerrado após o teste. Os 26 arquivos binários conferiram com o manifesto. A comparação direta da montagem com o domínio público confirmou igualdade byte a byte nos 104 arquivos. Esta evidência encerra a pendência binária da SEG2. O ensaio usou as mídias já publicadas e os canais públicos de contato. Não comprova disponibilidade de uma cópia de segurança independente.
