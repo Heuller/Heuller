@@ -1,8 +1,7 @@
 name: SEG4 - Metadados e montagem
 on:
   push:
-    branches: [atelie/seg2-reconciliacao]
-    paths: ['.github/workflows/seg4.yml', 'tools/check_media.py', 'tools/seg4_verify.py']
+    branches: ['atelie/seg2-reconciliacao']
   workflow_dispatch:
 permissions:
   contents: read

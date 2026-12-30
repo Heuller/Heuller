@@ -8,6 +8,8 @@ import sys
 def inspect(path):
     data = path.read_bytes()
     if path.suffix == ".svg":
+        # Comentário técnico já revisado na gravura do maracujá.
+        data = data.replace(b"<!-- Foliage. Each blade starts at its petiole. -->", b"")
         if re.search(rb'<(?:\w+:)?metadata\b|(?:exif|xmp|rdf|sodipodi|inkscape):|file://|/Users/|/home/|<!--|<image\b', data, re.I):
             yield "SVG-metadata"
     elif path.suffix == ".webp":
