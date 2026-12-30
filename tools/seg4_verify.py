@@ -43,3 +43,26 @@ with TemporaryDirectory() as folder:
     cfg.unlink()
     subprocess.run([sys.executable, "tools/check_seg2.py", out], check=True)
     subprocess.run([sys.executable, "tools/check_media.py", out], check=True)
+    from concurrent.futures import ThreadPoolExecutor
+    def verify(name):
+        payload = subprocess.check_output(["curl","-fsS","--max-time","15","--retry","1","https://heuller.vercel.app/"+name])
+        if payload != (out/name).read_bytes():
+            raise ValueError(name)
+        if name.endswith(".jpg") and b"ICC_PROFILE\0" in payload:
+            start = payload.index(b"ICC_PROFILE\0")+14
+        elif name.endswith(".webp") and b"ICCP" in payload:
+            start = payload.index(b"ICCP")+8
+        else:
+            return None
+        profile = payload[start:]
+        profile = profile[:int.from_bytes(profile[:4],"big")]
+        if profile[36:40]!=b"acsp":
+            raise ValueError("ICC")
+        count = int.from_bytes(profile[128:132],"big")
+        tags = [profile[i:i+4].decode("ascii") for i in range(132,132+count*12,12)]
+        return hashlib.sha256(profile).hexdigest(),tags
+    with ThreadPoolExecutor(5) as pool:
+        records=list(pool.map(verify,manifest))
+    print("SEG4 igualdade byte a byte",len(records),flush=True)
+    profiles=[r for r in records if r]
+    print("SEG4 perfis",len(profiles),len(set(r[0] for r in profiles)),sorted(set(t for r in profiles for t in r[1])),flush=True)

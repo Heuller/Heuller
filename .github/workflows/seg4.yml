@@ -1,7 +1,5 @@
 name: SEG4 - Metadados e montagem
 on:
-  push:
-    branches: ['atelie/seg2-reconciliacao']
   workflow_dispatch:
 permissions:
   contents: read

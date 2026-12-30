@@ -1,3 +1,15 @@
+# SEG4 · Privacidade das imagens e validação da SEG2 · 30/12/2026
+
+A publicação `dpl_FC19KzxxQBWpdLmCQsa9WAfBz34B` foi reproduzida a partir de `c889510f82742b892d716909fd5de6cfa6ecf710` em um ambiente temporário da Vercel, encerrado após o teste. Os 26 arquivos binários conferiram com o manifesto. A comparação direta da montagem com o domínio público confirmou igualdade byte a byte nos 104 arquivos. Esta evidência encerra a pendência binária da SEG2. O ensaio usou as mídias já publicadas e os canais públicos de contato. Não comprova disponibilidade de uma cópia de segurança independente.
+
+A inspeção de 19 JPEG, 3 WebP e 19 SVG não sinalizou blocos EXIF, XMP ou IPTC nem caminhos pessoais nos vetores. As 19 imagens JPEG e um WebP compartilham um único perfil sRGB com crédito técnico do fornecedor. O comentário sobre a folhagem em maracuja.svg foi revisado. Nenhuma imagem precisou ser regravada. A inspeção se limita à estrutura dos arquivos e aos marcadores pesquisados. Não avalia dados visíveis nos pixels. Oito casos locais de teste exercitaram formatos comuns, JPEG progressivo, comentários, EXIF e XMP sintéticos.
+
+Para repetir, use uma cópia descartável do repositório, com Python 3.11 ou superior, curl e acesso ao domínio. Execute `python3 tools/seg4_verify.py`. O teste baixa as fontes que faltarem em site/fonts e exige os nomes da SEG2. Execute `python3 tools/check_media.py DIRETORIO` para verificar apenas as imagens de uma exportação. O fluxo da SEG4 fica restrito à execução manual. A evidência desta rodada vem da Vercel, pois as execuções iniciais do GitHub Actions ainda estavam na fila.
+
+Na SEG3, o painel do GitHub confirmou a detecção de segredos ativa, sem alertas naquele momento. A proteção por push permanece desligada por escolha de Heuller. A SEG5 deverá testar cabeçalhos em prévia, preservando o comportamento dos scripts, sem publicar automaticamente.
+
+---
+
 # SEG3 · Prevenção de credenciais · 29/12/2026
 
 A SEG2 continua sendo a referência de montagem. Nenhuma publicação nesta etapa. Foram examinadas as mensagens e diferenças disponíveis de 269 commits do histórico principal e da SEG2. Das 1.312 alterações de arquivo, 1.297 vieram com diferenças. Sete versões de HTML e SVG foram lidas separadamente e oito alterações de fontes binárias não foram examinadas por conteúdo. Nenhum padrão pesquisado foi identificado nesse material. A revisão não inclui todas as branches, arquivos binários ou alertas administrativos do GitHub.
